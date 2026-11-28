@@ -17,7 +17,8 @@ repositories {
             }
         }
         filter {
-            includeModule 'com.sshakusora', 'shadowsandpetals_registration_core'
+            includeModule 'com.sshakusora', 'petalregister'
+            includeModule 'com.sshakusora', 'petalflow'
         }
     }
 }
@@ -71,7 +72,8 @@ sourceSets.main.resources {
 }
 
 dependencies {
-    jarJar(implementation("com.sshakusora:shadowsandpetals_registration_core:${registration_core_version}"))
+    jarJar(implementation("com.sshakusora:petalregister:${petalregister_version}"))
+    jarJar(implementation("com.sshakusora:petalflow:${petalflow_version}"))
 }
 
 def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
