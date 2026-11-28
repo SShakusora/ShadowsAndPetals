@@ -12,6 +12,17 @@ repositories {
     exclusiveContent {
         forRepository {
             maven {
+                name = 'JEI'
+                url = 'https://maven.blamejared.com/'
+            }
+        }
+        filter {
+            includeGroup 'mezz.jei'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
                 name = 'Modrinth'
                 url = 'https://api.modrinth.com/maven'
             }
@@ -35,6 +46,11 @@ repositories {
 }
 
 configurations {
+//    set 0s for refreshing our dependency caches instantly
+//    configureEach {
+//        resolutionStrategy.cacheChangingModulesFor 0, 'seconds'
+//    }
+
     shaderpacks {
         canBeConsumed = false
         canBeResolved = true
@@ -103,6 +119,13 @@ dependencies {
     jarJar(implementation("com.sshakusora:petalregister:${petalregister_version}"))
     jarJar(implementation("com.sshakusora:petalflow:${petalflow_version}"))
     // jar in jar
+
+    // optional mod integrations
+    compileOnly "maven.modrinth:jade:${jade_version}"
+    runtimeOnly "maven.modrinth:jade:${jade_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    // optional mod integrations
 
     // shader test environment
     runtimeOnly "maven.modrinth:sodium:${sodium_version}"

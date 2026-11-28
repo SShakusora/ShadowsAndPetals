@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    [
+      {
+        "item": "shadowsandpetals:sakura_log"
+      },
+      {
+        "item": "shadowsandpetals:stripped_sakura_log"
+      },
+      {
+        "item": "shadowsandpetals:sakura_wood"
+      },
+      {
+        "item": "shadowsandpetals:stripped_sakura_wood"
+      }
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "shadowsandpetals:sakura_planks"
+  }
+}

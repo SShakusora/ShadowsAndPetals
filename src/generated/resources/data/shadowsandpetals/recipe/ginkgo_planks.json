@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    [
+      {
+        "item": "shadowsandpetals:ginkgo_log"
+      },
+      {
+        "item": "shadowsandpetals:stripped_ginkgo_log"
+      },
+      {
+        "item": "shadowsandpetals:ginkgo_wood"
+      },
+      {
+        "item": "shadowsandpetals:stripped_ginkgo_wood"
+      }
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "shadowsandpetals:ginkgo_planks"
+  }
+}

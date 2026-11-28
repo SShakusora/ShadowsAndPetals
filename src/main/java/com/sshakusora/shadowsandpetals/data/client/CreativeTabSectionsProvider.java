@@ -1,0 +1,66 @@
+package com.sshakusora.shadowsandpetals.data.client;
+
+import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
+import com.sshakusora.shadowsandpetals.common.creativetab.CreativeTabSection;
+import com.sshakusora.shadowsandpetals.init.ModBlocks;
+import com.sshakusora.shadowsandpetals.init.ModCreativeTabs;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
+
+public class CreativeTabSectionsProvider implements DataProvider {
+    private final PackOutput.PathProvider paths;
+
+    public CreativeTabSectionsProvider(PackOutput output) {
+        paths = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "creative_tab_sections");
+    }
+
+    @Override
+    public CompletableFuture<?> run(CachedOutput cache) {
+        Map<ResourceLocation, CreativeTabSection> sections = new LinkedHashMap<>();
+        // Collect and validate all IDs before starting any writes.
+        registerSections(section -> {
+            Objects.requireNonNull(section, "section");
+            ResourceLocation id = section.id();
+            if (sections.putIfAbsent(id, section) != null) {
+                throw new IllegalArgumentException("Duplicate creative tab section: " + id);
+            }
+        });
+        return CompletableFuture.allOf(sections.entrySet().stream()
+                .map(entry -> DataProvider.saveStable(cache, entry.getValue().toJson(), paths.json(entry.getKey())))
+                .toArray(CompletableFuture[]::new));
+    }
+
+    protected void registerSections(SectionOutput output) {
+        output.accept(CreativeTabSection.builder()
+                .id(ShadowsAndPetals.asResource("nature"))
+                .tab(ModCreativeTabs.MAIN.getId())
+                .priority(0)
+                .title(Component.translatable("shadowsandpetals.creative_tab.nature"))
+                .solidFill(0xFFA8DCC4)
+                .color(0xFFFFFFFF)
+                .secondaryColor(0xFFFFFFFF)
+                .background(0xCC285943)
+                .itemIds(ModBlocks.WOOD_FAMILIES.stream()
+                        .flatMap(family -> family.getBlocks().stream())
+                        .map(block -> block.getId()).toArray(ResourceLocation[]::new))
+                .build());
+    }
+
+    @Override
+    public String getName() {
+        return "Shadows and Petals creative tab sections";
+    }
+
+    @FunctionalInterface
+    protected interface SectionOutput {
+        void accept(CreativeTabSection section);
+    }
+}
