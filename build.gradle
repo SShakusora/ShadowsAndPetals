@@ -12,6 +12,17 @@ repositories {
     exclusiveContent {
         forRepository {
             maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
                 name = 'Shakusora'
                 url = 'https://maven.sshakusora.com/repository/maven-public/'
             }
@@ -21,6 +32,21 @@ repositories {
             includeModule 'com.sshakusora', 'petalflow'
         }
     }
+}
+
+configurations {
+    shaderpacks {
+        canBeConsumed = false
+        canBeResolved = true
+        transitive = false
+    }
+}
+
+def installShaderpacks = tasks.register('installShaderpacks', Copy) {
+    group = 'shadowsandpetals'
+    description = 'Installs development shader packs into the client directory.'
+    from configurations.shaderpacks
+    into layout.projectDirectory.dir('run/client/shaderpacks')
 }
 
 base {
@@ -39,6 +65,7 @@ neoForge {
         client {
             client()
             gameDirectory = project.file('run/client')
+            taskBefore installShaderpacks
         }
 
         server {
@@ -72,8 +99,21 @@ sourceSets.main.resources {
 }
 
 dependencies {
+    // jar in jar
     jarJar(implementation("com.sshakusora:petalregister:${petalregister_version}"))
     jarJar(implementation("com.sshakusora:petalflow:${petalflow_version}"))
+    // jar in jar
+
+    // shader test environment
+    runtimeOnly "maven.modrinth:sodium:${sodium_version}"
+    runtimeOnly "maven.modrinth:iris:${iris_version}"
+
+    shaderpacks "maven.modrinth:complementary-reimagined:${complementary_version}@zip"
+    shaderpacks "maven.modrinth:complementary-unbound:${complementary_version}@zip"
+    shaderpacks "maven.modrinth:bsl-shaders:${bsl_version}@zip"
+    shaderpacks "maven.modrinth:photon-shader:${photon_version}@zip"
+    shaderpacks "maven.modrinth:makeup-ultra-fast-shaders:${makeup_ultra_fast_version}@zip"
+    // shader test environment
 }
 
 def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
