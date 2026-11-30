@@ -4,6 +4,7 @@ import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.registration.datagen.DatagenRegistries;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModCreativeTabs;
+import com.sshakusora.shadowsandpetals.worldgen.ModFeatures;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -16,6 +17,7 @@ public class ShadowsAndPetals {
 
     public ShadowsAndPetals(IEventBus modBus) {
         REGISTRIES.attach(modBus);
+        ModFeatures.init(modBus);
         ModBlocks.init();
         ModCreativeTabs.init();
     }
