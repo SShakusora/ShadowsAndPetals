@@ -1,6 +1,7 @@
 package com.sshakusora.shadowsandpetals;
 
 import com.sshakusora.registration.RegistryHub;
+import com.sshakusora.registration.datagen.DatagenRegistries;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModCreativeTabs;
 import net.minecraft.resources.ResourceLocation;
@@ -11,6 +12,7 @@ import net.neoforged.fml.common.Mod;
 public class ShadowsAndPetals {
     public static final String MOD_ID = "shadowsandpetals";
     private static final RegistryHub REGISTRIES = RegistryHub.create(MOD_ID);
+    private static final DatagenRegistries DATAGEN = new DatagenRegistries(REGISTRIES.context());
 
     public ShadowsAndPetals(IEventBus modBus) {
         REGISTRIES.attach(modBus);
@@ -20,6 +22,10 @@ public class ShadowsAndPetals {
 
     public static RegistryHub getRegistries() {
         return REGISTRIES;
+    }
+
+    public static DatagenRegistries getDatagen() {
+        return DATAGEN;
     }
 
     public static ResourceLocation asResource(String path) {

@@ -1,14 +1,14 @@
-package com.sshakusora.shadowsandpetals.data;
+package com.sshakusora.shadowsandpetals.data.client;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.registration.datagen.DatagenLangRegistry;
 import net.minecraft.world.item.BlockItem;
 
-final class ModLanguageData {
+public final class ModLanguageData {
     private ModLanguageData() {
     }
 
-    static void register(RegistryHub registries, DatagenLangRegistry languages) {
+    public static void register(RegistryHub registries, DatagenLangRegistry languages) {
         registries.blocks().getEntries().forEach(block ->
                 languages.addFallback(block.get().getDescriptionId(), block.getId().getPath()));
         registries.items().getEntries().forEach(item -> {
@@ -19,7 +19,6 @@ final class ModLanguageData {
         });
 
         // Explicit names take precedence over names derived from registry paths.
-        languages.add("itemGroup.shadowsandpetals.main", "Shadows And Petals");
         languages.add("shadowsandpetals.creative_tab.nature", "Nature");
         languages.add("shadowsandpetals.creative_tab.other", "Other");
     }

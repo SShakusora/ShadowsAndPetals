@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.data;
+package com.sshakusora.shadowsandpetals.data.common;
 
 import com.sshakusora.registration.datagen.DatagenRegistries;
 import com.sshakusora.shadowsandpetals.common.block.WoodFamily;
@@ -12,11 +12,11 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
-final class ModBlockData {
+public final class ModBlockData {
     private ModBlockData() {
     }
 
-    static void register(DatagenRegistries datagen) {
+    public static void register(DatagenRegistries datagen) {
         for (WoodFamily family : ModBlocks.WOOD_FAMILIES) {
             datagen.blockStates().add(family.log(), provider -> generateModels(provider, family));
             family.getBlocks().forEach(block -> {

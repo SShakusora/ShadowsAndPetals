@@ -1,0 +1,92 @@
+package com.sshakusora.shadowsandpetals.data.server;
+
+import com.sshakusora.registration.datagen.DatagenRecipeRegistry;
+import com.sshakusora.shadowsandpetals.init.ModBlocks;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.registries.DeferredBlock;
+
+public final class ModRecipeData {
+    private ModRecipeData() {
+    }
+
+    public static void register(DatagenRecipeRegistry recipes) {
+        ModBlocks.WOOD_FAMILIES.forEach(family -> {
+            recipes.add(family.planks().getId(), provider -> {
+                Ingredient logs = Ingredient.of(family.log().get(), family.strippedLog().get(),
+                        family.wood().get(), family.strippedWood().get());
+                provider.shapeless(RecipeCategory.BUILDING_BLOCKS, family.planks().get(), 4)
+                        .requires(logs).group("planks")
+                        .unlockedBy("has_log", provider.hasItem(family.log().get()))
+                        .unlockedBy("has_stripped_log", provider.hasItem(family.strippedLog().get()))
+                        .unlockedBy("has_wood", provider.hasItem(family.wood().get()))
+                        .unlockedBy("has_stripped_wood", provider.hasItem(family.strippedWood().get()))
+                        .save(provider.output());
+            });
+            woodFromLogs(recipes, family.wood(), family.log());
+            woodFromLogs(recipes, family.strippedWood(), family.strippedLog());
+            recipes.add(family.slab().getId(), provider -> {
+                var planks = family.planks().get();
+                provider.shaped(RecipeCategory.BUILDING_BLOCKS, family.slab().get(), 6)
+                        .define('#', planks)
+                        .pattern("###")
+                        .unlockedBy(provider.hasName(planks), provider.hasItem(planks)).save(provider.output());
+            });
+            recipes.add(family.stairs().getId(), provider -> {
+                var planks = family.planks().get();
+                provider.shaped(RecipeCategory.BUILDING_BLOCKS, family.stairs().get(), 4)
+                        .define('#', planks)
+                        .pattern("#  ")
+                        .pattern("## ")
+                        .pattern("###")
+                        .group("wooden_stairs")
+                        .unlockedBy("has_planks", provider.hasItem(planks)).save(provider.output());
+            });
+            recipes.add(family.fence().getId(), provider -> {
+                var planks = family.planks().get();
+                provider.shaped(RecipeCategory.DECORATIONS, family.fence().get(), 3)
+                        .define('W', planks)
+                        .define('#', Items.STICK)
+                        .pattern("W#W")
+                        .pattern("W#W")
+                        .group("wooden_fence")
+                        .unlockedBy("has_planks", provider.hasItem(planks)).save(provider.output());
+            });
+            recipes.add(family.fenceGate().getId(), provider -> {
+                var planks = family.planks().get();
+                provider.shaped(RecipeCategory.REDSTONE, family.fenceGate().get())
+                        .define('W', planks)
+                        .define('#', Items.STICK)
+                        .pattern("#W#")
+                        .pattern("#W#")
+                        .group("wooden_fence_gate")
+                        .unlockedBy("has_planks", provider.hasItem(planks)).save(provider.output());
+            });
+            recipes.add(family.pressurePlate().getId(), provider -> {
+                var planks = family.planks().get();
+                provider.shaped(RecipeCategory.REDSTONE, family.pressurePlate().get())
+                        .define('#', planks)
+                        .pattern("##")
+                        .unlockedBy(provider.hasName(planks), provider.hasItem(planks)).save(provider.output());
+            });
+            recipes.add(family.button().getId(), provider -> {
+                var planks = family.planks().get();
+                provider.shapeless(RecipeCategory.REDSTONE, family.button().get())
+                        .requires(planks).group("wooden_button")
+                        .unlockedBy("has_planks", provider.hasItem(planks)).save(provider.output());
+            });
+        });
+    }
+
+    private static void woodFromLogs(DatagenRecipeRegistry recipes, DeferredBlock<? extends Block> wood,
+                                     DeferredBlock<? extends Block> log) {
+        recipes.add(wood.getId(), provider -> provider.shaped(RecipeCategory.BUILDING_BLOCKS, wood.get(), 3)
+                .define('#', log.get())
+                .pattern("##")
+                .pattern("##")
+                .group("bark")
+                .unlockedBy("has_log", provider.hasItem(log.get())).save(provider.output()));
+    }
+}
