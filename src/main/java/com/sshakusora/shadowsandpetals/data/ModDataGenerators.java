@@ -5,7 +5,9 @@ import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.data.client.CreativeTabSectionsProvider;
 import com.sshakusora.shadowsandpetals.data.client.ModLanguageData;
 import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
+import com.sshakusora.shadowsandpetals.data.server.ModDataMapProvider;
 import com.sshakusora.shadowsandpetals.data.server.ModRecipeData;
+import com.sshakusora.shadowsandpetals.data.server.ModWorldgenData;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
@@ -19,6 +21,11 @@ public final class ModDataGenerators {
     public static void gatherData(GatherDataEvent event) {
         var registries = ShadowsAndPetals.getRegistries();
         var datagen = ShadowsAndPetals.getDatagen();
+
+        event.getGenerator().addProvider(event.includeServer(),
+                new ModWorldgenData(event.getGenerator().getPackOutput(), event.getLookupProvider()));
+        event.getGenerator().addProvider(event.includeServer(),
+                new ModDataMapProvider(event.getGenerator().getPackOutput(), event.getLookupProvider()));
 
         ModBlockData.register(datagen);
         ModLanguageData.register(registries, datagen.languages());

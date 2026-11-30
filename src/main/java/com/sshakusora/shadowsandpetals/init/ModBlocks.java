@@ -3,7 +3,9 @@ package com.sshakusora.shadowsandpetals.init;
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.StrippableLogBlock;
-import com.sshakusora.shadowsandpetals.common.block.WoodFamily;
+import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
+import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
+import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -15,6 +17,58 @@ import java.util.List;
 
 public final class ModBlocks {
     private static final RegistryHub REGISTRIES = ShadowsAndPetals.getRegistries();
+
+    public static final DeferredBlock<SaplingBlock> SAKURA_SAPLING =
+            REGISTRIES.block("sakura_sapling", p -> new SaplingBlock(ModTreeGrowers.SAKURA, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_SAPLING))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<LeavesBlock> SAKURA_LEAVES =
+            REGISTRIES.block("sakura_leaves", LeavesBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_LEAVES)
+                            .mapColor(MapColor.COLOR_PINK))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<SaplingBlock> MAPLE_SAPLING =
+            REGISTRIES.block("maple_sapling", p -> new SaplingBlock(ModTreeGrowers.MAPLE, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<LeavesBlock> MAPLE_LEAVES =
+            REGISTRIES.block("maple_leaves", LeavesBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
+                            .mapColor(MapColor.COLOR_RED))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<SaplingBlock> GINKGO_SAPLING =
+            REGISTRIES.block("ginkgo_sapling", p -> new SaplingBlock(ModTreeGrowers.GINKGO, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<LeavesBlock> GINKGO_LEAVES =
+            REGISTRIES.block("ginkgo_leaves", LeavesBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
+                            .mapColor(MapColor.COLOR_YELLOW))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<SaplingBlock> AUTUMN_OAK_SAPLING =
+            REGISTRIES.block("autumn_oak_sapling", p -> new SaplingBlock(ModTreeGrowers.AUTUMN_OAK, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<LeavesBlock> AUTUMN_OAK_LEAVES =
+            REGISTRIES.block("autumn_oak_leaves", LeavesBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
+                            .mapColor(MapColor.COLOR_ORANGE))
+                    .withItem()
+                    .register();
 
     public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SAKURA_LOG =
             REGISTRIES.block("stripped_sakura_log", RotatedPillarBlock::new)
@@ -237,6 +291,12 @@ public final class ModBlocks {
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_BUTTON))
                     .withItem()
                     .register();
+
+    public static final List<TreeFamily> TREE_FAMILIES = List.of(
+            new TreeFamily("sakura", SAKURA_SAPLING, SAKURA_LEAVES),
+            new TreeFamily("maple", MAPLE_SAPLING, MAPLE_LEAVES),
+            new TreeFamily("ginkgo", GINKGO_SAPLING, GINKGO_LEAVES),
+            new TreeFamily("autumn_oak", AUTUMN_OAK_SAPLING, AUTUMN_OAK_LEAVES));
 
     public static final WoodFamily SAKURA = new WoodFamily("sakura",
             SAKURA_LOG, STRIPPED_SAKURA_LOG, SAKURA_WOOD, STRIPPED_SAKURA_WOOD,

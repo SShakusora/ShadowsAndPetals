@@ -1,5 +1,6 @@
-package com.sshakusora.shadowsandpetals.common.block;
+package com.sshakusora.shadowsandpetals.common.block.family;
 
+import com.sshakusora.shadowsandpetals.common.block.StrippableLogBlock;
 import net.minecraft.world.level.block.*;
 import net.neoforged.neoforge.registries.DeferredBlock;
 

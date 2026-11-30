@@ -1,0 +1,28 @@
+{
+  "values": {
+    "shadowsandpetals:autumn_oak_leaves": {
+      "chance": 0.3
+    },
+    "shadowsandpetals:autumn_oak_sapling": {
+      "chance": 0.3
+    },
+    "shadowsandpetals:ginkgo_leaves": {
+      "chance": 0.3
+    },
+    "shadowsandpetals:ginkgo_sapling": {
+      "chance": 0.3
+    },
+    "shadowsandpetals:maple_leaves": {
+      "chance": 0.3
+    },
+    "shadowsandpetals:maple_sapling": {
+      "chance": 0.3
+    },
+    "shadowsandpetals:sakura_leaves": {
+      "chance": 0.3
+    },
+    "shadowsandpetals:sakura_sapling": {
+      "chance": 0.3
+    }
+  }
+}

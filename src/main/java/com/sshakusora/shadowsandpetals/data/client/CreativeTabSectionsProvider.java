@@ -14,6 +14,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
 public class CreativeTabSectionsProvider implements DataProvider {
     private final PackOutput.PathProvider paths;
@@ -48,8 +49,9 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .color(0xFFFFFFFF)
                 .secondaryColor(0xFFFFFFFF)
                 .background(0xCC285943)
-                .itemIds(ModBlocks.WOOD_FAMILIES.stream()
-                        .flatMap(family -> family.getBlocks().stream())
+                .itemIds(Stream.concat(
+                                ModBlocks.TREE_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()),
+                                ModBlocks.WOOD_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()))
                         .map(block -> block.getId()).toArray(ResourceLocation[]::new))
                 .build());
     }

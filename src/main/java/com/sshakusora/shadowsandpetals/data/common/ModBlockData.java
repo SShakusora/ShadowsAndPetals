@@ -1,7 +1,8 @@
 package com.sshakusora.shadowsandpetals.data.common;
 
 import com.sshakusora.registration.datagen.DatagenRegistries;
-import com.sshakusora.shadowsandpetals.common.block.WoodFamily;
+import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
+import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -9,7 +10,10 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 public final class ModBlockData {
@@ -17,8 +21,17 @@ public final class ModBlockData {
     }
 
     public static void register(DatagenRegistries datagen) {
+        for (TreeFamily family : ModBlocks.TREE_FAMILIES) {
+            datagen.blockStates().add(family.sapling(), provider -> generateTreeModels(provider, family));
+            datagen.blockLoot().dropSelf(family.sapling());
+            datagen.blockLoot().add(family.leaves(), provider ->
+                    provider.dropLeaves(family.leaves().get(), family.sapling().get()));
+            addTags(datagen, family.sapling(), BlockTags.SAPLINGS, ItemTags.SAPLINGS);
+            addTags(datagen, family.leaves(), BlockTags.LEAVES, ItemTags.LEAVES);
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_HOE, family.leaves());
+        }
         for (WoodFamily family : ModBlocks.WOOD_FAMILIES) {
-            datagen.blockStates().add(family.log(), provider -> generateModels(provider, family));
+            datagen.blockStates().add(family.log(), provider -> generateWoodModels(provider, family));
             family.getBlocks().forEach(block -> {
                 if (block == family.slab()) {
                     datagen.blockLoot().add(block, provider -> provider.dropSlab(block.get()));
@@ -38,13 +51,39 @@ public final class ModBlockData {
         }
     }
 
+    private static void generateTreeModels(BlockStateProvider provider, TreeFamily family) {
+        ResourceLocation saplingTexture = provider.blockTexture(family.sapling().get());
+        provider.simpleBlock(family.sapling().get(), provider.models()
+                .cross(family.name() + "_sapling", saplingTexture).renderType("cutout"));
+        provider.itemModels().withExistingParent(family.name() + "_sapling", "minecraft:item/generated")
+                .texture("layer0", saplingTexture);
+
+        ConfiguredModel[] variants = new ConfiguredModel[4];
+        ModelFile firstModel = null;
+        for (int i = 0; i < variants.length; i++) {
+            // The vanilla leaves parent adds a tint index; these textures already contain their colors.
+            ModelFile model = provider.models().cubeAll(family.name() + "_leaves_" + i,
+                            provider.blockTexture(family.leaves().get()).withSuffix("_" + i))
+                    .renderType("cutout_mipped");
+            variants[i] = new ConfiguredModel(model);
+            if (i == 0) {
+                firstModel = model;
+            }
+        }
+        provider.getVariantBuilder(family.leaves().get()).partialState()
+                .with(LeavesBlock.PERSISTENT, false).addModels(variants)
+                .partialState().with(LeavesBlock.PERSISTENT, true).modelForState()
+                .modelFile(firstModel).addModel();
+        provider.simpleBlockItem(family.leaves().get(), firstModel);
+    }
+
     private static void addTags(DatagenRegistries datagen, DeferredBlock<? extends Block> block,
                                 TagKey<Block> blockTag, TagKey<Item> itemTag) {
         datagen.blockTags().add(blockTag, block);
         datagen.itemTags().add(itemTag, () -> block.get().asItem());
     }
 
-    private static void generateModels(BlockStateProvider provider, WoodFamily family) {
+    private static void generateWoodModels(BlockStateProvider provider, WoodFamily family) {
         ResourceLocation bark = provider.blockTexture(family.log().get());
         ResourceLocation strippedBark = provider.blockTexture(family.strippedLog().get());
         ResourceLocation planks = provider.blockTexture(family.planks().get());

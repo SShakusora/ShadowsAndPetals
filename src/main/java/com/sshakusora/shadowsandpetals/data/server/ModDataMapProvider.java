@@ -1,0 +1,23 @@
+package com.sshakusora.shadowsandpetals.data.server;
+
+import com.sshakusora.shadowsandpetals.init.ModBlocks;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.neoforged.neoforge.common.data.DataMapProvider;
+import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
+import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
+
+import java.util.concurrent.CompletableFuture;
+
+public final class ModDataMapProvider extends DataMapProvider {
+    public ModDataMapProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
+        super(output, lookup);
+    }
+
+    @Override
+    protected void gather(HolderLookup.Provider provider) {
+        var compostables = builder(NeoForgeDataMaps.COMPOSTABLES);
+        ModBlocks.TREE_FAMILIES.forEach(family -> family.getBlocks().forEach(block ->
+                compostables.add(block.get().asItem().builtInRegistryHolder(), new Compostable(0.3F), false)));
+    }
+}

@@ -34,5 +34,13 @@
   "block.shadowsandpetals.ginkgo_fence": "银杏木栅栏",
   "block.shadowsandpetals.ginkgo_fence_gate": "银杏木栅栏门",
   "block.shadowsandpetals.ginkgo_pressure_plate": "银杏木压力板",
-  "block.shadowsandpetals.ginkgo_button": "银杏木按钮"
+  "block.shadowsandpetals.ginkgo_button": "银杏木按钮",
+  "block.shadowsandpetals.sakura_sapling": "樱树苗",
+  "block.shadowsandpetals.sakura_leaves": "樱树叶",
+  "block.shadowsandpetals.maple_sapling": "枫树苗",
+  "block.shadowsandpetals.maple_leaves": "枫树叶",
+  "block.shadowsandpetals.ginkgo_sapling": "银杏树苗",
+  "block.shadowsandpetals.ginkgo_leaves": "银杏树叶",
+  "block.shadowsandpetals.autumn_oak_sapling": "秋橡树苗",
+  "block.shadowsandpetals.autumn_oak_leaves": "秋橡树叶"
 }

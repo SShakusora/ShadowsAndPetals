@@ -17,6 +17,9 @@ public final class ModCommonEvents {
     public static void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             FireBlock fire = (FireBlock) Blocks.FIRE;
+            ModBlocks.TREE_FAMILIES.forEach(family -> {
+                fire.setFlammable(family.leaves().get(), 30, 60);
+            });
             ModBlocks.WOOD_FAMILIES.forEach(family -> {
                 family.getLogs().forEach(log -> fire.setFlammable(log.get(), 5, 5));
                 fire.setFlammable(family.planks().get(), 5, 20);
