@@ -87,6 +87,10 @@ public final class CreativeTabMenuState {
         return scrollRow;
     }
 
+    public boolean hasPinnedBanner() {
+        return layout.pinnedBanner(scrollRow).isPresent();
+    }
+
     public void setScrollRow(int scrollRow) {
         this.scrollRow = scrollRow;
     }

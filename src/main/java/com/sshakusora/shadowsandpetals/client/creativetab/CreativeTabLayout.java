@@ -1,9 +1,6 @@
 package com.sshakusora.shadowsandpetals.client.creativetab;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 
 /**
@@ -43,6 +40,25 @@ public record CreativeTabLayout<T, S>(List<T> items, List<Banner<S>> banners) {
             items.addAll(group.getValue());
         }
         return new CreativeTabLayout<>(items, banners);
+    }
+
+    /**
+     * The last section at the viewport top owns the sticky row until the next banner reaches it.
+     */
+    public Optional<Banner<S>> pinnedBanner(int scrollRow) {
+        Banner<S> current = null;
+        for (Banner<S> banner : banners) {
+            if (banner.row() > scrollRow) {
+                break;
+            }
+            current = banner;
+        }
+        return current != null && current.row() < scrollRow
+                ? Optional.of(current) : Optional.empty();
+    }
+
+    public int displayRow(Banner<S> banner, int scrollRow) {
+        return pinnedBanner(scrollRow).filter(banner::equals).isPresent() ? 0 : banner.visibleRow(scrollRow);
     }
 
     public record Banner<S>(S section, int row) {

@@ -45,8 +45,9 @@ public final class CreativeTabBannerRenderer {
         long now = Util.getMillis();
         for (CreativeTabLayout.Banner<CreativeTabSection> banner : state.layout().banners()) {
             CreativeTabSection section = banner.section();
-            int y = 17 + banner.visibleRow(state.scrollRow()) * CreativeTabLayout.ROW_HEIGHT;
-            boolean visible = banner.isVisible(state.scrollRow());
+            int displayRow = state.layout().displayRow(banner, state.scrollRow());
+            int y = 17 + displayRow * CreativeTabLayout.ROW_HEIGHT;
+            boolean visible = displayRow >= 0 && displayRow < CreativeTabLayout.VISIBLE_ROWS;
             boolean hovered = visible && event.getMouseX() >= screen.getGuiLeft() + 8
                     && event.getMouseX() < screen.getGuiLeft() + 170
                     && event.getMouseY() >= screen.getGuiTop() + y
