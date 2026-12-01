@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "plaster_slabs",
+  "key": {
+    "#": {
+      "item": "shadowsandpetals:light_gray_plaster"
+    }
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "shadowsandpetals:light_gray_plaster_slab"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "cracked=false": {
+      "model": "shadowsandpetals:block/pink_plaster"
+    },
+    "cracked=true": {
+      "model": "shadowsandpetals:block/pink_plaster_cracked"
+    }
+  }
+}

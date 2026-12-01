@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "plaster_slabs",
+  "key": {
+    "#": {
+      "item": "shadowsandpetals:magenta_plaster"
+    }
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "shadowsandpetals:magenta_plaster_slab"
+  }
+}

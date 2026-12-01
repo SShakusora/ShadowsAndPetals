@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "cracked=false,type=bottom": {
+      "model": "shadowsandpetals:block/brown_plaster_slab"
+    },
+    "cracked=false,type=double": {
+      "model": "shadowsandpetals:block/brown_plaster"
+    },
+    "cracked=false,type=top": {
+      "model": "shadowsandpetals:block/brown_plaster_slab_top"
+    },
+    "cracked=true,type=bottom": {
+      "model": "shadowsandpetals:block/brown_plaster_slab_cracked"
+    },
+    "cracked=true,type=double": {
+      "model": "shadowsandpetals:block/brown_plaster_cracked"
+    },
+    "cracked=true,type=top": {
+      "model": "shadowsandpetals:block/brown_plaster_slab_cracked_top"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "shadowsandpetals:block/plaster/orange",
+    "side": "shadowsandpetals:block/plaster/orange",
+    "top": "shadowsandpetals:block/plaster/orange"
+  }
+}

@@ -20,6 +20,7 @@ public final class ModLanguageData {
 
         // Explicit names take precedence over names derived from registry paths.
         languages.add("shadowsandpetals.creative_tab.nature", "Nature");
+        languages.add("shadowsandpetals.creative_tab.architecture", "Architecture");
         languages.add("shadowsandpetals.creative_tab.other", "Other");
     }
 }

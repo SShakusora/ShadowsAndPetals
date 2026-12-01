@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "shadowsandpetals:block/plaster/light_gray",
+    "side": "shadowsandpetals:block/plaster/light_gray",
+    "top": "shadowsandpetals:block/plaster/light_gray"
+  }
+}

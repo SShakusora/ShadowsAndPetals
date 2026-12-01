@@ -2,10 +2,15 @@ package com.sshakusora.shadowsandpetals.init;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
+import com.sshakusora.shadowsandpetals.common.block.PlasterBlock;
+import com.sshakusora.shadowsandpetals.common.block.PlasterSlabBlock;
+import com.sshakusora.shadowsandpetals.common.block.PlasterStairBlock;
 import com.sshakusora.shadowsandpetals.common.block.StrippableLogBlock;
+import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -13,7 +18,10 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
+import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 public final class ModBlocks {
     private static final RegistryHub REGISTRIES = ShadowsAndPetals.getRegistries();
@@ -292,29 +300,62 @@ public final class ModBlocks {
                     .withItem()
                     .register();
 
+    public static final Map<DyeColor, DeferredBlock<PlasterBlock>> PLASTER_BLOCKS = registerPlasterBlocks();
+    public static final List<PlasterFamily> PLASTER_FAMILIES = registerPlasterFamilies();
+
     public static final List<TreeFamily> TREE_FAMILIES = List.of(
             new TreeFamily("sakura", SAKURA_SAPLING, SAKURA_LEAVES),
             new TreeFamily("maple", MAPLE_SAPLING, MAPLE_LEAVES),
             new TreeFamily("ginkgo", GINKGO_SAPLING, GINKGO_LEAVES),
             new TreeFamily("autumn_oak", AUTUMN_OAK_SAPLING, AUTUMN_OAK_LEAVES));
 
-    public static final WoodFamily SAKURA = new WoodFamily("sakura",
-            SAKURA_LOG, STRIPPED_SAKURA_LOG, SAKURA_WOOD, STRIPPED_SAKURA_WOOD,
-            SAKURA_PLANKS, SAKURA_SLAB, SAKURA_STAIRS, SAKURA_FENCE, SAKURA_FENCE_GATE,
-            SAKURA_PRESSURE_PLATE, SAKURA_BUTTON);
-    public static final WoodFamily MAPLE = new WoodFamily("maple",
-            MAPLE_LOG, STRIPPED_MAPLE_LOG, MAPLE_WOOD, STRIPPED_MAPLE_WOOD,
-            MAPLE_PLANKS, MAPLE_SLAB, MAPLE_STAIRS, MAPLE_FENCE, MAPLE_FENCE_GATE,
-            MAPLE_PRESSURE_PLATE, MAPLE_BUTTON);
-    public static final WoodFamily GINKGO = new WoodFamily("ginkgo",
-            GINKGO_LOG, STRIPPED_GINKGO_LOG, GINKGO_WOOD, STRIPPED_GINKGO_WOOD,
-            GINKGO_PLANKS, GINKGO_SLAB, GINKGO_STAIRS, GINKGO_FENCE, GINKGO_FENCE_GATE,
-            GINKGO_PRESSURE_PLATE, GINKGO_BUTTON);
-    public static final List<WoodFamily> WOOD_FAMILIES = List.of(SAKURA, MAPLE, GINKGO);
+    public static final List<WoodFamily> WOOD_FAMILIES = List.of(
+            new WoodFamily("sakura",
+                    SAKURA_LOG, STRIPPED_SAKURA_LOG, SAKURA_WOOD, STRIPPED_SAKURA_WOOD,
+                    SAKURA_PLANKS, SAKURA_SLAB, SAKURA_STAIRS, SAKURA_FENCE, SAKURA_FENCE_GATE,
+                    SAKURA_PRESSURE_PLATE, SAKURA_BUTTON),
+            new WoodFamily("maple",
+                    MAPLE_LOG, STRIPPED_MAPLE_LOG, MAPLE_WOOD, STRIPPED_MAPLE_WOOD,
+                    MAPLE_PLANKS, MAPLE_SLAB, MAPLE_STAIRS, MAPLE_FENCE, MAPLE_FENCE_GATE,
+                    MAPLE_PRESSURE_PLATE, MAPLE_BUTTON),
+            new WoodFamily("ginkgo",
+                    GINKGO_LOG, STRIPPED_GINKGO_LOG, GINKGO_WOOD, STRIPPED_GINKGO_WOOD,
+                    GINKGO_PLANKS, GINKGO_SLAB, GINKGO_STAIRS, GINKGO_FENCE, GINKGO_FENCE_GATE,
+                    GINKGO_PRESSURE_PLATE, GINKGO_BUTTON));
 
     private ModBlocks() {
     }
 
+    private static Map<DyeColor, DeferredBlock<PlasterBlock>> registerPlasterBlocks() {
+        Map<DyeColor, DeferredBlock<PlasterBlock>> blocks = new EnumMap<>(DyeColor.class);
+        for (DyeColor color : DyeColor.values()) {
+            blocks.put(color, REGISTRIES.block(color.getName() + "_plaster", PlasterBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA)
+                            .mapColor(color.getMapColor()))
+                    .withItem()
+                    .register());
+        }
+        return Collections.unmodifiableMap(blocks);
+    }
+
     public static void init() {
+    }
+
+    private static List<PlasterFamily> registerPlasterFamilies() {
+        return PLASTER_BLOCKS.entrySet().stream().map(entry -> {
+            DyeColor color = entry.getKey();
+            DeferredBlock<PlasterBlock> block = entry.getValue();
+            String name = color.getName() + "_plaster";
+            DeferredBlock<PlasterStairBlock> stairs = REGISTRIES.block(name + "_stairs",
+                            p -> new PlasterStairBlock(block.get().defaultBlockState(), p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(block.get()))
+                    .withItem()
+                    .register();
+            DeferredBlock<PlasterSlabBlock> slab = REGISTRIES.block(name + "_slab", PlasterSlabBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(block.get()))
+                    .withItem()
+                    .register();
+            return new PlasterFamily(color, block, stairs, slab);
+        }).toList();
     }
 }

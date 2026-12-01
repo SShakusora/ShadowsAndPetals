@@ -16,6 +16,8 @@ public final class ModCreativeTabs {
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
                         ModBlocks.WOOD_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
+                        ModBlocks.PLASTER_FAMILIES.forEach(family ->
+                                family.getBlocks().forEach(block -> output.accept(block.get())));
                     })
                     .register(ShadowsAndPetals.getDatagen());
 

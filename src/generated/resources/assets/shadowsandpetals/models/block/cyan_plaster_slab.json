@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "shadowsandpetals:block/plaster/cyan",
+    "side": "shadowsandpetals:block/plaster/cyan",
+    "top": "shadowsandpetals:block/plaster/cyan"
+  }
+}

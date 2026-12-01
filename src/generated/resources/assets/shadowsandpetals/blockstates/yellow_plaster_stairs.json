@@ -1,0 +1,414 @@
+{
+  "variants": {
+    "cracked=false,facing=east,half=bottom,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "cracked=false,facing=east,half=bottom,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner"
+    },
+    "cracked=false,facing=east,half=bottom,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "cracked=false,facing=east,half=bottom,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer"
+    },
+    "cracked=false,facing=east,half=bottom,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs"
+    },
+    "cracked=false,facing=east,half=top,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "cracked=false,facing=east,half=top,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "cracked=false,facing=east,half=top,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "cracked=false,facing=east,half=top,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "cracked=false,facing=east,half=top,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs",
+      "uvlock": true,
+      "x": 180
+    },
+    "cracked=false,facing=north,half=bottom,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "cracked=false,facing=north,half=bottom,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "cracked=false,facing=north,half=bottom,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "cracked=false,facing=north,half=bottom,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "cracked=false,facing=north,half=bottom,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs",
+      "uvlock": true,
+      "y": 270
+    },
+    "cracked=false,facing=north,half=top,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "cracked=false,facing=north,half=top,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "cracked=false,facing=north,half=top,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "cracked=false,facing=north,half=top,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "cracked=false,facing=north,half=top,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "cracked=false,facing=south,half=bottom,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner"
+    },
+    "cracked=false,facing=south,half=bottom,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "cracked=false,facing=south,half=bottom,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer"
+    },
+    "cracked=false,facing=south,half=bottom,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "cracked=false,facing=south,half=bottom,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs",
+      "uvlock": true,
+      "y": 90
+    },
+    "cracked=false,facing=south,half=top,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "cracked=false,facing=south,half=top,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "cracked=false,facing=south,half=top,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "cracked=false,facing=south,half=top,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "cracked=false,facing=south,half=top,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "cracked=false,facing=west,half=bottom,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "cracked=false,facing=west,half=bottom,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "cracked=false,facing=west,half=bottom,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "cracked=false,facing=west,half=bottom,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "cracked=false,facing=west,half=bottom,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs",
+      "uvlock": true,
+      "y": 180
+    },
+    "cracked=false,facing=west,half=top,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "cracked=false,facing=west,half=top,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "cracked=false,facing=west,half=top,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "cracked=false,facing=west,half=top,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "cracked=false,facing=west,half=top,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "cracked=true,facing=east,half=bottom,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "cracked=true,facing=east,half=bottom,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner"
+    },
+    "cracked=true,facing=east,half=bottom,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "cracked=true,facing=east,half=bottom,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer"
+    },
+    "cracked=true,facing=east,half=bottom,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked"
+    },
+    "cracked=true,facing=east,half=top,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "cracked=true,facing=east,half=top,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "cracked=true,facing=east,half=top,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "cracked=true,facing=east,half=top,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "cracked=true,facing=east,half=top,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked",
+      "uvlock": true,
+      "x": 180
+    },
+    "cracked=true,facing=north,half=bottom,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "cracked=true,facing=north,half=bottom,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "cracked=true,facing=north,half=bottom,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "cracked=true,facing=north,half=bottom,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "cracked=true,facing=north,half=bottom,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked",
+      "uvlock": true,
+      "y": 270
+    },
+    "cracked=true,facing=north,half=top,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "cracked=true,facing=north,half=top,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "cracked=true,facing=north,half=top,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "cracked=true,facing=north,half=top,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "cracked=true,facing=north,half=top,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "cracked=true,facing=south,half=bottom,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner"
+    },
+    "cracked=true,facing=south,half=bottom,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "cracked=true,facing=south,half=bottom,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer"
+    },
+    "cracked=true,facing=south,half=bottom,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "cracked=true,facing=south,half=bottom,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked",
+      "uvlock": true,
+      "y": 90
+    },
+    "cracked=true,facing=south,half=top,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "cracked=true,facing=south,half=top,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "cracked=true,facing=south,half=top,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "cracked=true,facing=south,half=top,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "cracked=true,facing=south,half=top,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "cracked=true,facing=west,half=bottom,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "cracked=true,facing=west,half=bottom,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "cracked=true,facing=west,half=bottom,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "cracked=true,facing=west,half=bottom,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "cracked=true,facing=west,half=bottom,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked",
+      "uvlock": true,
+      "y": 180
+    },
+    "cracked=true,facing=west,half=top,shape=inner_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "cracked=true,facing=west,half=top,shape=inner_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "cracked=true,facing=west,half=top,shape=outer_left": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "cracked=true,facing=west,half=top,shape=outer_right": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "cracked=true,facing=west,half=top,shape=straight": {
+      "model": "shadowsandpetals:block/yellow_plaster_stairs_cracked",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    }
+  }
+}

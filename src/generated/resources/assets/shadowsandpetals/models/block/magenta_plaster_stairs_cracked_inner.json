@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "shadowsandpetals:block/plaster/magenta_crack",
+    "side": "shadowsandpetals:block/plaster/magenta_crack",
+    "top": "shadowsandpetals:block/plaster/magenta_crack"
+  }
+}

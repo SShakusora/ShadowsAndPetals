@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "plaster_stairs",
+  "key": {
+    "#": {
+      "item": "shadowsandpetals:gray_plaster"
+    }
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "id": "shadowsandpetals:gray_plaster_stairs"
+  }
+}

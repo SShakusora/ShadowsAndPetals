@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "shadowsandpetals:block/plaster/magenta",
+    "side": "shadowsandpetals:block/plaster/magenta",
+    "top": "shadowsandpetals:block/plaster/magenta"
+  }
+}

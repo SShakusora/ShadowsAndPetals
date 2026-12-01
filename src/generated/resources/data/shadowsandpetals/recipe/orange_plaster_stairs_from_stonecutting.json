@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "shadowsandpetals:orange_plaster"
+  },
+  "result": {
+    "count": 1,
+    "id": "shadowsandpetals:orange_plaster_stairs"
+  }
+}

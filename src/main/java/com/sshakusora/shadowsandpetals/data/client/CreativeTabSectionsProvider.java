@@ -54,6 +54,19 @@ public class CreativeTabSectionsProvider implements DataProvider {
                                 ModBlocks.WOOD_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()))
                         .map(block -> block.getId()).toArray(ResourceLocation[]::new))
                 .build());
+
+        output.accept(CreativeTabSection.builder()
+                .id(ShadowsAndPetals.asResource("architecture"))
+                .tab(ModCreativeTabs.MAIN.getId())
+                .priority(1)
+                .title(Component.translatable("shadowsandpetals.creative_tab.architecture"))
+                .solidFill(0xFFDCC8A8)
+                .color(0xFFFFFFFF)
+                .secondaryColor(0xFFFFFFFF)
+                .background(0xCC594728)
+                .itemIds(ModBlocks.PLASTER_FAMILIES.stream().flatMap(family -> family.getBlocks().stream())
+                        .map(block -> block.getId()).toArray(ResourceLocation[]::new))
+                .build());
     }
 
     @Override

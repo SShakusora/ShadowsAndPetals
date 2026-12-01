@@ -3,6 +3,7 @@ package com.sshakusora.shadowsandpetals.data.server;
 import com.sshakusora.registration.datagen.DatagenRecipeRegistry;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
@@ -78,6 +79,21 @@ public final class ModRecipeData {
                         .unlockedBy("has_planks", provider.hasItem(planks)).save(provider.output());
             });
         });
+        ModBlocks.PLASTER_FAMILIES.forEach(family -> {
+            recipes.add(family.stairs().getId(), provider -> provider
+                    .shaped(RecipeCategory.BUILDING_BLOCKS, family.stairs().get(), 4)
+                    .define('#', family.block().get())
+                    .pattern("#  ").pattern("## ").pattern("###")
+                    .group("plaster_stairs")
+                    .unlockedBy("has_plaster", provider.hasItem(family.block().get())).save(provider.output()));
+            recipes.add(family.slab().getId(), provider -> provider
+                    .shaped(RecipeCategory.BUILDING_BLOCKS, family.slab().get(), 6)
+                    .define('#', family.block().get()).pattern("###")
+                    .group("plaster_slabs")
+                    .unlockedBy("has_plaster", provider.hasItem(family.block().get())).save(provider.output()));
+            plasterStonecutting(recipes, family.stairs(), family.block(), 1);
+            plasterStonecutting(recipes, family.slab(), family.block(), 2);
+        });
     }
 
     private static void woodFromLogs(DatagenRecipeRegistry recipes, DeferredBlock<? extends Block> wood,
@@ -88,5 +104,13 @@ public final class ModRecipeData {
                 .pattern("##")
                 .group("bark")
                 .unlockedBy("has_log", provider.hasItem(log.get())).save(provider.output()));
+    }
+
+    private static void plasterStonecutting(DatagenRecipeRegistry recipes, DeferredBlock<? extends Block> result,
+                                            DeferredBlock<? extends Block> material, int count) {
+        var id = result.getId().withSuffix("_from_stonecutting");
+        recipes.add(id, provider -> SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(material.get()), RecipeCategory.BUILDING_BLOCKS, result.get(), count)
+                .unlockedBy("has_plaster", provider.hasItem(material.get())).save(provider.output(), id));
     }
 }
