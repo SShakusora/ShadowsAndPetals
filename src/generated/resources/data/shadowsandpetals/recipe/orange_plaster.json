@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "plaster",
+  "key": {
+    "#": {
+      "item": "minecraft:clay"
+    },
+    "D": {
+      "tag": "c:dyes/orange"
+    }
+  },
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "result": {
+    "count": 8,
+    "id": "shadowsandpetals:orange_plaster"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "plaster",
+  "key": {
+    "#": {
+      "item": "minecraft:clay"
+    },
+    "D": {
+      "tag": "c:dyes/yellow"
+    }
+  },
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "result": {
+    "count": 8,
+    "id": "shadowsandpetals:yellow_plaster"
+  }
+}

@@ -80,15 +80,27 @@ public final class ModRecipeData {
             });
         });
         ModBlocks.PLASTER_FAMILIES.forEach(family -> {
+            recipes.add(family.block().getId(), provider -> provider
+                    .shaped(RecipeCategory.BUILDING_BLOCKS, family.block().get(), 8)
+                    .define('#', Items.CLAY)
+                    .define('D', family.color().getTag())
+                    .pattern("###")
+                    .pattern("#D#")
+                    .pattern("###")
+                    .group("plaster")
+                    .unlockedBy("has_clay", provider.hasItem(Items.CLAY)).save(provider.output()));
             recipes.add(family.stairs().getId(), provider -> provider
                     .shaped(RecipeCategory.BUILDING_BLOCKS, family.stairs().get(), 4)
                     .define('#', family.block().get())
-                    .pattern("#  ").pattern("## ").pattern("###")
+                    .pattern("#  ")
+                    .pattern("## ")
+                    .pattern("###")
                     .group("plaster_stairs")
                     .unlockedBy("has_plaster", provider.hasItem(family.block().get())).save(provider.output()));
             recipes.add(family.slab().getId(), provider -> provider
                     .shaped(RecipeCategory.BUILDING_BLOCKS, family.slab().get(), 6)
-                    .define('#', family.block().get()).pattern("###")
+                    .define('#', family.block().get())
+                    .pattern("###")
                     .group("plaster_slabs")
                     .unlockedBy("has_plaster", provider.hasItem(family.block().get())).save(provider.output()));
             plasterStonecutting(recipes, family.stairs(), family.block(), 1);
