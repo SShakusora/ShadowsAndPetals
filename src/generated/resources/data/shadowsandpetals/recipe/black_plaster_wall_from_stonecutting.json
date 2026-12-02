@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "shadowsandpetals:black_plaster"
+  },
+  "result": {
+    "count": 1,
+    "id": "shadowsandpetals:black_plaster_wall"
+  }
+}

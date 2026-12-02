@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_plaster": {
+      "conditions": {
+        "items": [
+          {
+            "items": "shadowsandpetals:gray_plaster"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "shadowsandpetals:gray_plaster_loophole"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_plaster"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "shadowsandpetals:gray_plaster_loophole"
+    ]
+  }
+}

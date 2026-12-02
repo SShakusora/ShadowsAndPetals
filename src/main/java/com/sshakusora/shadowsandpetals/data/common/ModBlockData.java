@@ -2,14 +2,12 @@ package com.sshakusora.shadowsandpetals.data.common;
 
 import com.sshakusora.registration.datagen.DatagenRegistries;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.block.PlasterBlock;
-import com.sshakusora.shadowsandpetals.common.block.PlasterSlabBlock;
-import com.sshakusora.shadowsandpetals.common.block.PlasterStairBlock;
-import com.sshakusora.shadowsandpetals.common.block.VerticalSlabBlock;
+import com.sshakusora.shadowsandpetals.common.block.*;
 import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
 import com.sshakusora.shadowsandpetals.data.client.LeafDecorationModels;
+import com.sshakusora.shadowsandpetals.data.client.PlasterDecorationModels;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
@@ -90,6 +88,8 @@ public final class ModBlockData {
             family.getBlocks().forEach(block -> {
                 if (block == family.slab()) {
                     datagen.blockLoot().add(block, provider -> provider.dropSlab(block.get()));
+                } else if (block == family.loophole()) {
+                    datagen.blockLoot().add(block, provider -> provider.addTable(block.get(), loopholeLoot(block.get())));
                 } else {
                     datagen.blockLoot().dropSelf(block);
                 }
@@ -100,7 +100,18 @@ public final class ModBlockData {
             });
             addTags(datagen, family.stairs(), BlockTags.STAIRS, ItemTags.STAIRS);
             addTags(datagen, family.slab(), BlockTags.SLABS, ItemTags.SLABS);
+            addTags(datagen, family.wall(), BlockTags.WALLS, ItemTags.WALLS);
         });
+    }
+
+    private static LootTable.Builder loopholeLoot(Block block) {
+        return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                .add(LootItem.lootTableItem(block)
+                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2))
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(PlasterLoopholeBlock.THICK, true))))
+                        .apply(ApplyExplosionDecay.explosionDecay())));
     }
 
     private static LootTable.Builder verticalSlabLoot(Block block) {
@@ -228,5 +239,6 @@ public final class ModBlockData {
         provider.simpleBlockItem(family.block().get(), cubes[0]);
         provider.simpleBlockItem(family.stairs().get(), stairs[0][0]);
         provider.simpleBlockItem(family.slab().get(), slabs[0][0]);
+        PlasterDecorationModels.generate(provider, family);
     }
 }

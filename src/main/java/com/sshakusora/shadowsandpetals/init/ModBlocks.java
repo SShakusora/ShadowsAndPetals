@@ -470,7 +470,15 @@ public final class ModBlocks {
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(block.get()))
                     .withItem()
                     .register();
-            return new PlasterFamily(color, block, stairs, slab);
+            DeferredBlock<PlasterWallBlock> wall = REGISTRIES.block(name + "_wall", PlasterWallBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(block.get()).noOcclusion())
+                    .withItem()
+                    .register();
+            DeferredBlock<PlasterLoopholeBlock> loophole = REGISTRIES.block(name + "_loophole", PlasterLoopholeBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(block.get()).noOcclusion())
+                    .withItem()
+                    .register();
+            return new PlasterFamily(color, block, stairs, slab, wall, loophole);
         }).toList();
     }
 

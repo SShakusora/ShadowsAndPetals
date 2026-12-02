@@ -1,0 +1,7 @@
+{
+  "parent": "shadowsandpetals:block/plaster/wall_t_junction",
+  "textures": {
+    "0": "shadowsandpetals:block/plaster/light_blue",
+    "particle": "shadowsandpetals:block/plaster/light_blue"
+  }
+}

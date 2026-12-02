@@ -1,0 +1,7 @@
+{
+  "parent": "shadowsandpetals:block/plaster/loophole_thick",
+  "textures": {
+    "0": "shadowsandpetals:block/plaster/red",
+    "particle": "shadowsandpetals:block/plaster/red"
+  }
+}

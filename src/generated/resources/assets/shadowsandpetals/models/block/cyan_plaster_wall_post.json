@@ -1,0 +1,7 @@
+{
+  "parent": "shadowsandpetals:block/plaster/wall_post",
+  "textures": {
+    "0": "shadowsandpetals:block/plaster/cyan",
+    "particle": "shadowsandpetals:block/plaster/cyan"
+  }
+}

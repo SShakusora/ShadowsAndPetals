@@ -1,0 +1,7 @@
+{
+  "parent": "shadowsandpetals:block/plaster/wall_end",
+  "textures": {
+    "0": "shadowsandpetals:block/plaster/blue",
+    "particle": "shadowsandpetals:block/plaster/blue"
+  }
+}

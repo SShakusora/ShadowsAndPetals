@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "shadowsandpetals:lime_plaster_wall"
+  },
+  "result": {
+    "count": 1,
+    "id": "shadowsandpetals:lime_plaster_loophole"
+  }
+}

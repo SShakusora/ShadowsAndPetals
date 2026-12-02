@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "plaster_walls",
+  "key": {
+    "#": {
+      "item": "shadowsandpetals:brown_plaster"
+    }
+  },
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "shadowsandpetals:brown_plaster_wall"
+  }
+}

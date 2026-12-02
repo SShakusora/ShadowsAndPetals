@@ -142,6 +142,23 @@ public final class ModRecipeData {
                     .unlockedBy("has_plaster", provider.hasItem(family.block().get())).save(provider.output()));
             plasterStonecutting(recipes, family.stairs(), family.block(), 1);
             plasterStonecutting(recipes, family.slab(), family.block(), 2);
+            recipes.add(family.wall().getId(), provider -> provider
+                    .shaped(RecipeCategory.BUILDING_BLOCKS, family.wall().get(), 6)
+                    .define('#', family.block().get())
+                    .pattern("###")
+                    .pattern("###")
+                    .group("plaster_walls")
+                    .unlockedBy("has_plaster", provider.hasItem(family.block().get())).save(provider.output()));
+            plasterStonecutting(recipes, family.wall(), family.block(), 1);
+            recipes.add(family.loophole().getId(), provider -> provider
+                    .shaped(RecipeCategory.BUILDING_BLOCKS, family.loophole().get(), 8)
+                    .define('#', family.block().get())
+                    .pattern("###")
+                    .pattern("# #")
+                    .pattern("###")
+                    .group("plaster_loopholes")
+                    .unlockedBy("has_plaster", provider.hasItem(family.block().get())).save(provider.output()));
+            plasterStonecutting(recipes, family.loophole(), family.wall(), 1);
         });
     }
 

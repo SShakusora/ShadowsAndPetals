@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "plaster_loopholes",
+  "key": {
+    "#": {
+      "item": "shadowsandpetals:pink_plaster"
+    }
+  },
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "result": {
+    "count": 8,
+    "id": "shadowsandpetals:pink_plaster_loophole"
+  }
+}

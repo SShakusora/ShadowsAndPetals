@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "axis=x,cracked=false,thick=false": {
+      "model": "shadowsandpetals:block/lime_plaster_loophole_thin",
+      "uvlock": true,
+      "y": 90
+    },
+    "axis=x,cracked=false,thick=true": {
+      "model": "shadowsandpetals:block/lime_plaster_loophole_thick",
+      "uvlock": true,
+      "y": 90
+    },
+    "axis=x,cracked=true,thick=false": {
+      "model": "shadowsandpetals:block/lime_plaster_loophole_thin_cracked",
+      "uvlock": true,
+      "y": 90
+    },
+    "axis=x,cracked=true,thick=true": {
+      "model": "shadowsandpetals:block/lime_plaster_loophole_thick_cracked",
+      "uvlock": true,
+      "y": 90
+    },
+    "axis=z,cracked=false,thick=false": {
+      "model": "shadowsandpetals:block/lime_plaster_loophole_thin",
+      "uvlock": true
+    },
+    "axis=z,cracked=false,thick=true": {
+      "model": "shadowsandpetals:block/lime_plaster_loophole_thick",
+      "uvlock": true
+    },
+    "axis=z,cracked=true,thick=false": {
+      "model": "shadowsandpetals:block/lime_plaster_loophole_thin_cracked",
+      "uvlock": true
+    },
+    "axis=z,cracked=true,thick=true": {
+      "model": "shadowsandpetals:block/lime_plaster_loophole_thick_cracked",
+      "uvlock": true
+    }
+  }
+}
