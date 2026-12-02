@@ -7,6 +7,13 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class BlockEntityRegistry {
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoxBlockEntity>> BOX = SAPRegistries
+            .<BoxBlockEntity>blockEntity("box")
+            .factory(BoxBlockEntity::new)
+            .validBlocks(BlockRegistry.BOX)
+            .register();
+
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SandExcavationBlockEntity>> SAND_EXCAVATION =
             SAPRegistries.<SandExcavationBlockEntity>blockEntity("sand_excavation")
                     .factory(SandExcavationBlockEntity::new)

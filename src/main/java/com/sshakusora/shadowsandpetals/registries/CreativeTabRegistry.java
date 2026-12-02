@@ -59,6 +59,15 @@ public final class CreativeTabRegistry {
             .alias("cooking")
             .register();
 
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BOXES = SAPRegistries
+            .creativeTab("boxes")
+            .lang("Shadows & Petals: Boxes")
+            .lang(DatagenLangRegistry.ZH_CN, "织影落花：盒子")
+            .icon(() -> BlockRegistry.BOX.get())
+            .addItems(CreativeTabContentsRegistry.generator(CreativeTabKey.BOXES))
+            .withTabsBefore(CUISINE.getId())
+            .register();
+
     private CreativeTabRegistry() {
     }
 
@@ -70,6 +79,7 @@ public final class CreativeTabRegistry {
         ARCHITECTURE,
         FURNISHINGS,
         TRADITIONS,
-        CUISINE
+        CUISINE,
+        BOXES
     }
 }

@@ -76,8 +76,15 @@ neoForge {
             server()
         }
 
+        gameTestServer {
+            type = "gameTestServer"
+            gameDirectory = project.file("run-gametest")
+            systemProperty "neoforge.enabledGameTestNamespaces", project.mod_id
+        }
+
         data {
             data()
+            gameDirectory = project.file('run-data')
 
 
             programArguments.addAll '--mod', project.mod_id, '--all',

@@ -7,15 +7,18 @@ import com.sshakusora.shadowsandpetals.item.hammer.HammerItem;
 import com.sshakusora.shadowsandpetals.recipe.WindChimeDyeRecipe;
 import com.sshakusora.shadowsandpetals.registries.BlockRegistry;
 import com.sshakusora.shadowsandpetals.registries.ItemRegistry;
+import com.sshakusora.shadowsandpetals.util.BoxContents;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.registration.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -29,6 +32,9 @@ public final class ShadowsAndPetalsJeiPlugin implements IModPlugin {
 
     @Override
     public void registerItemSubtypes(ISubtypeRegistration registration) {
+        registration.registerSubtypeInterpreter(
+                BlockRegistry.BOX.get().asItem(), BoxContentSubtypeInterpreter.INSTANCE
+        );
         registration.registerSubtypeInterpreter(
                 BlockRegistry.WIND_CHIME.get().asItem(),
                 (IIngredientSubtypeInterpreter<ItemStack>) (stack, context) ->
@@ -78,6 +84,29 @@ public final class ShadowsAndPetalsJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(RockeryRecipeCategory.TYPE, rockeryRecipes());
+    }
+
+    private enum BoxContentSubtypeInterpreter implements ISubtypeInterpreter<ItemStack> {
+        INSTANCE;
+
+        @Nullable
+        @Override
+        public Object getSubtypeData(ItemStack stack, UidContext context) {
+            String content = BoxContents.contentId(stack);
+            String topContent = BoxContents.topContentId(stack);
+            if (content == null && topContent == null) {
+                return null;
+            }
+
+            return (content != null ? content : "") + '|' + (topContent != null ? topContent : "");
+        }
+
+        @SuppressWarnings("deprecation")
+        @Override
+        public String getLegacyStringSubtypeInfo(ItemStack stack, UidContext context) {
+            Object data = getSubtypeData(stack, context);
+            return data == null ? "" : data.toString();
+        }
     }
 
     private static List<RockeryInfoRecipe> rockeryRecipes() {

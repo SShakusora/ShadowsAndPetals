@@ -7,6 +7,21 @@ public final class BuiltinLanguageKeys {
             .en_us("Vanity")
             .zh_cn("梳妆台");
 
+    public static final DatagenLangRegistry.TranslationKey BOX_CONTENT_NAME = DatagenLangRegistry
+            .key("item.shadowsandpetals.box.content_name")
+            .en_us("%s Box")
+            .zh_cn("%s盒子");
+
+    public static final DatagenLangRegistry.TranslationKey BOX_DOUBLE_NAME = DatagenLangRegistry
+            .key("item.shadowsandpetals.box.double_name")
+            .en_us("%s + %s Box")
+            .zh_cn("%s + %s盒子");
+
+    public static final DatagenLangRegistry.TranslationKey BOX_EMPTY_NAME = DatagenLangRegistry
+            .key("item.shadowsandpetals.box.empty_name")
+            .en_us("Empty Box")
+            .zh_cn("空盒子");
+
     public static final DatagenLangRegistry.TranslationKey COPPER_TEAPOT_CONTAINER_NAME = DatagenLangRegistry
             .key("container.shadowsandpetals.copper_teapot")
             .en_us("Copper Teapot")

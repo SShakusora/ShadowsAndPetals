@@ -9,6 +9,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -21,11 +22,20 @@ import org.jetbrains.annotations.Nullable;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends RecipeProvider {
+    private final ResourceManager serverResourceManager;
+    private final ResourceManager clientResourceManager;
     private HolderLookup.Provider registries;
     private @Nullable RecipeOutput recipeOutput;
 
-    public ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+    public ModRecipeProvider(
+            PackOutput output,
+            CompletableFuture<HolderLookup.Provider> registries,
+            ResourceManager serverResourceManager,
+            ResourceManager clientResourceManager
+    ) {
         super(output, registries);
+        this.serverResourceManager = serverResourceManager;
+        this.clientResourceManager = clientResourceManager;
     }
 
     @Override
@@ -51,6 +61,23 @@ public class ModRecipeProvider extends RecipeProvider {
             throw new IllegalStateException("RecipeOutput is only available while datagen is running");
         }
         return recipeOutput;
+    }
+
+    /**
+     * Datapack resource manager used to resolve real item tags. The plain registry lookup from
+     * {@link net.minecraft.data.registries.VanillaRegistries#createLookup()} has no tag data, so
+     * recipe generators that enumerate tag contents must read tag files instead.
+     */
+    public ResourceManager serverResourceManager() {
+        return serverResourceManager;
+    }
+
+    /**
+     * Client asset resource manager used to inspect item model JSON, mirroring the creative-tab
+     * model filter during recipe datagen.
+     */
+    public ResourceManager clientResourceManager() {
+        return clientResourceManager;
     }
 
     public Criterion<InventoryChangeTrigger.TriggerInstance> hasItem(ItemLike item) {

@@ -20,7 +20,9 @@ import com.sshakusora.shadowsandpetals.client.ct.CTTextureType;
 import com.sshakusora.shadowsandpetals.client.tooltip.RockeryTooltipComponent;
 import com.sshakusora.shadowsandpetals.compat.chinjufu.ChinjufuBlockCompat;
 import com.sshakusora.shadowsandpetals.compat.chinjufu.ChinjufuIds;
+import com.sshakusora.shadowsandpetals.data.DatagenItemModelRegistry;
 import com.sshakusora.shadowsandpetals.data.DatagenLangRegistry;
+import com.sshakusora.shadowsandpetals.data.DatagenRecipeFactory;
 import com.sshakusora.shadowsandpetals.data.lang.BlockTooltipData;
 import com.sshakusora.shadowsandpetals.data.model.generator.*;
 import com.sshakusora.shadowsandpetals.data.recipe.BlockRecipeData;
@@ -30,6 +32,7 @@ import com.sshakusora.shadowsandpetals.item.barrel.WoodenBarrelBlockItem;
 import com.sshakusora.shadowsandpetals.item.barrel.WoodenBarrelTooltipModifier;
 import com.sshakusora.shadowsandpetals.item.chime.WindChimeTooltipModifier;
 import com.sshakusora.shadowsandpetals.item.hammer.HammerItem;
+import com.sshakusora.shadowsandpetals.util.BoxContents;
 import com.sshakusora.shadowsandpetals.worldgen.SAPTreeGrowers;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -146,6 +149,19 @@ public class BlockRegistry {
             .loot((provider, block) -> provider.dropSelf(block.get()))
             .recipe(BlockRecipeData::rawBauxiteBlock)
             .lang(DatagenLangRegistry.ZH_CN, "粗矾土块")
+            .register();
+
+    public static final DeferredBlock<BoxBlock> BOX = SAPRegistries
+            .block("box", BoxBlock::new)
+            .properties(properties -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(1.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion())
+            .withCustomItem(BoxItem::new)
+            .blockstate(() -> DecorationBlockModels::box)
+            .loot((provider, box) -> provider.addTable(box.get(), provider.createBoxTable(box.get())))
+            .recipe((provider, box) -> DatagenRecipeFactory.boxes(provider, box.get(), BlockEntityRegistry.BOX.get()))
+            .lang("zh_cn", "盒子")
             .register();
 
     public static final DeferredBlock<Block> ALUMINUM_BLOCK = SAPRegistries
@@ -994,5 +1010,11 @@ public class BlockRegistry {
         );
     }
 
-    public static void init() {}
+    public static void init() {
+        DatagenItemModelRegistry.add(BOX.getId(), provider -> provider.boxItem(BOX.get().asItem()));
+        CreativeTabContentsRegistry.addStacks(CreativeTabRegistry.CreativeTabKey.BOXES, () -> BoxContents.creativeTabStacks(
+                BOX.get().asItem(),
+                BlockEntityRegistry.BOX.get()
+        ));
+    }
 }

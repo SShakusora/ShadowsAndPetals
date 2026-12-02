@@ -16,6 +16,32 @@ import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 public final class DecorationBlockModels {
     private DecorationBlockModels() {}
 
+    public static void box(BlockModelContext<? extends BoxBlock> context,
+                           SAPBlockModelGenerator generator) {
+        BoxBlock block = context.get();
+        var bottomModel = generator.provider().models().getExistingFile(generator.modLoc("block/box"));
+        var topModel = generator.provider().models().getExistingFile(generator.modLoc("block/box_top"));
+        var doubleModel = generator.provider().models().getExistingFile(generator.modLoc("block/box_double"));
+
+        generator.provider().getVariantBuilder(block).forAllStates(state -> {
+            var model = switch (state.getValue(BoxBlock.TYPE)) {
+                case DOUBLE -> doubleModel;
+                case TOP -> topModel;
+                default -> bottomModel;
+            };
+            int rotationY = switch (state.getValue(BoxBlock.FACING)) {
+                case EAST -> 90;
+                case SOUTH -> 180;
+                case WEST -> 270;
+                default -> 0;
+            };
+            return ConfiguredModel.builder()
+                    .modelFile(model)
+                    .rotationY(rotationY)
+                    .build();
+        });
+    }
+
     public static void ingotPile(BlockModelContext<? extends IngotPileBlock> context,
                                  SAPBlockModelGenerator generator) {
         IngotPileBlock block = context.get();
