@@ -1,0 +1,9 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "shadowsandpetals:block/plaster/arrowslit_thick",
+	"textures": {
+		"0": "shadowsandpetals:block/plaster/yellow",
+		"particle": "shadowsandpetals:block/plaster/yellow"
+	}
+}
