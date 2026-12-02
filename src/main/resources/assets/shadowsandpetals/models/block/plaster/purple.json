@@ -1,0 +1,9 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "shadowsandpetals:block/plaster/wall",
+	"textures": {
+		"0": "shadowsandpetals:block/plaster/purple",
+		"particle": "shadowsandpetals:block/plaster/purple"
+	}
+}

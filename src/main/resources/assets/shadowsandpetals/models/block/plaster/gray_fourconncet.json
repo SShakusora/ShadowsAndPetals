@@ -1,0 +1,9 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "shadowsandpetals:block/plaster/wall_fourconncet",
+	"textures": {
+		"0": "shadowsandpetals:block/plaster/gray",
+		"particle": "shadowsandpetals:block/plaster/gray"
+	}
+}
