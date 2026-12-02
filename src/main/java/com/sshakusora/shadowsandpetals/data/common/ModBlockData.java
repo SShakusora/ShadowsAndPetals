@@ -5,10 +5,13 @@ import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.PlasterBlock;
 import com.sshakusora.shadowsandpetals.common.block.PlasterSlabBlock;
 import com.sshakusora.shadowsandpetals.common.block.PlasterStairBlock;
+import com.sshakusora.shadowsandpetals.common.block.VerticalSlabBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
+import com.sshakusora.shadowsandpetals.data.client.LeafDecorationModels;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -21,6 +24,13 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.StairsShape;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
@@ -40,6 +50,21 @@ public final class ModBlockData {
             addTags(datagen, family.sapling(), BlockTags.SAPLINGS, ItemTags.SAPLINGS);
             addTags(datagen, family.leaves(), BlockTags.LEAVES, ItemTags.LEAVES);
             datagen.blockTags().add(BlockTags.MINEABLE_WITH_HOE, family.leaves());
+            family.getLeafDecorations().forEach(block -> {
+                datagen.blockTags().add(BlockTags.MINEABLE_WITH_HOE, block);
+                addTags(datagen, block,
+                        TagKey.create(Registries.BLOCK, ShadowsAndPetals.asResource("leaf_decorations")),
+                        TagKey.create(Registries.ITEM, ShadowsAndPetals.asResource("leaf_decorations")));
+                if (block == family.leavesSlab()) {
+                    datagen.blockLoot().add(block, provider -> provider.dropSlab(block.get()));
+                } else if (block == family.leavesVerticalSlab()) {
+                    datagen.blockLoot().add(block, provider -> provider.addTable(block.get(), verticalSlabLoot(block.get())));
+                } else {
+                    datagen.blockLoot().dropSelf(block);
+                }
+            });
+            addTags(datagen, family.leavesSlab(), BlockTags.SLABS, ItemTags.SLABS);
+            addTags(datagen, family.leavesStairs(), BlockTags.STAIRS, ItemTags.STAIRS);
         }
         for (WoodFamily family : ModBlocks.WOOD_FAMILIES) {
             datagen.blockStates().add(family.log(), provider -> generateWoodModels(provider, family));
@@ -78,6 +103,16 @@ public final class ModBlockData {
         });
     }
 
+    private static LootTable.Builder verticalSlabLoot(Block block) {
+        return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                .add(LootItem.lootTableItem(block)
+                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2))
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(VerticalSlabBlock.TYPE, VerticalSlabBlock.VerticalSlabType.DOUBLE))))
+                        .apply(ApplyExplosionDecay.explosionDecay())));
+    }
+
     private static void generateTreeModels(BlockStateProvider provider, TreeFamily family) {
         ResourceLocation saplingTexture = provider.blockTexture(family.sapling().get());
         provider.simpleBlock(family.sapling().get(), provider.models()
@@ -102,6 +137,7 @@ public final class ModBlockData {
                 .partialState().with(LeavesBlock.PERSISTENT, true).modelForState()
                 .modelFile(firstModel).addModel();
         provider.simpleBlockItem(family.leaves().get(), firstModel);
+        LeafDecorationModels.generate(provider, family);
     }
 
     private static void addTags(DatagenRegistries datagen, DeferredBlock<? extends Block> block,

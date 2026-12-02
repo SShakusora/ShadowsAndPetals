@@ -2,10 +2,7 @@ package com.sshakusora.shadowsandpetals.init;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.block.PlasterBlock;
-import com.sshakusora.shadowsandpetals.common.block.PlasterSlabBlock;
-import com.sshakusora.shadowsandpetals.common.block.PlasterStairBlock;
-import com.sshakusora.shadowsandpetals.common.block.StrippableLogBlock;
+import com.sshakusora.shadowsandpetals.common.block.*;
 import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
@@ -16,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.Collections;
@@ -39,6 +37,36 @@ public final class ModBlocks {
                     .withItem()
                     .register();
 
+    public static final DeferredBlock<CarpetBlock> SAKURA_LEAVES_CARPET =
+            REGISTRIES.block("sakura_leaves_carpet", CarpetBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_PINK).strength(0.1F))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<SlabBlock> SAKURA_LEAVES_SLAB =
+            REGISTRIES.block("sakura_leaves_slab", SlabBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_PINK))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<VerticalSlabBlock> SAKURA_LEAVES_VERTICAL_SLAB =
+            REGISTRIES.block("sakura_leaves_vertical_slab", VerticalSlabBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_PINK))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<StairBlock> SAKURA_LEAVES_STAIRS =
+            REGISTRIES.block("sakura_leaves_stairs", p -> new StairBlock(SAKURA_LEAVES.get().defaultBlockState(), p))
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_PINK))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<HedgeBlock> SAKURA_HEDGE =
+            REGISTRIES.block("sakura_hedge", HedgeBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_PINK))
+                    .withItem()
+                    .register();
+
     public static final DeferredBlock<SaplingBlock> MAPLE_SAPLING =
             REGISTRIES.block("maple_sapling", p -> new SaplingBlock(ModTreeGrowers.MAPLE, p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING))
@@ -49,6 +77,36 @@ public final class ModBlocks {
             REGISTRIES.block("maple_leaves", LeavesBlock::new)
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
                             .mapColor(MapColor.COLOR_RED))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<CarpetBlock> MAPLE_LEAVES_CARPET =
+            REGISTRIES.block("maple_leaves_carpet", CarpetBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_RED).strength(0.1F))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<SlabBlock> MAPLE_LEAVES_SLAB =
+            REGISTRIES.block("maple_leaves_slab", SlabBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_RED))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<VerticalSlabBlock> MAPLE_LEAVES_VERTICAL_SLAB =
+            REGISTRIES.block("maple_leaves_vertical_slab", VerticalSlabBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_RED))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<StairBlock> MAPLE_LEAVES_STAIRS =
+            REGISTRIES.block("maple_leaves_stairs", p -> new StairBlock(MAPLE_LEAVES.get().defaultBlockState(), p))
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_RED))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<HedgeBlock> MAPLE_HEDGE =
+            REGISTRIES.block("maple_hedge", HedgeBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_RED))
                     .withItem()
                     .register();
 
@@ -65,6 +123,36 @@ public final class ModBlocks {
                     .withItem()
                     .register();
 
+    public static final DeferredBlock<CarpetBlock> GINKGO_LEAVES_CARPET =
+            REGISTRIES.block("ginkgo_leaves_carpet", CarpetBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_YELLOW).strength(0.1F))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<SlabBlock> GINKGO_LEAVES_SLAB =
+            REGISTRIES.block("ginkgo_leaves_slab", SlabBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_YELLOW))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<VerticalSlabBlock> GINKGO_LEAVES_VERTICAL_SLAB =
+            REGISTRIES.block("ginkgo_leaves_vertical_slab", VerticalSlabBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_YELLOW))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<StairBlock> GINKGO_LEAVES_STAIRS =
+            REGISTRIES.block("ginkgo_leaves_stairs", p -> new StairBlock(GINKGO_LEAVES.get().defaultBlockState(), p))
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_YELLOW))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<HedgeBlock> GINKGO_HEDGE =
+            REGISTRIES.block("ginkgo_hedge", HedgeBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_YELLOW))
+                    .withItem()
+                    .register();
+
     public static final DeferredBlock<SaplingBlock> AUTUMN_OAK_SAPLING =
             REGISTRIES.block("autumn_oak_sapling", p -> new SaplingBlock(ModTreeGrowers.AUTUMN_OAK, p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING))
@@ -75,6 +163,36 @@ public final class ModBlocks {
             REGISTRIES.block("autumn_oak_leaves", LeavesBlock::new)
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
                             .mapColor(MapColor.COLOR_ORANGE))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<CarpetBlock> AUTUMN_OAK_LEAVES_CARPET =
+            REGISTRIES.block("autumn_oak_leaves_carpet", CarpetBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE).strength(0.1F))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<SlabBlock> AUTUMN_OAK_LEAVES_SLAB =
+            REGISTRIES.block("autumn_oak_leaves_slab", SlabBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<VerticalSlabBlock> AUTUMN_OAK_LEAVES_VERTICAL_SLAB =
+            REGISTRIES.block("autumn_oak_leaves_vertical_slab", VerticalSlabBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<StairBlock> AUTUMN_OAK_LEAVES_STAIRS =
+            REGISTRIES.block("autumn_oak_leaves_stairs", p -> new StairBlock(AUTUMN_OAK_LEAVES.get().defaultBlockState(), p))
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<HedgeBlock> AUTUMN_OAK_HEDGE =
+            REGISTRIES.block("autumn_oak_hedge", HedgeBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
 
@@ -304,10 +422,18 @@ public final class ModBlocks {
     public static final List<PlasterFamily> PLASTER_FAMILIES = registerPlasterFamilies();
 
     public static final List<TreeFamily> TREE_FAMILIES = List.of(
-            new TreeFamily("sakura", SAKURA_SAPLING, SAKURA_LEAVES),
-            new TreeFamily("maple", MAPLE_SAPLING, MAPLE_LEAVES),
-            new TreeFamily("ginkgo", GINKGO_SAPLING, GINKGO_LEAVES),
-            new TreeFamily("autumn_oak", AUTUMN_OAK_SAPLING, AUTUMN_OAK_LEAVES));
+            new TreeFamily("sakura", SAKURA_SAPLING, SAKURA_LEAVES,
+                    SAKURA_LEAVES_CARPET, SAKURA_LEAVES_SLAB, SAKURA_LEAVES_VERTICAL_SLAB,
+                    SAKURA_LEAVES_STAIRS, SAKURA_HEDGE),
+            new TreeFamily("maple", MAPLE_SAPLING, MAPLE_LEAVES,
+                    MAPLE_LEAVES_CARPET, MAPLE_LEAVES_SLAB, MAPLE_LEAVES_VERTICAL_SLAB,
+                    MAPLE_LEAVES_STAIRS, MAPLE_HEDGE),
+            new TreeFamily("ginkgo", GINKGO_SAPLING, GINKGO_LEAVES,
+                    GINKGO_LEAVES_CARPET, GINKGO_LEAVES_SLAB, GINKGO_LEAVES_VERTICAL_SLAB,
+                    GINKGO_LEAVES_STAIRS, GINKGO_HEDGE),
+            new TreeFamily("autumn_oak", AUTUMN_OAK_SAPLING, AUTUMN_OAK_LEAVES,
+                    AUTUMN_OAK_LEAVES_CARPET, AUTUMN_OAK_LEAVES_SLAB, AUTUMN_OAK_LEAVES_VERTICAL_SLAB,
+                    AUTUMN_OAK_LEAVES_STAIRS, AUTUMN_OAK_HEDGE));
 
     public static final List<WoodFamily> WOOD_FAMILIES = List.of(
             new WoodFamily("sakura",
@@ -326,17 +452,6 @@ public final class ModBlocks {
     private ModBlocks() {
     }
 
-    private static Map<DyeColor, DeferredBlock<PlasterBlock>> registerPlasterBlocks() {
-        Map<DyeColor, DeferredBlock<PlasterBlock>> blocks = new EnumMap<>(DyeColor.class);
-        for (DyeColor color : DyeColor.values()) {
-            blocks.put(color, REGISTRIES.block(color.getName() + "_plaster", PlasterBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA)
-                            .mapColor(color.getMapColor()))
-                    .withItem()
-                    .register());
-        }
-        return Collections.unmodifiableMap(blocks);
-    }
 
     public static void init() {
     }
@@ -357,5 +472,26 @@ public final class ModBlocks {
                     .register();
             return new PlasterFamily(color, block, stairs, slab);
         }).toList();
+    }
+
+    private static Map<DyeColor, DeferredBlock<PlasterBlock>> registerPlasterBlocks() {
+        Map<DyeColor, DeferredBlock<PlasterBlock>> blocks = new EnumMap<>(DyeColor.class);
+        for (DyeColor color : DyeColor.values()) {
+            blocks.put(color, REGISTRIES.block(color.getName() + "_plaster", PlasterBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA)
+                            .mapColor(color.getMapColor()))
+                    .withItem()
+                    .register());
+        }
+        return Collections.unmodifiableMap(blocks);
+    }
+
+    private static BlockBehaviour.Properties leafDecorationProperties(MapColor color) {
+        return BlockBehaviour.Properties.of().strength(0.2F).sound(SoundType.GRASS).mapColor(color)
+                .noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)
+                .isValidSpawn((state, level, pos, type) -> false)
+                .isRedstoneConductor((state, level, pos) -> false)
+                .isSuffocating((state, level, pos) -> false)
+                .isViewBlocking((state, level, pos) -> false);
     }
 }

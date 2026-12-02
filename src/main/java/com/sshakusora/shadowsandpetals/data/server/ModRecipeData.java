@@ -14,6 +14,43 @@ public final class ModRecipeData {
     }
 
     public static void register(DatagenRecipeRegistry recipes) {
+        ModBlocks.TREE_FAMILIES.forEach(family -> {
+            recipes.add(family.leavesCarpet().getId(), provider -> provider
+                    .shaped(RecipeCategory.DECORATIONS, family.leavesCarpet().get(), 3)
+                    .define('L', family.leaves().get())
+                    .pattern("LL")
+                    .unlockedBy("has_leaves", provider.hasItem(family.leaves().get())).save(provider.output()));
+            recipes.add(family.leavesSlab().getId(), provider -> provider
+                    .shaped(RecipeCategory.BUILDING_BLOCKS, family.leavesSlab().get(), 6)
+                    .define('L', family.leaves().get())
+                    .pattern("LLL")
+                    .unlockedBy("has_leaves", provider.hasItem(family.leaves().get())).save(provider.output()));
+            recipes.add(family.leavesVerticalSlab().getId(), provider -> {
+                provider.shaped(RecipeCategory.BUILDING_BLOCKS, family.leavesVerticalSlab().get(), 3)
+                        .define('S', family.leavesSlab().get())
+                        .pattern("S")
+                        .pattern("S")
+                        .pattern("S")
+                        .unlockedBy("has_slab", provider.hasItem(family.leavesSlab().get())).save(provider.output());
+                provider.shapeless(RecipeCategory.BUILDING_BLOCKS, family.leavesSlab().get())
+                        .requires(family.leavesVerticalSlab().get())
+                        .unlockedBy("has_vertical_slab", provider.hasItem(family.leavesVerticalSlab().get()))
+                        .save(provider.output(), family.leavesVerticalSlab().getId().withSuffix("_revert"));
+            });
+            recipes.add(family.leavesStairs().getId(), provider -> provider
+                    .shaped(RecipeCategory.BUILDING_BLOCKS, family.leavesStairs().get(), 4)
+                    .define('L', family.leaves().get())
+                    .pattern("L  ")
+                    .pattern("LL ")
+                    .pattern("LLL")
+                    .unlockedBy("has_leaves", provider.hasItem(family.leaves().get())).save(provider.output()));
+            recipes.add(family.hedge().getId(), provider -> provider
+                    .shaped(RecipeCategory.DECORATIONS, family.hedge().get(), 6)
+                    .define('L', family.leaves().get())
+                    .pattern("LLL")
+                    .pattern("LLL")
+                    .unlockedBy("has_leaves", provider.hasItem(family.leaves().get())).save(provider.output()));
+        });
         ModBlocks.WOOD_FAMILIES.forEach(family -> {
             recipes.add(family.planks().getId(), provider -> {
                 Ingredient logs = Ingredient.of(family.log().get(), family.strippedLog().get(),

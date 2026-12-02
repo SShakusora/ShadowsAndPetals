@@ -17,7 +17,9 @@ public final class ModDataMapProvider extends DataMapProvider {
     @Override
     protected void gather(HolderLookup.Provider provider) {
         var compostables = builder(NeoForgeDataMaps.COMPOSTABLES);
-        ModBlocks.TREE_FAMILIES.forEach(family -> family.getBlocks().forEach(block ->
-                compostables.add(block.get().asItem().builtInRegistryHolder(), new Compostable(0.3F), false)));
+        ModBlocks.TREE_FAMILIES.forEach(family -> {
+            compostables.add(family.sapling().get().asItem().builtInRegistryHolder(), new Compostable(0.3F), false);
+            compostables.add(family.leaves().get().asItem().builtInRegistryHolder(), new Compostable(0.3F), false);
+        });
     }
 }
