@@ -1,4 +1,10 @@
 {
+  "item.shadowsandpetals.raw_bauxite": "粗矾土",
+  "item.shadowsandpetals.aluminum_ingot": "铝锭",
+  "block.shadowsandpetals.bauxite_ore": "矾土矿石",
+  "block.shadowsandpetals.deepslate_bauxite_ore": "深层矾土矿石",
+  "block.shadowsandpetals.raw_bauxite_block": "粗矾土块",
+  "block.shadowsandpetals.aluminum_block": "铝块",
   "itemGroup.shadowsandpetals.main": "织影落花",
   "shadowsandpetals.creative_tab.nature": "自然",
   "shadowsandpetals.creative_tab.architecture": "建材",

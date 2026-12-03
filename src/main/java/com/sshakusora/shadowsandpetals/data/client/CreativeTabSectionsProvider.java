@@ -4,6 +4,7 @@ import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.creativetab.CreativeTabSection;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModCreativeTabs;
+import com.sshakusora.shadowsandpetals.init.ModItems;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -50,9 +51,13 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .secondaryColor(0xFFFFFFFF)
                 .background(0xCC285943)
                 .itemIds(Stream.concat(
-                                ModBlocks.TREE_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()),
-                                ModBlocks.WOOD_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()))
-                        .map(block -> block.getId()).toArray(ResourceLocation[]::new))
+                                Stream.concat(ModBlocks.METAL_BLOCKS.stream().map(block -> block.getId()),
+                                        Stream.of(ModItems.RAW_BAUXITE.getId(), ModItems.ALUMINUM_INGOT.getId())),
+                                Stream.concat(
+                                                ModBlocks.TREE_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()),
+                                                ModBlocks.WOOD_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()))
+                                        .map(block -> block.getId()))
+                        .toArray(ResourceLocation[]::new))
                 .build());
 
         output.accept(CreativeTabSection.builder()

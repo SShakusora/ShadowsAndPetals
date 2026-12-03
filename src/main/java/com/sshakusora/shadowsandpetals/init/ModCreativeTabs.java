@@ -12,6 +12,9 @@ public final class ModCreativeTabs {
                     .lang("Shadows And Petals")
                     .icon(() -> ModBlocks.MAPLE_SAPLING)
                     .displayItems((parameters, output) -> {
+                        output.accept(ModItems.RAW_BAUXITE.get());
+                        output.accept(ModItems.ALUMINUM_INGOT.get());
+                        ModBlocks.METAL_BLOCKS.forEach(block -> output.accept(block.get()));
                         ModBlocks.TREE_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
                         ModBlocks.WOOD_FAMILIES.forEach(family ->

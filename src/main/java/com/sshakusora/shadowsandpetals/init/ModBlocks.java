@@ -7,6 +7,7 @@ import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -23,6 +24,34 @@ import java.util.Map;
 
 public final class ModBlocks {
     private static final RegistryHub REGISTRIES = ShadowsAndPetals.getRegistries();
+
+    public static final DeferredBlock<DropExperienceBlock> BAUXITE_ORE =
+            REGISTRIES.block("bauxite_ore", p -> new DropExperienceBlock(UniformInt.of(1, 3), p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE)
+                            .strength(3.0F, 3.0F).requiresCorrectToolForDrops())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<DropExperienceBlock> DEEPSLATE_BAUXITE_ORE =
+            REGISTRIES.block("deepslate_bauxite_ore", p -> new DropExperienceBlock(UniformInt.of(1, 3), p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_IRON_ORE)
+                            .strength(4.5F, 3.0F).requiresCorrectToolForDrops())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<Block> RAW_BAUXITE_BLOCK =
+            REGISTRIES.block("raw_bauxite_block")
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK)
+                            .strength(5.0F, 6.0F).requiresCorrectToolForDrops())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<Block> ALUMINUM_BLOCK =
+            REGISTRIES.block("aluminum_block")
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                            .strength(5.0F, 6.0F).requiresCorrectToolForDrops())
+                    .withItem()
+                    .register();
 
     public static final DeferredBlock<SaplingBlock> SAKURA_SAPLING =
             REGISTRIES.block("sakura_sapling", p -> new SaplingBlock(ModTreeGrowers.SAKURA, p))
@@ -420,6 +449,9 @@ public final class ModBlocks {
 
     public static final Map<DyeColor, DeferredBlock<PlasterBlock>> PLASTER_BLOCKS = registerPlasterBlocks();
     public static final List<PlasterFamily> PLASTER_FAMILIES = registerPlasterFamilies();
+
+    public static final List<DeferredBlock<? extends Block>> METAL_BLOCKS = List.of(
+            BAUXITE_ORE, DEEPSLATE_BAUXITE_ORE, RAW_BAUXITE_BLOCK, ALUMINUM_BLOCK);
 
     public static final List<TreeFamily> TREE_FAMILIES = List.of(
             new TreeFamily("sakura", SAKURA_SAPLING, SAKURA_LEAVES,
