@@ -7,5 +7,5 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import java.util.function.Supplier;
 
 public record WoodPillarFamily(String name, Supplier<? extends Block> strippedLog,
-                              DeferredBlock<WoodPillarBlock> pillar, boolean flammable) {
+                               DeferredBlock<WoodPillarBlock> pillar, boolean flammable) {
 }

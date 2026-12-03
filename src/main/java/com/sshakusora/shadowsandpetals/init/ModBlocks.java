@@ -24,6 +24,20 @@ import java.util.function.Supplier;
 public final class ModBlocks {
     private static final RegistryHub REGISTRIES = ShadowsAndPetals.getRegistries();
 
+    public static final DeferredBlock<RawConcreteBlock> RAW_CONCRETE =
+            REGISTRIES.block("raw_concrete", RawConcreteBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
+                            .strength(2.5F, 6.0F).mapColor(MapColor.CLAY).requiresCorrectToolForDrops())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<RawConcreteBlock> ISOLATED_RAW_CONCRETE =
+            REGISTRIES.block("isolated_raw_concrete", RawConcreteBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
+                            .strength(2.5F, 6.0F).mapColor(MapColor.CLAY).requiresCorrectToolForDrops())
+                    .withItem()
+                    .register();
+
     public static final DeferredBlock<DropExperienceBlock> BAUXITE_ORE =
             REGISTRIES.block("bauxite_ore", p -> new DropExperienceBlock(UniformInt.of(1, 3), p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE)

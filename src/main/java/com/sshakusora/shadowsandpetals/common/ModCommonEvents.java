@@ -44,7 +44,7 @@ public final class ModCommonEvents {
         if (event.getItemStack().getItem() instanceof BlockItem pillarItem
                 && (pillarItem.getBlock() == ModBlocks.RED_LACQUERED_WOOD_PILLAR.get()
                 || ModBlocks.WOOD_PILLAR_FAMILIES.stream().anyMatch(family ->
-                        family.flammable() && family.pillar().get() == pillarItem.getBlock()))) {
+                family.flammable() && family.pillar().get() == pillarItem.getBlock()))) {
             event.setBurnTime(300);
         }
         if (event.getItemStack().getItem() instanceof BlockItem item && item.getBlock() instanceof WoodPostBlock) {

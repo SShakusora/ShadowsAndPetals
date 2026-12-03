@@ -6,10 +6,7 @@ import com.sshakusora.shadowsandpetals.common.block.*;
 import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
-import com.sshakusora.shadowsandpetals.data.client.model.LeafDecorationModels;
-import com.sshakusora.shadowsandpetals.data.client.model.PlasterDecorationModels;
-import com.sshakusora.shadowsandpetals.data.client.model.WoodPillarModels;
-import com.sshakusora.shadowsandpetals.data.client.model.WoodPostModels;
+import com.sshakusora.shadowsandpetals.data.client.model.*;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
@@ -37,6 +34,8 @@ import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
+import java.util.List;
+
 public final class ModBlockData {
     public static final TagKey<Item> STRIPPED_WOOD_PILLARS = TagKey.create(Registries.ITEM,
             ShadowsAndPetals.asResource("stripped_wood_pillars"));
@@ -45,6 +44,13 @@ public final class ModBlockData {
     }
 
     public static void register(DatagenRegistries datagen) {
+        for (var block : List.of(ModBlocks.RAW_CONCRETE, ModBlocks.ISOLATED_RAW_CONCRETE)) {
+            datagen.blockStates().add(block, provider -> RawConcreteModels.generate(provider,
+                    block.get(), block.getId().getPath(), block == ModBlocks.ISOLATED_RAW_CONCRETE));
+            datagen.blockLoot().dropSelf(block);
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, block);
+            datagen.blockTags().add(BlockTags.NEEDS_STONE_TOOL, block);
+        }
         ModBlocks.WOOD_PILLAR_FAMILIES.forEach(family -> {
             datagen.blockStates().add(family.pillar(), provider -> WoodPillarModels.generate(provider, family));
             datagen.blockLoot().dropSelf(family.pillar());

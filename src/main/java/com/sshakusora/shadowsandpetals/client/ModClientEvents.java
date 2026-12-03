@@ -1,9 +1,10 @@
 package com.sshakusora.shadowsandpetals.client;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.client.creativetab.CreativeTabSections;
-import com.sshakusora.shadowsandpetals.client.model.WoodPostModels;
 import com.sshakusora.shadowsandpetals.api.client.BlockHighlightRenderable;
+import com.sshakusora.shadowsandpetals.client.creativetab.CreativeTabSections;
+import com.sshakusora.shadowsandpetals.client.model.RawConcreteModels;
+import com.sshakusora.shadowsandpetals.client.model.WoodPostModels;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -25,6 +26,7 @@ public final class ModClientEvents {
     @SubscribeEvent
     public static void bakePostModels(ModelEvent.ModifyBakingResult event) {
         WoodPostModels.modifyBakingResult(event);
+        RawConcreteModels.modifyBakingResult(event);
     }
 
     @SubscribeEvent

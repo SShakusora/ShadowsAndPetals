@@ -1,13 +1,17 @@
 package com.sshakusora.shadowsandpetals.data.server;
 
 import com.sshakusora.registration.datagen.DatagenRecipeRegistry;
+import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 public final class ModRecipeData {
@@ -15,6 +19,26 @@ public final class ModRecipeData {
     }
 
     public static void register(DatagenRecipeRegistry recipes) {
+        recipes.add(ModBlocks.RAW_CONCRETE.getId(), provider -> {
+            provider.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_CONCRETE.get(), 8)
+                    .define('P', ItemTags.PLANKS)
+                    .define('C', Tags.Items.CONCRETE_POWDERS)
+                    .pattern("PPP").pattern("PCP").pattern("PPP")
+                    .unlockedBy("has_concrete_powder", provider.hasTag(Tags.Items.CONCRETE_POWDERS))
+                    .save(provider.output());
+            SingleItemRecipeBuilder.stonecutting(Ingredient.of(Blocks.WHITE_CONCRETE),
+                            RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_CONCRETE.get())
+                    .unlockedBy("has_white_concrete", provider.hasItem(Blocks.WHITE_CONCRETE))
+                    .save(provider.output(), ShadowsAndPetals.asResource("raw_concrete_from_stonecutting"));
+            provider.shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_CONCRETE.get())
+                    .requires(ModBlocks.ISOLATED_RAW_CONCRETE.get())
+                    .unlockedBy("has_isolated_raw_concrete", provider.hasItem(ModBlocks.ISOLATED_RAW_CONCRETE.get()))
+                    .save(provider.output(), ShadowsAndPetals.asResource("raw_concrete_from_isolated_raw_concrete"));
+            provider.shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ISOLATED_RAW_CONCRETE.get())
+                    .requires(ModBlocks.RAW_CONCRETE.get())
+                    .unlockedBy("has_raw_concrete", provider.hasItem(ModBlocks.RAW_CONCRETE.get()))
+                    .save(provider.output(), ShadowsAndPetals.asResource("isolated_raw_concrete_from_raw_concrete"));
+        });
         recipes.add(ModBlocks.RED_LACQUERED_WOOD_PILLAR.getId(), provider -> provider
                 .shapeless(RecipeCategory.DECORATIONS, ModBlocks.RED_LACQUERED_WOOD_PILLAR.get())
                 .requires(Ingredient.of(ModBlockData.STRIPPED_WOOD_PILLARS))
