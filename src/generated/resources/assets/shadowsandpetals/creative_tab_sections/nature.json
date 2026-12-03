@@ -1,9 +1,8 @@
 {
-  "background": "#CC285943",
-  "color": "#FFFFFFFF",
+  "background": "#CC2D4844",
+  "color": "#FFF3F2D9",
   "fill": {
-    "type": "solid",
-    "color": "#FFA8DCC4"
+    "type": "none"
   },
   "frame_time": 3,
   "items": [
@@ -77,7 +76,8 @@
   ],
   "only_animate_on_hover": false,
   "priority": 0,
-  "secondary_color": "#FFFFFFFF",
+  "secondary_color": "#FFC6D8B6",
+  "sprite": "shadowsandpetals:creative_tab_sections/nature",
   "tab": "shadowsandpetals:main",
   "title": {
     "translate": "shadowsandpetals.creative_tab.nature"

@@ -81,7 +81,10 @@ public final class CreativeTabBannerRenderer {
             graphics.drawString(font, text, 13, y + 5, section.secondaryColor(), true);
             graphics.enableScissor(screen.getGuiLeft() + 13, screen.getGuiTop() + y + 5,
                     screen.getGuiLeft() + 13 + width, screen.getGuiTop() + y + 9);
+            graphics.pose().pushPose();
+            graphics.pose().translate(0.0F, 0.0F, 1.0F);
             graphics.drawString(font, text, 13, y + 5, section.color(), false);
+            graphics.pose().popPose();
             graphics.disableScissor();
         }
     }
