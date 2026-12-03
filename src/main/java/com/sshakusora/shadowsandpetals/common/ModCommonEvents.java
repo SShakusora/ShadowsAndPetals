@@ -1,12 +1,15 @@
 package com.sshakusora.shadowsandpetals.common;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
+import com.sshakusora.shadowsandpetals.common.block.WoodPostBlock;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 
 @EventBusSubscriber(modid = ShadowsAndPetals.MOD_ID)
 public final class ModCommonEvents {
@@ -23,6 +26,7 @@ public final class ModCommonEvents {
             });
             ModBlocks.WOOD_FAMILIES.forEach(family -> {
                 family.getLogs().forEach(log -> fire.setFlammable(log.get(), 5, 5));
+                family.getPosts().forEach(post -> fire.setFlammable(post.get(), 5, 5));
                 fire.setFlammable(family.planks().get(), 5, 20);
                 fire.setFlammable(family.slab().get(), 5, 20);
                 fire.setFlammable(family.stairs().get(), 5, 20);
@@ -30,5 +34,12 @@ public final class ModCommonEvents {
                 fire.setFlammable(family.fenceGate().get(), 5, 20);
             });
         });
+    }
+
+    @SubscribeEvent
+    public static void fuelBurnTime(FurnaceFuelBurnTimeEvent event) {
+        if (event.getItemStack().getItem() instanceof BlockItem item && item.getBlock() instanceof WoodPostBlock) {
+            event.setBurnTime(100);
+        }
     }
 }

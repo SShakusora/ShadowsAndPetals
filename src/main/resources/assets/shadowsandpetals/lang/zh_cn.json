@@ -149,5 +149,17 @@
   "block.shadowsandpetals.white_plaster_loophole": "白色灰泥射击孔",
   "block.shadowsandpetals.white_plaster_wall": "白色灰泥墙",
   "block.shadowsandpetals.yellow_plaster_loophole": "黄色灰泥射击孔",
-  "block.shadowsandpetals.yellow_plaster_wall": "黄色灰泥墙"
+  "block.shadowsandpetals.yellow_plaster_wall": "黄色灰泥墙",
+  "block.shadowsandpetals.sakura_post": "樱花原木柱",
+  "block.shadowsandpetals.stripped_sakura_post": "去皮樱花原木柱",
+  "block.shadowsandpetals.sakura_wood_post": "樱花木柱",
+  "block.shadowsandpetals.stripped_sakura_wood_post": "去皮樱花木柱",
+  "block.shadowsandpetals.maple_post": "枫原木柱",
+  "block.shadowsandpetals.stripped_maple_post": "去皮枫原木柱",
+  "block.shadowsandpetals.maple_wood_post": "枫木柱",
+  "block.shadowsandpetals.stripped_maple_wood_post": "去皮枫木柱",
+  "block.shadowsandpetals.ginkgo_post": "银杏原木柱",
+  "block.shadowsandpetals.stripped_ginkgo_post": "去皮银杏原木柱",
+  "block.shadowsandpetals.ginkgo_wood_post": "银杏木柱",
+  "block.shadowsandpetals.stripped_ginkgo_wood_post": "去皮银杏木柱"
 }

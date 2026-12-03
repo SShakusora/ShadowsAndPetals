@@ -55,7 +55,8 @@ public class CreativeTabSectionsProvider implements DataProvider {
                                         Stream.of(ModItems.RAW_BAUXITE.getId(), ModItems.ALUMINUM_INGOT.getId())),
                                 Stream.concat(
                                                 ModBlocks.TREE_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()),
-                                                ModBlocks.WOOD_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()))
+                                                ModBlocks.WOOD_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()
+                                                        .filter(block -> !family.getPosts().contains(block))))
                                         .map(block -> block.getId()))
                         .toArray(ResourceLocation[]::new))
                 .build());
@@ -69,7 +70,9 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .color(0xFFFFFFFF)
                 .secondaryColor(0xFFFFFFFF)
                 .background(0xCC594728)
-                .itemIds(ModBlocks.PLASTER_FAMILIES.stream().flatMap(family -> family.getBlocks().stream())
+                .itemIds(Stream.concat(
+                                ModBlocks.WOOD_FAMILIES.stream().flatMap(family -> family.getPosts().stream()),
+                                ModBlocks.PLASTER_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()))
                         .map(block -> block.getId()).toArray(ResourceLocation[]::new))
                 .build());
     }

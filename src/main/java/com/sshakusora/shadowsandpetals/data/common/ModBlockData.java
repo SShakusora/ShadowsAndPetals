@@ -8,6 +8,7 @@ import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
 import com.sshakusora.shadowsandpetals.data.client.LeafDecorationModels;
 import com.sshakusora.shadowsandpetals.data.client.PlasterDecorationModels;
+import com.sshakusora.shadowsandpetals.data.client.WoodPostModels;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
@@ -65,7 +66,12 @@ public final class ModBlockData {
             addTags(datagen, family.leavesStairs(), BlockTags.STAIRS, ItemTags.STAIRS);
         }
         for (WoodFamily family : ModBlocks.WOOD_FAMILIES) {
-            datagen.blockStates().add(family.log(), provider -> generateWoodModels(provider, family));
+            datagen.blockStates().add(family.log(), provider -> {
+                if (family == ModBlocks.WOOD_FAMILIES.getFirst()) {
+                    WoodPostModels.generateConnections(provider);
+                }
+                generateWoodModels(provider, family);
+            });
             family.getBlocks().forEach(block -> {
                 if (block == family.slab()) {
                     datagen.blockLoot().add(block, provider -> provider.dropSlab(block.get()));
@@ -172,8 +178,9 @@ public final class ModBlockData {
         provider.fenceGateBlock(family.fenceGate().get(), planks);
         provider.pressurePlateBlock(family.pressurePlate().get(), planks);
         provider.buttonBlock(family.button().get(), planks);
+        WoodPostModels.generate(provider, family);
 
-        family.getBlocks().forEach(block -> {
+        family.getBlocks().stream().filter(block -> !family.getPosts().contains(block)).forEach(block -> {
             String name = block.getId().getPath();
             if (block == family.fence()) {
                 provider.simpleBlockItem(block.get(), provider.models().fenceInventory(name + "_inventory", planks));

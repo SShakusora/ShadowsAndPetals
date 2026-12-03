@@ -447,6 +447,90 @@ public final class ModBlocks {
                     .withItem()
                     .register();
 
+    public static final DeferredBlock<WoodPostBlock> STRIPPED_SAKURA_POST =
+            REGISTRIES.block("stripped_sakura_post", WoodPostBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_SAKURA_LOG.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<WoodPostBlock> STRIPPED_SAKURA_WOOD_POST =
+            REGISTRIES.block("stripped_sakura_wood_post", WoodPostBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_SAKURA_WOOD.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<WoodPostBlock> SAKURA_POST =
+            REGISTRIES.block("sakura_post", p -> new WoodPostBlock(p, STRIPPED_SAKURA_POST))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(SAKURA_LOG.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<WoodPostBlock> SAKURA_WOOD_POST =
+            REGISTRIES.block("sakura_wood_post", p -> new WoodPostBlock(p, STRIPPED_SAKURA_WOOD_POST))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(SAKURA_WOOD.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<WoodPostBlock> STRIPPED_MAPLE_POST =
+            REGISTRIES.block("stripped_maple_post", WoodPostBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_MAPLE_LOG.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<WoodPostBlock> STRIPPED_MAPLE_WOOD_POST =
+            REGISTRIES.block("stripped_maple_wood_post", WoodPostBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_MAPLE_WOOD.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<WoodPostBlock> MAPLE_POST =
+            REGISTRIES.block("maple_post", p -> new WoodPostBlock(p, STRIPPED_MAPLE_POST))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(MAPLE_LOG.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<WoodPostBlock> MAPLE_WOOD_POST =
+            REGISTRIES.block("maple_wood_post", p -> new WoodPostBlock(p, STRIPPED_MAPLE_WOOD_POST))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(MAPLE_WOOD.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<WoodPostBlock> STRIPPED_GINKGO_POST =
+            REGISTRIES.block("stripped_ginkgo_post", WoodPostBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_GINKGO_LOG.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<WoodPostBlock> STRIPPED_GINKGO_WOOD_POST =
+            REGISTRIES.block("stripped_ginkgo_wood_post", WoodPostBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_GINKGO_WOOD.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<WoodPostBlock> GINKGO_POST =
+            REGISTRIES.block("ginkgo_post", p -> new WoodPostBlock(p, STRIPPED_GINKGO_POST))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(GINKGO_LOG.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+
+    public static final DeferredBlock<WoodPostBlock> GINKGO_WOOD_POST =
+            REGISTRIES.block("ginkgo_wood_post", p -> new WoodPostBlock(p, STRIPPED_GINKGO_WOOD_POST))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(GINKGO_WOOD.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+
     public static final Map<DyeColor, DeferredBlock<PlasterBlock>> PLASTER_BLOCKS = registerPlasterBlocks();
     public static final List<PlasterFamily> PLASTER_FAMILIES = registerPlasterFamilies();
 
@@ -471,15 +555,18 @@ public final class ModBlocks {
             new WoodFamily("sakura",
                     SAKURA_LOG, STRIPPED_SAKURA_LOG, SAKURA_WOOD, STRIPPED_SAKURA_WOOD,
                     SAKURA_PLANKS, SAKURA_SLAB, SAKURA_STAIRS, SAKURA_FENCE, SAKURA_FENCE_GATE,
-                    SAKURA_PRESSURE_PLATE, SAKURA_BUTTON),
+                    SAKURA_PRESSURE_PLATE, SAKURA_BUTTON,
+                    SAKURA_POST, STRIPPED_SAKURA_POST, SAKURA_WOOD_POST, STRIPPED_SAKURA_WOOD_POST),
             new WoodFamily("maple",
                     MAPLE_LOG, STRIPPED_MAPLE_LOG, MAPLE_WOOD, STRIPPED_MAPLE_WOOD,
                     MAPLE_PLANKS, MAPLE_SLAB, MAPLE_STAIRS, MAPLE_FENCE, MAPLE_FENCE_GATE,
-                    MAPLE_PRESSURE_PLATE, MAPLE_BUTTON),
+                    MAPLE_PRESSURE_PLATE, MAPLE_BUTTON,
+                    MAPLE_POST, STRIPPED_MAPLE_POST, MAPLE_WOOD_POST, STRIPPED_MAPLE_WOOD_POST),
             new WoodFamily("ginkgo",
                     GINKGO_LOG, STRIPPED_GINKGO_LOG, GINKGO_WOOD, STRIPPED_GINKGO_WOOD,
                     GINKGO_PLANKS, GINKGO_SLAB, GINKGO_STAIRS, GINKGO_FENCE, GINKGO_FENCE_GATE,
-                    GINKGO_PRESSURE_PLATE, GINKGO_BUTTON));
+                    GINKGO_PRESSURE_PLATE, GINKGO_BUTTON,
+                    GINKGO_POST, STRIPPED_GINKGO_POST, GINKGO_WOOD_POST, STRIPPED_GINKGO_WOOD_POST));
 
     private ModBlocks() {
     }

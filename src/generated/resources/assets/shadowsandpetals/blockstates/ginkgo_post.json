@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "shadowsandpetals:block/ginkgo_post",
+      "uvlock": true,
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "shadowsandpetals:block/ginkgo_post",
+      "uvlock": true
+    },
+    "axis=z": {
+      "model": "shadowsandpetals:block/ginkgo_post",
+      "uvlock": true,
+      "x": 90
+    }
+  }
+}

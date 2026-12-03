@@ -63,6 +63,10 @@ public final class ModRecipeData {
                         .unlockedBy("has_stripped_wood", provider.hasItem(family.strippedWood().get()))
                         .save(provider.output());
             });
+            postFromWood(recipes, family.post(), family.log());
+            postFromWood(recipes, family.strippedPost(), family.strippedLog());
+            postFromWood(recipes, family.woodPost(), family.wood());
+            postFromWood(recipes, family.strippedWoodPost(), family.strippedWood());
             woodFromLogs(recipes, family.wood(), family.log());
             woodFromLogs(recipes, family.strippedWood(), family.strippedLog());
             recipes.add(family.slab().getId(), provider -> {
@@ -160,6 +164,16 @@ public final class ModRecipeData {
                     .unlockedBy("has_plaster", provider.hasItem(family.block().get())).save(provider.output()));
             plasterStonecutting(recipes, family.loophole(), family.wall(), 1);
         });
+    }
+
+    private static void postFromWood(DatagenRecipeRegistry recipes, DeferredBlock<? extends Block> post,
+                                     DeferredBlock<? extends Block> wood) {
+        recipes.add(post.getId(), provider -> provider.shaped(RecipeCategory.DECORATIONS, post.get(), 8)
+                .define('W', wood.get())
+                .pattern("W")
+                .pattern("W")
+                .pattern("W")
+                .unlockedBy("has_wood", provider.hasItem(wood.get())).save(provider.output()));
     }
 
     private static void woodFromLogs(DatagenRecipeRegistry recipes, DeferredBlock<? extends Block> wood,
