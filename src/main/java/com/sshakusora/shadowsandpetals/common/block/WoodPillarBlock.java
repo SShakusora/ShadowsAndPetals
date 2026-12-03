@@ -1,6 +1,8 @@
 package com.sshakusora.shadowsandpetals.common.block;
 
 import com.mojang.serialization.MapCodec;
+import com.sshakusora.shadowsandpetals.api.client.BlockHighlightRenderable;
+import com.sshakusora.shadowsandpetals.client.outline.WoodPillarOutlineRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -18,8 +20,12 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.client.event.RenderHighlightEvent;
 
-public class WoodPillarBlock extends RotatedPillarBlock implements SimpleWaterloggedBlock {
+public class WoodPillarBlock extends RotatedPillarBlock
+        implements SimpleWaterloggedBlock, BlockHighlightRenderable {
     public static final MapCodec<WoodPillarBlock> CODEC = simpleCodec(WoodPillarBlock::new);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
@@ -40,6 +46,19 @@ public class WoodPillarBlock extends RotatedPillarBlock implements SimpleWaterlo
     @Override
     public MapCodec<? extends RotatedPillarBlock> codec() {
         return CODEC;
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public boolean render(BlockState state, RenderHighlightEvent.Block event) {
+        WoodPillarOutlineRenderer.render(
+                state,
+                event.getPoseStack(),
+                event.getMultiBufferSource(),
+                event.getTarget().getBlockPos(),
+                event.getCamera().getPosition()
+        );
+        return true;
     }
 
     @Override

@@ -3,8 +3,7 @@ package com.sshakusora.shadowsandpetals.client;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.client.creativetab.CreativeTabSections;
 import com.sshakusora.shadowsandpetals.client.model.WoodPostModels;
-import com.sshakusora.shadowsandpetals.client.outline.WoodPillarOutlineRenderer;
-import com.sshakusora.shadowsandpetals.common.block.WoodPillarBlock;
+import com.sshakusora.shadowsandpetals.api.client.BlockHighlightRenderable;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -41,11 +40,12 @@ public final class ModClientEvents {
         }
         var pos = event.getTarget().getBlockPos();
         var state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof WoodPillarBlock) || !level.getWorldBorder().isWithinBounds(pos)) {
+        if (!level.getWorldBorder().isWithinBounds(pos)) {
             return;
         }
-        WoodPillarOutlineRenderer.render(state, event.getPoseStack(), event.getMultiBufferSource(),
-                pos, event.getCamera().getPosition());
-        event.setCanceled(true);
+        if (state.getBlock() instanceof BlockHighlightRenderable renderable
+                && renderable.render(state, event)) {
+            event.setCanceled(true);
+        }
     }
 }
