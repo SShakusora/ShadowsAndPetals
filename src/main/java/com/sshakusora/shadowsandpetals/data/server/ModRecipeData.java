@@ -1,6 +1,7 @@
 package com.sshakusora.shadowsandpetals.data.server;
 
 import com.sshakusora.registration.datagen.DatagenRecipeRegistry;
+import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
@@ -14,6 +15,12 @@ public final class ModRecipeData {
     }
 
     public static void register(DatagenRecipeRegistry recipes) {
+        recipes.add(ModBlocks.RED_LACQUERED_WOOD_PILLAR.getId(), provider -> provider
+                .shapeless(RecipeCategory.DECORATIONS, ModBlocks.RED_LACQUERED_WOOD_PILLAR.get())
+                .requires(Ingredient.of(ModBlockData.STRIPPED_WOOD_PILLARS))
+                .requires(Items.RED_DYE)
+                .unlockedBy("has_stripped_wood_pillar", provider.hasTag(ModBlockData.STRIPPED_WOOD_PILLARS))
+                .save(provider.output()));
         ModBlocks.TREE_FAMILIES.forEach(family -> {
             recipes.add(family.leavesCarpet().getId(), provider -> provider
                     .shaped(RecipeCategory.DECORATIONS, family.leavesCarpet().get(), 3)

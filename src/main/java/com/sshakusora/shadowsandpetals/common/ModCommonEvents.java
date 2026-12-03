@@ -20,6 +20,9 @@ public final class ModCommonEvents {
     public static void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             FireBlock fire = (FireBlock) Blocks.FIRE;
+            ModBlocks.WOOD_PILLAR_FAMILIES.stream().filter(family -> family.flammable())
+                    .forEach(family -> fire.setFlammable(family.pillar().get(), 5, 5));
+            fire.setFlammable(ModBlocks.RED_LACQUERED_WOOD_PILLAR.get(), 5, 20);
             ModBlocks.TREE_FAMILIES.forEach(family -> {
                 fire.setFlammable(family.leaves().get(), 30, 60);
                 family.getLeafDecorations().forEach(block -> fire.setFlammable(block.get(), 30, 60));
@@ -38,6 +41,12 @@ public final class ModCommonEvents {
 
     @SubscribeEvent
     public static void fuelBurnTime(FurnaceFuelBurnTimeEvent event) {
+        if (event.getItemStack().getItem() instanceof BlockItem pillarItem
+                && (pillarItem.getBlock() == ModBlocks.RED_LACQUERED_WOOD_PILLAR.get()
+                || ModBlocks.WOOD_PILLAR_FAMILIES.stream().anyMatch(family ->
+                        family.flammable() && family.pillar().get() == pillarItem.getBlock()))) {
+            event.setBurnTime(300);
+        }
         if (event.getItemStack().getItem() instanceof BlockItem item && item.getBlock() instanceof WoodPostBlock) {
             event.setBurnTime(100);
         }

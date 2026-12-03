@@ -161,5 +161,20 @@
   "block.shadowsandpetals.ginkgo_post": "银杏原木柱",
   "block.shadowsandpetals.stripped_ginkgo_post": "去皮银杏原木柱",
   "block.shadowsandpetals.ginkgo_wood_post": "银杏木柱",
-  "block.shadowsandpetals.stripped_ginkgo_wood_post": "去皮银杏木柱"
+  "block.shadowsandpetals.stripped_ginkgo_wood_post": "去皮银杏木柱",
+  "block.shadowsandpetals.stripped_oak_wood_pillar": "去皮橡木圆柱",
+  "block.shadowsandpetals.stripped_spruce_wood_pillar": "去皮云杉木圆柱",
+  "block.shadowsandpetals.stripped_birch_wood_pillar": "去皮白桦木圆柱",
+  "block.shadowsandpetals.stripped_jungle_wood_pillar": "去皮丛林木圆柱",
+  "block.shadowsandpetals.stripped_acacia_wood_pillar": "去皮金合欢木圆柱",
+  "block.shadowsandpetals.stripped_dark_oak_wood_pillar": "去皮深色橡木圆柱",
+  "block.shadowsandpetals.stripped_mangrove_wood_pillar": "去皮红树木圆柱",
+  "block.shadowsandpetals.stripped_cherry_wood_pillar": "去皮樱花木圆柱",
+  "block.shadowsandpetals.stripped_bamboo_wood_pillar": "去皮竹圆柱",
+  "block.shadowsandpetals.stripped_crimson_wood_pillar": "去皮绯红木圆柱",
+  "block.shadowsandpetals.stripped_warped_wood_pillar": "去皮诡异木圆柱",
+  "block.shadowsandpetals.stripped_sakura_wood_pillar": "去皮樱木圆柱",
+  "block.shadowsandpetals.stripped_maple_wood_pillar": "去皮枫木圆柱",
+  "block.shadowsandpetals.stripped_ginkgo_wood_pillar": "去皮银杏木圆柱",
+  "block.shadowsandpetals.red_lacquered_wood_pillar": "红漆木圆柱"
 }

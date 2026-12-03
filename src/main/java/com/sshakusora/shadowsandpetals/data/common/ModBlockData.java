@@ -9,6 +9,7 @@ import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
 import com.sshakusora.shadowsandpetals.data.client.LeafDecorationModels;
 import com.sshakusora.shadowsandpetals.data.client.PlasterDecorationModels;
 import com.sshakusora.shadowsandpetals.data.client.WoodPostModels;
+import com.sshakusora.shadowsandpetals.data.client.WoodPillarModels;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
@@ -37,10 +38,24 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 public final class ModBlockData {
+    public static final TagKey<Item> STRIPPED_WOOD_PILLARS = TagKey.create(Registries.ITEM,
+            ShadowsAndPetals.asResource("stripped_wood_pillars"));
+
     private ModBlockData() {
     }
 
     public static void register(DatagenRegistries datagen) {
+        ModBlocks.WOOD_PILLAR_FAMILIES.forEach(family -> {
+            datagen.blockStates().add(family.pillar(), provider -> WoodPillarModels.generate(provider, family));
+            datagen.blockLoot().dropSelf(family.pillar());
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, family.pillar());
+            datagen.itemTags().add(STRIPPED_WOOD_PILLARS, family.pillar().get().asItem());
+        });
+        datagen.blockStates().add(ModBlocks.RED_LACQUERED_WOOD_PILLAR, provider ->
+                WoodPillarModels.generateRedLacquered(provider, ModBlocks.RED_LACQUERED_WOOD_PILLAR.get()));
+        datagen.blockLoot().dropSelf(ModBlocks.RED_LACQUERED_WOOD_PILLAR);
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, ModBlocks.RED_LACQUERED_WOOD_PILLAR);
+
         for (TreeFamily family : ModBlocks.TREE_FAMILIES) {
             datagen.blockStates().add(family.sapling(), provider -> generateTreeModels(provider, family));
             datagen.blockLoot().dropSelf(family.sapling());

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "shadowsandpetals:block/wood_pillar/red_lacquered_wood_pillar",
+      "uvlock": true,
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "shadowsandpetals:block/wood_pillar/red_lacquered_wood_pillar",
+      "uvlock": true
+    },
+    "axis=z": {
+      "model": "shadowsandpetals:block/wood_pillar/red_lacquered_wood_pillar",
+      "uvlock": true,
+      "x": 90
+    }
+  }
+}

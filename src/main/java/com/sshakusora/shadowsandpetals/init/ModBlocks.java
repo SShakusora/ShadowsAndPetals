@@ -6,6 +6,7 @@ import com.sshakusora.shadowsandpetals.common.block.*;
 import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
+import com.sshakusora.shadowsandpetals.common.block.family.WoodPillarFamily;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.DyeColor;
@@ -17,10 +18,8 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.function.Supplier;
 
 public final class ModBlocks {
     private static final RegistryHub REGISTRIES = ShadowsAndPetals.getRegistries();
@@ -568,6 +567,14 @@ public final class ModBlocks {
                     GINKGO_PRESSURE_PLATE, GINKGO_BUTTON,
                     GINKGO_POST, STRIPPED_GINKGO_POST, GINKGO_WOOD_POST, STRIPPED_GINKGO_WOOD_POST));
 
+    public static final List<WoodPillarFamily> WOOD_PILLAR_FAMILIES = registerWoodPillars();
+    public static final DeferredBlock<WoodPillarBlock> RED_LACQUERED_WOOD_PILLAR =
+            REGISTRIES.block("red_lacquered_wood_pillar", WoodPillarBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                            .strength(2.0F, 3.0F).sound(SoundType.WOOD).mapColor(MapColor.COLOR_RED))
+                    .withItem()
+                    .register();
+
     private ModBlocks() {
     }
 
@@ -620,5 +627,34 @@ public final class ModBlocks {
                 .isRedstoneConductor((state, level, pos) -> false)
                 .isSuffocating((state, level, pos) -> false)
                 .isViewBlocking((state, level, pos) -> false);
+    }
+
+    private static List<WoodPillarFamily> registerWoodPillars() {
+        List<WoodPillarFamily> families = new ArrayList<>();
+        families.add(registerWoodPillar("oak", () -> Blocks.STRIPPED_OAK_LOG, true));
+        families.add(registerWoodPillar("spruce", () -> Blocks.STRIPPED_SPRUCE_LOG, true));
+        families.add(registerWoodPillar("birch", () -> Blocks.STRIPPED_BIRCH_LOG, true));
+        families.add(registerWoodPillar("jungle", () -> Blocks.STRIPPED_JUNGLE_LOG, true));
+        families.add(registerWoodPillar("acacia", () -> Blocks.STRIPPED_ACACIA_LOG, true));
+        families.add(registerWoodPillar("dark_oak", () -> Blocks.STRIPPED_DARK_OAK_LOG, true));
+        families.add(registerWoodPillar("mangrove", () -> Blocks.STRIPPED_MANGROVE_LOG, true));
+        families.add(registerWoodPillar("cherry", () -> Blocks.STRIPPED_CHERRY_LOG, true));
+        families.add(registerWoodPillar("bamboo", () -> Blocks.STRIPPED_BAMBOO_BLOCK, true));
+        families.add(registerWoodPillar("crimson", () -> Blocks.STRIPPED_CRIMSON_STEM, false));
+        families.add(registerWoodPillar("warped", () -> Blocks.STRIPPED_WARPED_STEM, false));
+        for (WoodFamily family : WOOD_FAMILIES) {
+            families.add(registerWoodPillar(family.name(), family.strippedLog(), true));
+        }
+        return List.copyOf(families);
+    }
+
+    private static WoodPillarFamily registerWoodPillar(String name,
+                                                       Supplier<? extends Block> strippedLog, boolean flammable) {
+        DeferredBlock<WoodPillarBlock> pillar = REGISTRIES.block("stripped_" + name + "_wood_pillar", WoodPillarBlock::new)
+                .properties(p -> BlockBehaviour.Properties.ofFullCopy(strippedLog.get())
+                        .strength(2.0F, 3.0F).sound(SoundType.WOOD))
+                .withItem()
+                .register();
+        return new WoodPillarFamily(name, strippedLog, pillar, flammable);
     }
 }
