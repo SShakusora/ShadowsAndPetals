@@ -25,6 +25,8 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.ISOLATED_RAW_CONCRETE.get());
                         ModBlocks.PLASTER_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
+                        ModBlocks.ROOF_TILE_FAMILIES.forEach(family ->
+                                family.getBlocks().forEach(block -> output.accept(block.get())));
                     })
                     .register(ShadowsAndPetals.getDatagen());
 

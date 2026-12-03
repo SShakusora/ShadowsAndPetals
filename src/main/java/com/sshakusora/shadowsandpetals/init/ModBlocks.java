@@ -3,10 +3,7 @@ package com.sshakusora.shadowsandpetals.init;
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.*;
-import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
-import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
-import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
-import com.sshakusora.shadowsandpetals.common.block.family.WoodPillarFamily;
+import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.DyeColor;
@@ -546,6 +543,8 @@ public final class ModBlocks {
 
     public static final Map<DyeColor, DeferredBlock<PlasterBlock>> PLASTER_BLOCKS = registerPlasterBlocks();
     public static final List<PlasterFamily> PLASTER_FAMILIES = registerPlasterFamilies();
+    public static final Map<DyeColor, DeferredBlock<RoofTileBlock>> ROOF_TILES = registerRoofTiles();
+    public static final List<RoofTileFamily> ROOF_TILE_FAMILIES = registerRoofTileFamilies();
 
     public static final List<DeferredBlock<? extends Block>> METAL_BLOCKS = List.of(
             BAUXITE_ORE, DEEPSLATE_BAUXITE_ORE, RAW_BAUXITE_BLOCK, ALUMINUM_BLOCK);
@@ -594,6 +593,41 @@ public final class ModBlocks {
 
 
     public static void init() {
+    }
+
+    private static Map<DyeColor, DeferredBlock<RoofTileBlock>> registerRoofTiles() {
+        Map<DyeColor, DeferredBlock<RoofTileBlock>> blocks = new EnumMap<>(DyeColor.class);
+        for (DyeColor color : DyeColor.values()) {
+            blocks.put(color, REGISTRIES.block(color.getName() + "_roof_tile", RoofTileBlock::new)
+                    .properties(p -> roofTileProperties(Blocks.STONE_BRICKS, color))
+                    .withItem().register());
+        }
+        return Collections.unmodifiableMap(blocks);
+    }
+
+    private static List<RoofTileFamily> registerRoofTileFamilies() {
+        return ROOF_TILES.entrySet().stream().map(entry -> {
+            DyeColor color = entry.getKey();
+            DeferredBlock<RoofTileBlock> block = entry.getValue();
+            String name = color.getName() + "_roof_tile";
+            DeferredBlock<StairBlock> stairs = REGISTRIES.block(name + "_stairs",
+                            p -> new StairBlock(block.get().defaultBlockState(), p))
+                    .properties(p -> roofTileProperties(Blocks.STONE_BRICK_STAIRS, color))
+                    .withItem().register();
+            DeferredBlock<RoofTileSlabBlock> slab = REGISTRIES.block(name + "_slab", RoofTileSlabBlock::new)
+                    .properties(p -> roofTileProperties(Blocks.STONE_BRICK_SLAB, color))
+                    .withItem().register();
+            DeferredBlock<RoofTileVerticalSlabBlock> verticalSlab = REGISTRIES
+                    .block(name + "_vertical_slab", RoofTileVerticalSlabBlock::new)
+                    .properties(p -> roofTileProperties(Blocks.STONE_BRICK_SLAB, color))
+                    .withItem().register();
+            return new RoofTileFamily(color, block, stairs, slab, verticalSlab);
+        }).toList();
+    }
+
+    private static BlockBehaviour.Properties roofTileProperties(Block base, DyeColor color) {
+        return BlockBehaviour.Properties.ofFullCopy(base).strength(1.5F, 6.0F)
+                .sound(SoundType.DEEPSLATE_TILES).mapColor(color.getMapColor()).requiresCorrectToolForDrops();
     }
 
     private static List<PlasterFamily> registerPlasterFamilies() {

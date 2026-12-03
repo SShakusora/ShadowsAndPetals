@@ -110,6 +110,24 @@ public final class ModBlockData {
             addTags(datagen, family.pressurePlate(), BlockTags.WOODEN_PRESSURE_PLATES, ItemTags.WOODEN_PRESSURE_PLATES);
             addTags(datagen, family.button(), BlockTags.WOODEN_BUTTONS, ItemTags.WOODEN_BUTTONS);
         }
+        ModBlocks.ROOF_TILE_FAMILIES.forEach(family -> {
+            datagen.blockStates().add(family.block(), provider -> RoofTileModels.generate(provider, family));
+            family.getBlocks().forEach(block -> {
+                if (block == family.slab()) {
+                    datagen.blockLoot().add(block, provider -> provider.dropSlab(block.get()));
+                } else if (block == family.verticalSlab()) {
+                    datagen.blockLoot().add(block, provider -> provider.addTable(block.get(), verticalSlabLoot(block.get())));
+                } else {
+                    datagen.blockLoot().dropSelf(block);
+                }
+                datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, block);
+                TagKey<Item> dyedColor = family.color().getDyedTag();
+                addTags(datagen, block, TagKey.create(Registries.BLOCK, dyedColor.location()), dyedColor);
+                addTags(datagen, block, Tags.Blocks.DYED, Tags.Items.DYED);
+            });
+            addTags(datagen, family.stairs(), BlockTags.STAIRS, ItemTags.STAIRS);
+            addTags(datagen, family.slab(), BlockTags.SLABS, ItemTags.SLABS);
+        });
         ModBlocks.PLASTER_FAMILIES.forEach(family -> {
             datagen.blockStates().add(family.block(), provider -> generatePlasterModels(provider, family));
             family.getBlocks().forEach(block -> {

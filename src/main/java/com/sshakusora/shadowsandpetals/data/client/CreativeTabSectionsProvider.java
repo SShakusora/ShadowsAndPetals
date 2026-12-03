@@ -75,7 +75,9 @@ public class CreativeTabSectionsProvider implements DataProvider {
                                         Stream.concat(ModBlocks.WOOD_PILLAR_FAMILIES.stream().map(family -> family.pillar()),
                                                 Stream.of(ModBlocks.RED_LACQUERED_WOOD_PILLAR,
                                                         ModBlocks.RAW_CONCRETE, ModBlocks.ISOLATED_RAW_CONCRETE))),
-                                ModBlocks.PLASTER_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()))
+                                Stream.concat(
+                                        ModBlocks.PLASTER_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()),
+                                        ModBlocks.ROOF_TILE_FAMILIES.stream().flatMap(family -> family.getBlocks().stream())))
                         .map(block -> block.getId()).toArray(ResourceLocation[]::new))
                 .build());
     }

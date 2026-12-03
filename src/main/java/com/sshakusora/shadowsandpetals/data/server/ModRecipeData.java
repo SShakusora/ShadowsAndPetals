@@ -151,6 +151,33 @@ public final class ModRecipeData {
                         .unlockedBy("has_planks", provider.hasItem(planks)).save(provider.output());
             });
         });
+        ModBlocks.ROOF_TILE_FAMILIES.forEach(family -> {
+            recipes.add(family.block().getId(), provider -> provider
+                    .shaped(RecipeCategory.BUILDING_BLOCKS, family.block().get(), 8)
+                    .define('S', Items.STONE_BRICKS).define('D', family.color().getTag())
+                    .pattern("SSS").pattern("SDS").pattern("SSS")
+                    .unlockedBy("has_stone_bricks", provider.hasItem(Items.STONE_BRICKS)).save(provider.output()));
+            recipes.add(family.slab().getId(), provider -> provider
+                    .shaped(RecipeCategory.BUILDING_BLOCKS, family.slab().get(), 6)
+                    .define('#', family.block().get()).pattern("###")
+                    .unlockedBy("has_roof_tile", provider.hasItem(family.block().get())).save(provider.output()));
+            recipes.add(family.stairs().getId(), provider -> provider
+                    .shaped(RecipeCategory.BUILDING_BLOCKS, family.stairs().get(), 4)
+                    .define('#', family.block().get()).pattern("#  ").pattern("## ").pattern("###")
+                    .unlockedBy("has_roof_tile", provider.hasItem(family.block().get())).save(provider.output()));
+            recipes.add(family.verticalSlab().getId(), provider -> {
+                provider.shaped(RecipeCategory.BUILDING_BLOCKS, family.verticalSlab().get(), 3)
+                        .define('S', family.slab().get()).pattern("S").pattern("S").pattern("S")
+                        .unlockedBy("has_slab", provider.hasItem(family.slab().get())).save(provider.output());
+                provider.shapeless(RecipeCategory.BUILDING_BLOCKS, family.slab().get())
+                        .requires(family.verticalSlab().get())
+                        .unlockedBy("has_vertical_slab", provider.hasItem(family.verticalSlab().get()))
+                        .save(provider.output(), family.verticalSlab().getId().withSuffix("_revert"));
+            });
+            roofTileStonecutting(recipes, family.slab(), family.block(), 2);
+            roofTileStonecutting(recipes, family.verticalSlab(), family.block(), 2);
+            roofTileStonecutting(recipes, family.stairs(), family.block(), 1);
+        });
         ModBlocks.PLASTER_FAMILIES.forEach(family -> {
             recipes.add(family.block().getId(), provider -> provider
                     .shaped(RecipeCategory.BUILDING_BLOCKS, family.block().get(), 8)
@@ -195,6 +222,14 @@ public final class ModRecipeData {
                     .unlockedBy("has_plaster", provider.hasItem(family.block().get())).save(provider.output()));
             plasterStonecutting(recipes, family.loophole(), family.wall(), 1);
         });
+    }
+
+    private static void roofTileStonecutting(DatagenRecipeRegistry recipes, DeferredBlock<? extends Block> result,
+                                             DeferredBlock<? extends Block> material, int count) {
+        var id = result.getId().withSuffix("_from_stonecutting");
+        recipes.add(id, provider -> SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(material.get()), RecipeCategory.BUILDING_BLOCKS, result.get(), count)
+                .unlockedBy("has_roof_tile", provider.hasItem(material.get())).save(provider.output(), id));
     }
 
     private static void postFromWood(DatagenRecipeRegistry recipes, DeferredBlock<? extends Block> post,
