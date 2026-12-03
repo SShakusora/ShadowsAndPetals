@@ -8,6 +8,7 @@ import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
 import com.sshakusora.shadowsandpetals.data.client.model.*;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
+import com.sshakusora.shadowsandpetals.init.ModTags;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -16,6 +17,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -44,6 +46,10 @@ public final class ModBlockData {
     }
 
     public static void register(DatagenRegistries datagen) {
+        datagen.blockTags().add(ModTags.Blocks.WOOD_POST_HANGING_CONNECTIONS, Blocks.LANTERN);
+        datagen.blockTags().add(ModTags.Blocks.WOOD_POST_HANGING_CONNECTIONS, Blocks.SOUL_LANTERN);
+        datagen.blockTags().addTag(ModTags.Blocks.WOOD_POST_HANGING_CONNECTIONS, BlockTags.CEILING_HANGING_SIGNS);
+
         for (var block : List.of(ModBlocks.RAW_CONCRETE, ModBlocks.ISOLATED_RAW_CONCRETE)) {
             datagen.blockStates().add(block, provider -> RawConcreteModels.generate(provider,
                     block.get(), block.getId().getPath(), block == ModBlocks.ISOLATED_RAW_CONCRETE));
@@ -56,6 +62,9 @@ public final class ModBlockData {
             datagen.blockLoot().dropSelf(family.pillar());
             datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, family.pillar());
             datagen.itemTags().add(STRIPPED_WOOD_PILLARS, family.pillar().get().asItem());
+            if (!family.flammable()) {
+                datagen.itemTags().add(ItemTags.NON_FLAMMABLE_WOOD, () -> family.pillar().get().asItem());
+            }
         });
         datagen.blockStates().add(ModBlocks.RED_LACQUERED_WOOD_PILLAR, provider ->
                 WoodPillarModels.generateRedLacquered(provider, ModBlocks.RED_LACQUERED_WOOD_PILLAR.get()));
@@ -102,11 +111,14 @@ public final class ModBlockData {
                 datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, block);
             });
             family.getLogs().forEach(log -> addTags(datagen, log, BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN));
+            addTags(datagen, family.strippedLog(), Tags.Blocks.STRIPPED_LOGS, Tags.Items.STRIPPED_LOGS);
+            addTags(datagen, family.strippedWood(), Tags.Blocks.STRIPPED_WOODS, Tags.Items.STRIPPED_WOODS);
             addTags(datagen, family.planks(), BlockTags.PLANKS, ItemTags.PLANKS);
             addTags(datagen, family.slab(), BlockTags.WOODEN_SLABS, ItemTags.WOODEN_SLABS);
             addTags(datagen, family.stairs(), BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS);
             addTags(datagen, family.fence(), BlockTags.WOODEN_FENCES, ItemTags.WOODEN_FENCES);
             addTags(datagen, family.fenceGate(), BlockTags.FENCE_GATES, ItemTags.FENCE_GATES);
+            addTags(datagen, family.fenceGate(), Tags.Blocks.FENCE_GATES_WOODEN, Tags.Items.FENCE_GATES_WOODEN);
             addTags(datagen, family.pressurePlate(), BlockTags.WOODEN_PRESSURE_PLATES, ItemTags.WOODEN_PRESSURE_PLATES);
             addTags(datagen, family.button(), BlockTags.WOODEN_BUTTONS, ItemTags.WOODEN_BUTTONS);
         }

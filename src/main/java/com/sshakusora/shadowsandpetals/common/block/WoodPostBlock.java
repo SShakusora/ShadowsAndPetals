@@ -1,11 +1,9 @@
 package com.sshakusora.shadowsandpetals.common.block;
 
 import com.mojang.serialization.MapCodec;
-import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
+import com.sshakusora.shadowsandpetals.init.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
@@ -35,9 +33,6 @@ import java.util.function.Supplier;
 
 public class WoodPostBlock extends Block implements SimpleWaterloggedBlock {
     public static final MapCodec<WoodPostBlock> CODEC = simpleCodec(WoodPostBlock::new);
-
-    public static final TagKey<Block> HANGING_CONNECTIONS = TagKey.create(Registries.BLOCK,
-            ShadowsAndPetals.asResource("wood_post_hanging_connections"));
 
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
@@ -219,7 +214,7 @@ public class WoodPostBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     private static boolean isHangingConnection(BlockState state) {
-        return state.is(HANGING_CONNECTIONS)
+        return state.is(ModTags.Blocks.WOOD_POST_HANGING_CONNECTIONS)
                 && (!state.hasProperty(BlockStateProperties.HANGING)
                 || state.getValue(BlockStateProperties.HANGING));
     }
