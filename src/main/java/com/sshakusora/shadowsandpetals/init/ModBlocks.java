@@ -611,7 +611,7 @@ public final class ModBlocks {
                     .withItem()
                     .register();
             DeferredBlock<PlasterWallBlock> wall = REGISTRIES.block(name + "_wall", PlasterWallBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(block.get()).noOcclusion())
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(block.get()))
                     .withItem()
                     .register();
             DeferredBlock<PlasterLoopholeBlock> loophole = REGISTRIES.block(name + "_loophole", PlasterLoopholeBlock::new)

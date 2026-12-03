@@ -46,7 +46,7 @@ public final class PlasterDecorationModels {
             }
             throw new IllegalStateException("Unsupported plaster wall mask: " + mask);
         }, PlasterWallBlock.WATERLOGGED);
-        // World models omit faces at joins; the standalone item needs closed ends.
+        // World models cull covered boundary faces; the item keeps every face unconditionally.
         ModelFile inventory = provider.models().withExistingParent(family.wall().getId().getPath() + "_inventory",
                         provider.mcLoc("block/block"))
                 .texture("all", texture(family, 0)).texture("particle", texture(family, 0))
