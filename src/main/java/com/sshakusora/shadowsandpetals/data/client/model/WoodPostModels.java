@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.data.client;
+package com.sshakusora.shadowsandpetals.data.client.model;
 
 import com.sshakusora.shadowsandpetals.common.block.WoodPostBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
