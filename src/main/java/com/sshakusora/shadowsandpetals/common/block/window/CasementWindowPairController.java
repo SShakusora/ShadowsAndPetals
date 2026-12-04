@@ -35,15 +35,28 @@ public final class CasementWindowPairController {
         long gameTime = level.getGameTime();
         boolean changed = setWindowIfNeeded(
                 level, pos, state, requestedOpen, gameTime);
+        BlockPos soundPos = changed ? pos : null;
         if (partnerPos.isPresent()) {
             BlockPos partner = partnerPos.get();
-            changed |= setWindowIfNeeded(
+            boolean partnerChanged = setWindowIfNeeded(
                     level,
                     partner,
                     level.getBlockState(partner),
                     requestedOpen,
                     gameTime
             );
+            if (soundPos == null && partnerChanged) {
+                soundPos = partner;
+            }
+            changed |= partnerChanged;
+        }
+        if (soundPos != null) {
+            if (requestedOpen) {
+                CasementWindowSounds.play(level, soundPos, level.getBlockState(soundPos), true);
+            } else if (level.getBlockEntity(soundPos) instanceof CasementWindowBlockEntity window) {
+                // One owner per operation, even for mixed-material pairs. Never re-elect at completion.
+                window.armClosingSound();
+            }
         }
         return changed;
     }

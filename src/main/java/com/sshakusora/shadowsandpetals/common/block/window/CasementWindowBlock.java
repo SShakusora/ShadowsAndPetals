@@ -1,6 +1,7 @@
 package com.sshakusora.shadowsandpetals.common.block.window;
 
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.sshakusora.shadowsandpetals.common.blockentity.CasementWindowBlockEntity;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -23,10 +24,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -35,8 +33,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 public class CasementWindowBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
-    public static final MapCodec<CasementWindowBlock> CODEC =
-            simpleCodec(CasementWindowBlock::new);
+    public static final MapCodec<CasementWindowBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            BlockSetType.CODEC.fieldOf("block_set_type").forGetter(CasementWindowBlock::type),
+            propertiesCodec()).apply(instance, CasementWindowBlock::new));
     public static final DirectionProperty FACING =
             BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<CasementWindowSide> SIDE =
@@ -44,16 +43,23 @@ public class CasementWindowBlock extends BaseEntityBlock implements SimpleWaterl
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     public static final BooleanProperty ANIMATING = BooleanProperty.create("animating");
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-    public static final int ANIMATION_TICKS = 12;
+    public static final int ANIMATION_TICKS = CasementWindowAnimation.DURATION;
 
-    public CasementWindowBlock(Properties properties) {
+    private final BlockSetType type;
+
+    public CasementWindowBlock(BlockSetType type, Properties properties) {
         super(properties);
+        this.type = type;
         registerDefaultState(defaultBlockState()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(SIDE, CasementWindowSide.LEFT)
                 .setValue(OPEN, false)
                 .setValue(ANIMATING, false)
                 .setValue(WATERLOGGED, false));
+    }
+
+    public BlockSetType type() {
+        return type;
     }
 
     @Override
@@ -68,7 +74,8 @@ public class CasementWindowBlock extends BaseEntityBlock implements SimpleWaterl
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
-        return state.getValue(ANIMATING) ? RenderShape.ENTITYBLOCK_ANIMATED : RenderShape.MODEL;
+        // ModelData chooses chunk geometry independently of the server's animation flag.
+        return RenderShape.MODEL;
     }
 
     @Override
@@ -123,14 +130,18 @@ public class CasementWindowBlock extends BaseEntityBlock implements SimpleWaterl
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(ANIMATING)) {
+            boolean playClosingSound = false;
             if (level.getBlockEntity(pos) instanceof CasementWindowBlockEntity window) {
                 int remaining = window.remainingTicks(level.getGameTime());
                 if (remaining > 0) {
                     level.scheduleTick(pos, this, remaining);
                     return;
                 }
+                playClosingSound = window.consumeClosingSound() && !state.getValue(OPEN);
             }
-            level.setBlock(pos, state.setValue(ANIMATING, false), Block.UPDATE_ALL);
+            if (level.setBlock(pos, state.setValue(ANIMATING, false), Block.UPDATE_ALL) && playClosingSound) {
+                CasementWindowSounds.play(level, pos, state, false);
+            }
         }
     }
 
@@ -140,7 +151,8 @@ public class CasementWindowBlock extends BaseEntityBlock implements SimpleWaterl
             BlockState state,
             BlockEntityType<T> type
     ) {
-        return null;
+        return level.isClientSide ? createTickerHelper(type, ModBlockEntities.CASEMENT_WINDOW.get(),
+                (clientLevel, pos, clientState, window) -> window.clientTick()) : null;
     }
 
     @Override

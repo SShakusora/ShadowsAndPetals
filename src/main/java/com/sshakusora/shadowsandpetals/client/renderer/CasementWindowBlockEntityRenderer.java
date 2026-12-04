@@ -30,12 +30,12 @@ public final class CasementWindowBlockEntityRenderer implements BlockEntityRende
     public void render(CasementWindowBlockEntity window, float partialTick, PoseStack poseStack,
                        MultiBufferSource buffers, int light, int overlay) {
         var state = window.getBlockState();
-        if (!state.getValue(CasementWindowBlock.ANIMATING) || window.getLevel() == null) {
+        if (!window.shouldRenderAnimation() || window.getLevel() == null) {
             return;
         }
         var side = state.getValue(CasementWindowBlock.SIDE);
         float angle = CasementWindowGeometry.targetAngle(side)
-                * window.openProgress(window.getLevel().getGameTime(), partialTick);
+                * window.openProgress(partialTick);
         var pivot = CasementWindowGeometry.pivot(state.getValue(CasementWindowBlock.FACING), side);
         var closed = state.setValue(CasementWindowBlock.OPEN, false).setValue(CasementWindowBlock.ANIMATING, false);
         var model = dispatcher.getBlockModel(closed);

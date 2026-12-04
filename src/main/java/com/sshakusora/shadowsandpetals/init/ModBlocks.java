@@ -593,26 +593,27 @@ public final class ModBlocks {
 
     private static List<CasementWindowFamily> registerCasementWindows() {
         List<CasementWindowFamily> families = new ArrayList<>();
-        families.add(registerCasementWindow("oak", () -> Blocks.OAK_PLANKS, true));
-        families.add(registerCasementWindow("spruce", () -> Blocks.SPRUCE_PLANKS, true));
-        families.add(registerCasementWindow("birch", () -> Blocks.BIRCH_PLANKS, true));
-        families.add(registerCasementWindow("jungle", () -> Blocks.JUNGLE_PLANKS, true));
-        families.add(registerCasementWindow("acacia", () -> Blocks.ACACIA_PLANKS, true));
-        families.add(registerCasementWindow("dark_oak", () -> Blocks.DARK_OAK_PLANKS, true));
-        families.add(registerCasementWindow("mangrove", () -> Blocks.MANGROVE_PLANKS, true));
-        families.add(registerCasementWindow("cherry", () -> Blocks.CHERRY_PLANKS, true));
-        families.add(registerCasementWindow("bamboo", () -> Blocks.BAMBOO_PLANKS, true));
-        families.add(registerCasementWindow("crimson", () -> Blocks.CRIMSON_PLANKS, false));
-        families.add(registerCasementWindow("warped", () -> Blocks.WARPED_PLANKS, false));
-        for (WoodFamily family : WOOD_FAMILIES) {
-            families.add(registerCasementWindow(family.name(), family.planks(), true));
-        }
+        families.add(registerCasementWindow("oak", () -> Blocks.OAK_PLANKS, BlockSetType.OAK, true));
+        families.add(registerCasementWindow("spruce", () -> Blocks.SPRUCE_PLANKS, BlockSetType.SPRUCE, true));
+        families.add(registerCasementWindow("birch", () -> Blocks.BIRCH_PLANKS, BlockSetType.BIRCH, true));
+        families.add(registerCasementWindow("jungle", () -> Blocks.JUNGLE_PLANKS, BlockSetType.JUNGLE, true));
+        families.add(registerCasementWindow("acacia", () -> Blocks.ACACIA_PLANKS, BlockSetType.ACACIA, true));
+        families.add(registerCasementWindow("dark_oak", () -> Blocks.DARK_OAK_PLANKS, BlockSetType.DARK_OAK, true));
+        families.add(registerCasementWindow("mangrove", () -> Blocks.MANGROVE_PLANKS, BlockSetType.MANGROVE, true));
+        families.add(registerCasementWindow("cherry", () -> Blocks.CHERRY_PLANKS, BlockSetType.CHERRY, true));
+        families.add(registerCasementWindow("bamboo", () -> Blocks.BAMBOO_PLANKS, BlockSetType.BAMBOO, true));
+        families.add(registerCasementWindow("crimson", () -> Blocks.CRIMSON_PLANKS, BlockSetType.CRIMSON, false));
+        families.add(registerCasementWindow("warped", () -> Blocks.WARPED_PLANKS, BlockSetType.WARPED, false));
+        families.add(registerCasementWindow("sakura", SAKURA_PLANKS, BlockSetType.CHERRY, true));
+        families.add(registerCasementWindow("maple", MAPLE_PLANKS, BlockSetType.OAK, true));
+        families.add(registerCasementWindow("ginkgo", GINKGO_PLANKS, BlockSetType.OAK, true));
         return List.copyOf(families);
     }
 
     private static CasementWindowFamily registerCasementWindow(String name,
-                                                               Supplier<? extends Block> planks, boolean flammable) {
-        var window = REGISTRIES.block(name + "_casement_window", CasementWindowBlock::new)
+                                                               Supplier<? extends Block> planks,
+                                                               BlockSetType blockSetType, boolean flammable) {
+        var window = REGISTRIES.block(name + "_casement_window", p -> new CasementWindowBlock(blockSetType, p))
                 .properties(p -> BlockBehaviour.Properties.ofFullCopy(planks.get()).noOcclusion()
                         .isValidSpawn((state, level, pos, type) -> false)
                         .isRedstoneConductor((state, level, pos) -> false)

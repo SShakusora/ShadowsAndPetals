@@ -17,19 +17,21 @@ public final class CasementWindowModels {
     public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
         // This cache belongs to this bake only; F3+T always gets fresh sprites and quads.
         Map<BlockState, BakedModel> cache = new HashMap<>();
+        // Read delegates before replacing any entry, so a closed model never wraps itself.
+        var originals = new HashMap<>(event.getModels());
         ModBlocks.CASEMENT_WINDOW_FAMILIES.forEach(family -> {
             for (BlockState state : family.window().get().getStateDefinition().getPossibleStates()) {
-                if (!state.getValue(CasementWindowBlock.OPEN)) {
-                    continue;
-                }
                 BlockState closed = state.setValue(CasementWindowBlock.OPEN, false)
                         .setValue(CasementWindowBlock.ANIMATING, false).setValue(CasementWindowBlock.WATERLOGGED, false);
-                BakedModel model = cache.computeIfAbsent(closed, key -> {
-                    BakedModel original = event.getModels().get(BlockModelShaper.stateToModelLocation(key));
+                BlockState pose = closed.setValue(CasementWindowBlock.OPEN, state.getValue(CasementWindowBlock.OPEN));
+                BakedModel model = cache.computeIfAbsent(pose, key -> {
+                    BakedModel original = originals.get(BlockModelShaper.stateToModelLocation(closed));
                     if (original == null) {
                         throw new IllegalStateException("Missing casement window model: " + family.window().getId());
                     }
-                    return new CasementWindowBakedModel(original, key);
+                    BakedModel endpoint = key.getValue(CasementWindowBlock.OPEN)
+                            ? new CasementWindowBakedModel(original, closed) : original;
+                    return new CasementWindowDisplayModel(endpoint);
                 });
                 event.getModels().put(BlockModelShaper.stateToModelLocation(state), model);
             }
