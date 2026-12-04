@@ -125,6 +125,8 @@ dependencies {
     runtimeOnly "maven.modrinth:jade:${jade_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+
+    runtimeOnly "maven.modrinth:modern-ui:${modernui_version}"
     // optional mod integrations
 
     // shader test environment
