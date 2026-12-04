@@ -45,6 +45,12 @@ public final class ModRecipeData {
                 .requires(Items.RED_DYE)
                 .unlockedBy("has_stripped_wood_pillar", provider.hasTag(ModBlockData.STRIPPED_WOOD_PILLARS))
                 .save(provider.output()));
+        ModBlocks.CASEMENT_WINDOW_FAMILIES.forEach(family -> recipes.add(family.window().getId(), provider -> provider
+                .shaped(RecipeCategory.DECORATIONS, family.window().get(), 8)
+                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .define('P', family.planks().get())
+                .pattern("GP").group("casement_window")
+                .unlockedBy("has_planks", provider.hasItem(family.planks().get())).save(provider.output())));
         ModBlocks.TREE_FAMILIES.forEach(family -> {
             recipes.add(family.leavesCarpet().getId(), provider -> provider
                     .shaped(RecipeCategory.DECORATIONS, family.leavesCarpet().get(), 3)

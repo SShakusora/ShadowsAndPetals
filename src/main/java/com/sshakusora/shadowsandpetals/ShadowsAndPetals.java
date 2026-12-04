@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.registration.datagen.DatagenRegistries;
+import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModCreativeTabs;
 import com.sshakusora.shadowsandpetals.init.ModItems;
@@ -21,6 +22,7 @@ public class ShadowsAndPetals {
         ModFeatures.init(modBus);
         ModItems.init();
         ModBlocks.init();
+        ModBlockEntities.init();
         ModCreativeTabs.init();
     }
 

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "casement_window",
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "P": {
+      "item": "shadowsandpetals:maple_planks"
+    }
+  },
+  "pattern": [
+    "GP"
+  ],
+  "result": {
+    "count": 8,
+    "id": "shadowsandpetals:maple_casement_window"
+  }
+}

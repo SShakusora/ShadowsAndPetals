@@ -72,7 +72,8 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .secondaryColor(0xFFFFFFFF)
                 .background(0xCC594728)
                 .itemIds(Stream.concat(
-                                Stream.concat(ModBlocks.WOOD_FAMILIES.stream().flatMap(family -> family.getPosts().stream()),
+                                Stream.concat(Stream.concat(ModBlocks.WOOD_FAMILIES.stream().flatMap(family -> family.getPosts().stream()),
+                                                ModBlocks.CASEMENT_WINDOW_FAMILIES.stream().map(family -> family.window())),
                                         Stream.concat(ModBlocks.WOOD_PILLAR_FAMILIES.stream().map(family -> family.pillar()),
                                                 Stream.of(ModBlocks.RED_LACQUERED_WOOD_PILLAR,
                                                         ModBlocks.RAW_CONCRETE, ModBlocks.ISOLATED_RAW_CONCRETE))),

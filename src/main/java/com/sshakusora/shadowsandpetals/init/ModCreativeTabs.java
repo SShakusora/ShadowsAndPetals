@@ -19,6 +19,7 @@ public final class ModCreativeTabs {
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
                         ModBlocks.WOOD_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
+                        ModBlocks.CASEMENT_WINDOW_FAMILIES.forEach(family -> output.accept(family.window().get()));
                         ModBlocks.WOOD_PILLAR_FAMILIES.forEach(family -> output.accept(family.pillar().get()));
                         output.accept(ModBlocks.RED_LACQUERED_WOOD_PILLAR.get());
                         output.accept(ModBlocks.RAW_CONCRETE.get());

@@ -3,12 +3,16 @@ package com.sshakusora.shadowsandpetals.client;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.api.client.BlockHighlightRenderable;
 import com.sshakusora.shadowsandpetals.client.creativetab.CreativeTabSections;
+import com.sshakusora.shadowsandpetals.client.model.CasementWindowModels;
 import com.sshakusora.shadowsandpetals.client.model.RawConcreteModels;
 import com.sshakusora.shadowsandpetals.client.model.WoodPostModels;
+import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
+import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RenderHighlightEvent;
@@ -27,6 +31,12 @@ public final class ModClientEvents {
     public static void bakePostModels(ModelEvent.ModifyBakingResult event) {
         WoodPostModels.modifyBakingResult(event);
         RawConcreteModels.modifyBakingResult(event);
+        CasementWindowModels.modifyBakingResult(event);
+    }
+
+    @SubscribeEvent
+    public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlockEntities.CASEMENT_WINDOW.get(), CasementWindowBlockEntityRenderer::new);
     }
 
     @SubscribeEvent

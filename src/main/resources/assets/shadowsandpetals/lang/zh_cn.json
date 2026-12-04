@@ -242,5 +242,19 @@
   "block.shadowsandpetals.black_roof_tile": "黑色瓦",
   "block.shadowsandpetals.black_roof_tile_stairs": "黑色瓦楼梯",
   "block.shadowsandpetals.black_roof_tile_slab": "黑色瓦台阶",
-  "block.shadowsandpetals.black_roof_tile_vertical_slab": "竖直黑色瓦台阶"
+  "block.shadowsandpetals.black_roof_tile_vertical_slab": "竖直黑色瓦台阶",
+  "block.shadowsandpetals.acacia_casement_window": "金合欢木平开窗",
+  "block.shadowsandpetals.bamboo_casement_window": "竹平开窗",
+  "block.shadowsandpetals.birch_casement_window": "白桦木平开窗",
+  "block.shadowsandpetals.cherry_casement_window": "樱花木平开窗",
+  "block.shadowsandpetals.crimson_casement_window": "绯红木平开窗",
+  "block.shadowsandpetals.dark_oak_casement_window": "深色橡木平开窗",
+  "block.shadowsandpetals.ginkgo_casement_window": "银杏木平开窗",
+  "block.shadowsandpetals.jungle_casement_window": "丛林木平开窗",
+  "block.shadowsandpetals.mangrove_casement_window": "红树木平开窗",
+  "block.shadowsandpetals.maple_casement_window": "枫木平开窗",
+  "block.shadowsandpetals.oak_casement_window": "橡木平开窗",
+  "block.shadowsandpetals.sakura_casement_window": "樱木平开窗",
+  "block.shadowsandpetals.spruce_casement_window": "云杉木平开窗",
+  "block.shadowsandpetals.warped_casement_window": "诡异木平开窗"
 }

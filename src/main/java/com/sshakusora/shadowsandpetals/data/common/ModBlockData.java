@@ -53,6 +53,14 @@ public final class ModBlockData {
             datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, block);
             datagen.blockTags().add(BlockTags.NEEDS_STONE_TOOL, block);
         }
+        ModBlocks.CASEMENT_WINDOW_FAMILIES.forEach(family -> {
+            datagen.blockStates().add(family.window(), provider -> CasementWindowModels.generate(provider, family));
+            datagen.blockLoot().dropSelf(family.window());
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, family.window());
+            if (!family.flammable()) {
+                datagen.itemTags().add(ItemTags.NON_FLAMMABLE_WOOD, () -> family.window().get().asItem());
+            }
+        });
         ModBlocks.WOOD_PILLAR_FAMILIES.forEach(family -> {
             datagen.blockStates().add(family.pillar(), provider -> WoodPillarModels.generate(provider, family));
             datagen.blockLoot().dropSelf(family.pillar());
