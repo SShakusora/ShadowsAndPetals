@@ -1,6 +1,6 @@
 {
-  "background": "#CC2D4844",
-  "color": "#FFF3F2D9",
+  "background": "#00000000",
+  "color": "#FF607275",
   "fill": {
     "type": "none"
   },
@@ -76,7 +76,8 @@
   ],
   "only_animate_on_hover": false,
   "priority": 0,
-  "secondary_color": "#FFC6D8B6",
+  "secondary_color": "#FF374A54",
+  "shadow_color": "#FF859593",
   "sprite": "shadowsandpetals:creative_tab_sections/nature",
   "tab": "shadowsandpetals:main",
   "title": {

@@ -47,9 +47,10 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .priority(0)
                 .title(Component.translatable("shadowsandpetals.creative_tab.nature"))
                 .sprite(ShadowsAndPetals.asResource("creative_tab_sections/nature"))
-                .color(0xFFF3F2D9)
-                .secondaryColor(0xFFC6D8B6)
-                .background(0xCC2D4844)
+                .color(0xFF607275)
+                .secondaryColor(0xFF374A54)
+                .background(0x00000000)
+                .shadowColor(0xFF859593)
                 .itemIds(Stream.concat(
                                 Stream.concat(ModBlocks.METAL_BLOCKS.stream().map(block -> block.getId()),
                                         Stream.of(ModItems.RAW_BAUXITE.getId(), ModItems.ALUMINUM_INGOT.getId())),

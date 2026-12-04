@@ -12,11 +12,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.level.ItemLike;
 
+import javax.annotation.Nullable;
 import java.util.*;
 
 public record CreativeTabSection(ResourceLocation id, ResourceLocation tab, int priority, Component title,
                                  BannerFill fill, List<ResourceLocation> frames, int frameTime, boolean animateOnHover,
-                                 int color, int secondaryColor, int background, Set<ResourceLocation> items) {
+                                 int color, int secondaryColor, int background, @Nullable Integer shadowColor,
+                                 Set<ResourceLocation> items) {
     public CreativeTabSection {
         Objects.requireNonNull(id, "id");
         Objects.requireNonNull(tab, "tab");
@@ -34,7 +36,7 @@ public record CreativeTabSection(ResourceLocation id, ResourceLocation tab, int 
         return new CreativeTabSection(ShadowsAndPetals.asResource("other"), tab, Integer.MAX_VALUE,
                 Component.translatable("shadowsandpetals.creative_tab.other"),
                 BannerFill.DEFAULT, List.of(), 1, false,
-                0xFFFFE8F3, 0xFFCFA9DD, 0xAA201A2B, Set.of());
+                0xFFFFE8F3, 0xFFCFA9DD, 0xAA201A2B, null, Set.of());
     }
 
     public static CreativeTabSection parse(ResourceLocation id, JsonElement element) {
@@ -59,7 +61,8 @@ public record CreativeTabSection(ResourceLocation id, ResourceLocation tab, int 
         return new CreativeTabSection(id, tab, GsonHelper.getAsInt(json, "priority", 0), title, fill, frames,
                 GsonHelper.getAsInt(json, "frame_time", 3),
                 GsonHelper.getAsBoolean(json, "only_animate_on_hover", false), color,
-                parseColor(json, "secondary_color", color), parseColor(json, "background", 0xAA201A2B), items);
+                parseColor(json, "secondary_color", color), parseColor(json, "background", 0xAA201A2B),
+                json.has("shadow_color") ? parseColor(json, "shadow_color", 0) : null, items);
     }
 
     static int parseColor(JsonObject json, String key, int fallback) {
@@ -93,6 +96,9 @@ public record CreativeTabSection(ResourceLocation id, ResourceLocation tab, int 
         json.addProperty("color", colorString(color));
         json.addProperty("secondary_color", colorString(secondaryColor));
         json.addProperty("background", colorString(background));
+        if (shadowColor != null) {
+            json.addProperty("shadow_color", colorString(shadowColor));
+        }
         JsonArray array = new JsonArray();
         items.forEach(item -> array.add(item.toString()));
         json.add("items", array);
@@ -120,6 +126,7 @@ public record CreativeTabSection(ResourceLocation id, ResourceLocation tab, int 
         private int color = 0xFFFFE8F3;
         private Integer secondaryColor;
         private int background = 0xAA201A2B;
+        private Integer shadowColor;
         private final Set<ResourceLocation> items = new LinkedHashSet<>();
 
         private Builder() {
@@ -216,6 +223,14 @@ public record CreativeTabSection(ResourceLocation id, ResourceLocation tab, int 
             return this;
         }
 
+        /**
+         * Uses an explicit shadow color instead of vanilla's darkened text color.
+         */
+        public Builder shadowColor(int shadowColor) {
+            this.shadowColor = shadowColor;
+            return this;
+        }
+
         public Builder items(ItemLike... items) {
             for (ItemLike item : items) {
                 ResourceLocation id = BuiltInRegistries.ITEM.getResourceKey(item.asItem())
@@ -252,7 +267,7 @@ public record CreativeTabSection(ResourceLocation id, ResourceLocation tab, int 
                     : resolvedFrames.isEmpty() ? BannerFill.DEFAULT : BannerFill.NONE;
             return new CreativeTabSection(id, tab, priority, title.copy(),
                     resolvedFill, resolvedFrames, frameTime, onlyAnimateOnHover,
-                    color, secondaryColor == null ? color : secondaryColor, background, items);
+                    color, secondaryColor == null ? color : secondaryColor, background, shadowColor, items);
         }
     }
 }
