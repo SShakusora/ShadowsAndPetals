@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals.data.server;
 
 import com.sshakusora.registration.datagen.DatagenRecipeRegistry;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
+import com.sshakusora.shadowsandpetals.common.recipe.HedgeRecipe;
 import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -81,13 +82,17 @@ public final class ModRecipeData {
                     .pattern("LL ")
                     .pattern("LLL")
                     .unlockedBy("has_leaves", provider.hasItem(family.leaves().get())).save(provider.output()));
-            recipes.add(family.hedge().getId(), provider -> provider
-                    .shaped(RecipeCategory.DECORATIONS, family.hedge().get(), 6)
+            recipes.add(family.leafWall().getId(), provider -> provider
+                    .shaped(RecipeCategory.DECORATIONS, family.leafWall().get(), 6)
                     .define('L', family.leaves().get())
                     .pattern("LLL")
                     .pattern("LLL")
                     .unlockedBy("has_leaves", provider.hasItem(family.leaves().get())).save(provider.output()));
         });
+        var hedgeId = ShadowsAndPetals.asResource("hedge");
+        recipes.add(hedgeId, provider -> provider.output().accept(hedgeId, new HedgeRecipe(false), null));
+        var tallHedgeId = ShadowsAndPetals.asResource("tall_hedge");
+        recipes.add(tallHedgeId, provider -> provider.output().accept(tallHedgeId, new HedgeRecipe(true), null));
         ModBlocks.WOOD_FAMILIES.forEach(family -> {
             recipes.add(family.planks().getId(), provider -> {
                 Ingredient logs = Ingredient.of(family.log().get(), family.strippedLog().get(),

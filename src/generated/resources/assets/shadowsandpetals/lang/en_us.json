@@ -1,7 +1,7 @@
 {
   "block.shadowsandpetals.acacia_casement_window": "Acacia Casement Window",
   "block.shadowsandpetals.aluminum_block": "Aluminum Block",
-  "block.shadowsandpetals.autumn_oak_hedge": "Autumn Oak Hedge",
+  "block.shadowsandpetals.autumn_oak_leaf_wall": "Autumn Oak Leaf Wall",
   "block.shadowsandpetals.autumn_oak_leaves": "Autumn Oak Leaves",
   "block.shadowsandpetals.autumn_oak_leaves_carpet": "Autumn Oak Leaves Carpet",
   "block.shadowsandpetals.autumn_oak_leaves_slab": "Autumn Oak Leaves Slab",
@@ -55,7 +55,7 @@
   "block.shadowsandpetals.ginkgo_casement_window": "Ginkgo Casement Window",
   "block.shadowsandpetals.ginkgo_fence": "Ginkgo Fence",
   "block.shadowsandpetals.ginkgo_fence_gate": "Ginkgo Fence Gate",
-  "block.shadowsandpetals.ginkgo_hedge": "Ginkgo Hedge",
+  "block.shadowsandpetals.ginkgo_leaf_wall": "Ginkgo Leaf Wall",
   "block.shadowsandpetals.ginkgo_leaves": "Ginkgo Leaves",
   "block.shadowsandpetals.ginkgo_leaves_carpet": "Ginkgo Leaves Carpet",
   "block.shadowsandpetals.ginkgo_leaves_slab": "Ginkgo Leaves Slab",
@@ -131,7 +131,7 @@
   "block.shadowsandpetals.maple_casement_window": "Maple Casement Window",
   "block.shadowsandpetals.maple_fence": "Maple Fence",
   "block.shadowsandpetals.maple_fence_gate": "Maple Fence Gate",
-  "block.shadowsandpetals.maple_hedge": "Maple Hedge",
+  "block.shadowsandpetals.maple_leaf_wall": "Maple Leaf Wall",
   "block.shadowsandpetals.maple_leaves": "Maple Leaves",
   "block.shadowsandpetals.maple_leaves_carpet": "Maple Leaves Carpet",
   "block.shadowsandpetals.maple_leaves_slab": "Maple Leaves Slab",
@@ -190,7 +190,7 @@
   "block.shadowsandpetals.sakura_casement_window": "Sakura Casement Window",
   "block.shadowsandpetals.sakura_fence": "Sakura Fence",
   "block.shadowsandpetals.sakura_fence_gate": "Sakura Fence Gate",
-  "block.shadowsandpetals.sakura_hedge": "Sakura Hedge",
+  "block.shadowsandpetals.sakura_leaf_wall": "Sakura Leaf Wall",
   "block.shadowsandpetals.sakura_leaves": "Sakura Leaves",
   "block.shadowsandpetals.sakura_leaves_carpet": "Sakura Leaves Carpet",
   "block.shadowsandpetals.sakura_leaves_slab": "Sakura Leaves Slab",
@@ -256,5 +256,9 @@
   "itemGroup.shadowsandpetals.main": "Shadows And Petals",
   "shadowsandpetals.creative_tab.architecture": "Architecture",
   "shadowsandpetals.creative_tab.nature": "Nature",
-  "shadowsandpetals.creative_tab.other": "Other"
+  "shadowsandpetals.creative_tab.other": "Other",
+  "block.shadowsandpetals.hedge": "Hedge",
+  "block.shadowsandpetals.tall_hedge": "Tall Hedge",
+  "item.shadowsandpetals.hedge.variant": "%s Hedge",
+  "item.shadowsandpetals.tall_hedge.variant": "%s Tall Hedge"
 }

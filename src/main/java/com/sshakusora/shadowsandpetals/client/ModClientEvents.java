@@ -6,8 +6,10 @@ import com.sshakusora.shadowsandpetals.client.creativetab.CreativeTabSections;
 import com.sshakusora.shadowsandpetals.client.model.CasementWindowModels;
 import com.sshakusora.shadowsandpetals.client.model.RawConcreteModels;
 import com.sshakusora.shadowsandpetals.client.model.WoodPostModels;
+import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemModel;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
+import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -16,10 +18,16 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RenderHighlightEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 @EventBusSubscriber(modid = ShadowsAndPetals.MOD_ID, value = Dist.CLIENT)
 public final class ModClientEvents {
     private ModClientEvents() {
+    }
+
+    @SubscribeEvent
+    public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerItem(new HedgeItemModel(), ModBlocks.HEDGE.get().asItem(), ModBlocks.TALL_HEDGE.get().asItem());
     }
 
     @SubscribeEvent

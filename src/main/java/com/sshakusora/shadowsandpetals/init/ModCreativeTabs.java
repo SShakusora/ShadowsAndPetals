@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals.init;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
+import com.sshakusora.shadowsandpetals.common.util.HedgeContents;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -17,6 +18,8 @@ public final class ModCreativeTabs {
                         ModBlocks.METAL_BLOCKS.forEach(block -> output.accept(block.get()));
                         ModBlocks.TREE_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
+                        HedgeContents.creativeStacks(ModBlocks.HEDGE.get()).forEach(output::accept);
+                        HedgeContents.creativeStacks(ModBlocks.TALL_HEDGE.get()).forEach(output::accept);
                         ModBlocks.WOOD_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
                         ModBlocks.CASEMENT_WINDOW_FAMILIES.forEach(family -> output.accept(family.window().get()));

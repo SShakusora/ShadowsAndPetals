@@ -22,5 +22,7 @@ public final class ModLanguageData {
         languages.add("shadowsandpetals.creative_tab.nature", "Nature");
         languages.add("shadowsandpetals.creative_tab.architecture", "Architecture");
         languages.add("shadowsandpetals.creative_tab.other", "Other");
+        languages.add("item.shadowsandpetals.hedge.variant", "%s Hedge");
+        languages.add("item.shadowsandpetals.tall_hedge.variant", "%s Tall Hedge");
     }
 }
