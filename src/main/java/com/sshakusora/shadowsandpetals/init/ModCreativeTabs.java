@@ -12,11 +12,21 @@ public final class ModCreativeTabs {
                     .lang("Shadows And Petals")
                     .icon(() -> ModBlocks.MAPLE_SAPLING)
                     .displayItems((parameters, output) -> {
+                        output.accept(ModItems.RAW_BAUXITE.get());
+                        output.accept(ModItems.ALUMINUM_INGOT.get());
+                        ModBlocks.METAL_BLOCKS.forEach(block -> output.accept(block.get()));
                         ModBlocks.TREE_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
                         ModBlocks.WOOD_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
+                        ModBlocks.CASEMENT_WINDOW_FAMILIES.forEach(family -> output.accept(family.window().get()));
+                        ModBlocks.WOOD_PILLAR_FAMILIES.forEach(family -> output.accept(family.pillar().get()));
+                        output.accept(ModBlocks.RED_LACQUERED_WOOD_PILLAR.get());
+                        output.accept(ModBlocks.RAW_CONCRETE.get());
+                        output.accept(ModBlocks.ISOLATED_RAW_CONCRETE.get());
                         ModBlocks.PLASTER_FAMILIES.forEach(family ->
+                                family.getBlocks().forEach(block -> output.accept(block.get())));
+                        ModBlocks.ROOF_TILE_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
                     })
                     .register(ShadowsAndPetals.getDatagen());

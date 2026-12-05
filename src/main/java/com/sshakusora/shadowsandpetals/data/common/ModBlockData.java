@@ -6,9 +6,9 @@ import com.sshakusora.shadowsandpetals.common.block.*;
 import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
-import com.sshakusora.shadowsandpetals.data.client.LeafDecorationModels;
-import com.sshakusora.shadowsandpetals.data.client.PlasterDecorationModels;
+import com.sshakusora.shadowsandpetals.data.client.model.*;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
+import com.sshakusora.shadowsandpetals.init.ModTags;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -16,10 +16,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -35,11 +32,49 @@ import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
+import java.util.List;
+
 public final class ModBlockData {
+    public static final TagKey<Item> STRIPPED_WOOD_PILLARS = TagKey.create(Registries.ITEM,
+            ShadowsAndPetals.asResource("stripped_wood_pillars"));
+
     private ModBlockData() {
     }
 
     public static void register(DatagenRegistries datagen) {
+        datagen.blockTags().add(ModTags.Blocks.WOOD_POST_HANGING_CONNECTIONS, Blocks.LANTERN);
+        datagen.blockTags().add(ModTags.Blocks.WOOD_POST_HANGING_CONNECTIONS, Blocks.SOUL_LANTERN);
+        datagen.blockTags().addTag(ModTags.Blocks.WOOD_POST_HANGING_CONNECTIONS, BlockTags.CEILING_HANGING_SIGNS);
+
+        for (var block : List.of(ModBlocks.RAW_CONCRETE, ModBlocks.ISOLATED_RAW_CONCRETE)) {
+            datagen.blockStates().add(block, provider -> RawConcreteModels.generate(provider,
+                    block.get(), block.getId().getPath(), block == ModBlocks.ISOLATED_RAW_CONCRETE));
+            datagen.blockLoot().dropSelf(block);
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, block);
+            datagen.blockTags().add(BlockTags.NEEDS_STONE_TOOL, block);
+        }
+        ModBlocks.CASEMENT_WINDOW_FAMILIES.forEach(family -> {
+            datagen.blockStates().add(family.window(), provider -> CasementWindowModels.generate(provider, family));
+            datagen.blockLoot().dropSelf(family.window());
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, family.window());
+            if (!family.flammable()) {
+                datagen.itemTags().add(ItemTags.NON_FLAMMABLE_WOOD, () -> family.window().get().asItem());
+            }
+        });
+        ModBlocks.WOOD_PILLAR_FAMILIES.forEach(family -> {
+            datagen.blockStates().add(family.pillar(), provider -> WoodPillarModels.generate(provider, family));
+            datagen.blockLoot().dropSelf(family.pillar());
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, family.pillar());
+            datagen.itemTags().add(STRIPPED_WOOD_PILLARS, family.pillar().get().asItem());
+            if (!family.flammable()) {
+                datagen.itemTags().add(ItemTags.NON_FLAMMABLE_WOOD, () -> family.pillar().get().asItem());
+            }
+        });
+        datagen.blockStates().add(ModBlocks.RED_LACQUERED_WOOD_PILLAR, provider ->
+                WoodPillarModels.generateRedLacquered(provider, ModBlocks.RED_LACQUERED_WOOD_PILLAR.get()));
+        datagen.blockLoot().dropSelf(ModBlocks.RED_LACQUERED_WOOD_PILLAR);
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, ModBlocks.RED_LACQUERED_WOOD_PILLAR);
+
         for (TreeFamily family : ModBlocks.TREE_FAMILIES) {
             datagen.blockStates().add(family.sapling(), provider -> generateTreeModels(provider, family));
             datagen.blockLoot().dropSelf(family.sapling());
@@ -65,7 +100,12 @@ public final class ModBlockData {
             addTags(datagen, family.leavesStairs(), BlockTags.STAIRS, ItemTags.STAIRS);
         }
         for (WoodFamily family : ModBlocks.WOOD_FAMILIES) {
-            datagen.blockStates().add(family.log(), provider -> generateWoodModels(provider, family));
+            datagen.blockStates().add(family.log(), provider -> {
+                if (family == ModBlocks.WOOD_FAMILIES.getFirst()) {
+                    WoodPostModels.generateConnections(provider);
+                }
+                generateWoodModels(provider, family);
+            });
             family.getBlocks().forEach(block -> {
                 if (block == family.slab()) {
                     datagen.blockLoot().add(block, provider -> provider.dropSlab(block.get()));
@@ -75,14 +115,35 @@ public final class ModBlockData {
                 datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, block);
             });
             family.getLogs().forEach(log -> addTags(datagen, log, BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN));
+            addTags(datagen, family.strippedLog(), Tags.Blocks.STRIPPED_LOGS, Tags.Items.STRIPPED_LOGS);
+            addTags(datagen, family.strippedWood(), Tags.Blocks.STRIPPED_WOODS, Tags.Items.STRIPPED_WOODS);
             addTags(datagen, family.planks(), BlockTags.PLANKS, ItemTags.PLANKS);
             addTags(datagen, family.slab(), BlockTags.WOODEN_SLABS, ItemTags.WOODEN_SLABS);
             addTags(datagen, family.stairs(), BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS);
             addTags(datagen, family.fence(), BlockTags.WOODEN_FENCES, ItemTags.WOODEN_FENCES);
             addTags(datagen, family.fenceGate(), BlockTags.FENCE_GATES, ItemTags.FENCE_GATES);
+            addTags(datagen, family.fenceGate(), Tags.Blocks.FENCE_GATES_WOODEN, Tags.Items.FENCE_GATES_WOODEN);
             addTags(datagen, family.pressurePlate(), BlockTags.WOODEN_PRESSURE_PLATES, ItemTags.WOODEN_PRESSURE_PLATES);
             addTags(datagen, family.button(), BlockTags.WOODEN_BUTTONS, ItemTags.WOODEN_BUTTONS);
         }
+        ModBlocks.ROOF_TILE_FAMILIES.forEach(family -> {
+            datagen.blockStates().add(family.block(), provider -> RoofTileModels.generate(provider, family));
+            family.getBlocks().forEach(block -> {
+                if (block == family.slab()) {
+                    datagen.blockLoot().add(block, provider -> provider.dropSlab(block.get()));
+                } else if (block == family.verticalSlab()) {
+                    datagen.blockLoot().add(block, provider -> provider.addTable(block.get(), verticalSlabLoot(block.get())));
+                } else {
+                    datagen.blockLoot().dropSelf(block);
+                }
+                datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, block);
+                TagKey<Item> dyedColor = family.color().getDyedTag();
+                addTags(datagen, block, TagKey.create(Registries.BLOCK, dyedColor.location()), dyedColor);
+                addTags(datagen, block, Tags.Blocks.DYED, Tags.Items.DYED);
+            });
+            addTags(datagen, family.stairs(), BlockTags.STAIRS, ItemTags.STAIRS);
+            addTags(datagen, family.slab(), BlockTags.SLABS, ItemTags.SLABS);
+        });
         ModBlocks.PLASTER_FAMILIES.forEach(family -> {
             datagen.blockStates().add(family.block(), provider -> generatePlasterModels(provider, family));
             family.getBlocks().forEach(block -> {
@@ -172,8 +233,9 @@ public final class ModBlockData {
         provider.fenceGateBlock(family.fenceGate().get(), planks);
         provider.pressurePlateBlock(family.pressurePlate().get(), planks);
         provider.buttonBlock(family.button().get(), planks);
+        WoodPostModels.generate(provider, family);
 
-        family.getBlocks().forEach(block -> {
+        family.getBlocks().stream().filter(block -> !family.getPosts().contains(block)).forEach(block -> {
             String name = block.getId().getPath();
             if (block == family.fence()) {
                 provider.simpleBlockItem(block.get(), provider.models().fenceInventory(name + "_inventory", planks));

@@ -1,0 +1,97 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "rotation": 90,
+          "texture": "#all",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            6.0
+          ]
+        },
+        "south": {
+          "rotation": 90,
+          "texture": "#all",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        10,
+        6.5,
+        8
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "x",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "shade": false,
+      "to": [
+        16,
+        9.5,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "rotation": 90,
+          "texture": "#all",
+          "uv": [
+            3.0,
+            0.0,
+            6.0,
+            6.0
+          ]
+        },
+        "up": {
+          "rotation": 90,
+          "texture": "#all",
+          "uv": [
+            3.0,
+            0.0,
+            6.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        10,
+        8,
+        6.5
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "x",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "shade": false,
+      "to": [
+        16,
+        8,
+        9.5
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "all": "minecraft:block/chain",
+    "particle": "#all"
+  }
+}

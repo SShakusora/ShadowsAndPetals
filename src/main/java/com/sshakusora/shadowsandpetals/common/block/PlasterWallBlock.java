@@ -43,7 +43,7 @@ public class PlasterWallBlock extends Block implements SimpleWaterloggedBlock {
         };
         VoxelShape[] shapes = new VoxelShape[16];
         for (int mask = 0; mask < shapes.length; mask++) {
-            VoxelShape shape = mask == 0 ? Block.box(5, 0, 5, 11, 18, 11) : core;
+            VoxelShape shape = mask == 0 ? Block.box(5, 0, 5, 11, 16, 11) : core;
             for (int i = 0; i < arms.length; i++) {
                 if ((mask & (1 << i)) != 0) {
                     shape = Shapes.or(shape, arms[i]);

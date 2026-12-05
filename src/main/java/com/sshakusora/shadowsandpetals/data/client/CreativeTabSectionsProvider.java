@@ -4,6 +4,7 @@ import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.creativetab.CreativeTabSection;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModCreativeTabs;
+import com.sshakusora.shadowsandpetals.init.ModItems;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -45,14 +46,20 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .tab(ModCreativeTabs.MAIN.getId())
                 .priority(0)
                 .title(Component.translatable("shadowsandpetals.creative_tab.nature"))
-                .solidFill(0xFFA8DCC4)
-                .color(0xFFFFFFFF)
-                .secondaryColor(0xFFFFFFFF)
-                .background(0xCC285943)
+                .sprite(ShadowsAndPetals.asResource("creative_tab_sections/nature"))
+                .color(0xFF607275)
+                .secondaryColor(0xFF374A54)
+                .background(0x00000000)
+                .shadowColor(0xFF859593)
                 .itemIds(Stream.concat(
-                                ModBlocks.TREE_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()),
-                                ModBlocks.WOOD_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()))
-                        .map(block -> block.getId()).toArray(ResourceLocation[]::new))
+                                Stream.concat(ModBlocks.METAL_BLOCKS.stream().map(block -> block.getId()),
+                                        Stream.of(ModItems.RAW_BAUXITE.getId(), ModItems.ALUMINUM_INGOT.getId())),
+                                Stream.concat(
+                                                ModBlocks.TREE_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()),
+                                                ModBlocks.WOOD_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()
+                                                        .filter(block -> !family.getPosts().contains(block))))
+                                        .map(block -> block.getId()))
+                        .toArray(ResourceLocation[]::new))
                 .build());
 
         output.accept(CreativeTabSection.builder()
@@ -64,7 +71,15 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .color(0xFFFFFFFF)
                 .secondaryColor(0xFFFFFFFF)
                 .background(0xCC594728)
-                .itemIds(ModBlocks.PLASTER_FAMILIES.stream().flatMap(family -> family.getBlocks().stream())
+                .itemIds(Stream.concat(
+                                Stream.concat(Stream.concat(ModBlocks.WOOD_FAMILIES.stream().flatMap(family -> family.getPosts().stream()),
+                                                ModBlocks.CASEMENT_WINDOW_FAMILIES.stream().map(family -> family.window())),
+                                        Stream.concat(ModBlocks.WOOD_PILLAR_FAMILIES.stream().map(family -> family.pillar()),
+                                                Stream.of(ModBlocks.RED_LACQUERED_WOOD_PILLAR,
+                                                        ModBlocks.RAW_CONCRETE, ModBlocks.ISOLATED_RAW_CONCRETE))),
+                                Stream.concat(
+                                        ModBlocks.PLASTER_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()),
+                                        ModBlocks.ROOF_TILE_FAMILIES.stream().flatMap(family -> family.getBlocks().stream())))
                         .map(block -> block.getId()).toArray(ResourceLocation[]::new))
                 .build());
     }

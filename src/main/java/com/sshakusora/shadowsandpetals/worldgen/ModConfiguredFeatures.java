@@ -6,17 +6,21 @@ import com.sshakusora.shadowsandpetals.worldgen.feature.config.PrefabTreeConfigu
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
+import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 
 import java.util.Arrays;
+import java.util.List;
 
 public final class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SAKURA = key("sakura");
@@ -26,6 +30,9 @@ public final class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> GINKGO = key("ginkgo");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GINKGO_LARGE = key("ginkgo_large");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AUTUMN_OAK = key("autumn_oak");
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_BAUXITE = key("ore_bauxite");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_BAUXITE_SMALL = key("ore_bauxite_small");
 
     private ModConfiguredFeatures() {
     }
@@ -75,6 +82,15 @@ public final class ModConfiguredFeatures {
                 Feature.TREE,
                 autumnOakTree().ignoreVines().build()
         ));
+
+        List<OreConfiguration.TargetBlockState> bauxiteOres = List.of(
+                OreConfiguration.target(new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES),
+                        ModBlocks.BAUXITE_ORE.get().defaultBlockState()),
+                OreConfiguration.target(new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES),
+                        ModBlocks.DEEPSLATE_BAUXITE_ORE.get().defaultBlockState()));
+        context.register(ORE_BAUXITE, new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(bauxiteOres, 8)));
+        context.register(ORE_BAUXITE_SMALL, new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(bauxiteOres, 4)));
+
     }
 
     private static PrefabTreeConfiguration prefabTree(

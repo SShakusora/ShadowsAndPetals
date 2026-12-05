@@ -1,12 +1,17 @@
 package com.sshakusora.shadowsandpetals.data.server;
 
 import com.sshakusora.registration.datagen.DatagenRecipeRegistry;
+import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
+import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 public final class ModRecipeData {
@@ -14,6 +19,38 @@ public final class ModRecipeData {
     }
 
     public static void register(DatagenRecipeRegistry recipes) {
+        recipes.add(ModBlocks.RAW_CONCRETE.getId(), provider -> {
+            provider.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_CONCRETE.get(), 8)
+                    .define('P', ItemTags.PLANKS)
+                    .define('C', Tags.Items.CONCRETE_POWDERS)
+                    .pattern("PPP").pattern("PCP").pattern("PPP")
+                    .unlockedBy("has_concrete_powder", provider.hasTag(Tags.Items.CONCRETE_POWDERS))
+                    .save(provider.output());
+            SingleItemRecipeBuilder.stonecutting(Ingredient.of(Blocks.WHITE_CONCRETE),
+                            RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_CONCRETE.get())
+                    .unlockedBy("has_white_concrete", provider.hasItem(Blocks.WHITE_CONCRETE))
+                    .save(provider.output(), ShadowsAndPetals.asResource("raw_concrete_from_stonecutting"));
+            provider.shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_CONCRETE.get())
+                    .requires(ModBlocks.ISOLATED_RAW_CONCRETE.get())
+                    .unlockedBy("has_isolated_raw_concrete", provider.hasItem(ModBlocks.ISOLATED_RAW_CONCRETE.get()))
+                    .save(provider.output(), ShadowsAndPetals.asResource("raw_concrete_from_isolated_raw_concrete"));
+            provider.shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ISOLATED_RAW_CONCRETE.get())
+                    .requires(ModBlocks.RAW_CONCRETE.get())
+                    .unlockedBy("has_raw_concrete", provider.hasItem(ModBlocks.RAW_CONCRETE.get()))
+                    .save(provider.output(), ShadowsAndPetals.asResource("isolated_raw_concrete_from_raw_concrete"));
+        });
+        recipes.add(ModBlocks.RED_LACQUERED_WOOD_PILLAR.getId(), provider -> provider
+                .shapeless(RecipeCategory.DECORATIONS, ModBlocks.RED_LACQUERED_WOOD_PILLAR.get())
+                .requires(Ingredient.of(ModBlockData.STRIPPED_WOOD_PILLARS))
+                .requires(Items.RED_DYE)
+                .unlockedBy("has_stripped_wood_pillar", provider.hasTag(ModBlockData.STRIPPED_WOOD_PILLARS))
+                .save(provider.output()));
+        ModBlocks.CASEMENT_WINDOW_FAMILIES.forEach(family -> recipes.add(family.window().getId(), provider -> provider
+                .shaped(RecipeCategory.DECORATIONS, family.window().get(), 8)
+                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .define('P', family.planks().get())
+                .pattern("GP").group("casement_window")
+                .unlockedBy("has_planks", provider.hasItem(family.planks().get())).save(provider.output())));
         ModBlocks.TREE_FAMILIES.forEach(family -> {
             recipes.add(family.leavesCarpet().getId(), provider -> provider
                     .shaped(RecipeCategory.DECORATIONS, family.leavesCarpet().get(), 3)
@@ -63,6 +100,10 @@ public final class ModRecipeData {
                         .unlockedBy("has_stripped_wood", provider.hasItem(family.strippedWood().get()))
                         .save(provider.output());
             });
+            postFromWood(recipes, family.post(), family.log());
+            postFromWood(recipes, family.strippedPost(), family.strippedLog());
+            postFromWood(recipes, family.woodPost(), family.wood());
+            postFromWood(recipes, family.strippedWoodPost(), family.strippedWood());
             woodFromLogs(recipes, family.wood(), family.log());
             woodFromLogs(recipes, family.strippedWood(), family.strippedLog());
             recipes.add(family.slab().getId(), provider -> {
@@ -116,6 +157,33 @@ public final class ModRecipeData {
                         .unlockedBy("has_planks", provider.hasItem(planks)).save(provider.output());
             });
         });
+        ModBlocks.ROOF_TILE_FAMILIES.forEach(family -> {
+            recipes.add(family.block().getId(), provider -> provider
+                    .shaped(RecipeCategory.BUILDING_BLOCKS, family.block().get(), 8)
+                    .define('S', Items.STONE_BRICKS).define('D', family.color().getTag())
+                    .pattern("SSS").pattern("SDS").pattern("SSS")
+                    .unlockedBy("has_stone_bricks", provider.hasItem(Items.STONE_BRICKS)).save(provider.output()));
+            recipes.add(family.slab().getId(), provider -> provider
+                    .shaped(RecipeCategory.BUILDING_BLOCKS, family.slab().get(), 6)
+                    .define('#', family.block().get()).pattern("###")
+                    .unlockedBy("has_roof_tile", provider.hasItem(family.block().get())).save(provider.output()));
+            recipes.add(family.stairs().getId(), provider -> provider
+                    .shaped(RecipeCategory.BUILDING_BLOCKS, family.stairs().get(), 4)
+                    .define('#', family.block().get()).pattern("#  ").pattern("## ").pattern("###")
+                    .unlockedBy("has_roof_tile", provider.hasItem(family.block().get())).save(provider.output()));
+            recipes.add(family.verticalSlab().getId(), provider -> {
+                provider.shaped(RecipeCategory.BUILDING_BLOCKS, family.verticalSlab().get(), 3)
+                        .define('S', family.slab().get()).pattern("S").pattern("S").pattern("S")
+                        .unlockedBy("has_slab", provider.hasItem(family.slab().get())).save(provider.output());
+                provider.shapeless(RecipeCategory.BUILDING_BLOCKS, family.slab().get())
+                        .requires(family.verticalSlab().get())
+                        .unlockedBy("has_vertical_slab", provider.hasItem(family.verticalSlab().get()))
+                        .save(provider.output(), family.verticalSlab().getId().withSuffix("_revert"));
+            });
+            roofTileStonecutting(recipes, family.slab(), family.block(), 2);
+            roofTileStonecutting(recipes, family.verticalSlab(), family.block(), 2);
+            roofTileStonecutting(recipes, family.stairs(), family.block(), 1);
+        });
         ModBlocks.PLASTER_FAMILIES.forEach(family -> {
             recipes.add(family.block().getId(), provider -> provider
                     .shaped(RecipeCategory.BUILDING_BLOCKS, family.block().get(), 8)
@@ -160,6 +228,24 @@ public final class ModRecipeData {
                     .unlockedBy("has_plaster", provider.hasItem(family.block().get())).save(provider.output()));
             plasterStonecutting(recipes, family.loophole(), family.wall(), 1);
         });
+    }
+
+    private static void roofTileStonecutting(DatagenRecipeRegistry recipes, DeferredBlock<? extends Block> result,
+                                             DeferredBlock<? extends Block> material, int count) {
+        var id = result.getId().withSuffix("_from_stonecutting");
+        recipes.add(id, provider -> SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(material.get()), RecipeCategory.BUILDING_BLOCKS, result.get(), count)
+                .unlockedBy("has_roof_tile", provider.hasItem(material.get())).save(provider.output(), id));
+    }
+
+    private static void postFromWood(DatagenRecipeRegistry recipes, DeferredBlock<? extends Block> post,
+                                     DeferredBlock<? extends Block> wood) {
+        recipes.add(post.getId(), provider -> provider.shaped(RecipeCategory.DECORATIONS, post.get(), 8)
+                .define('W', wood.get())
+                .pattern("W")
+                .pattern("W")
+                .pattern("W")
+                .unlockedBy("has_wood", provider.hasItem(wood.get())).save(provider.output()));
     }
 
     private static void woodFromLogs(DatagenRecipeRegistry recipes, DeferredBlock<? extends Block> wood,
