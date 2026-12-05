@@ -150,6 +150,14 @@ public final class ModRecipeData {
                         .pattern("##")
                         .unlockedBy(provider.hasName(planks), provider.hasItem(planks)).save(provider.output());
             });
+            recipes.add(family.door().getId(), provider -> provider
+                    .shaped(RecipeCategory.REDSTONE, family.door().get(), 3)
+                    .define('#', family.planks().get())
+                    .pattern("##")
+                    .pattern("##")
+                    .pattern("##")
+                    .group("wooden_door")
+                    .unlockedBy("has_planks", provider.hasItem(family.planks().get())).save(provider.output()));
             recipes.add(family.button().getId(), provider -> {
                 var planks = family.planks().get();
                 provider.shapeless(RecipeCategory.REDSTONE, family.button().get())

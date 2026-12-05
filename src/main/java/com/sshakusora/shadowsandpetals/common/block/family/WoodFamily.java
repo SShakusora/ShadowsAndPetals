@@ -19,6 +19,7 @@ public record WoodFamily(String name,
                          DeferredBlock<FenceGateBlock> fenceGate,
                          DeferredBlock<PressurePlateBlock> pressurePlate,
                          DeferredBlock<ButtonBlock> button,
+                         DeferredBlock<DoorBlock> door,
                          DeferredBlock<WoodPostBlock> post,
                          DeferredBlock<WoodPostBlock> strippedPost,
                          DeferredBlock<WoodPostBlock> woodPost,
@@ -26,7 +27,7 @@ public record WoodFamily(String name,
 
     public List<DeferredBlock<? extends Block>> getBlocks() {
         return List.of(log, strippedLog, wood, strippedWood, planks, slab, stairs,
-                fence, fenceGate, pressurePlate, button, post, strippedPost, woodPost, strippedWoodPost);
+                fence, fenceGate, pressurePlate, button, door, post, strippedPost, woodPost, strippedWoodPost);
     }
 
     public List<DeferredBlock<WoodPostBlock>> getPosts() {
