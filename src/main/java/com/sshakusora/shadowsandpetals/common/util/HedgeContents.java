@@ -15,7 +15,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -113,7 +112,6 @@ public final class HedgeContents {
                 leaves.add(block);
             }
         }
-        leaves.sort(Comparator.comparing(block -> BuiltInRegistries.BLOCK.getKey(block).toString()));
         return leaves;
     }
 

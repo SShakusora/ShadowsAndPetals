@@ -41,7 +41,7 @@ public final class HedgeItemModel implements IClientItemExtensions {
                                  MultiBufferSource buffers, int packedLight, int packedOverlay) {
             Minecraft minecraft = Minecraft.getInstance();
             BakedModel base = stack.is(ModBlocks.TALL_HEDGE.get().asItem())
-                    ? minecraft.getModelManager().getModel(HedgeModelEvents.TALL_HEDGE_PREVIEW)
+                    ? minecraft.getModelManager().getModel(HedgeModels.TALL_HEDGE_PREVIEW)
                     : minecraft.getBlockRenderer().getBlockModel(ModBlocks.HEDGE.get().defaultBlockState());
             if (!(base instanceof HedgeBakedModel hedge)) {
                 return;

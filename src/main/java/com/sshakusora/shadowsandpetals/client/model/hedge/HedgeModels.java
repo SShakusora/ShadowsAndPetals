@@ -16,32 +16,23 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
-/**
- * Client model and tint setup for material-selectable hedges.
- */
-@EventBusSubscriber(modid = ShadowsAndPetals.MOD_ID, value = Dist.CLIENT)
-public final class HedgeModelEvents {
+public final class HedgeModels {
     public static final ModelResourceLocation TALL_HEDGE_PREVIEW = ModelResourceLocation.standalone(
             ShadowsAndPetals.asResource("block/tree_deco/tall_hedge"));
 
-    private HedgeModelEvents() {
+    private HedgeModels() {
     }
 
-    @SubscribeEvent
-    public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
+    public static void registerAdditional(ModelEvent.RegisterAdditional event) {
         event.register(TALL_HEDGE_PREVIEW);
     }
 
-    @SubscribeEvent
     public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
         ResourceLocation hedgeId = ModBlocks.HEDGE.getId();
         ResourceLocation tallHedgeId = ModBlocks.TALL_HEDGE.getId();
@@ -67,14 +58,12 @@ public final class HedgeModelEvents {
         HedgeBakedModel.invalidateCaches();
     }
 
-    @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
-        event.register(HedgeModelEvents::blockColor, ModBlocks.HEDGE.get(), ModBlocks.TALL_HEDGE.get());
+        event.register(HedgeModels::blockColor, ModBlocks.HEDGE.get(), ModBlocks.TALL_HEDGE.get());
     }
 
-    @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
-        event.register(HedgeModelEvents::itemColor, ModBlocks.HEDGE.get().asItem(), ModBlocks.TALL_HEDGE.get().asItem());
+        event.register(HedgeModels::itemColor, ModBlocks.HEDGE.get().asItem(), ModBlocks.TALL_HEDGE.get().asItem());
     }
 
     private static int blockColor(BlockState state, @Nullable BlockAndTintGetter level,

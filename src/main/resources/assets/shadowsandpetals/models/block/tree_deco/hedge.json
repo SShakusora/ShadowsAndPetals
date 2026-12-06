@@ -140,7 +140,6 @@
 			}
 		}
 	],
-	"gui_light": "front",
 	"display": {
 		"thirdperson_righthand": {
 			"rotation": [75, 45, 0],
@@ -165,14 +164,11 @@
 			"scale": [0.25, 0.25, 0.25]
 		},
 		"gui": {
-			"rotation": [-164.06, -12.92, -179.93],
-			"scale": [0.6, 0.6, 0.6]
+			"rotation": [30, -135, 0],
+			"scale": [0.525, 0.525, 0.525]
 		},
 		"fixed": {
 			"scale": [0.5, 0.5, 0.5]
-		},
-		"on_shelf": {
-			"rotation": [0, -180, 0]
 		}
 	},
 	"groups": [
