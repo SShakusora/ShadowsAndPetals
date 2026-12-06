@@ -124,8 +124,9 @@ public class TallHedgeBlock extends HedgeBlock {
             BlockPos lowerPos = pos.below();
             BlockState lowerState = level.getBlockState(lowerPos);
             if (isMatchingOtherHalf(lowerState, state)) {
-                if (!player.isCreative()) {
-                    Block.popResource(level, pos, HedgeContents.create(this, materialsAt(level, pos)));
+                if (!player.isCreative() && lowerState.canHarvestBlock(level, lowerPos, player)) {
+                    Block.dropResources(lowerState, level, lowerPos, level.getBlockEntity(lowerPos),
+                            player, player.getMainHandItem());
                 }
                 // Remove the lower half directly so its loot cannot also be emitted by
                 // the neighbor update when the upper half disappears.
