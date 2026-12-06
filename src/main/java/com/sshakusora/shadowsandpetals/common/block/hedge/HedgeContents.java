@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.common.util;
+package com.sshakusora.shadowsandpetals.common.block.hedge;
 
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;

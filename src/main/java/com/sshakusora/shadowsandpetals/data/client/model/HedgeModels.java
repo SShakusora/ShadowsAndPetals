@@ -1,7 +1,7 @@
 package com.sshakusora.shadowsandpetals.data.client.model;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.block.TallHedgeBlock;
+import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;

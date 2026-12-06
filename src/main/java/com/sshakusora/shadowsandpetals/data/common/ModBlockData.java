@@ -6,6 +6,7 @@ import com.sshakusora.shadowsandpetals.common.block.*;
 import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
+import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
 import com.sshakusora.shadowsandpetals.data.client.model.*;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModTags;

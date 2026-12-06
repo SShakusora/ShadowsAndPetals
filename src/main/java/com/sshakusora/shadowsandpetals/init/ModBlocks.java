@@ -4,6 +4,8 @@ import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.*;
 import com.sshakusora.shadowsandpetals.common.block.family.*;
+import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
+import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.window.CasementWindowBlock;
 import com.sshakusora.shadowsandpetals.common.item.HedgeItem;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;

@@ -2,7 +2,7 @@ package com.sshakusora.shadowsandpetals.compat.jei;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.recipe.HedgeRecipe;
-import com.sshakusora.shadowsandpetals.common.util.HedgeContents;
+import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;

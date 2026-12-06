@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.particle;
+package com.sshakusora.shadowsandpetals.client.model.hedge;
 
 import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
 import net.minecraft.client.particle.ParticleEngine;

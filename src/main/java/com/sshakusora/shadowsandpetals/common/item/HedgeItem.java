@@ -1,7 +1,7 @@
 package com.sshakusora.shadowsandpetals.common.item;
 
-import com.sshakusora.shadowsandpetals.common.block.TallHedgeBlock;
-import com.sshakusora.shadowsandpetals.common.util.HedgeContents;
+import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
+import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;

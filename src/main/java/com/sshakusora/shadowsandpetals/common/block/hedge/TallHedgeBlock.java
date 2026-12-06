@@ -1,8 +1,7 @@
-package com.sshakusora.shadowsandpetals.common.block;
+package com.sshakusora.shadowsandpetals.common.block.hedge;
 
 import com.mojang.serialization.MapCodec;
 import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
-import com.sshakusora.shadowsandpetals.common.util.HedgeContents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
@@ -53,7 +52,7 @@ public class TallHedgeBlock extends HedgeBlock {
     }
 
     @Override
-    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockPos lowerPos = context.getClickedPos();
         BlockPos upperPos = lowerPos.above();
         Level level = context.getLevel();

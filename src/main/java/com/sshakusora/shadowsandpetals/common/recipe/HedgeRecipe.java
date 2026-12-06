@@ -2,7 +2,7 @@ package com.sshakusora.shadowsandpetals.common.recipe;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import com.sshakusora.shadowsandpetals.common.util.HedgeContents;
+import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModRecipeSerializers;
 import net.minecraft.core.HolderLookup;

@@ -2,8 +2,8 @@ package com.sshakusora.shadowsandpetals.client.model.hedge;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
-import com.sshakusora.shadowsandpetals.common.util.HedgeContents;
-import com.sshakusora.shadowsandpetals.common.util.HedgeContents.Materials;
+import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
+import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents.Materials;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.BakedModel;
