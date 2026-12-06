@@ -117,6 +117,9 @@ public class TallHedgeBlock extends HedgeBlock {
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        // Send the break event before removing the linked half, while clients
+        // can still read the selected leaf material from its block entity.
+        BlockState removedState = super.playerWillDestroy(level, pos, state, player);
         if (!level.isClientSide() && state.getValue(HALF) == DoubleBlockHalf.UPPER) {
             BlockPos lowerPos = pos.below();
             BlockState lowerState = level.getBlockState(lowerPos);
@@ -131,7 +134,7 @@ public class TallHedgeBlock extends HedgeBlock {
                 level.setBlock(lowerPos, replacement, Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
             }
         }
-        return super.playerWillDestroy(level, pos, state, player);
+        return removedState;
     }
 
     @Override

@@ -7,6 +7,7 @@ import com.sshakusora.shadowsandpetals.client.model.CasementWindowModels;
 import com.sshakusora.shadowsandpetals.client.model.RawConcreteModels;
 import com.sshakusora.shadowsandpetals.client.model.WoodPostModels;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemModel;
+import com.sshakusora.shadowsandpetals.client.particle.HedgeBlockClientExtensions;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
@@ -28,6 +29,7 @@ public final class ModClientEvents {
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerItem(new HedgeItemModel(), ModBlocks.HEDGE.get().asItem(), ModBlocks.TALL_HEDGE.get().asItem());
+        event.registerBlock(new HedgeBlockClientExtensions(), ModBlocks.TALL_HEDGE.get());
     }
 
     @SubscribeEvent
