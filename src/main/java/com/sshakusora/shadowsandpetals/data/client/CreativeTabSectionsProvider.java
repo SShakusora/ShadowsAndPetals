@@ -60,6 +60,7 @@ public class CreativeTabSectionsProvider implements DataProvider {
                                                         .filter(block -> !family.getPosts().contains(block))))
                                         .map(block -> block.getId()))
                         .toArray(ResourceLocation[]::new))
+                .items(ModBlocks.HEDGE.get(), ModBlocks.TALL_HEDGE.get())
                 .build());
 
         output.accept(CreativeTabSection.builder()

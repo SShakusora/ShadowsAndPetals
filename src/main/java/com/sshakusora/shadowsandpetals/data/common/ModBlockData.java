@@ -6,6 +6,7 @@ import com.sshakusora.shadowsandpetals.common.block.*;
 import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
+import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
 import com.sshakusora.shadowsandpetals.data.client.model.*;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModTags;
@@ -99,6 +100,21 @@ public final class ModBlockData {
             });
             addTags(datagen, family.leavesSlab(), BlockTags.SLABS, ItemTags.SLABS);
             addTags(datagen, family.leavesStairs(), BlockTags.STAIRS, ItemTags.STAIRS);
+        }
+        datagen.blockStates().add(ModBlocks.HEDGE, HedgeModels::generateHedge);
+        datagen.blockStates().add(ModBlocks.TALL_HEDGE, HedgeModels::generateTallHedge);
+        datagen.blockLoot().dropSelf(ModBlocks.HEDGE);
+        datagen.blockLoot().add(ModBlocks.TALL_HEDGE, provider -> provider.addTable(ModBlocks.TALL_HEDGE.get(),
+                LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ModBlocks.TALL_HEDGE.get()))
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.TALL_HEDGE.get())
+                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                                        .hasProperty(TallHedgeBlock.HALF, DoubleBlockHalf.LOWER))))));
+        for (var hedge : List.of(ModBlocks.HEDGE, ModBlocks.TALL_HEDGE)) {
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_HOE, hedge);
+            addTags(datagen, hedge,
+                    TagKey.create(Registries.BLOCK, ShadowsAndPetals.asResource("leaf_decorations")),
+                    TagKey.create(Registries.ITEM, ShadowsAndPetals.asResource("leaf_decorations")));
         }
         for (WoodFamily family : ModBlocks.WOOD_FAMILIES) {
             datagen.blockStates().add(family.log(), provider -> {

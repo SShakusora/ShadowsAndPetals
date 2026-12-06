@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "east=false,north=false,south=false,west=false": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_0"
+    },
+    "east=false,north=false,south=false,west=true": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_8"
+    },
+    "east=false,north=false,south=true,west=false": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_4"
+    },
+    "east=false,north=false,south=true,west=true": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_12"
+    },
+    "east=false,north=true,south=false,west=false": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_1"
+    },
+    "east=false,north=true,south=false,west=true": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_9"
+    },
+    "east=false,north=true,south=true,west=false": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_5"
+    },
+    "east=false,north=true,south=true,west=true": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_13"
+    },
+    "east=true,north=false,south=false,west=false": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_2"
+    },
+    "east=true,north=false,south=false,west=true": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_10"
+    },
+    "east=true,north=false,south=true,west=false": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_6"
+    },
+    "east=true,north=false,south=true,west=true": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_14"
+    },
+    "east=true,north=true,south=false,west=false": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_3"
+    },
+    "east=true,north=true,south=false,west=true": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_11"
+    },
+    "east=true,north=true,south=true,west=false": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_7"
+    },
+    "east=true,north=true,south=true,west=true": {
+      "model": "shadowsandpetals:block/autumn_oak_leaf_wall_15"
+    }
+  }
+}

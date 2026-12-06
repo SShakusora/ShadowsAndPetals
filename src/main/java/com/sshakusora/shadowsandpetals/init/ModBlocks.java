@@ -4,11 +4,15 @@ import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.*;
 import com.sshakusora.shadowsandpetals.common.block.family.*;
+import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
+import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.window.CasementWindowBlock;
+import com.sshakusora.shadowsandpetals.common.item.HedgeItem;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -102,8 +106,8 @@ public final class ModBlocks {
                     .withItem()
                     .register();
 
-    public static final DeferredBlock<HedgeBlock> SAKURA_HEDGE =
-            REGISTRIES.block("sakura_hedge", HedgeBlock::new)
+    public static final DeferredBlock<LeafWallBlock> SAKURA_LEAF_WALL =
+            REGISTRIES.block("sakura_leaf_wall", LeafWallBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_PINK))
                     .withItem()
                     .register();
@@ -145,8 +149,8 @@ public final class ModBlocks {
                     .withItem()
                     .register();
 
-    public static final DeferredBlock<HedgeBlock> MAPLE_HEDGE =
-            REGISTRIES.block("maple_hedge", HedgeBlock::new)
+    public static final DeferredBlock<LeafWallBlock> MAPLE_LEAF_WALL =
+            REGISTRIES.block("maple_leaf_wall", LeafWallBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_RED))
                     .withItem()
                     .register();
@@ -188,8 +192,8 @@ public final class ModBlocks {
                     .withItem()
                     .register();
 
-    public static final DeferredBlock<HedgeBlock> GINKGO_HEDGE =
-            REGISTRIES.block("ginkgo_hedge", HedgeBlock::new)
+    public static final DeferredBlock<LeafWallBlock> GINKGO_LEAF_WALL =
+            REGISTRIES.block("ginkgo_leaf_wall", LeafWallBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_YELLOW))
                     .withItem()
                     .register();
@@ -231,10 +235,22 @@ public final class ModBlocks {
                     .withItem()
                     .register();
 
-    public static final DeferredBlock<HedgeBlock> AUTUMN_OAK_HEDGE =
-            REGISTRIES.block("autumn_oak_hedge", HedgeBlock::new)
+    public static final DeferredBlock<LeafWallBlock> AUTUMN_OAK_LEAF_WALL =
+            REGISTRIES.block("autumn_oak_leaf_wall", LeafWallBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
                     .withItem()
+                    .register();
+
+    public static final DeferredBlock<HedgeBlock> HEDGE =
+            REGISTRIES.block("hedge", HedgeBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_GREEN))
+                    .withCustomItem(block -> new HedgeItem(block, new Item.Properties()))
+                    .register();
+
+    public static final DeferredBlock<TallHedgeBlock> TALL_HEDGE =
+            REGISTRIES.block("tall_hedge", TallHedgeBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_GREEN))
+                    .withCustomItem(block -> new HedgeItem(block, new Item.Properties()))
                     .register();
 
     public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SAKURA_LOG =
@@ -575,16 +591,16 @@ public final class ModBlocks {
     public static final List<TreeFamily> TREE_FAMILIES = List.of(
             new TreeFamily("sakura", SAKURA_SAPLING, SAKURA_LEAVES,
                     SAKURA_LEAVES_CARPET, SAKURA_LEAVES_SLAB, SAKURA_LEAVES_VERTICAL_SLAB,
-                    SAKURA_LEAVES_STAIRS, SAKURA_HEDGE),
+                    SAKURA_LEAVES_STAIRS, SAKURA_LEAF_WALL),
             new TreeFamily("maple", MAPLE_SAPLING, MAPLE_LEAVES,
                     MAPLE_LEAVES_CARPET, MAPLE_LEAVES_SLAB, MAPLE_LEAVES_VERTICAL_SLAB,
-                    MAPLE_LEAVES_STAIRS, MAPLE_HEDGE),
+                    MAPLE_LEAVES_STAIRS, MAPLE_LEAF_WALL),
             new TreeFamily("ginkgo", GINKGO_SAPLING, GINKGO_LEAVES,
                     GINKGO_LEAVES_CARPET, GINKGO_LEAVES_SLAB, GINKGO_LEAVES_VERTICAL_SLAB,
-                    GINKGO_LEAVES_STAIRS, GINKGO_HEDGE),
+                    GINKGO_LEAVES_STAIRS, GINKGO_LEAF_WALL),
             new TreeFamily("autumn_oak", AUTUMN_OAK_SAPLING, AUTUMN_OAK_LEAVES,
                     AUTUMN_OAK_LEAVES_CARPET, AUTUMN_OAK_LEAVES_SLAB, AUTUMN_OAK_LEAVES_VERTICAL_SLAB,
-                    AUTUMN_OAK_LEAVES_STAIRS, AUTUMN_OAK_HEDGE));
+                    AUTUMN_OAK_LEAVES_STAIRS, AUTUMN_OAK_LEAF_WALL));
 
     public static final List<WoodFamily> WOOD_FAMILIES = List.of(
             new WoodFamily("sakura",

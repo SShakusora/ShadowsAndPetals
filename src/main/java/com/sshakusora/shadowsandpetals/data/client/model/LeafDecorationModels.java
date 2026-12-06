@@ -1,6 +1,6 @@
 package com.sshakusora.shadowsandpetals.data.client.model;
 
-import com.sshakusora.shadowsandpetals.common.block.HedgeBlock;
+import com.sshakusora.shadowsandpetals.common.block.LeafWallBlock;
 import com.sshakusora.shadowsandpetals.common.block.VerticalSlabBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import net.minecraft.core.Direction;
@@ -56,10 +56,10 @@ public final class LeafDecorationModels {
                     .rotationY(rotation).uvLock(true).build();
         }, VerticalSlabBlock.WATERLOGGED);
         provider.simpleBlockItem(family.leavesVerticalSlab().get(), vertical);
-        generateHedge(provider, family, texture);
+        generateLeafWall(provider, family, texture);
     }
 
-    private static void generateHedge(BlockStateProvider provider, TreeFamily family, ResourceLocation texture) {
+    private static void generateLeafWall(BlockStateProvider provider, TreeFamily family, ResourceLocation texture) {
         ModelFile[] models = new ModelFile[16];
         Direction[] directions = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
         float[][] arms = {
@@ -67,7 +67,7 @@ public final class LeafDecorationModels {
                 {4, 0, 12, 12, 16, 16}, {0, 0, 4, 4, 16, 12}
         };
         for (int mask = 0; mask < models.length; mask++) {
-            var model = provider.models().getBuilder(family.hedge().getId().getPath() + "_" + mask)
+            var model = provider.models().getBuilder(family.leafWall().getId().getPath() + "_" + mask)
                     .parent(provider.models().getExistingFile(ResourceLocation.withDefaultNamespace("block/block")))
                     .texture("all", texture).texture("particle", texture).renderType("cutout_mipped");
             Set<Direction> connections = EnumSet.noneOf(Direction.class);
@@ -82,14 +82,14 @@ public final class LeafDecorationModels {
             addCuboid(model, 4, 0, 4, 12, 16, 12, connections, Set.of());
             models[mask] = model;
         }
-        provider.getVariantBuilder(family.hedge().get()).forAllStatesExcept(state -> {
-            int mask = (state.getValue(HedgeBlock.NORTH) ? 1 : 0)
-                    | (state.getValue(HedgeBlock.EAST) ? 2 : 0)
-                    | (state.getValue(HedgeBlock.SOUTH) ? 4 : 0)
-                    | (state.getValue(HedgeBlock.WEST) ? 8 : 0);
+        provider.getVariantBuilder(family.leafWall().get()).forAllStatesExcept(state -> {
+            int mask = (state.getValue(LeafWallBlock.NORTH) ? 1 : 0)
+                    | (state.getValue(LeafWallBlock.EAST) ? 2 : 0)
+                    | (state.getValue(LeafWallBlock.SOUTH) ? 4 : 0)
+                    | (state.getValue(LeafWallBlock.WEST) ? 8 : 0);
             return ConfiguredModel.builder().modelFile(models[mask]).build();
-        }, HedgeBlock.WATERLOGGED);
-        provider.simpleBlockItem(family.hedge().get(), models[5]);
+        }, LeafWallBlock.WATERLOGGED);
+        provider.simpleBlockItem(family.leafWall().get(), models[5]);
     }
 
     private static void addCuboid(BlockModelBuilder model, float x1, float y1, float z1,

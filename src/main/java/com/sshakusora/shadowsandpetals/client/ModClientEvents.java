@@ -6,16 +6,18 @@ import com.sshakusora.shadowsandpetals.client.creativetab.CreativeTabSections;
 import com.sshakusora.shadowsandpetals.client.model.CasementWindowModels;
 import com.sshakusora.shadowsandpetals.client.model.RawConcreteModels;
 import com.sshakusora.shadowsandpetals.client.model.WoodPostModels;
+import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeBlockClientExtensions;
+import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientBlockExtensions;
+import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeModels;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
+import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
-import net.neoforged.neoforge.client.event.RenderHighlightEvent;
+import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 @EventBusSubscriber(modid = ShadowsAndPetals.MOD_ID, value = Dist.CLIENT)
 public final class ModClientEvents {
@@ -23,15 +25,33 @@ public final class ModClientEvents {
     }
 
     @SubscribeEvent
-    public static void registerPostModels(ModelEvent.RegisterAdditional event) {
-        WoodPostModels.registerAdditional(event);
+    public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerItem(new HedgeItemClientBlockExtensions(), ModBlocks.HEDGE.get().asItem(), ModBlocks.TALL_HEDGE.get().asItem());
+        event.registerBlock(new HedgeBlockClientExtensions(), ModBlocks.TALL_HEDGE.get());
     }
 
     @SubscribeEvent
-    public static void bakePostModels(ModelEvent.ModifyBakingResult event) {
+    public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
+        WoodPostModels.registerAdditional(event);
+        HedgeModels.registerAdditional(event);
+    }
+
+    @SubscribeEvent
+    public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
         WoodPostModels.modifyBakingResult(event);
         RawConcreteModels.modifyBakingResult(event);
         CasementWindowModels.modifyBakingResult(event);
+        HedgeModels.modifyBakingResult(event);
+    }
+
+    @SubscribeEvent
+    public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
+        HedgeModels.registerBlockColors(event);
+    }
+
+    @SubscribeEvent
+    public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        HedgeModels.registerItemColors(event);
     }
 
     @SubscribeEvent
