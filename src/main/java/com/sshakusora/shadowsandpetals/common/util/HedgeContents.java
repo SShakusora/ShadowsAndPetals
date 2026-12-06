@@ -18,7 +18,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** Item and persistence helpers for the variable leaf/trunk materials used by a hedge. */
+/**
+ * Item and persistence helpers for the variable leaf/trunk materials used by a hedge.
+ */
 public final class HedgeContents {
     public static final String LEAVES_KEY = "LeavesBlock";
     public static final String TRUNK_KEY = "TrunkBlock";
@@ -27,7 +29,8 @@ public final class HedgeContents {
             ResourceLocation.withDefaultNamespace("oak_leaves"),
             ResourceLocation.withDefaultNamespace("oak_log"));
 
-    private HedgeContents() {}
+    private HedgeContents() {
+    }
 
     public record Materials(ResourceLocation leavesBlockId, ResourceLocation trunkBlockId) {
         public Materials {
@@ -84,7 +87,9 @@ public final class HedgeContents {
         stack.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(tag));
     }
 
-    /** Produces one creative variant for every registered leaves block with an item. */
+    /**
+     * Produces one creative variant for every registered leaves block with an item.
+     */
     public static List<ItemStack> creativeStacks() {
         return creativeStacks(ModBlocks.HEDGE.get());
     }
@@ -97,7 +102,9 @@ public final class HedgeContents {
         return result;
     }
 
-    /** Lists the supported leaf species for creative variants and recipe displays. */
+    /**
+     * Lists the supported leaf species for creative variants and recipe displays.
+     */
     public static List<Block> leafBlocks() {
         List<Block> leaves = new ArrayList<>();
         for (Block block : BuiltInRegistries.BLOCK) {

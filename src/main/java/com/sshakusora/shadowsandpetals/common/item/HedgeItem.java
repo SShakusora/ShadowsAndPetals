@@ -7,7 +7,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
-/** Block item whose embedded block-entity data selects the hedge foliage. */
+/**
+ * Block item whose embedded block-entity data selects the hedge foliage.
+ */
 public final class HedgeItem extends BlockItem {
     public HedgeItem(Block block, Properties properties) {
         super(block, properties);

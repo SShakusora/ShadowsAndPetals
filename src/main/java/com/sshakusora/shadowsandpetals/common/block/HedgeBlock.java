@@ -36,7 +36,9 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A foliage hedge whose leaf and trunk textures are stored per item and block. */
+/**
+ * A foliage hedge whose leaf and trunk textures are stored per item and block.
+ */
 public class HedgeBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     public static final MapCodec<HedgeBlock> CODEC = simpleCodec(HedgeBlock::new);
 
@@ -151,7 +153,7 @@ public class HedgeBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
 
     @Override
     public boolean addLandingEffects(BlockState state1, ServerLevel level, BlockPos pos, BlockState state2,
-                                    LivingEntity entity, int numberOfParticles) {
+                                     LivingEntity entity, int numberOfParticles) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (!(blockEntity instanceof HedgeBlockEntity hedge)) {
             return false;

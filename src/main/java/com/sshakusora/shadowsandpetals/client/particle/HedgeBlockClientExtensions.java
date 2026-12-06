@@ -7,7 +7,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
 
-/** Uses the hedge's stored foliage state for its block destruction particles. */
+/**
+ * Uses the hedge's stored foliage state for its block destruction particles.
+ */
 public final class HedgeBlockClientExtensions implements IClientBlockExtensions {
     @Override
     public boolean addDestroyEffects(BlockState state, Level level, BlockPos pos, ParticleEngine manager) {

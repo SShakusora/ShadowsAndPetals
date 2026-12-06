@@ -2,9 +2,9 @@ package com.sshakusora.shadowsandpetals.common.recipe;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import com.sshakusora.shadowsandpetals.common.util.HedgeContents;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModRecipeSerializers;
-import com.sshakusora.shadowsandpetals.common.util.HedgeContents;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;

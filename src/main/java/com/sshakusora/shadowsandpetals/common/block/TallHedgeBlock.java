@@ -28,7 +28,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/** A connected pair of hedge blocks rendered with separate lower and upper models. */
+/**
+ * A connected pair of hedge blocks rendered with separate lower and upper models.
+ */
 public class TallHedgeBlock extends HedgeBlock {
     public static final MapCodec<TallHedgeBlock> CODEC = simpleCodec(TallHedgeBlock::new);
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;

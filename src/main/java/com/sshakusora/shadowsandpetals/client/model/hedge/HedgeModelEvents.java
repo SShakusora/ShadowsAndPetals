@@ -2,9 +2,9 @@ package com.sshakusora.shadowsandpetals.client.model.hedge;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
-import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.common.util.HedgeContents;
 import com.sshakusora.shadowsandpetals.common.util.HedgeContents.Materials;
+import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -25,7 +25,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
-/** Client model and tint setup for material-selectable hedges. */
+/**
+ * Client model and tint setup for material-selectable hedges.
+ */
 @EventBusSubscriber(modid = ShadowsAndPetals.MOD_ID, value = Dist.CLIENT)
 public final class HedgeModelEvents {
     public static final ModelResourceLocation TALL_HEDGE_PREVIEW = ModelResourceLocation.standalone(

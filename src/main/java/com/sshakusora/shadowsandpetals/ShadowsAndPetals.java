@@ -2,11 +2,7 @@ package com.sshakusora.shadowsandpetals;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.registration.datagen.DatagenRegistries;
-import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
-import com.sshakusora.shadowsandpetals.init.ModBlocks;
-import com.sshakusora.shadowsandpetals.init.ModCreativeTabs;
-import com.sshakusora.shadowsandpetals.init.ModItems;
-import com.sshakusora.shadowsandpetals.init.ModRecipeSerializers;
+import com.sshakusora.shadowsandpetals.init.*;
 import com.sshakusora.shadowsandpetals.worldgen.ModFeatures;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;

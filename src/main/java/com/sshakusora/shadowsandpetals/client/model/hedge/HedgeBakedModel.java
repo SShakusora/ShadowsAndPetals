@@ -1,9 +1,8 @@
 package com.sshakusora.shadowsandpetals.client.model.hedge;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
 import com.sshakusora.shadowsandpetals.client.model.BakedModelSupport;
-import com.sshakusora.shadowsandpetals.common.util.HedgeContents;
+import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
 import com.sshakusora.shadowsandpetals.common.util.HedgeContents.Materials;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
@@ -29,7 +28,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Baked hedge geometry with foliage and trunk textures supplied by the selected materials. */
+/**
+ * Baked hedge geometry with foliage and trunk textures supplied by the selected materials.
+ */
 public final class HedgeBakedModel extends BakedModelWrapper<BakedModel> implements IDynamicBakedModel {
     public static final int FOLIAGE_TINT_INDEX = 0;
     public static final int TRUNK_TINT_INDEX = 1;
@@ -96,7 +97,9 @@ public final class HedgeBakedModel extends BakedModelWrapper<BakedModel> impleme
         return sprite == null ? originalModel.getParticleIcon() : sprite;
     }
 
-    /** Shares the placed hedge's geometry with the custom item renderer. */
+    /**
+     * Shares the placed hedge's geometry with the custom item renderer.
+     */
     public HedgeBakedModel forItem(Materials materials) {
         return itemModelCache.computeIfAbsent(materials,
                 selected -> new HedgeBakedModel(originalModel, selected));
@@ -113,7 +116,7 @@ public final class HedgeBakedModel extends BakedModelWrapper<BakedModel> impleme
     }
 
     private List<BakedQuad> bakeQuads(@Nullable BlockState state, @Nullable Direction side, ModelData data,
-                                     Materials materials, @Nullable RenderType renderType) {
+                                      Materials materials, @Nullable RenderType renderType) {
         RandomSource random = RandomSource.create(RANDOM_SEED);
         List<BakedQuad> result = new ArrayList<>();
         for (BakedQuad source : BakedModelSupport.getQuads(originalModel, state, side, random, data, null)) {
@@ -174,7 +177,9 @@ public final class HedgeBakedModel extends BakedModelWrapper<BakedModel> impleme
         return block == Blocks.AIR ? null : targetModel(block.defaultBlockState()).getParticleIcon();
     }
 
-    /** Returns the source-model tint index for the target's particle sprite, or -1 when untinted. */
+    /**
+     * Returns the source-model tint index for the target's particle sprite, or -1 when untinted.
+     */
     public static int targetTintIndex(ResourceLocation blockId, BlockState state) {
         return TARGET_TINT_CACHE.computeIfAbsent(blockId, ignored -> findTargetTintIndex(state));
     }

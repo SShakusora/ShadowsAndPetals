@@ -2,8 +2,8 @@ package com.sshakusora.shadowsandpetals.client.model.hedge;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.common.util.HedgeContents;
+import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -16,7 +16,9 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
-/** Like boxes, hedge previews render from the material data on the actual item stack. */
+/**
+ * Like boxes, hedge previews render from the material data on the actual item stack.
+ */
 public final class HedgeItemModel implements IClientItemExtensions {
     private BlockEntityWithoutLevelRenderer renderer;
 

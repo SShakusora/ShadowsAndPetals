@@ -5,7 +5,9 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 
-/** Keeps the item's inherited display transforms while routing rendering through its BEWLR. */
+/**
+ * Keeps the item's inherited display transforms while routing rendering through its BEWLR.
+ */
 public final class HedgeItemBakedModel extends BakedModelWrapper<BakedModel> {
     public HedgeItemBakedModel(BakedModel originalModel) {
         super(originalModel);
