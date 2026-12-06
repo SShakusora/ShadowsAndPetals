@@ -2,9 +2,9 @@
 	"format_version": "1.9.0",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "shadowsandpetals:block/autumn_oak_leaves_0",
-		"1": "shadowsandpetals:block/ginkgo_log",
-		"particle": "shadowsandpetals:block/autumn_oak_leaves_0"
+		"0": "minecraft:block/oak_leaves",
+		"1": "minecraft:block/oak_log",
+		"particle": "minecraft:block/oak_leaves"
 	},
 	"elements": [
 		{

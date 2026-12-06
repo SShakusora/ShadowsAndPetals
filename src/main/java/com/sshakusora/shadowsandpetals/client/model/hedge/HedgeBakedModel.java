@@ -1,9 +1,8 @@
 package com.sshakusora.shadowsandpetals.client.model.hedge;
 
-import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.client.model.BakedModelSupport;
-import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents.Materials;
+import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -36,8 +35,8 @@ public final class HedgeBakedModel extends BakedModelWrapper<BakedModel> impleme
     public static final int TRUNK_TINT_INDEX = 1;
 
     private static final long RANDOM_SEED = 0x4845444745L;
-    private static final ResourceLocation BASE_FOLIAGE = ShadowsAndPetals.asResource("block/autumn_oak_leaves_0");
-    private static final ResourceLocation BASE_TRUNK = ShadowsAndPetals.asResource("block/ginkgo_log");
+    private static final ResourceLocation BASE_FOLIAGE = ResourceLocation.withDefaultNamespace("block/oak_leaves");
+    private static final ResourceLocation BASE_TRUNK = ResourceLocation.withDefaultNamespace("block/oak_log");
 
     private final @Nullable Materials fixedMaterials;
     private final Map<CacheKey, List<BakedQuad>> quadCache = new ConcurrentHashMap<>();

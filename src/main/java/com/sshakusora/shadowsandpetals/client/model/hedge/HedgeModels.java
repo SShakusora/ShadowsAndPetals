@@ -1,9 +1,9 @@
 package com.sshakusora.shadowsandpetals.client.model.hedge;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents.Materials;
+import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.BakedModel;
@@ -24,7 +24,7 @@ import java.util.Map;
 
 public final class HedgeModels {
     public static final ModelResourceLocation TALL_HEDGE_PREVIEW = ModelResourceLocation.standalone(
-            ShadowsAndPetals.asResource("block/tree_deco/tall_hedge"));
+            ShadowsAndPetals.asResource("block/hedge/tall_hedge"));
 
     private HedgeModels() {
     }
