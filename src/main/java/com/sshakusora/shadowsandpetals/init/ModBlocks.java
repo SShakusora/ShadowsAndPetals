@@ -7,6 +7,7 @@ import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.window.CasementWindowBlock;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -304,6 +305,13 @@ public final class ModBlocks {
                     .withItem()
                     .register();
 
+    public static final DeferredBlock<DoorBlock> SAKURA_DOOR =
+            REGISTRIES.block("sakura_door", p -> new DoorBlock(BlockSetType.CHERRY, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_DOOR)
+                            .mapColor(MapColor.TERRACOTTA_WHITE))
+                    .withCustomItem((block, properties) -> new DoubleHighBlockItem(block, properties))
+                    .register();
+
     public static final DeferredBlock<ButtonBlock> SAKURA_BUTTON =
             REGISTRIES.block("sakura_button", p -> new ButtonBlock(BlockSetType.CHERRY, 30, p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_BUTTON))
@@ -378,6 +386,13 @@ public final class ModBlocks {
                     .withItem()
                     .register();
 
+    public static final DeferredBlock<DoorBlock> MAPLE_DOOR =
+            REGISTRIES.block("maple_door", p -> new DoorBlock(BlockSetType.OAK, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR)
+                            .mapColor(MapColor.COLOR_RED))
+                    .withCustomItem((block, properties) -> new DoubleHighBlockItem(block, properties))
+                    .register();
+
     public static final DeferredBlock<ButtonBlock> MAPLE_BUTTON =
             REGISTRIES.block("maple_button", p -> new ButtonBlock(BlockSetType.OAK, 30, p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_BUTTON))
@@ -450,6 +465,13 @@ public final class ModBlocks {
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE)
                             .mapColor(MapColor.COLOR_YELLOW))
                     .withItem()
+                    .register();
+
+    public static final DeferredBlock<DoorBlock> GINKGO_DOOR =
+            REGISTRIES.block("ginkgo_door", p -> new DoorBlock(BlockSetType.OAK, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR)
+                            .mapColor(MapColor.COLOR_YELLOW))
+                    .withCustomItem((block, properties) -> new DoubleHighBlockItem(block, properties))
                     .register();
 
     public static final DeferredBlock<ButtonBlock> GINKGO_BUTTON =
@@ -568,17 +590,17 @@ public final class ModBlocks {
             new WoodFamily("sakura",
                     SAKURA_LOG, STRIPPED_SAKURA_LOG, SAKURA_WOOD, STRIPPED_SAKURA_WOOD,
                     SAKURA_PLANKS, SAKURA_SLAB, SAKURA_STAIRS, SAKURA_FENCE, SAKURA_FENCE_GATE,
-                    SAKURA_PRESSURE_PLATE, SAKURA_BUTTON,
+                    SAKURA_PRESSURE_PLATE, SAKURA_BUTTON, SAKURA_DOOR,
                     SAKURA_POST, STRIPPED_SAKURA_POST, SAKURA_WOOD_POST, STRIPPED_SAKURA_WOOD_POST),
             new WoodFamily("maple",
                     MAPLE_LOG, STRIPPED_MAPLE_LOG, MAPLE_WOOD, STRIPPED_MAPLE_WOOD,
                     MAPLE_PLANKS, MAPLE_SLAB, MAPLE_STAIRS, MAPLE_FENCE, MAPLE_FENCE_GATE,
-                    MAPLE_PRESSURE_PLATE, MAPLE_BUTTON,
+                    MAPLE_PRESSURE_PLATE, MAPLE_BUTTON, MAPLE_DOOR,
                     MAPLE_POST, STRIPPED_MAPLE_POST, MAPLE_WOOD_POST, STRIPPED_MAPLE_WOOD_POST),
             new WoodFamily("ginkgo",
                     GINKGO_LOG, STRIPPED_GINKGO_LOG, GINKGO_WOOD, STRIPPED_GINKGO_WOOD,
                     GINKGO_PLANKS, GINKGO_SLAB, GINKGO_STAIRS, GINKGO_FENCE, GINKGO_FENCE_GATE,
-                    GINKGO_PRESSURE_PLATE, GINKGO_BUTTON,
+                    GINKGO_PRESSURE_PLATE, GINKGO_BUTTON, GINKGO_DOOR,
                     GINKGO_POST, STRIPPED_GINKGO_POST, GINKGO_WOOD_POST, STRIPPED_GINKGO_WOOD_POST));
 
     public static final List<WoodPillarFamily> WOOD_PILLAR_FAMILIES = registerWoodPillars();

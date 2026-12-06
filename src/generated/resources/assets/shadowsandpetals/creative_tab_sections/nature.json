@@ -51,6 +51,7 @@
     "shadowsandpetals:sakura_fence_gate",
     "shadowsandpetals:sakura_pressure_plate",
     "shadowsandpetals:sakura_button",
+    "shadowsandpetals:sakura_door",
     "shadowsandpetals:maple_log",
     "shadowsandpetals:stripped_maple_log",
     "shadowsandpetals:maple_wood",
@@ -62,6 +63,7 @@
     "shadowsandpetals:maple_fence_gate",
     "shadowsandpetals:maple_pressure_plate",
     "shadowsandpetals:maple_button",
+    "shadowsandpetals:maple_door",
     "shadowsandpetals:ginkgo_log",
     "shadowsandpetals:stripped_ginkgo_log",
     "shadowsandpetals:ginkgo_wood",
@@ -72,7 +74,8 @@
     "shadowsandpetals:ginkgo_fence",
     "shadowsandpetals:ginkgo_fence_gate",
     "shadowsandpetals:ginkgo_pressure_plate",
-    "shadowsandpetals:ginkgo_button"
+    "shadowsandpetals:ginkgo_button",
+    "shadowsandpetals:ginkgo_door"
   ],
   "only_animate_on_hover": false,
   "priority": 0,

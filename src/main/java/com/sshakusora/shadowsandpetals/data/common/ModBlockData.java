@@ -17,6 +17,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -109,6 +110,8 @@ public final class ModBlockData {
             family.getBlocks().forEach(block -> {
                 if (block == family.slab()) {
                     datagen.blockLoot().add(block, provider -> provider.dropSlab(block.get()));
+                } else if (block == family.door()) {
+                    datagen.blockLoot().add(block, provider -> provider.addTable(block.get(), doorLoot(block.get())));
                 } else {
                     datagen.blockLoot().dropSelf(block);
                 }
@@ -125,6 +128,7 @@ public final class ModBlockData {
             addTags(datagen, family.fenceGate(), Tags.Blocks.FENCE_GATES_WOODEN, Tags.Items.FENCE_GATES_WOODEN);
             addTags(datagen, family.pressurePlate(), BlockTags.WOODEN_PRESSURE_PLATES, ItemTags.WOODEN_PRESSURE_PLATES);
             addTags(datagen, family.button(), BlockTags.WOODEN_BUTTONS, ItemTags.WOODEN_BUTTONS);
+            addTags(datagen, family.door(), BlockTags.WOODEN_DOORS, ItemTags.WOODEN_DOORS);
         }
         ModBlocks.ROOF_TILE_FAMILIES.forEach(family -> {
             datagen.blockStates().add(family.block(), provider -> RoofTileModels.generate(provider, family));
@@ -163,6 +167,15 @@ public final class ModBlockData {
             addTags(datagen, family.slab(), BlockTags.SLABS, ItemTags.SLABS);
             addTags(datagen, family.wall(), BlockTags.WALLS, ItemTags.WALLS);
         });
+    }
+
+    private static LootTable.Builder doorLoot(Block block) {
+        return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                .add(LootItem.lootTableItem(block)
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                                        .hasProperty(DoorBlock.HALF, DoubleBlockHalf.LOWER)))
+                        .apply(ApplyExplosionDecay.explosionDecay())));
     }
 
     private static LootTable.Builder loopholeLoot(Block block) {
@@ -234,17 +247,19 @@ public final class ModBlockData {
         provider.pressurePlateBlock(family.pressurePlate().get(), planks);
         provider.buttonBlock(family.button().get(), planks);
         WoodPostModels.generate(provider, family);
+        DoorModels.generate(provider, family);
 
-        family.getBlocks().stream().filter(block -> !family.getPosts().contains(block)).forEach(block -> {
-            String name = block.getId().getPath();
-            if (block == family.fence()) {
-                provider.simpleBlockItem(block.get(), provider.models().fenceInventory(name + "_inventory", planks));
-            } else if (block == family.button()) {
-                provider.simpleBlockItem(block.get(), provider.models().buttonInventory(name + "_inventory", planks));
-            } else {
-                provider.simpleBlockItem(block.get(), provider.models().getExistingFile(block.getId().withPrefix("block/")));
-            }
-        });
+        family.getBlocks().stream()
+                .filter(block -> !family.getPosts().contains(block) && block != family.door()).forEach(block -> {
+                    String name = block.getId().getPath();
+                    if (block == family.fence()) {
+                        provider.simpleBlockItem(block.get(), provider.models().fenceInventory(name + "_inventory", planks));
+                    } else if (block == family.button()) {
+                        provider.simpleBlockItem(block.get(), provider.models().buttonInventory(name + "_inventory", planks));
+                    } else {
+                        provider.simpleBlockItem(block.get(), provider.models().getExistingFile(block.getId().withPrefix("block/")));
+                    }
+                });
     }
 
     private static void generatePlasterModels(BlockStateProvider provider, PlasterFamily family) {
