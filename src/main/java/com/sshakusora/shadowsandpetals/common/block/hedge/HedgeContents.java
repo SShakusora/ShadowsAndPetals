@@ -86,23 +86,16 @@ public final class HedgeContents {
         stack.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(tag));
     }
 
-    /**
-     * Produces one creative variant for every registered leaves block with an item.
-     */
-    public static List<ItemStack> creativeStacks() {
-        return creativeStacks(ModBlocks.HEDGE.get());
-    }
-
     public static List<ItemStack> creativeStacks(Block hedgeBlock) {
         List<ItemStack> result = new ArrayList<>();
-        for (Block leaves : leafBlocks()) {
+        for (Block leaves : creativeLeafBlocks()) {
             result.add(create(hedgeBlock, leaves));
         }
         return result;
     }
 
     /**
-     * Lists the supported leaf species for creative variants and recipe displays.
+     * Lists all supported leaf species for recipe displays, including other mods.
      */
     public static List<Block> leafBlocks() {
         List<Block> leaves = new ArrayList<>();
@@ -112,6 +105,22 @@ public final class HedgeContents {
                 leaves.add(block);
             }
         }
+        return leaves;
+    }
+
+    private static List<Block> creativeLeafBlocks() {
+        List<Block> leaves = new ArrayList<>(List.of(
+                Blocks.OAK_LEAVES,
+                Blocks.SPRUCE_LEAVES,
+                Blocks.BIRCH_LEAVES,
+                Blocks.JUNGLE_LEAVES,
+                Blocks.ACACIA_LEAVES,
+                Blocks.DARK_OAK_LEAVES,
+                Blocks.MANGROVE_LEAVES,
+                Blocks.CHERRY_LEAVES,
+                Blocks.AZALEA_LEAVES,
+                Blocks.FLOWERING_AZALEA_LEAVES));
+        ModBlocks.TREE_FAMILIES.forEach(family -> leaves.add(family.leaves().get()));
         return leaves;
     }
 
