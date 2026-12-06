@@ -5,6 +5,10 @@ import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
 import com.sshakusora.shadowsandpetals.common.util.HedgeContents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -143,5 +147,20 @@ public class HedgeBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
         return be instanceof HedgeBlockEntity hedge
                 ? HedgeContents.create(hedge.getMaterials())
                 : HedgeContents.create(HedgeContents.DEFAULT);
+    }
+
+    @Override
+    public boolean addLandingEffects(BlockState state1, ServerLevel level, BlockPos pos, BlockState state2,
+                                    LivingEntity entity, int numberOfParticles) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (!(blockEntity instanceof HedgeBlockEntity hedge)) {
+            return false;
+        }
+
+        BlockState leavesState = hedge.getMaterials().leavesBlock().defaultBlockState();
+        BlockParticleOption particle = new BlockParticleOption(ParticleTypes.BLOCK, leavesState).setPos(pos);
+        level.sendParticles(particle, entity.getX(), entity.getY(), entity.getZ(), numberOfParticles,
+                0.0, 0.0, 0.0, 0.15F);
+        return true;
     }
 }
