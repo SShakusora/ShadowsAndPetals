@@ -33,6 +33,17 @@ public class PlasterWallBlock extends Block implements SimpleWaterloggedBlock {
 
     private static final VoxelShape[] SHAPES = buildShapes();
 
+    public PlasterWallBlock(BlockBehaviour.Properties properties) {
+        super(properties);
+        registerDefaultState(defaultBlockState()
+                .setValue(NORTH, false)
+                .setValue(EAST, false)
+                .setValue(SOUTH, false)
+                .setValue(WEST, false)
+                .setValue(WATERLOGGED, false)
+                .setValue(CRACKED, false));
+    }
+
     private static VoxelShape[] buildShapes() {
         VoxelShape core = Block.box(5, 0, 5, 11, 16, 11);
         VoxelShape[] arms = {
@@ -54,15 +65,31 @@ public class PlasterWallBlock extends Block implements SimpleWaterloggedBlock {
         return shapes;
     }
 
-    public PlasterWallBlock(BlockBehaviour.Properties properties) {
-        super(properties);
-        registerDefaultState(defaultBlockState()
-                .setValue(NORTH, false)
-                .setValue(EAST, false)
-                .setValue(SOUTH, false)
-                .setValue(WEST, false)
-                .setValue(WATERLOGGED, false)
-                .setValue(CRACKED, false));
+    private static BooleanProperty propertyFor(Direction direction) {
+        return switch (direction) {
+            case NORTH -> NORTH;
+            case EAST -> EAST;
+            case SOUTH -> SOUTH;
+            case WEST -> WEST;
+            default -> throw new IllegalArgumentException("Unsupported direction: " + direction);
+        };
+    }
+
+    public static int connectionMask(BlockState state) {
+        int mask = 0;
+        if (state.getValue(NORTH)) {
+            mask |= 1;
+        }
+        if (state.getValue(EAST)) {
+            mask |= 1 << 1;
+        }
+        if (state.getValue(SOUTH)) {
+            mask |= 1 << 2;
+        }
+        if (state.getValue(WEST)) {
+            mask |= 1 << 3;
+        }
+        return mask;
     }
 
     @Override
@@ -169,32 +196,5 @@ public class PlasterWallBlock extends Block implements SimpleWaterloggedBlock {
 
     private boolean canConnectTo(BlockGetter level, BlockPos neighborPos, BlockState neighborState, Direction direction) {
         return connectsTo(neighborState, neighborState.isFaceSturdy(level, neighborPos, direction), direction);
-    }
-
-    private static BooleanProperty propertyFor(Direction direction) {
-        return switch (direction) {
-            case NORTH -> NORTH;
-            case EAST -> EAST;
-            case SOUTH -> SOUTH;
-            case WEST -> WEST;
-            default -> throw new IllegalArgumentException("Unsupported direction: " + direction);
-        };
-    }
-
-    public static int connectionMask(BlockState state) {
-        int mask = 0;
-        if (state.getValue(NORTH)) {
-            mask |= 1;
-        }
-        if (state.getValue(EAST)) {
-            mask |= 1 << 1;
-        }
-        if (state.getValue(SOUTH)) {
-            mask |= 1 << 2;
-        }
-        if (state.getValue(WEST)) {
-            mask |= 1 << 3;
-        }
-        return mask;
     }
 }

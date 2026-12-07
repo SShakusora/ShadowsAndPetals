@@ -25,6 +25,12 @@ public record BannerFill(Type type, int topColor, int bottomColor) {
         };
     }
 
+    private static int color(JsonObject json, String key) {
+        // Required fields must fail during reload rather than silently becoming transparent.
+        GsonHelper.getAsString(json, key);
+        return CreativeTabSection.parseColor(json, key, 0);
+    }
+
     public JsonObject toJson() {
         JsonObject json = new JsonObject();
         json.addProperty("type", type.name().toLowerCase(Locale.ROOT));
@@ -38,12 +44,6 @@ public record BannerFill(Type type, int topColor, int bottomColor) {
             }
         }
         return json;
-    }
-
-    private static int color(JsonObject json, String key) {
-        // Required fields must fail during reload rather than silently becoming transparent.
-        GsonHelper.getAsString(json, key);
-        return CreativeTabSection.parseColor(json, key, 0);
     }
 
     public enum Type {

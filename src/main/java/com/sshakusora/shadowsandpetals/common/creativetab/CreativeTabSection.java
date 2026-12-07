@@ -76,6 +76,14 @@ public record CreativeTabSection(ResourceLocation id, ResourceLocation tab, int 
         return (int) Long.parseLong(value.substring(1), 16);
     }
 
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    static String colorString(int color) {
+        return String.format(Locale.ROOT, "#%08X", color);
+    }
+
     public JsonObject toJson() {
         JsonObject json = new JsonObject();
         json.addProperty("tab", tab.toString());
@@ -105,15 +113,8 @@ public record CreativeTabSection(ResourceLocation id, ResourceLocation tab, int 
         return json;
     }
 
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    static String colorString(int color) {
-        return String.format(Locale.ROOT, "#%08X", color);
-    }
-
     public static final class Builder {
+        private final Set<ResourceLocation> items = new LinkedHashSet<>();
         private ResourceLocation id;
         private ResourceLocation tab;
         private Component title;
@@ -127,7 +128,6 @@ public record CreativeTabSection(ResourceLocation id, ResourceLocation tab, int 
         private Integer secondaryColor;
         private int background = 0xAA201A2B;
         private Integer shadowColor;
-        private final Set<ResourceLocation> items = new LinkedHashSet<>();
 
         private Builder() {
         }

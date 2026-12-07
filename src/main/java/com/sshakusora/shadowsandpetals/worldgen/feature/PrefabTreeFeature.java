@@ -44,76 +44,6 @@ public class PrefabTreeFeature extends Feature<PrefabTreeConfiguration> {
         super(codec);
     }
 
-    @Override
-    public boolean place(FeaturePlaceContext<PrefabTreeConfiguration> context) {
-        PrefabTreeConfiguration config = context.config();
-        if (config.templates().isEmpty()) {
-            return false;
-        }
-
-        WorldGenLevel level = context.level();
-        ServerLevel serverLevel = level.getLevel();
-        RandomSource random = context.random();
-        BlockPos origin = context.origin();
-
-        ResourceLocation templateId = config.templates().get(random.nextInt(config.templates().size()));
-        Optional<StructureTemplate> optionalTemplate = serverLevel.getStructureManager().get(templateId);
-        if (optionalTemplate.isEmpty()) {
-            return false;
-        }
-
-        StructureTemplate template = optionalTemplate.get();
-        Rotation rotation = config.allowRotation() ? ROTATIONS[random.nextInt(ROTATIONS.length)] : Rotation.NONE;
-        Mirror mirror = pickMirror(random, config.allowMirror());
-        BlockPos localAnchor = new BlockPos(template.getSize().getX() / 2, 0, template.getSize().getZ() / 2);
-        long paletteSeed = random.nextLong();
-        StructurePlaceSettings settings = new StructurePlaceSettings()
-                .setRotation(rotation)
-                .setMirror(mirror)
-                .setRotationPivot(localAnchor)
-                .setIgnoreEntities(true)
-                .setKnownShape(false)
-                .setRandom(RandomSource.create(paletteSeed));
-
-        BlockPos placementOrigin = alignTemplateToSapling(settings, localAnchor, origin);
-        TemplateTreeBlocks templateBlocks = collectTemplateTreeBlocks(template, settings, placementOrigin, paletteSeed);
-        Set<BlockPos> erodedLeaves = selectErodedLeaves(templateBlocks, config, random.nextLong());
-        settings.addProcessor(BlockIgnoreProcessor.STRUCTURE_AND_AIR)
-                .addProcessor(new LeafNoiseErosionProcessor(erodedLeaves))
-                .addProcessor(new SkipBlockedLeavesProcessor(level));
-
-        BoundingBox boundingBox = template.getBoundingBox(settings, placementOrigin);
-        if (!hasRoomForTrunk(level, templateBlocks.logs(), origin)) {
-            return false;
-        }
-
-        if (!template.placeInWorld(level, placementOrigin, placementOrigin, settings, random, BLOCK_UPDATE_FLAGS)) {
-            return false;
-        }
-
-        Set<BlockPos> logs = Sets.newHashSet();
-        Set<BlockPos> leaves = Sets.newHashSet();
-        collectTreeBlocks(level, boundingBox, logs, leaves);
-        if (logs.isEmpty()) {
-            return false;
-        }
-
-        extendBaseLogs(level, logs, config.trunkBaseExtensionMax());
-
-        if (config.updateLeafDistance()) {
-            collectTreeBlocks(level, boundingBox, logs, leaves);
-            List<BlockPos> allPlacedBlocks = new ArrayList<>(logs);
-            allPlacedBlocks.addAll(leaves);
-            Optional<BoundingBox> updatedBounds = BoundingBox.encapsulatingPositions(allPlacedBlocks);
-            if (updatedBounds.isPresent()) {
-                DiscreteVoxelShape shape = updateLeavesCompat(level, updatedBounds.get(), logs, Set.of(), Set.of());
-                StructureTemplate.updateShapeAtEdge(level, EDGE_UPDATE_FLAGS, shape, updatedBounds.get().minX(), updatedBounds.get().minY(), updatedBounds.get().minZ());
-            }
-        }
-
-        return true;
-    }
-
     private static Mirror pickMirror(RandomSource random, boolean allowMirror) {
         if (!allowMirror || !random.nextBoolean()) {
             return Mirror.NONE;
@@ -325,6 +255,146 @@ public class PrefabTreeFeature extends Feature<PrefabTreeConfiguration> {
         return baseLogs;
     }
 
+    private static boolean isInsideBuildHeight(WorldGenLevel level, BlockPos pos) {
+        return pos.getY() >= level.getMinBuildHeight() && pos.getY() < level.getMaxBuildHeight();
+    }
+
+    private static DiscreteVoxelShape updateLeavesCompat(
+            LevelAccessor level,
+            BoundingBox bounds,
+            Set<BlockPos> logs,
+            Set<BlockPos> roots,
+            Set<BlockPos> decorators
+    ) {
+        DiscreteVoxelShape shape = new BitSetDiscreteVoxelShape(
+                bounds.getXSpan(), bounds.getYSpan(), bounds.getZSpan());
+        List<Set<BlockPos>> byDistance = new ArrayList<>(7);
+        for (int i = 0; i < 7; i++) {
+            byDistance.add(Sets.newHashSet());
+        }
+        for (BlockPos pos : Sets.union(roots, decorators)) {
+            if (bounds.isInside(pos)) {
+                shape.fill(pos.getX() - bounds.minX(), pos.getY() - bounds.minY(), pos.getZ() - bounds.minZ());
+            }
+        }
+
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        byDistance.get(0).addAll(logs);
+        int distance = 0;
+        while (true) {
+            while (distance < 7 && byDistance.get(distance).isEmpty()) {
+                distance++;
+            }
+            if (distance >= 7) {
+                return shape;
+            }
+
+            Iterator<BlockPos> iterator = byDistance.get(distance).iterator();
+            BlockPos pos = iterator.next();
+            iterator.remove();
+            if (!bounds.isInside(pos)) {
+                continue;
+            }
+
+            if (distance != 0) {
+                BlockState state = level.getBlockState(pos);
+                if (state.hasProperty(BlockStateProperties.DISTANCE)) {
+                    level.setBlock(pos, state.setValue(BlockStateProperties.DISTANCE, distance), BLOCK_UPDATE_FLAGS);
+                }
+            }
+            shape.fill(pos.getX() - bounds.minX(), pos.getY() - bounds.minY(), pos.getZ() - bounds.minZ());
+            for (Direction direction : Direction.values()) {
+                cursor.setWithOffset(pos, direction);
+                if (!bounds.isInside(cursor)) {
+                    continue;
+                }
+                int x = cursor.getX() - bounds.minX();
+                int y = cursor.getY() - bounds.minY();
+                int z = cursor.getZ() - bounds.minZ();
+                if (shape.isFull(x, y, z)) {
+                    continue;
+                }
+                OptionalInt existingDistance = LeavesBlock.getOptionalDistanceAt(level.getBlockState(cursor));
+                if (existingDistance.isPresent()) {
+                    int nextDistance = Math.min(existingDistance.getAsInt(), distance + 1);
+                    if (nextDistance < 7) {
+                        byDistance.get(nextDistance).add(cursor.immutable());
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public boolean place(FeaturePlaceContext<PrefabTreeConfiguration> context) {
+        PrefabTreeConfiguration config = context.config();
+        if (config.templates().isEmpty()) {
+            return false;
+        }
+
+        WorldGenLevel level = context.level();
+        ServerLevel serverLevel = level.getLevel();
+        RandomSource random = context.random();
+        BlockPos origin = context.origin();
+
+        ResourceLocation templateId = config.templates().get(random.nextInt(config.templates().size()));
+        Optional<StructureTemplate> optionalTemplate = serverLevel.getStructureManager().get(templateId);
+        if (optionalTemplate.isEmpty()) {
+            return false;
+        }
+
+        StructureTemplate template = optionalTemplate.get();
+        Rotation rotation = config.allowRotation() ? ROTATIONS[random.nextInt(ROTATIONS.length)] : Rotation.NONE;
+        Mirror mirror = pickMirror(random, config.allowMirror());
+        BlockPos localAnchor = new BlockPos(template.getSize().getX() / 2, 0, template.getSize().getZ() / 2);
+        long paletteSeed = random.nextLong();
+        StructurePlaceSettings settings = new StructurePlaceSettings()
+                .setRotation(rotation)
+                .setMirror(mirror)
+                .setRotationPivot(localAnchor)
+                .setIgnoreEntities(true)
+                .setKnownShape(false)
+                .setRandom(RandomSource.create(paletteSeed));
+
+        BlockPos placementOrigin = alignTemplateToSapling(settings, localAnchor, origin);
+        TemplateTreeBlocks templateBlocks = collectTemplateTreeBlocks(template, settings, placementOrigin, paletteSeed);
+        Set<BlockPos> erodedLeaves = selectErodedLeaves(templateBlocks, config, random.nextLong());
+        settings.addProcessor(BlockIgnoreProcessor.STRUCTURE_AND_AIR)
+                .addProcessor(new LeafNoiseErosionProcessor(erodedLeaves))
+                .addProcessor(new SkipBlockedLeavesProcessor(level));
+
+        BoundingBox boundingBox = template.getBoundingBox(settings, placementOrigin);
+        if (!hasRoomForTrunk(level, templateBlocks.logs(), origin)) {
+            return false;
+        }
+
+        if (!template.placeInWorld(level, placementOrigin, placementOrigin, settings, random, BLOCK_UPDATE_FLAGS)) {
+            return false;
+        }
+
+        Set<BlockPos> logs = Sets.newHashSet();
+        Set<BlockPos> leaves = Sets.newHashSet();
+        collectTreeBlocks(level, boundingBox, logs, leaves);
+        if (logs.isEmpty()) {
+            return false;
+        }
+
+        extendBaseLogs(level, logs, config.trunkBaseExtensionMax());
+
+        if (config.updateLeafDistance()) {
+            collectTreeBlocks(level, boundingBox, logs, leaves);
+            List<BlockPos> allPlacedBlocks = new ArrayList<>(logs);
+            allPlacedBlocks.addAll(leaves);
+            Optional<BoundingBox> updatedBounds = BoundingBox.encapsulatingPositions(allPlacedBlocks);
+            if (updatedBounds.isPresent()) {
+                DiscreteVoxelShape shape = updateLeavesCompat(level, updatedBounds.get(), logs, Set.of(), Set.of());
+                StructureTemplate.updateShapeAtEdge(level, EDGE_UPDATE_FLAGS, shape, updatedBounds.get().minX(), updatedBounds.get().minY(), updatedBounds.get().minZ());
+            }
+        }
+
+        return true;
+    }
+
     private record TemplateTreeBlocks(Set<BlockPos> logs, Set<BlockPos> leaves) {
     }
 
@@ -397,76 +467,6 @@ public class PrefabTreeFeature extends Feature<PrefabTreeConfiguration> {
         @Override
         protected StructureProcessorType<?> getType() {
             return StructureProcessorType.NOP;
-        }
-    }
-
-    private static boolean isInsideBuildHeight(WorldGenLevel level, BlockPos pos) {
-        return pos.getY() >= level.getMinBuildHeight() && pos.getY() < level.getMaxBuildHeight();
-    }
-
-    private static DiscreteVoxelShape updateLeavesCompat(
-            LevelAccessor level,
-            BoundingBox bounds,
-            Set<BlockPos> logs,
-            Set<BlockPos> roots,
-            Set<BlockPos> decorators
-    ) {
-        DiscreteVoxelShape shape = new BitSetDiscreteVoxelShape(
-                bounds.getXSpan(), bounds.getYSpan(), bounds.getZSpan());
-        List<Set<BlockPos>> byDistance = new ArrayList<>(7);
-        for (int i = 0; i < 7; i++) {
-            byDistance.add(Sets.newHashSet());
-        }
-        for (BlockPos pos : Sets.union(roots, decorators)) {
-            if (bounds.isInside(pos)) {
-                shape.fill(pos.getX() - bounds.minX(), pos.getY() - bounds.minY(), pos.getZ() - bounds.minZ());
-            }
-        }
-
-        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        byDistance.get(0).addAll(logs);
-        int distance = 0;
-        while (true) {
-            while (distance < 7 && byDistance.get(distance).isEmpty()) {
-                distance++;
-            }
-            if (distance >= 7) {
-                return shape;
-            }
-
-            Iterator<BlockPos> iterator = byDistance.get(distance).iterator();
-            BlockPos pos = iterator.next();
-            iterator.remove();
-            if (!bounds.isInside(pos)) {
-                continue;
-            }
-
-            if (distance != 0) {
-                BlockState state = level.getBlockState(pos);
-                if (state.hasProperty(BlockStateProperties.DISTANCE)) {
-                    level.setBlock(pos, state.setValue(BlockStateProperties.DISTANCE, distance), BLOCK_UPDATE_FLAGS);
-                }
-            }
-            shape.fill(pos.getX() - bounds.minX(), pos.getY() - bounds.minY(), pos.getZ() - bounds.minZ());
-            for (Direction direction : Direction.values()) {
-                cursor.setWithOffset(pos, direction);
-                if (!bounds.isInside(cursor)) {
-                    continue;
-                }
-                int x = cursor.getX() - bounds.minX();
-                int y = cursor.getY() - bounds.minY();
-                int z = cursor.getZ() - bounds.minZ();
-                if (shape.isFull(x, y, z)) {
-                    continue;
-                }
-                OptionalInt existingDistance = LeavesBlock.getOptionalDistanceAt(level.getBlockState(cursor));
-                if (existingDistance.isPresent()) {
-                    int nextDistance = Math.min(existingDistance.getAsInt(), distance + 1);
-                    if (nextDistance < 7) {
-                        byDistance.get(nextDistance).add(cursor.immutable());
-                    }
-                }
-            }
         }
     }
 }

@@ -48,6 +48,11 @@ public class HedgeRecipe extends CustomRecipe {
         this.tall = tall;
     }
 
+    private static boolean isLeafBlock(Block block) {
+        return (block instanceof LeavesBlock || block.defaultBlockState().is(BlockTags.LEAVES))
+                && block.asItem() instanceof BlockItem;
+    }
+
     public boolean tall() {
         return tall;
     }
@@ -126,10 +131,5 @@ public class HedgeRecipe extends CustomRecipe {
             return null;
         }
         return leaves;
-    }
-
-    private static boolean isLeafBlock(Block block) {
-        return (block instanceof LeavesBlock || block.defaultBlockState().is(BlockTags.LEAVES))
-                && block.asItem() instanceof BlockItem;
     }
 }

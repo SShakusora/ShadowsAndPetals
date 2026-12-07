@@ -68,526 +68,152 @@ public final class ModBlocks {
                             .strength(5.0F, 6.0F).requiresCorrectToolForDrops())
                     .withItem()
                     .register();
-
+    public static final List<DeferredBlock<? extends Block>> METAL_BLOCKS = List.of(
+            BAUXITE_ORE, DEEPSLATE_BAUXITE_ORE, RAW_BAUXITE_BLOCK, ALUMINUM_BLOCK);
     public static final DeferredBlock<SaplingBlock> SAKURA_SAPLING =
             REGISTRIES.block("sakura_sapling", p -> new SaplingBlock(ModTreeGrowers.SAKURA, p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_SAPLING))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<LeavesBlock> SAKURA_LEAVES =
             REGISTRIES.block("sakura_leaves", LeavesBlock::new)
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_LEAVES)
                             .mapColor(MapColor.COLOR_PINK))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<CarpetBlock> SAKURA_LEAVES_CARPET =
             REGISTRIES.block("sakura_leaves_carpet", CarpetBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_PINK).strength(0.1F))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<SlabBlock> SAKURA_LEAVES_SLAB =
             REGISTRIES.block("sakura_leaves_slab", SlabBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_PINK))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<VerticalSlabBlock> SAKURA_LEAVES_VERTICAL_SLAB =
             REGISTRIES.block("sakura_leaves_vertical_slab", VerticalSlabBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_PINK))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<StairBlock> SAKURA_LEAVES_STAIRS =
             REGISTRIES.block("sakura_leaves_stairs", p -> new StairBlock(SAKURA_LEAVES.get().defaultBlockState(), p))
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_PINK))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<LeafWallBlock> SAKURA_LEAF_WALL =
             REGISTRIES.block("sakura_leaf_wall", LeafWallBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_PINK))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<SaplingBlock> MAPLE_SAPLING =
             REGISTRIES.block("maple_sapling", p -> new SaplingBlock(ModTreeGrowers.MAPLE, p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<LeavesBlock> MAPLE_LEAVES =
             REGISTRIES.block("maple_leaves", LeavesBlock::new)
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
                             .mapColor(MapColor.COLOR_RED))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<CarpetBlock> MAPLE_LEAVES_CARPET =
             REGISTRIES.block("maple_leaves_carpet", CarpetBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_RED).strength(0.1F))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<SlabBlock> MAPLE_LEAVES_SLAB =
             REGISTRIES.block("maple_leaves_slab", SlabBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_RED))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<VerticalSlabBlock> MAPLE_LEAVES_VERTICAL_SLAB =
             REGISTRIES.block("maple_leaves_vertical_slab", VerticalSlabBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_RED))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<StairBlock> MAPLE_LEAVES_STAIRS =
             REGISTRIES.block("maple_leaves_stairs", p -> new StairBlock(MAPLE_LEAVES.get().defaultBlockState(), p))
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_RED))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<LeafWallBlock> MAPLE_LEAF_WALL =
             REGISTRIES.block("maple_leaf_wall", LeafWallBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_RED))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<SaplingBlock> GINKGO_SAPLING =
             REGISTRIES.block("ginkgo_sapling", p -> new SaplingBlock(ModTreeGrowers.GINKGO, p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<LeavesBlock> GINKGO_LEAVES =
             REGISTRIES.block("ginkgo_leaves", LeavesBlock::new)
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
                             .mapColor(MapColor.COLOR_YELLOW))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<CarpetBlock> GINKGO_LEAVES_CARPET =
             REGISTRIES.block("ginkgo_leaves_carpet", CarpetBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_YELLOW).strength(0.1F))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<SlabBlock> GINKGO_LEAVES_SLAB =
             REGISTRIES.block("ginkgo_leaves_slab", SlabBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_YELLOW))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<VerticalSlabBlock> GINKGO_LEAVES_VERTICAL_SLAB =
             REGISTRIES.block("ginkgo_leaves_vertical_slab", VerticalSlabBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_YELLOW))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<StairBlock> GINKGO_LEAVES_STAIRS =
             REGISTRIES.block("ginkgo_leaves_stairs", p -> new StairBlock(GINKGO_LEAVES.get().defaultBlockState(), p))
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_YELLOW))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<LeafWallBlock> GINKGO_LEAF_WALL =
             REGISTRIES.block("ginkgo_leaf_wall", LeafWallBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_YELLOW))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<SaplingBlock> AUTUMN_OAK_SAPLING =
             REGISTRIES.block("autumn_oak_sapling", p -> new SaplingBlock(ModTreeGrowers.AUTUMN_OAK, p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<LeavesBlock> AUTUMN_OAK_LEAVES =
             REGISTRIES.block("autumn_oak_leaves", LeavesBlock::new)
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
                             .mapColor(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<CarpetBlock> AUTUMN_OAK_LEAVES_CARPET =
             REGISTRIES.block("autumn_oak_leaves_carpet", CarpetBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE).strength(0.1F))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<SlabBlock> AUTUMN_OAK_LEAVES_SLAB =
             REGISTRIES.block("autumn_oak_leaves_slab", SlabBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<VerticalSlabBlock> AUTUMN_OAK_LEAVES_VERTICAL_SLAB =
             REGISTRIES.block("autumn_oak_leaves_vertical_slab", VerticalSlabBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<StairBlock> AUTUMN_OAK_LEAVES_STAIRS =
             REGISTRIES.block("autumn_oak_leaves_stairs", p -> new StairBlock(AUTUMN_OAK_LEAVES.get().defaultBlockState(), p))
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
-
     public static final DeferredBlock<LeafWallBlock> AUTUMN_OAK_LEAF_WALL =
             REGISTRIES.block("autumn_oak_leaf_wall", LeafWallBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
-
-    public static final DeferredBlock<HedgeBlock> HEDGE =
-            REGISTRIES.block("hedge", HedgeBlock::new)
-                    .properties(p -> leafDecorationProperties(MapColor.COLOR_GREEN))
-                    .withCustomItem(block -> new HedgeItem(block, new Item.Properties()))
-                    .register();
-
-    public static final DeferredBlock<TallHedgeBlock> TALL_HEDGE =
-            REGISTRIES.block("tall_hedge", TallHedgeBlock::new)
-                    .properties(p -> leafDecorationProperties(MapColor.COLOR_GREEN))
-                    .withCustomItem(block -> new HedgeItem(block, new Item.Properties()))
-                    .register();
-
-    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SAKURA_LOG =
-            REGISTRIES.block("stripped_sakura_log", RotatedPillarBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_CHERRY_LOG)
-                            .mapColor(MapColor.TERRACOTTA_WHITE))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SAKURA_WOOD =
-            REGISTRIES.block("stripped_sakura_wood", RotatedPillarBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_CHERRY_WOOD)
-                            .mapColor(MapColor.TERRACOTTA_WHITE))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<StrippableLogBlock> SAKURA_LOG =
-            REGISTRIES.block("sakura_log", p -> new StrippableLogBlock(p, STRIPPED_SAKURA_LOG))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_LOG))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<StrippableLogBlock> SAKURA_WOOD =
-            REGISTRIES.block("sakura_wood", p -> new StrippableLogBlock(p, STRIPPED_SAKURA_WOOD))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_WOOD))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<Block> SAKURA_PLANKS =
-            REGISTRIES.block("sakura_planks")
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_PLANKS)
-                            .mapColor(MapColor.TERRACOTTA_WHITE))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<SlabBlock> SAKURA_SLAB =
-            REGISTRIES.block("sakura_slab", SlabBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_SLAB)
-                            .mapColor(MapColor.TERRACOTTA_WHITE))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<StairBlock> SAKURA_STAIRS =
-            REGISTRIES.block("sakura_stairs", p -> new StairBlock(SAKURA_PLANKS.get().defaultBlockState(), p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_STAIRS)
-                            .mapColor(MapColor.TERRACOTTA_WHITE))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<FenceBlock> SAKURA_FENCE =
-            REGISTRIES.block("sakura_fence", FenceBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_FENCE)
-                            .mapColor(MapColor.TERRACOTTA_WHITE))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<FenceGateBlock> SAKURA_FENCE_GATE =
-            REGISTRIES.block("sakura_fence_gate", p -> new FenceGateBlock(WoodType.CHERRY, p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_FENCE_GATE)
-                            .mapColor(MapColor.TERRACOTTA_WHITE))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<PressurePlateBlock> SAKURA_PRESSURE_PLATE =
-            REGISTRIES.block("sakura_pressure_plate", p -> new PressurePlateBlock(BlockSetType.CHERRY, p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_PRESSURE_PLATE)
-                            .mapColor(MapColor.TERRACOTTA_WHITE))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<DoorBlock> SAKURA_DOOR =
-            REGISTRIES.block("sakura_door", p -> new DoorBlock(BlockSetType.CHERRY, p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_DOOR)
-                            .mapColor(MapColor.TERRACOTTA_WHITE))
-                    .withCustomItem((block, properties) -> new DoubleHighBlockItem(block, properties))
-                    .register();
-
-    public static final DeferredBlock<ButtonBlock> SAKURA_BUTTON =
-            REGISTRIES.block("sakura_button", p -> new ButtonBlock(BlockSetType.CHERRY, 30, p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_BUTTON))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_MAPLE_LOG =
-            REGISTRIES.block("stripped_maple_log", RotatedPillarBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_LOG)
-                            .mapColor(MapColor.COLOR_RED))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_MAPLE_WOOD =
-            REGISTRIES.block("stripped_maple_wood", RotatedPillarBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD)
-                            .mapColor(MapColor.COLOR_RED))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<StrippableLogBlock> MAPLE_LOG =
-            REGISTRIES.block("maple_log", p -> new StrippableLogBlock(p, STRIPPED_MAPLE_LOG))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<StrippableLogBlock> MAPLE_WOOD =
-            REGISTRIES.block("maple_wood", p -> new StrippableLogBlock(p, STRIPPED_MAPLE_WOOD))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<Block> MAPLE_PLANKS =
-            REGISTRIES.block("maple_planks")
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-                            .mapColor(MapColor.COLOR_RED))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<SlabBlock> MAPLE_SLAB =
-            REGISTRIES.block("maple_slab", SlabBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB)
-                            .mapColor(MapColor.COLOR_RED))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<StairBlock> MAPLE_STAIRS =
-            REGISTRIES.block("maple_stairs", p -> new StairBlock(MAPLE_PLANKS.get().defaultBlockState(), p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_STAIRS)
-                            .mapColor(MapColor.COLOR_RED))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<FenceBlock> MAPLE_FENCE =
-            REGISTRIES.block("maple_fence", FenceBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE)
-                            .mapColor(MapColor.COLOR_RED))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<FenceGateBlock> MAPLE_FENCE_GATE =
-            REGISTRIES.block("maple_fence_gate", p -> new FenceGateBlock(WoodType.OAK, p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE)
-                            .mapColor(MapColor.COLOR_RED))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<PressurePlateBlock> MAPLE_PRESSURE_PLATE =
-            REGISTRIES.block("maple_pressure_plate", p -> new PressurePlateBlock(BlockSetType.OAK, p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE)
-                            .mapColor(MapColor.COLOR_RED))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<DoorBlock> MAPLE_DOOR =
-            REGISTRIES.block("maple_door", p -> new DoorBlock(BlockSetType.OAK, p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR)
-                            .mapColor(MapColor.COLOR_RED))
-                    .withCustomItem((block, properties) -> new DoubleHighBlockItem(block, properties))
-                    .register();
-
-    public static final DeferredBlock<ButtonBlock> MAPLE_BUTTON =
-            REGISTRIES.block("maple_button", p -> new ButtonBlock(BlockSetType.OAK, 30, p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_BUTTON))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_GINKGO_LOG =
-            REGISTRIES.block("stripped_ginkgo_log", RotatedPillarBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_LOG)
-                            .mapColor(MapColor.COLOR_YELLOW))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_GINKGO_WOOD =
-            REGISTRIES.block("stripped_ginkgo_wood", RotatedPillarBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD)
-                            .mapColor(MapColor.COLOR_YELLOW))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<StrippableLogBlock> GINKGO_LOG =
-            REGISTRIES.block("ginkgo_log", p -> new StrippableLogBlock(p, STRIPPED_GINKGO_LOG))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<StrippableLogBlock> GINKGO_WOOD =
-            REGISTRIES.block("ginkgo_wood", p -> new StrippableLogBlock(p, STRIPPED_GINKGO_WOOD))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<Block> GINKGO_PLANKS =
-            REGISTRIES.block("ginkgo_planks")
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-                            .mapColor(MapColor.COLOR_YELLOW))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<SlabBlock> GINKGO_SLAB =
-            REGISTRIES.block("ginkgo_slab", SlabBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB)
-                            .mapColor(MapColor.COLOR_YELLOW))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<StairBlock> GINKGO_STAIRS =
-            REGISTRIES.block("ginkgo_stairs", p -> new StairBlock(GINKGO_PLANKS.get().defaultBlockState(), p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_STAIRS)
-                            .mapColor(MapColor.COLOR_YELLOW))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<FenceBlock> GINKGO_FENCE =
-            REGISTRIES.block("ginkgo_fence", FenceBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE)
-                            .mapColor(MapColor.COLOR_YELLOW))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<FenceGateBlock> GINKGO_FENCE_GATE =
-            REGISTRIES.block("ginkgo_fence_gate", p -> new FenceGateBlock(WoodType.OAK, p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE)
-                            .mapColor(MapColor.COLOR_YELLOW))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<PressurePlateBlock> GINKGO_PRESSURE_PLATE =
-            REGISTRIES.block("ginkgo_pressure_plate", p -> new PressurePlateBlock(BlockSetType.OAK, p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE)
-                            .mapColor(MapColor.COLOR_YELLOW))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<DoorBlock> GINKGO_DOOR =
-            REGISTRIES.block("ginkgo_door", p -> new DoorBlock(BlockSetType.OAK, p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR)
-                            .mapColor(MapColor.COLOR_YELLOW))
-                    .withCustomItem((block, properties) -> new DoubleHighBlockItem(block, properties))
-                    .register();
-
-    public static final DeferredBlock<ButtonBlock> GINKGO_BUTTON =
-            REGISTRIES.block("ginkgo_button", p -> new ButtonBlock(BlockSetType.OAK, 30, p))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_BUTTON))
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<WoodPostBlock> STRIPPED_SAKURA_POST =
-            REGISTRIES.block("stripped_sakura_post", WoodPostBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_SAKURA_LOG.get())
-                            .strength(2.0F).noOcclusion().dynamicShape())
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<WoodPostBlock> STRIPPED_SAKURA_WOOD_POST =
-            REGISTRIES.block("stripped_sakura_wood_post", WoodPostBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_SAKURA_WOOD.get())
-                            .strength(2.0F).noOcclusion().dynamicShape())
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<WoodPostBlock> SAKURA_POST =
-            REGISTRIES.block("sakura_post", p -> new WoodPostBlock(p, STRIPPED_SAKURA_POST))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(SAKURA_LOG.get())
-                            .strength(2.0F).noOcclusion().dynamicShape())
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<WoodPostBlock> SAKURA_WOOD_POST =
-            REGISTRIES.block("sakura_wood_post", p -> new WoodPostBlock(p, STRIPPED_SAKURA_WOOD_POST))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(SAKURA_WOOD.get())
-                            .strength(2.0F).noOcclusion().dynamicShape())
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<WoodPostBlock> STRIPPED_MAPLE_POST =
-            REGISTRIES.block("stripped_maple_post", WoodPostBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_MAPLE_LOG.get())
-                            .strength(2.0F).noOcclusion().dynamicShape())
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<WoodPostBlock> STRIPPED_MAPLE_WOOD_POST =
-            REGISTRIES.block("stripped_maple_wood_post", WoodPostBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_MAPLE_WOOD.get())
-                            .strength(2.0F).noOcclusion().dynamicShape())
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<WoodPostBlock> MAPLE_POST =
-            REGISTRIES.block("maple_post", p -> new WoodPostBlock(p, STRIPPED_MAPLE_POST))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(MAPLE_LOG.get())
-                            .strength(2.0F).noOcclusion().dynamicShape())
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<WoodPostBlock> MAPLE_WOOD_POST =
-            REGISTRIES.block("maple_wood_post", p -> new WoodPostBlock(p, STRIPPED_MAPLE_WOOD_POST))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(MAPLE_WOOD.get())
-                            .strength(2.0F).noOcclusion().dynamicShape())
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<WoodPostBlock> STRIPPED_GINKGO_POST =
-            REGISTRIES.block("stripped_ginkgo_post", WoodPostBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_GINKGO_LOG.get())
-                            .strength(2.0F).noOcclusion().dynamicShape())
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<WoodPostBlock> STRIPPED_GINKGO_WOOD_POST =
-            REGISTRIES.block("stripped_ginkgo_wood_post", WoodPostBlock::new)
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_GINKGO_WOOD.get())
-                            .strength(2.0F).noOcclusion().dynamicShape())
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<WoodPostBlock> GINKGO_POST =
-            REGISTRIES.block("ginkgo_post", p -> new WoodPostBlock(p, STRIPPED_GINKGO_POST))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(GINKGO_LOG.get())
-                            .strength(2.0F).noOcclusion().dynamicShape())
-                    .withItem()
-                    .register();
-
-    public static final DeferredBlock<WoodPostBlock> GINKGO_WOOD_POST =
-            REGISTRIES.block("ginkgo_wood_post", p -> new WoodPostBlock(p, STRIPPED_GINKGO_WOOD_POST))
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(GINKGO_WOOD.get())
-                            .strength(2.0F).noOcclusion().dynamicShape())
-                    .withItem()
-                    .register();
-
-    public static final Map<DyeColor, DeferredBlock<PlasterBlock>> PLASTER_BLOCKS = registerPlasterBlocks();
-    public static final List<PlasterFamily> PLASTER_FAMILIES = registerPlasterFamilies();
-    public static final Map<DyeColor, DeferredBlock<RoofTileBlock>> ROOF_TILES = registerRoofTiles();
-    public static final List<RoofTileFamily> ROOF_TILE_FAMILIES = registerRoofTileFamilies();
-
-    public static final List<DeferredBlock<? extends Block>> METAL_BLOCKS = List.of(
-            BAUXITE_ORE, DEEPSLATE_BAUXITE_ORE, RAW_BAUXITE_BLOCK, ALUMINUM_BLOCK);
-
     public static final List<TreeFamily> TREE_FAMILIES = List.of(
             new TreeFamily("sakura", SAKURA_SAPLING, SAKURA_LEAVES,
                     SAKURA_LEAVES_CARPET, SAKURA_LEAVES_SLAB, SAKURA_LEAVES_VERTICAL_SLAB,
@@ -601,7 +227,296 @@ public final class ModBlocks {
             new TreeFamily("autumn_oak", AUTUMN_OAK_SAPLING, AUTUMN_OAK_LEAVES,
                     AUTUMN_OAK_LEAVES_CARPET, AUTUMN_OAK_LEAVES_SLAB, AUTUMN_OAK_LEAVES_VERTICAL_SLAB,
                     AUTUMN_OAK_LEAVES_STAIRS, AUTUMN_OAK_LEAF_WALL));
-
+    public static final DeferredBlock<HedgeBlock> HEDGE =
+            REGISTRIES.block("hedge", HedgeBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_GREEN))
+                    .withCustomItem(block -> new HedgeItem(block, new Item.Properties()))
+                    .register();
+    public static final DeferredBlock<TallHedgeBlock> TALL_HEDGE =
+            REGISTRIES.block("tall_hedge", TallHedgeBlock::new)
+                    .properties(p -> leafDecorationProperties(MapColor.COLOR_GREEN))
+                    .withCustomItem(block -> new HedgeItem(block, new Item.Properties()))
+                    .register();
+    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SAKURA_LOG =
+            REGISTRIES.block("stripped_sakura_log", RotatedPillarBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_CHERRY_LOG)
+                            .mapColor(MapColor.TERRACOTTA_WHITE))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SAKURA_WOOD =
+            REGISTRIES.block("stripped_sakura_wood", RotatedPillarBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_CHERRY_WOOD)
+                            .mapColor(MapColor.TERRACOTTA_WHITE))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<StrippableLogBlock> SAKURA_LOG =
+            REGISTRIES.block("sakura_log", p -> new StrippableLogBlock(p, STRIPPED_SAKURA_LOG))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_LOG))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<StrippableLogBlock> SAKURA_WOOD =
+            REGISTRIES.block("sakura_wood", p -> new StrippableLogBlock(p, STRIPPED_SAKURA_WOOD))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_WOOD))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<Block> SAKURA_PLANKS =
+            REGISTRIES.block("sakura_planks")
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_PLANKS)
+                            .mapColor(MapColor.TERRACOTTA_WHITE))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<SlabBlock> SAKURA_SLAB =
+            REGISTRIES.block("sakura_slab", SlabBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_SLAB)
+                            .mapColor(MapColor.TERRACOTTA_WHITE))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<StairBlock> SAKURA_STAIRS =
+            REGISTRIES.block("sakura_stairs", p -> new StairBlock(SAKURA_PLANKS.get().defaultBlockState(), p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_STAIRS)
+                            .mapColor(MapColor.TERRACOTTA_WHITE))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<FenceBlock> SAKURA_FENCE =
+            REGISTRIES.block("sakura_fence", FenceBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_FENCE)
+                            .mapColor(MapColor.TERRACOTTA_WHITE))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<FenceGateBlock> SAKURA_FENCE_GATE =
+            REGISTRIES.block("sakura_fence_gate", p -> new FenceGateBlock(WoodType.CHERRY, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_FENCE_GATE)
+                            .mapColor(MapColor.TERRACOTTA_WHITE))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<PressurePlateBlock> SAKURA_PRESSURE_PLATE =
+            REGISTRIES.block("sakura_pressure_plate", p -> new PressurePlateBlock(BlockSetType.CHERRY, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_PRESSURE_PLATE)
+                            .mapColor(MapColor.TERRACOTTA_WHITE))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<DoorBlock> SAKURA_DOOR =
+            REGISTRIES.block("sakura_door", p -> new DoorBlock(BlockSetType.CHERRY, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_DOOR)
+                            .mapColor(MapColor.TERRACOTTA_WHITE))
+                    .withCustomItem((block, properties) -> new DoubleHighBlockItem(block, properties))
+                    .register();
+    public static final DeferredBlock<ButtonBlock> SAKURA_BUTTON =
+            REGISTRIES.block("sakura_button", p -> new ButtonBlock(BlockSetType.CHERRY, 30, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_BUTTON))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_MAPLE_LOG =
+            REGISTRIES.block("stripped_maple_log", RotatedPillarBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_LOG)
+                            .mapColor(MapColor.COLOR_RED))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_MAPLE_WOOD =
+            REGISTRIES.block("stripped_maple_wood", RotatedPillarBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD)
+                            .mapColor(MapColor.COLOR_RED))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<StrippableLogBlock> MAPLE_LOG =
+            REGISTRIES.block("maple_log", p -> new StrippableLogBlock(p, STRIPPED_MAPLE_LOG))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<StrippableLogBlock> MAPLE_WOOD =
+            REGISTRIES.block("maple_wood", p -> new StrippableLogBlock(p, STRIPPED_MAPLE_WOOD))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<Block> MAPLE_PLANKS =
+            REGISTRIES.block("maple_planks")
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                            .mapColor(MapColor.COLOR_RED))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<SlabBlock> MAPLE_SLAB =
+            REGISTRIES.block("maple_slab", SlabBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB)
+                            .mapColor(MapColor.COLOR_RED))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<StairBlock> MAPLE_STAIRS =
+            REGISTRIES.block("maple_stairs", p -> new StairBlock(MAPLE_PLANKS.get().defaultBlockState(), p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_STAIRS)
+                            .mapColor(MapColor.COLOR_RED))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<FenceBlock> MAPLE_FENCE =
+            REGISTRIES.block("maple_fence", FenceBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE)
+                            .mapColor(MapColor.COLOR_RED))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<FenceGateBlock> MAPLE_FENCE_GATE =
+            REGISTRIES.block("maple_fence_gate", p -> new FenceGateBlock(WoodType.OAK, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE)
+                            .mapColor(MapColor.COLOR_RED))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<PressurePlateBlock> MAPLE_PRESSURE_PLATE =
+            REGISTRIES.block("maple_pressure_plate", p -> new PressurePlateBlock(BlockSetType.OAK, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE)
+                            .mapColor(MapColor.COLOR_RED))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<DoorBlock> MAPLE_DOOR =
+            REGISTRIES.block("maple_door", p -> new DoorBlock(BlockSetType.OAK, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR)
+                            .mapColor(MapColor.COLOR_RED))
+                    .withCustomItem((block, properties) -> new DoubleHighBlockItem(block, properties))
+                    .register();
+    public static final DeferredBlock<ButtonBlock> MAPLE_BUTTON =
+            REGISTRIES.block("maple_button", p -> new ButtonBlock(BlockSetType.OAK, 30, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_BUTTON))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_GINKGO_LOG =
+            REGISTRIES.block("stripped_ginkgo_log", RotatedPillarBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_LOG)
+                            .mapColor(MapColor.COLOR_YELLOW))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_GINKGO_WOOD =
+            REGISTRIES.block("stripped_ginkgo_wood", RotatedPillarBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD)
+                            .mapColor(MapColor.COLOR_YELLOW))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<StrippableLogBlock> GINKGO_LOG =
+            REGISTRIES.block("ginkgo_log", p -> new StrippableLogBlock(p, STRIPPED_GINKGO_LOG))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<StrippableLogBlock> GINKGO_WOOD =
+            REGISTRIES.block("ginkgo_wood", p -> new StrippableLogBlock(p, STRIPPED_GINKGO_WOOD))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<Block> GINKGO_PLANKS =
+            REGISTRIES.block("ginkgo_planks")
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                            .mapColor(MapColor.COLOR_YELLOW))
+                    .withItem()
+                    .register();
+    public static final List<CasementWindowFamily> CASEMENT_WINDOW_FAMILIES = registerCasementWindows();
+    public static final DeferredBlock<SlabBlock> GINKGO_SLAB =
+            REGISTRIES.block("ginkgo_slab", SlabBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB)
+                            .mapColor(MapColor.COLOR_YELLOW))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<StairBlock> GINKGO_STAIRS =
+            REGISTRIES.block("ginkgo_stairs", p -> new StairBlock(GINKGO_PLANKS.get().defaultBlockState(), p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_STAIRS)
+                            .mapColor(MapColor.COLOR_YELLOW))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<FenceBlock> GINKGO_FENCE =
+            REGISTRIES.block("ginkgo_fence", FenceBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE)
+                            .mapColor(MapColor.COLOR_YELLOW))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<FenceGateBlock> GINKGO_FENCE_GATE =
+            REGISTRIES.block("ginkgo_fence_gate", p -> new FenceGateBlock(WoodType.OAK, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE)
+                            .mapColor(MapColor.COLOR_YELLOW))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<PressurePlateBlock> GINKGO_PRESSURE_PLATE =
+            REGISTRIES.block("ginkgo_pressure_plate", p -> new PressurePlateBlock(BlockSetType.OAK, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE)
+                            .mapColor(MapColor.COLOR_YELLOW))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<DoorBlock> GINKGO_DOOR =
+            REGISTRIES.block("ginkgo_door", p -> new DoorBlock(BlockSetType.OAK, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR)
+                            .mapColor(MapColor.COLOR_YELLOW))
+                    .withCustomItem((block, properties) -> new DoubleHighBlockItem(block, properties))
+                    .register();
+    public static final DeferredBlock<ButtonBlock> GINKGO_BUTTON =
+            REGISTRIES.block("ginkgo_button", p -> new ButtonBlock(BlockSetType.OAK, 30, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_BUTTON))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<WoodPostBlock> STRIPPED_SAKURA_POST =
+            REGISTRIES.block("stripped_sakura_post", WoodPostBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_SAKURA_LOG.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<WoodPostBlock> STRIPPED_SAKURA_WOOD_POST =
+            REGISTRIES.block("stripped_sakura_wood_post", WoodPostBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_SAKURA_WOOD.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<WoodPostBlock> SAKURA_POST =
+            REGISTRIES.block("sakura_post", p -> new WoodPostBlock(p, STRIPPED_SAKURA_POST))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(SAKURA_LOG.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<WoodPostBlock> SAKURA_WOOD_POST =
+            REGISTRIES.block("sakura_wood_post", p -> new WoodPostBlock(p, STRIPPED_SAKURA_WOOD_POST))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(SAKURA_WOOD.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<WoodPostBlock> STRIPPED_MAPLE_POST =
+            REGISTRIES.block("stripped_maple_post", WoodPostBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_MAPLE_LOG.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<WoodPostBlock> STRIPPED_MAPLE_WOOD_POST =
+            REGISTRIES.block("stripped_maple_wood_post", WoodPostBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_MAPLE_WOOD.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<WoodPostBlock> MAPLE_POST =
+            REGISTRIES.block("maple_post", p -> new WoodPostBlock(p, STRIPPED_MAPLE_POST))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(MAPLE_LOG.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<WoodPostBlock> MAPLE_WOOD_POST =
+            REGISTRIES.block("maple_wood_post", p -> new WoodPostBlock(p, STRIPPED_MAPLE_WOOD_POST))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(MAPLE_WOOD.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<WoodPostBlock> STRIPPED_GINKGO_POST =
+            REGISTRIES.block("stripped_ginkgo_post", WoodPostBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_GINKGO_LOG.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<WoodPostBlock> STRIPPED_GINKGO_WOOD_POST =
+            REGISTRIES.block("stripped_ginkgo_wood_post", WoodPostBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(STRIPPED_GINKGO_WOOD.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<WoodPostBlock> GINKGO_POST =
+            REGISTRIES.block("ginkgo_post", p -> new WoodPostBlock(p, STRIPPED_GINKGO_POST))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(GINKGO_LOG.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<WoodPostBlock> GINKGO_WOOD_POST =
+            REGISTRIES.block("ginkgo_wood_post", p -> new WoodPostBlock(p, STRIPPED_GINKGO_WOOD_POST))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(GINKGO_WOOD.get())
+                            .strength(2.0F).noOcclusion().dynamicShape())
+                    .withItem()
+                    .register();
     public static final List<WoodFamily> WOOD_FAMILIES = List.of(
             new WoodFamily("sakura",
                     SAKURA_LOG, STRIPPED_SAKURA_LOG, SAKURA_WOOD, STRIPPED_SAKURA_WOOD,
@@ -618,8 +533,11 @@ public final class ModBlocks {
                     GINKGO_PLANKS, GINKGO_SLAB, GINKGO_STAIRS, GINKGO_FENCE, GINKGO_FENCE_GATE,
                     GINKGO_PRESSURE_PLATE, GINKGO_BUTTON, GINKGO_DOOR,
                     GINKGO_POST, STRIPPED_GINKGO_POST, GINKGO_WOOD_POST, STRIPPED_GINKGO_WOOD_POST));
-
     public static final List<WoodPillarFamily> WOOD_PILLAR_FAMILIES = registerWoodPillars();
+    public static final Map<DyeColor, DeferredBlock<PlasterBlock>> PLASTER_BLOCKS = registerPlasterBlocks();
+    public static final List<PlasterFamily> PLASTER_FAMILIES = registerPlasterFamilies();
+    public static final Map<DyeColor, DeferredBlock<RoofTileBlock>> ROOF_TILES = registerRoofTiles();
+    public static final List<RoofTileFamily> ROOF_TILE_FAMILIES = registerRoofTileFamilies();
     public static final DeferredBlock<WoodPillarBlock> RED_LACQUERED_WOOD_PILLAR =
             REGISTRIES.block("red_lacquered_wood_pillar", WoodPillarBlock::new)
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
@@ -627,7 +545,8 @@ public final class ModBlocks {
                     .withItem()
                     .register();
 
-    public static final List<CasementWindowFamily> CASEMENT_WINDOW_FAMILIES = registerCasementWindows();
+    private ModBlocks() {
+    }
 
     private static List<CasementWindowFamily> registerCasementWindows() {
         List<CasementWindowFamily> families = new ArrayList<>();
@@ -660,10 +579,6 @@ public final class ModBlocks {
                 .withItem().register();
         return new CasementWindowFamily(name, planks, window, flammable);
     }
-
-    private ModBlocks() {
-    }
-
 
     public static void init() {
     }

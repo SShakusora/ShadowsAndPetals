@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.model;
+package com.sshakusora.shadowsandpetals.client.model.wood_post;
 
 import com.sshakusora.shadowsandpetals.common.block.WoodPostBlock;
 import net.minecraft.client.renderer.RenderType;
@@ -29,6 +29,14 @@ public final class WoodPostBakedModel extends BakedModelWrapper<BakedModel> impl
         super(original);
         this.links = Map.copyOf(links);
         this.chains = Map.copyOf(chains);
+    }
+
+    private static void append(List<BakedQuad> result, BakedModel model, @Nullable BlockState state,
+                               @Nullable Direction face, RandomSource random, ModelData data,
+                               @Nullable RenderType renderType) {
+        if (state == null || renderType == null || model.getRenderTypes(state, random, data).contains(renderType)) {
+            result.addAll(model.getQuads(state, face, random, data, renderType));
+        }
     }
 
     @Override
@@ -82,13 +90,5 @@ public final class WoodPostBakedModel extends BakedModelWrapper<BakedModel> impl
             case IRON_CHAIN -> chains.get(direction);
             case OTHER_POST -> state.getValue(WoodPostBlock.AXIS) == direction.getAxis() ? null : links.get(direction);
         };
-    }
-
-    private static void append(List<BakedQuad> result, BakedModel model, @Nullable BlockState state,
-                               @Nullable Direction face, RandomSource random, ModelData data,
-                               @Nullable RenderType renderType) {
-        if (state == null || renderType == null || model.getRenderTypes(state, random, data).contains(renderType)) {
-            result.addAll(model.getQuads(state, face, random, data, renderType));
-        }
     }
 }

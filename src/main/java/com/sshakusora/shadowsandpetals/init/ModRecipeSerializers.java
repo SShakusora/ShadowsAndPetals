@@ -10,7 +10,7 @@ public final class ModRecipeSerializers {
     private static final RegistryHub REGISTRIES = ShadowsAndPetals.getRegistries();
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<HedgeRecipe>> HEDGE_CRAFTING =
-            REGISTRIES.<HedgeRecipe>recipe("hedge_crafting", () -> HedgeRecipe.SERIALIZER).register().serializer();
+            REGISTRIES.recipe("hedge_crafting", () -> HedgeRecipe.SERIALIZER).register().serializer();
 
     private ModRecipeSerializers() {
     }

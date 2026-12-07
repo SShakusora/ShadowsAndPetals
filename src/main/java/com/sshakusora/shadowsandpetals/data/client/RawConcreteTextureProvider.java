@@ -30,6 +30,20 @@ public final class RawConcreteTextureProvider implements DataProvider {
         track("item/isolated_raw_concrete");
     }
 
+    static BufferedImage firstTile(BufferedImage source) {
+        int size = tileSize(source);
+        BufferedImage result = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        result.setRGB(0, 0, size, size, source.getRGB(0, 0, size, size, null, 0, size), 0, size);
+        return result;
+    }
+
+    private static int tileSize(BufferedImage image) {
+        if (image.getWidth() != image.getHeight() || image.getWidth() % 8 != 0) {
+            throw new IllegalArgumentException("Raw concrete sheets must be square with a size divisible by 8");
+        }
+        return image.getWidth() / 8;
+    }
+
     private void track(String path) {
         files.trackGenerated(ShadowsAndPetals.asResource(path), PackType.CLIENT_RESOURCES, ".png", "textures");
     }
@@ -63,20 +77,6 @@ public final class RawConcreteTextureProvider implements DataProvider {
         ImageIO.write(image, "png", output);
         byte[] bytes = output.toByteArray();
         cache.writeIfNeeded(paths.file(id, "png"), bytes, Hashing.sha256().hashBytes(bytes));
-    }
-
-    static BufferedImage firstTile(BufferedImage source) {
-        int size = tileSize(source);
-        BufferedImage result = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
-        result.setRGB(0, 0, size, size, source.getRGB(0, 0, size, size, null, 0, size), 0, size);
-        return result;
-    }
-
-    private static int tileSize(BufferedImage image) {
-        if (image.getWidth() != image.getHeight() || image.getWidth() % 8 != 0) {
-            throw new IllegalArgumentException("Raw concrete sheets must be square with a size divisible by 8");
-        }
-        return image.getWidth() / 8;
     }
 
     @Override

@@ -40,6 +40,11 @@ public class TallHedgeBlock extends HedgeBlock {
         registerDefaultState(defaultBlockState().setValue(HALF, DoubleBlockHalf.LOWER));
     }
 
+    private static HedgeContents.Materials materialsAt(LevelReader level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof HedgeBlockEntity hedge
+                ? hedge.getMaterials() : HedgeContents.DEFAULT;
+    }
+
     @Override
     public MapCodec<TallHedgeBlock> codec() {
         return CODEC;
@@ -167,10 +172,5 @@ public class TallHedgeBlock extends HedgeBlock {
 
     private boolean isMatchingOtherHalf(BlockState other, BlockState state) {
         return other.getBlock() == this && other.getValue(HALF) != state.getValue(HALF);
-    }
-
-    private static HedgeContents.Materials materialsAt(LevelReader level, BlockPos pos) {
-        return level.getBlockEntity(pos) instanceof HedgeBlockEntity hedge
-                ? hedge.getMaterials() : HedgeContents.DEFAULT;
     }
 }

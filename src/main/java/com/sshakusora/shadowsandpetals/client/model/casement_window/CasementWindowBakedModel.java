@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.model;
+package com.sshakusora.shadowsandpetals.client.model.casement_window;
 
 import com.sshakusora.shadowsandpetals.common.block.window.CasementWindowBlock;
 import com.sshakusora.shadowsandpetals.common.block.window.CasementWindowGeometry;
@@ -30,20 +30,6 @@ public final class CasementWindowBakedModel extends BakedModelWrapper<BakedModel
         }
     }
 
-    private List<BakedQuad> bakeQuads(BlockState state, @Nullable RenderType type) {
-        List<BakedQuad> result = new ArrayList<>();
-        RandomSource random = RandomSource.create(42);
-        for (Direction face : Direction.values()) {
-            for (BakedQuad quad : originalModel.getQuads(state, face, random, ModelData.EMPTY, type)) {
-                result.add(rotate(quad, state));
-            }
-        }
-        for (BakedQuad quad : originalModel.getQuads(state, null, random, ModelData.EMPTY, type)) {
-            result.add(rotate(quad, state));
-        }
-        return List.copyOf(result);
-    }
-
     private static BakedQuad rotate(BakedQuad quad, BlockState state) {
         Direction facing = state.getValue(CasementWindowBlock.FACING);
         CasementWindowBlock.CasementWindowSide side = state.getValue(CasementWindowBlock.SIDE);
@@ -69,6 +55,20 @@ public final class CasementWindowBakedModel extends BakedModelWrapper<BakedModel
             direction = sign > 0 ? direction.getCounterClockWise() : direction.getClockWise();
         }
         return new BakedQuad(vertices, quad.getTintIndex(), direction, quad.getSprite(), quad.isShade(), quad.hasAmbientOcclusion());
+    }
+
+    private List<BakedQuad> bakeQuads(BlockState state, @Nullable RenderType type) {
+        List<BakedQuad> result = new ArrayList<>();
+        RandomSource random = RandomSource.create(42);
+        for (Direction face : Direction.values()) {
+            for (BakedQuad quad : originalModel.getQuads(state, face, random, ModelData.EMPTY, type)) {
+                result.add(rotate(quad, state));
+            }
+        }
+        for (BakedQuad quad : originalModel.getQuads(state, null, random, ModelData.EMPTY, type)) {
+            result.add(rotate(quad, state));
+        }
+        return List.copyOf(result);
     }
 
     @Override

@@ -40,8 +40,6 @@
     "shadowsandpetals:autumn_oak_leaves_vertical_slab",
     "shadowsandpetals:autumn_oak_leaves_stairs",
     "shadowsandpetals:autumn_oak_leaf_wall",
-    "shadowsandpetals:hedge",
-    "shadowsandpetals:tall_hedge",
     "shadowsandpetals:sakura_log",
     "shadowsandpetals:stripped_sakura_log",
     "shadowsandpetals:sakura_wood",
@@ -77,7 +75,9 @@
     "shadowsandpetals:ginkgo_fence_gate",
     "shadowsandpetals:ginkgo_pressure_plate",
     "shadowsandpetals:ginkgo_button",
-    "shadowsandpetals:ginkgo_door"
+    "shadowsandpetals:ginkgo_door",
+    "shadowsandpetals:hedge",
+    "shadowsandpetals:tall_hedge"
   ],
   "only_animate_on_hover": false,
   "priority": 0,

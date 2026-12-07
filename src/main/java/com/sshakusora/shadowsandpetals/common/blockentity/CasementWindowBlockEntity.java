@@ -17,11 +17,10 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 public final class CasementWindowBlockEntity extends BlockEntity {
     private static final String OPEN_KEY = "Open";
     private static final String TRANSITION_TICK_KEY = "TransitionTick";
-
+    private final CasementWindowAnimation clientAnimation;
     private boolean targetOpen;
     private long transitionStartTick = Long.MIN_VALUE;
     private boolean closingSoundPending;
-    private final CasementWindowAnimation clientAnimation;
     private boolean renderAnimation;
     private boolean initialClientTag;
     private boolean clientUpdatePending;

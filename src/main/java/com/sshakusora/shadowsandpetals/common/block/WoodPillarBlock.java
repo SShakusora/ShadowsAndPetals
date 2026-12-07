@@ -43,6 +43,39 @@ public class WoodPillarBlock extends RotatedPillarBlock
                 .setValue(AXIS, Direction.Axis.Y));
     }
 
+    private static VoxelShape shapeFor(BlockState state) {
+        return switch (state.getValue(AXIS)) {
+            case X -> X_SHAPE;
+            case Y -> Y_SHAPE;
+            case Z -> Z_SHAPE;
+        };
+    }
+
+    // Each cross-section strip spans the full length of the pillar.
+    private static VoxelShape createShape(Direction.Axis axis) {
+        VoxelShape shape = Shapes.empty();
+        for (int second = 0; second < 16; second++) {
+            int min = 16;
+            int max = -1;
+            for (int first = 0; first < 16; first++) {
+                if (Math.abs(first + 0.5D - CENTER) + Math.abs(second + 0.5D - CENTER) <= OCTAGON_LIMIT) {
+                    min = Math.min(min, first);
+                    max = Math.max(max, first);
+                }
+            }
+            if (max < min) {
+                continue;
+            }
+            VoxelShape strip = switch (axis) {
+                case X -> Block.box(0, min, second, 16, max + 1, second + 1);
+                case Y -> Block.box(min, 0, second, max + 1, 16, second + 1);
+                case Z -> Block.box(min, second, 0, max + 1, second + 1, 16);
+            };
+            shape = Shapes.or(shape, strip);
+        }
+        return shape.optimize();
+    }
+
     @Override
     public MapCodec<? extends RotatedPillarBlock> codec() {
         return CODEC;
@@ -115,38 +148,5 @@ public class WoodPillarBlock extends RotatedPillarBlock
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shapeFor(state);
-    }
-
-    private static VoxelShape shapeFor(BlockState state) {
-        return switch (state.getValue(AXIS)) {
-            case X -> X_SHAPE;
-            case Y -> Y_SHAPE;
-            case Z -> Z_SHAPE;
-        };
-    }
-
-    // Each cross-section strip spans the full length of the pillar.
-    private static VoxelShape createShape(Direction.Axis axis) {
-        VoxelShape shape = Shapes.empty();
-        for (int second = 0; second < 16; second++) {
-            int min = 16;
-            int max = -1;
-            for (int first = 0; first < 16; first++) {
-                if (Math.abs(first + 0.5D - CENTER) + Math.abs(second + 0.5D - CENTER) <= OCTAGON_LIMIT) {
-                    min = Math.min(min, first);
-                    max = Math.max(max, first);
-                }
-            }
-            if (max < min) {
-                continue;
-            }
-            VoxelShape strip = switch (axis) {
-                case X -> Block.box(0, min, second, 16, max + 1, second + 1);
-                case Y -> Block.box(min, 0, second, max + 1, 16, second + 1);
-                case Z -> Block.box(min, second, 0, max + 1, second + 1, 16);
-            };
-            shape = Shapes.or(shape, strip);
-        }
-        return shape.optimize();
     }
 }

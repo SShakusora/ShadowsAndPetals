@@ -42,6 +42,23 @@ public class PlasterLoopholeBlock extends Block implements SimpleWaterloggedBloc
                 .setValue(THICK, false).setValue(CRACKED, false).setValue(WATERLOGGED, false));
     }
 
+    private static VoxelShape buildShape(boolean thick, boolean isX) {
+        double min = thick ? 0 : 5;
+        double max = thick ? 16 : 11;
+        if (isX) {
+            return Shapes.or(Block.box(min, 0, 0, max, 6, 16),
+                            Block.box(min, 10, 0, max, 16, 16),
+                            Block.box(min, 6, 0, max, 10, 6),
+                            Block.box(min, 6, 10, max, 10, 16))
+                    .optimize();
+        }
+        return Shapes.or(Block.box(0, 0, min, 16, 6, max),
+                        Block.box(0, 10, min, 16, 16, max),
+                        Block.box(0, 6, min, 6, 10, max),
+                        Block.box(10, 6, min, 16, 10, max))
+                .optimize();
+    }
+
     @Override
     public MapCodec<PlasterLoopholeBlock> codec() {
         return CODEC;
@@ -123,22 +140,5 @@ public class PlasterLoopholeBlock extends Block implements SimpleWaterloggedBloc
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return getShape(state, level, pos, context);
-    }
-
-    private static VoxelShape buildShape(boolean thick, boolean isX) {
-        double min = thick ? 0 : 5;
-        double max = thick ? 16 : 11;
-        if (isX) {
-            return Shapes.or(Block.box(min, 0, 0, max, 6, 16),
-                            Block.box(min, 10, 0, max, 16, 16),
-                            Block.box(min, 6, 0, max, 10, 6),
-                            Block.box(min, 6, 10, max, 10, 16))
-                    .optimize();
-        }
-        return Shapes.or(Block.box(0, 0, min, 16, 6, max),
-                        Block.box(0, 10, min, 16, 16, max),
-                        Block.box(0, 6, min, 6, 10, max),
-                        Block.box(10, 6, min, 16, 10, max))
-                .optimize();
     }
 }

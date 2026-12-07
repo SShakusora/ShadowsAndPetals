@@ -12,9 +12,6 @@ import net.neoforged.neoforge.common.world.BiomeModifiers;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class ModBiomeModifiers {
-    private ModBiomeModifiers() {
-    }
-
     public static final ResourceKey<BiomeModifier> ADD_ORE_BAUXITE_UPPER = ResourceKey.create(
             NeoForgeRegistries.Keys.BIOME_MODIFIERS,
             ShadowsAndPetals.asResource("add_ore_bauxite_upper")
@@ -27,6 +24,9 @@ public final class ModBiomeModifiers {
             NeoForgeRegistries.Keys.BIOME_MODIFIERS,
             ShadowsAndPetals.asResource("add_ore_bauxite_small")
     );
+
+    private ModBiomeModifiers() {
+    }
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
         var placedFeatures = context.lookup(Registries.PLACED_FEATURE);

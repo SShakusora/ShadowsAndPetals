@@ -16,13 +16,25 @@ import java.util.Map;
  * State belongs to a menu instance; snapshots detect same-size content replacements as well as reloads.
  */
 public final class CreativeTabMenuState {
+    private final Map<ResourceLocation, BannerAnimation> animations = new HashMap<>();
     private @Nullable ResourceLocation tabId;
     private long revision = -1;
     private List<ItemStack> snapshot = List.of();
     private List<ItemStack> sourceSnapshot = List.of();
     private CreativeTabLayout<ItemStack, CreativeTabSection> layout = new CreativeTabLayout<>(List.of(), List.of());
-    private final Map<ResourceLocation, BannerAnimation> animations = new HashMap<>();
     private int scrollRow;
+
+    private static boolean matches(List<ItemStack> first, List<ItemStack> second) {
+        if (first.size() != second.size()) {
+            return false;
+        }
+        for (int index = 0; index < first.size(); index++) {
+            if (!ItemStack.matches(first.get(index), second.get(index))) {
+                return false;
+            }
+        }
+        return true;
+    }
 
     public void prepare(CreativeModeTab tab, List<ItemStack> items) {
         ResourceLocation id = BuiltInRegistries.CREATIVE_MODE_TAB.getKey(tab);
@@ -61,18 +73,6 @@ public final class CreativeTabMenuState {
         tabId = id;
         revision = sections.revision();
         animations.clear();
-    }
-
-    private static boolean matches(List<ItemStack> first, List<ItemStack> second) {
-        if (first.size() != second.size()) {
-            return false;
-        }
-        for (int index = 0; index < first.size(); index++) {
-            if (!ItemStack.matches(first.get(index), second.get(index))) {
-                return false;
-            }
-        }
-        return true;
     }
 
     public CreativeTabLayout<ItemStack, CreativeTabSection> layout() {

@@ -13,9 +13,6 @@ import net.minecraft.world.level.levelgen.placement.*;
 import java.util.List;
 
 public final class ModPlacedFeatures {
-    private ModPlacedFeatures() {
-    }
-
     public static final ResourceKey<PlacedFeature> ORE_BAUXITE_UPPER = ResourceKey.create(
             Registries.PLACED_FEATURE,
             ShadowsAndPetals.asResource("ore_bauxite_upper")
@@ -28,6 +25,9 @@ public final class ModPlacedFeatures {
             Registries.PLACED_FEATURE,
             ShadowsAndPetals.asResource("ore_bauxite_small")
     );
+
+    private ModPlacedFeatures() {
+    }
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);

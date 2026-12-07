@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.model;
+package com.sshakusora.shadowsandpetals.client.model.casement_window;
 
 import com.sshakusora.shadowsandpetals.common.block.window.CasementWindowBlock;
 import com.sshakusora.shadowsandpetals.common.block.window.CasementWindowModelData;

@@ -42,6 +42,20 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
                 .setValue(WATERLOGGED, false));
     }
 
+    private static Direction getDirectionForPlacement(BlockPlaceContext context) {
+        Direction clickedFace = context.getClickedFace();
+        if (clickedFace.getAxis().isHorizontal()) {
+            return clickedFace;
+        }
+
+        BlockPos pos = context.getClickedPos();
+        Vec3 offset = context.getClickLocation()
+                .subtract(pos.getX(), pos.getY(), pos.getZ())
+                .subtract(0.5, 0.0, 0.5);
+        double angle = Math.atan2(offset.x, offset.z) * -180.0 / Math.PI;
+        return Direction.fromYRot(angle).getOpposite();
+    }
+
     @Override
     public MapCodec<? extends VerticalSlabBlock> codec() {
         return CODEC;
@@ -76,20 +90,6 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
         return defaultBlockState()
                 .setValue(TYPE, VerticalSlabType.fromDirection(getDirectionForPlacement(context)))
                 .setValue(WATERLOGGED, replacedFluidState.is(Fluids.WATER));
-    }
-
-    private static Direction getDirectionForPlacement(BlockPlaceContext context) {
-        Direction clickedFace = context.getClickedFace();
-        if (clickedFace.getAxis().isHorizontal()) {
-            return clickedFace;
-        }
-
-        BlockPos pos = context.getClickedPos();
-        Vec3 offset = context.getClickLocation()
-                .subtract(pos.getX(), pos.getY(), pos.getZ())
-                .subtract(0.5, 0.0, 0.5);
-        double angle = Math.atan2(offset.x, offset.z) * -180.0 / Math.PI;
-        return Direction.fromYRot(angle).getOpposite();
     }
 
     @Override
@@ -200,6 +200,17 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
             this.shape = shape;
         }
 
+        public static VerticalSlabType fromDirection(Direction direction) {
+            return switch (direction) {
+                case NORTH -> NORTH;
+                case SOUTH -> SOUTH;
+                case WEST -> WEST;
+                case EAST -> EAST;
+                default ->
+                        throw new IllegalArgumentException("Vertical slab direction must be horizontal: " + direction);
+            };
+        }
+
         public Direction direction() {
             if (direction == null) {
                 throw new IllegalStateException("A double vertical slab has no direction");
@@ -214,17 +225,6 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
         @Override
         public String getSerializedName() {
             return direction == null ? "double" : direction.getSerializedName();
-        }
-
-        public static VerticalSlabType fromDirection(Direction direction) {
-            return switch (direction) {
-                case NORTH -> NORTH;
-                case SOUTH -> SOUTH;
-                case WEST -> WEST;
-                case EAST -> EAST;
-                default ->
-                        throw new IllegalArgumentException("Vertical slab direction must be horizontal: " + direction);
-            };
         }
     }
 }

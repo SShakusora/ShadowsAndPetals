@@ -31,25 +31,6 @@ public final class HedgeContents {
     private HedgeContents() {
     }
 
-    public record Materials(ResourceLocation leavesBlockId, ResourceLocation trunkBlockId) {
-        public Materials {
-            if (!isRegistered(leavesBlockId)) {
-                leavesBlockId = ResourceLocation.withDefaultNamespace("oak_leaves");
-            }
-            if (!isRegistered(trunkBlockId)) {
-                trunkBlockId = ResourceLocation.withDefaultNamespace("oak_log");
-            }
-        }
-
-        public Block leavesBlock() {
-            return BuiltInRegistries.BLOCK.get(leavesBlockId);
-        }
-
-        public Block trunkBlock() {
-            return BuiltInRegistries.BLOCK.get(trunkBlockId);
-        }
-    }
-
     public static Materials get(ItemStack stack) {
         CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
         if (data == null) {
@@ -141,5 +122,24 @@ public final class HedgeContents {
                 : path + "_log";
         ResourceLocation candidateId = ResourceLocation.fromNamespaceAndPath(leavesId.getNamespace(), candidate);
         return isRegistered(candidateId) ? candidateId : DEFAULT.trunkBlockId();
+    }
+
+    public record Materials(ResourceLocation leavesBlockId, ResourceLocation trunkBlockId) {
+        public Materials {
+            if (!isRegistered(leavesBlockId)) {
+                leavesBlockId = ResourceLocation.withDefaultNamespace("oak_leaves");
+            }
+            if (!isRegistered(trunkBlockId)) {
+                trunkBlockId = ResourceLocation.withDefaultNamespace("oak_log");
+            }
+        }
+
+        public Block leavesBlock() {
+            return BuiltInRegistries.BLOCK.get(leavesBlockId);
+        }
+
+        public Block trunkBlock() {
+            return BuiltInRegistries.BLOCK.get(trunkBlockId);
+        }
     }
 }

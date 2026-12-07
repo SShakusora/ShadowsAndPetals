@@ -89,6 +89,7 @@
   "block.shadowsandpetals.green_roof_tile_slab": "Green Roof Tile Slab",
   "block.shadowsandpetals.green_roof_tile_stairs": "Green Roof Tile Stairs",
   "block.shadowsandpetals.green_roof_tile_vertical_slab": "Green Roof Tile Vertical Slab",
+  "block.shadowsandpetals.hedge": "Hedge",
   "block.shadowsandpetals.isolated_raw_concrete": "Isolated Raw Concrete",
   "block.shadowsandpetals.jungle_casement_window": "Jungle Casement Window",
   "block.shadowsandpetals.light_blue_plaster": "Light Blue Plaster",
@@ -235,6 +236,7 @@
   "block.shadowsandpetals.stripped_sakura_wood_post": "Stripped Sakura Wood Post",
   "block.shadowsandpetals.stripped_spruce_wood_pillar": "Stripped Spruce Wood Pillar",
   "block.shadowsandpetals.stripped_warped_wood_pillar": "Stripped Warped Wood Pillar",
+  "block.shadowsandpetals.tall_hedge": "Tall Hedge",
   "block.shadowsandpetals.warped_casement_window": "Warped Casement Window",
   "block.shadowsandpetals.white_plaster": "White Plaster",
   "block.shadowsandpetals.white_plaster_loophole": "White Plaster Loophole",
@@ -255,13 +257,11 @@
   "block.shadowsandpetals.yellow_roof_tile_stairs": "Yellow Roof Tile Stairs",
   "block.shadowsandpetals.yellow_roof_tile_vertical_slab": "Yellow Roof Tile Vertical Slab",
   "item.shadowsandpetals.aluminum_ingot": "Aluminum Ingot",
+  "item.shadowsandpetals.hedge.variant": "%s Hedge",
   "item.shadowsandpetals.raw_bauxite": "Raw Bauxite",
+  "item.shadowsandpetals.tall_hedge.variant": "%s Tall Hedge",
   "itemGroup.shadowsandpetals.main": "Shadows And Petals",
   "shadowsandpetals.creative_tab.architecture": "Architecture",
   "shadowsandpetals.creative_tab.nature": "Nature",
-  "shadowsandpetals.creative_tab.other": "Other",
-  "block.shadowsandpetals.hedge": "Hedge",
-  "block.shadowsandpetals.tall_hedge": "Tall Hedge",
-  "item.shadowsandpetals.hedge.variant": "%s Hedge",
-  "item.shadowsandpetals.tall_hedge.variant": "%s Tall Hedge"
+  "shadowsandpetals.creative_tab.other": "Other"
 }

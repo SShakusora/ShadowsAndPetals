@@ -31,6 +31,16 @@ public class LeafWallBlock extends Block implements SimpleWaterloggedBlock {
     private static final VoxelShape[] OUTLINE_SHAPES = buildShapes(16.0);
     private static final VoxelShape[] COLLISION_SHAPES = buildShapes(24.0);
 
+    public LeafWallBlock(BlockBehaviour.Properties properties) {
+        super(properties);
+        registerDefaultState(defaultBlockState()
+                .setValue(NORTH, false)
+                .setValue(EAST, false)
+                .setValue(SOUTH, false)
+                .setValue(WEST, false)
+                .setValue(WATERLOGGED, false));
+    }
+
     private static VoxelShape[] buildShapes(double height) {
         VoxelShape core = Block.box(4, 0, 4, 12, height, 12);
         VoxelShape[] arms = {
@@ -52,14 +62,31 @@ public class LeafWallBlock extends Block implements SimpleWaterloggedBlock {
         return shapes;
     }
 
-    public LeafWallBlock(BlockBehaviour.Properties properties) {
-        super(properties);
-        registerDefaultState(defaultBlockState()
-                .setValue(NORTH, false)
-                .setValue(EAST, false)
-                .setValue(SOUTH, false)
-                .setValue(WEST, false)
-                .setValue(WATERLOGGED, false));
+    private static BooleanProperty propertyFor(Direction direction) {
+        return switch (direction) {
+            case NORTH -> NORTH;
+            case EAST -> EAST;
+            case SOUTH -> SOUTH;
+            case WEST -> WEST;
+            default -> throw new IllegalArgumentException("Unsupported direction: " + direction);
+        };
+    }
+
+    private static int connectionMask(BlockState state) {
+        int mask = 0;
+        if (state.getValue(NORTH)) {
+            mask |= 1;
+        }
+        if (state.getValue(EAST)) {
+            mask |= 1 << 1;
+        }
+        if (state.getValue(SOUTH)) {
+            mask |= 1 << 2;
+        }
+        if (state.getValue(WEST)) {
+            mask |= 1 << 3;
+        }
+        return mask;
     }
 
     @Override
@@ -171,32 +198,5 @@ public class LeafWallBlock extends Block implements SimpleWaterloggedBlock {
 
     private boolean canConnectTo(BlockGetter level, BlockPos neighborPos, BlockState neighborState, Direction direction) {
         return connectsTo(neighborState, neighborState.isFaceSturdy(level, neighborPos, direction), direction);
-    }
-
-    private static BooleanProperty propertyFor(Direction direction) {
-        return switch (direction) {
-            case NORTH -> NORTH;
-            case EAST -> EAST;
-            case SOUTH -> SOUTH;
-            case WEST -> WEST;
-            default -> throw new IllegalArgumentException("Unsupported direction: " + direction);
-        };
-    }
-
-    private static int connectionMask(BlockState state) {
-        int mask = 0;
-        if (state.getValue(NORTH)) {
-            mask |= 1;
-        }
-        if (state.getValue(EAST)) {
-            mask |= 1 << 1;
-        }
-        if (state.getValue(SOUTH)) {
-            mask |= 1 << 2;
-        }
-        if (state.getValue(WEST)) {
-            mask |= 1 << 3;
-        }
-        return mask;
     }
 }

@@ -54,6 +54,18 @@ public class WoodPostBlock extends Block implements SimpleWaterloggedBlock {
     private static final VoxelShape[] SHAPES = createShapes();
     private final @Nullable Supplier<? extends WoodPostBlock> stripped;
 
+    public WoodPostBlock(BlockBehaviour.Properties properties) {
+        this(properties, null);
+    }
+
+    public WoodPostBlock(BlockBehaviour.Properties properties, @Nullable Supplier<? extends WoodPostBlock> stripped) {
+        super(properties);
+        this.stripped = stripped;
+        registerDefaultState(defaultBlockState()
+                .setValue(WATERLOGGED, false)
+                .setValue(AXIS, Direction.Axis.Y));
+    }
+
     private static VoxelShape[] createShapes() {
         VoxelShape[] shapes = new VoxelShape[64];
         for (int mask = 0; mask < shapes.length; mask++) {
@@ -68,16 +80,60 @@ public class WoodPostBlock extends Block implements SimpleWaterloggedBlock {
         return shapes;
     }
 
-    public WoodPostBlock(BlockBehaviour.Properties properties) {
-        this(properties, null);
+    private static VoxelShape cachedShape(BlockState state, BlockGetter level, BlockPos pos) {
+        Connections connections = connections(level, pos);
+        return SHAPES[connectionMask(connections, state.getValue(AXIS))];
     }
 
-    public WoodPostBlock(BlockBehaviour.Properties properties, @Nullable Supplier<? extends WoodPostBlock> stripped) {
-        super(properties);
-        this.stripped = stripped;
-        registerDefaultState(defaultBlockState()
-                .setValue(WATERLOGGED, false)
-                .setValue(AXIS, Direction.Axis.Y));
+    private static int connectionMask(Connections connections, Direction.Axis axis) {
+        int mask = 0;
+        for (Direction direction : ALL_DIRECTIONS) {
+            if (direction.getAxis() == axis || connections.get(direction).isSolid()) {
+                mask |= 1 << direction.ordinal();
+            }
+        }
+        return mask;
+    }
+
+    public static Connections connections(BlockGetter level, BlockPos pos) {
+        return new Connections(
+                resolveConnection(level, pos, Direction.DOWN),
+                resolveConnection(level, pos, Direction.UP),
+                resolveConnection(level, pos, Direction.NORTH),
+                resolveConnection(level, pos, Direction.SOUTH),
+                resolveConnection(level, pos, Direction.WEST),
+                resolveConnection(level, pos, Direction.EAST)
+        );
+    }
+
+    public static ConnectionType resolveConnection(BlockGetter level, BlockPos pos, Direction direction) {
+        BlockState neighbor = level.getBlockState(pos.relative(direction));
+
+        if (isAlignedChain(neighbor, direction)) {
+            return ConnectionType.IRON_CHAIN;
+        }
+
+        if (direction == Direction.DOWN && isHangingConnection(neighbor)) {
+            return ConnectionType.IRON_CHAIN;
+        }
+
+        if (neighbor.getBlock() instanceof WoodPostBlock && neighbor.getValue(AXIS) == direction.getAxis()) {
+            return ConnectionType.OTHER_POST;
+        }
+
+        return ConnectionType.NONE;
+    }
+
+    private static boolean isAlignedChain(BlockState state, Direction direction) {
+        return state.is(Tags.Blocks.CHAINS)
+                && state.hasProperty(BlockStateProperties.AXIS)
+                && state.getValue(BlockStateProperties.AXIS) == direction.getAxis();
+    }
+
+    private static boolean isHangingConnection(BlockState state) {
+        return state.is(ModTags.Blocks.WOOD_POST_HANGING_CONNECTIONS)
+                && (!state.hasProperty(BlockStateProperties.HANGING)
+                || state.getValue(BlockStateProperties.HANGING));
     }
 
     @Override
@@ -141,21 +197,6 @@ public class WoodPostBlock extends Block implements SimpleWaterloggedBlock {
         return Shapes.or(super.getBlockSupportShape(state, level, pos), HANGING_SUPPORT_SHAPE);
     }
 
-    private static VoxelShape cachedShape(BlockState state, BlockGetter level, BlockPos pos) {
-        Connections connections = connections(level, pos);
-        return SHAPES[connectionMask(connections, state.getValue(AXIS))];
-    }
-
-    private static int connectionMask(Connections connections, Direction.Axis axis) {
-        int mask = 0;
-        for (Direction direction : ALL_DIRECTIONS) {
-            if (direction.getAxis() == axis || connections.get(direction).isSolid()) {
-                mask |= 1 << direction.ordinal();
-            }
-        }
-        return mask;
-    }
-
     @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         if (rotation == Rotation.CLOCKWISE_90 || rotation == Rotation.COUNTERCLOCKWISE_90) {
@@ -178,45 +219,14 @@ public class WoodPostBlock extends Block implements SimpleWaterloggedBlock {
         return super.getToolModifiedState(state, context, ability, simulate);
     }
 
-    public static Connections connections(BlockGetter level, BlockPos pos) {
-        return new Connections(
-                resolveConnection(level, pos, Direction.DOWN),
-                resolveConnection(level, pos, Direction.UP),
-                resolveConnection(level, pos, Direction.NORTH),
-                resolveConnection(level, pos, Direction.SOUTH),
-                resolveConnection(level, pos, Direction.WEST),
-                resolveConnection(level, pos, Direction.EAST)
-        );
-    }
+    public enum ConnectionType {
+        NONE,
+        IRON_CHAIN,
+        OTHER_POST;
 
-    public static ConnectionType resolveConnection(BlockGetter level, BlockPos pos, Direction direction) {
-        BlockState neighbor = level.getBlockState(pos.relative(direction));
-
-        if (isAlignedChain(neighbor, direction)) {
-            return ConnectionType.IRON_CHAIN;
+        public boolean isSolid() {
+            return this != NONE;
         }
-
-        if (direction == Direction.DOWN && isHangingConnection(neighbor)) {
-            return ConnectionType.IRON_CHAIN;
-        }
-
-        if (neighbor.getBlock() instanceof WoodPostBlock && neighbor.getValue(AXIS) == direction.getAxis()) {
-            return ConnectionType.OTHER_POST;
-        }
-
-        return ConnectionType.NONE;
-    }
-
-    private static boolean isAlignedChain(BlockState state, Direction direction) {
-        return state.is(Tags.Blocks.CHAINS)
-                && state.hasProperty(BlockStateProperties.AXIS)
-                && state.getValue(BlockStateProperties.AXIS) == direction.getAxis();
-    }
-
-    private static boolean isHangingConnection(BlockState state) {
-        return state.is(ModTags.Blocks.WOOD_POST_HANGING_CONNECTIONS)
-                && (!state.hasProperty(BlockStateProperties.HANGING)
-                || state.getValue(BlockStateProperties.HANGING));
     }
 
     public record Connections(
@@ -236,16 +246,6 @@ public class WoodPostBlock extends Block implements SimpleWaterloggedBlock {
                 case WEST -> west;
                 case EAST -> east;
             };
-        }
-    }
-
-    public enum ConnectionType {
-        NONE,
-        IRON_CHAIN,
-        OTHER_POST;
-
-        public boolean isSolid() {
-            return this != NONE;
         }
     }
 }
