@@ -8,6 +8,7 @@ import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.CafeChairBlock;
+import com.sshakusora.shadowsandpetals.common.block.seat.sofa.SofaBlock;
 import com.sshakusora.shadowsandpetals.common.item.HedgeItem;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -541,6 +542,7 @@ public final class ModBlocks {
                     .withItem().register();
     public static final List<WoodPillarFamily> WOOD_PILLAR_FAMILIES = registerWoodPillars();
     public static final Map<DyeColor, DeferredBlock<CafeChairBlock>> CAFE_CHAIRS = registerCafeChairs();
+    public static final Map<DyeColor, DeferredBlock<SofaBlock>> SOFAS = registerSofas();
 
     public static final Map<DyeColor, DeferredBlock<PlasterBlock>> PLASTER_BLOCKS = registerPlasterBlocks();
     public static final List<PlasterFamily> PLASTER_FAMILIES = registerPlasterFamilies();
@@ -632,6 +634,18 @@ public final class ModBlocks {
             blocks.put(color, REGISTRIES.block(color.getName() + "_cafe_chair", p -> new CafeChairBlock(color, p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
                             .strength(2.0F, 3.0F).sound(SoundType.WOOD)
+                            .mapColor(color.getMapColor()).noOcclusion())
+                    .withItem().register());
+        }
+        return Collections.unmodifiableMap(blocks);
+    }
+
+    private static Map<DyeColor, DeferredBlock<SofaBlock>> registerSofas() {
+        Map<DyeColor, DeferredBlock<SofaBlock>> blocks = new EnumMap<>(DyeColor.class);
+        for (DyeColor color : DyeColor.values()) {
+            blocks.put(color, REGISTRIES.block(color.getName() + "_sofa", p -> new SofaBlock(color, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL)
+                            .strength(1.0F).sound(SoundType.WOOL)
                             .mapColor(color.getMapColor()).noOcclusion())
                     .withItem().register());
         }

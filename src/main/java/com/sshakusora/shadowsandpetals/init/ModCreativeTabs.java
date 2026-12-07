@@ -34,6 +34,7 @@ public final class ModCreativeTabs {
                         ModBlocks.ROOF_TILE_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
                         ModBlocks.CAFE_CHAIRS.values().forEach(block -> output.accept(block.get()));
+                        ModBlocks.SOFAS.values().forEach(block -> output.accept(block.get()));
                     })
                     .register(ShadowsAndPetals.getDatagen());
 

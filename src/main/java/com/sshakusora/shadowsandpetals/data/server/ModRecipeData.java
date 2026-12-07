@@ -21,6 +21,15 @@ public final class ModRecipeData {
     }
 
     public static void register(DatagenRecipeRegistry recipes) {
+        ModBlocks.SOFAS.forEach((color, sofa) -> recipes.add(sofa.getId(), provider -> provider
+                .shaped(RecipeCategory.DECORATIONS, sofa.get(), 4)
+                .define('P', ItemTags.PLANKS)
+                .define('W', WoolUtils.getWool(color))
+                .pattern("PW ")
+                .pattern("PWW")
+                .pattern("PPW")
+                .unlockedBy("has_wool", provider.hasItem(WoolUtils.getWool(color)))
+                .save(provider.output())));
         ModBlocks.CAFE_CHAIRS.forEach((color, chair) -> recipes.add(chair.getId(), provider -> provider
                 .shaped(RecipeCategory.DECORATIONS, chair.get())
                 .define('W', WoolUtils.getWool(color))

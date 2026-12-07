@@ -44,6 +44,11 @@ public final class ModBlockData {
     }
 
     public static void register(DatagenRegistries datagen) {
+        ModBlocks.SOFAS.forEach((color, sofa) -> {
+            datagen.blockStates().add(sofa, provider -> SofaModels.generate(provider, sofa.get()));
+            datagen.blockLoot().dropSelf(sofa);
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, sofa);
+        });
         ModBlocks.CAFE_CHAIRS.forEach((color, chair) -> {
             datagen.blockStates().add(chair, provider -> {
                 var model = provider.models().getExistingFile(
