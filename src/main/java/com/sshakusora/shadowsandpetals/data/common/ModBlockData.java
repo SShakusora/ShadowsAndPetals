@@ -88,8 +88,8 @@ public final class ModBlockData {
             family.getLeafDecorations().forEach(block -> {
                 datagen.blockTags().add(BlockTags.MINEABLE_WITH_HOE, block);
                 addTags(datagen, block,
-                        TagKey.create(Registries.BLOCK, ShadowsAndPetals.asResource("leaf_decorations")),
-                        TagKey.create(Registries.ITEM, ShadowsAndPetals.asResource("leaf_decorations")));
+                        ModTags.Blocks.LEAF_DECORATIONS,
+                        ModTags.Items.LEAF_DECORATIONS);
                 if (block == family.leavesSlab()) {
                     datagen.blockLoot().add(block, provider -> provider.dropSlab(block.get()));
                 } else if (block == family.leavesVerticalSlab()) {
@@ -113,8 +113,8 @@ public final class ModBlockData {
         for (var hedge : List.of(ModBlocks.HEDGE, ModBlocks.TALL_HEDGE)) {
             datagen.blockTags().add(BlockTags.MINEABLE_WITH_HOE, hedge);
             addTags(datagen, hedge,
-                    TagKey.create(Registries.BLOCK, ShadowsAndPetals.asResource("leaf_decorations")),
-                    TagKey.create(Registries.ITEM, ShadowsAndPetals.asResource("leaf_decorations")));
+                    ModTags.Blocks.LEAF_DECORATIONS,
+                    ModTags.Items.LEAF_DECORATIONS);
         }
         for (WoodFamily family : ModBlocks.WOOD_FAMILIES) {
             datagen.blockStates().add(family.log(), provider -> {
