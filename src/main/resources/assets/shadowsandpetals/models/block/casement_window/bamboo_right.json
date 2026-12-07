@@ -3,7 +3,7 @@
   "credit": "Made with Blockbench",
   "parent": "shadowsandpetals:block/casement_window/template_right",
   "textures": {
-    "particle": "shadowsandpetals:block/window/bamboo",
-    "windowR": "shadowsandpetals:block/window/bamboo"
+    "particle": "shadowsandpetals:block/casement_window/bamboo",
+    "windowR": "shadowsandpetals:block/casement_window/bamboo"
   }
 }
