@@ -4,9 +4,9 @@
 	"parent": "minecraft:block/block",
 	"render_type": "minecraft:cutout_mipped",
 	"textures": {
-		"0": "minecraft:block/oak_leaves",
-		"1": "minecraft:block/oak_log",
-		"particle": "minecraft:block/oak_leaves"
+		"0": "block/oak_leaves",
+		"1": "block/oak_log",
+		"particle": "block/oak_leaves"
 	},
 	"elements": [
 		{
@@ -165,7 +165,11 @@
 		},
 		"gui": {
 			"rotation": [30, -135, 0],
+			"translation": [0, -1.75, 0],
 			"scale": [0.525, 0.525, 0.525]
+		},
+		"head": {
+			"translation": [0, 11.5, 0]
 		},
 		"fixed": {
 			"scale": [0.5, 0.5, 0.5]
