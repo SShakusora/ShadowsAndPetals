@@ -22,6 +22,8 @@ public final class ModCreativeTabs {
                         HedgeContents.creativeStacks(ModBlocks.TALL_HEDGE.get()).forEach(output::accept);
                         ModBlocks.WOOD_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
+                        ModBlocks.WINDOW_PANE_FAMILIES.forEach(family -> output.accept(family.pane().get()));
+                        output.accept(ModBlocks.RED_LACQUERED_WINDOW_PANE.get());
                         ModBlocks.CASEMENT_WINDOW_FAMILIES.forEach(family -> output.accept(family.window().get()));
                         ModBlocks.WOOD_PILLAR_FAMILIES.forEach(family -> output.accept(family.pillar().get()));
                         output.accept(ModBlocks.RED_LACQUERED_WOOD_PILLAR.get());

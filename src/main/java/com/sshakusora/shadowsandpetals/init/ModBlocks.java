@@ -3,10 +3,10 @@ package com.sshakusora.shadowsandpetals.init;
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.*;
+import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
-import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowBlock;
 import com.sshakusora.shadowsandpetals.common.item.HedgeItem;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -533,6 +533,11 @@ public final class ModBlocks {
                     GINKGO_PLANKS, GINKGO_SLAB, GINKGO_STAIRS, GINKGO_FENCE, GINKGO_FENCE_GATE,
                     GINKGO_PRESSURE_PLATE, GINKGO_BUTTON, GINKGO_DOOR,
                     GINKGO_POST, STRIPPED_GINKGO_POST, GINKGO_WOOD_POST, STRIPPED_GINKGO_WOOD_POST));
+    public static final List<WindowPaneFamily> WINDOW_PANE_FAMILIES = registerWindowPanes();
+    public static final DeferredBlock<WindowPaneBlock> RED_LACQUERED_WINDOW_PANE =
+            REGISTRIES.block("red_lacquered_window_pane", WindowPaneBlock::new)
+                    .properties(p -> windowPaneProperties(Blocks.OAK_PLANKS).mapColor(MapColor.COLOR_RED))
+                    .withItem().register();
     public static final List<WoodPillarFamily> WOOD_PILLAR_FAMILIES = registerWoodPillars();
     public static final Map<DyeColor, DeferredBlock<PlasterBlock>> PLASTER_BLOCKS = registerPlasterBlocks();
     public static final List<PlasterFamily> PLASTER_FAMILIES = registerPlasterFamilies();
@@ -546,6 +551,41 @@ public final class ModBlocks {
                     .register();
 
     private ModBlocks() {
+    }
+
+    private static List<WindowPaneFamily> registerWindowPanes() {
+        List<WindowPaneFamily> families = new ArrayList<>();
+        families.add(registerWindowPane("oak", () -> Blocks.OAK_PLANKS, true));
+        families.add(registerWindowPane("spruce", () -> Blocks.SPRUCE_PLANKS, true));
+        families.add(registerWindowPane("birch", () -> Blocks.BIRCH_PLANKS, true));
+        families.add(registerWindowPane("jungle", () -> Blocks.JUNGLE_PLANKS, true));
+        families.add(registerWindowPane("acacia", () -> Blocks.ACACIA_PLANKS, true));
+        families.add(registerWindowPane("dark_oak", () -> Blocks.DARK_OAK_PLANKS, true));
+        families.add(registerWindowPane("mangrove", () -> Blocks.MANGROVE_PLANKS, true));
+        families.add(registerWindowPane("cherry", () -> Blocks.CHERRY_PLANKS, true));
+        families.add(registerWindowPane("bamboo", () -> Blocks.BAMBOO_PLANKS, true));
+        families.add(registerWindowPane("crimson", () -> Blocks.CRIMSON_PLANKS, false));
+        families.add(registerWindowPane("warped", () -> Blocks.WARPED_PLANKS, false));
+        for (WoodFamily family : WOOD_FAMILIES) {
+            families.add(registerWindowPane(family.name(), family.planks(), true));
+        }
+        return List.copyOf(families);
+    }
+
+    private static WindowPaneFamily registerWindowPane(String name, Supplier<? extends Block> planks,
+                                                       boolean flammable) {
+        var pane = REGISTRIES.block(name + "_window_pane", WindowPaneBlock::new)
+                .properties(p -> windowPaneProperties(planks.get()))
+                .withItem().register();
+        return new WindowPaneFamily(name, planks, pane, flammable);
+    }
+
+    private static BlockBehaviour.Properties windowPaneProperties(Block planks) {
+        return BlockBehaviour.Properties.ofFullCopy(planks).sound(SoundType.WOOD).noOcclusion()
+                .isValidSpawn((state, level, pos, type) -> false)
+                .isRedstoneConductor((state, level, pos) -> false)
+                .isSuffocating((state, level, pos) -> false)
+                .isViewBlocking((state, level, pos) -> false);
     }
 
     private static List<CasementWindowFamily> registerCasementWindows() {

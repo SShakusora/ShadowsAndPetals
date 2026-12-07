@@ -23,6 +23,9 @@ public final class ModCommonEvents {
             ModBlocks.WOOD_PILLAR_FAMILIES.stream().filter(family -> family.flammable())
                     .forEach(family -> fire.setFlammable(family.pillar().get(), 5, 5));
             fire.setFlammable(ModBlocks.RED_LACQUERED_WOOD_PILLAR.get(), 5, 20);
+            ModBlocks.WINDOW_PANE_FAMILIES.stream().filter(family -> family.flammable())
+                    .forEach(family -> fire.setFlammable(family.pane().get(), 5, 20));
+            fire.setFlammable(ModBlocks.RED_LACQUERED_WINDOW_PANE.get(), 5, 20);
             ModBlocks.CASEMENT_WINDOW_FAMILIES.stream().filter(family -> family.flammable())
                     .forEach(family -> fire.setFlammable(family.window().get(), 5, 20));
             ModBlocks.TREE_FAMILIES.forEach(family -> {

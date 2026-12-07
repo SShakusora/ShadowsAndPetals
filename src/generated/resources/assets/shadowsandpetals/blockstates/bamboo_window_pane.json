@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "shadowsandpetals:block/window_pane/bamboo",
+      "y": 90
+    },
+    "axis=y": {
+      "model": "shadowsandpetals:block/window_pane/bamboo",
+      "x": 90
+    },
+    "axis=z": {
+      "model": "shadowsandpetals:block/window_pane/bamboo"
+    }
+  }
+}

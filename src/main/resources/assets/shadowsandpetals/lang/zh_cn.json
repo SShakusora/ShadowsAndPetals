@@ -263,5 +263,20 @@
   "block.shadowsandpetals.hedge": "树篱",
   "block.shadowsandpetals.tall_hedge": "高树篱",
   "item.shadowsandpetals.hedge.variant": "%s树篱",
-  "item.shadowsandpetals.tall_hedge.variant": "%s高树篱"
+  "item.shadowsandpetals.tall_hedge.variant": "%s高树篱",
+  "block.shadowsandpetals.oak_window_pane": "橡木窗格",
+  "block.shadowsandpetals.spruce_window_pane": "云杉木窗格",
+  "block.shadowsandpetals.birch_window_pane": "白桦木窗格",
+  "block.shadowsandpetals.jungle_window_pane": "丛林木窗格",
+  "block.shadowsandpetals.acacia_window_pane": "金合欢木窗格",
+  "block.shadowsandpetals.dark_oak_window_pane": "深色橡木窗格",
+  "block.shadowsandpetals.mangrove_window_pane": "红树木窗格",
+  "block.shadowsandpetals.cherry_window_pane": "樱花木窗格",
+  "block.shadowsandpetals.bamboo_window_pane": "竹窗格",
+  "block.shadowsandpetals.crimson_window_pane": "绯红木窗格",
+  "block.shadowsandpetals.warped_window_pane": "诡异木窗格",
+  "block.shadowsandpetals.sakura_window_pane": "樱木窗格",
+  "block.shadowsandpetals.maple_window_pane": "枫木窗格",
+  "block.shadowsandpetals.ginkgo_window_pane": "银杏木窗格",
+  "block.shadowsandpetals.red_lacquered_window_pane": "红漆窗格"
 }
