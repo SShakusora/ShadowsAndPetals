@@ -44,6 +44,15 @@ public final class ModBlockData {
     }
 
     public static void register(DatagenRegistries datagen) {
+        ModBlocks.CAFE_CHAIRS.forEach((color, chair) -> {
+            datagen.blockStates().add(chair, provider -> {
+                var model = provider.models().getExistingFile(
+                        ShadowsAndPetals.asResource("block/cafe_chair/" + color.getName()));
+                provider.simpleBlockWithItem(chair.get(), model);
+            });
+            datagen.blockLoot().dropSelf(chair);
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, chair);
+        });
         datagen.blockTags().add(ModTags.Blocks.WOOD_POST_HANGING_CONNECTIONS, Blocks.LANTERN);
         datagen.blockTags().add(ModTags.Blocks.WOOD_POST_HANGING_CONNECTIONS, Blocks.SOUL_LANTERN);
         datagen.blockTags().addTag(ModTags.Blocks.WOOD_POST_HANGING_CONNECTIONS, BlockTags.CEILING_HANGING_SIGNS);

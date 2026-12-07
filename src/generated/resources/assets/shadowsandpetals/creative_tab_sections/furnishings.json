@@ -1,0 +1,34 @@
+{
+  "background": "#CC594738",
+  "color": "#FFFFFFFF",
+  "fill": {
+    "type": "solid",
+    "color": "#FFB89A82"
+  },
+  "frame_time": 3,
+  "items": [
+    "shadowsandpetals:white_cafe_chair",
+    "shadowsandpetals:orange_cafe_chair",
+    "shadowsandpetals:magenta_cafe_chair",
+    "shadowsandpetals:light_blue_cafe_chair",
+    "shadowsandpetals:yellow_cafe_chair",
+    "shadowsandpetals:lime_cafe_chair",
+    "shadowsandpetals:pink_cafe_chair",
+    "shadowsandpetals:gray_cafe_chair",
+    "shadowsandpetals:light_gray_cafe_chair",
+    "shadowsandpetals:cyan_cafe_chair",
+    "shadowsandpetals:purple_cafe_chair",
+    "shadowsandpetals:blue_cafe_chair",
+    "shadowsandpetals:brown_cafe_chair",
+    "shadowsandpetals:green_cafe_chair",
+    "shadowsandpetals:red_cafe_chair",
+    "shadowsandpetals:black_cafe_chair"
+  ],
+  "only_animate_on_hover": false,
+  "priority": 2,
+  "secondary_color": "#FFFFFFFF",
+  "tab": "shadowsandpetals:main",
+  "title": {
+    "translate": "shadowsandpetals.creative_tab.furnishings"
+  }
+}

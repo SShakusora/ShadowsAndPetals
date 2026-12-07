@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals.common;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.WoodPostBlock;
+import com.sshakusora.shadowsandpetals.common.entity.SeatEntity;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Blocks;
@@ -9,6 +10,7 @@ import net.minecraft.world.level.block.FireBlock;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 
 @EventBusSubscriber(modid = ShadowsAndPetals.MOD_ID)
@@ -54,6 +56,17 @@ public final class ModCommonEvents {
         }
         if (event.getItemStack().getItem() instanceof BlockItem item && item.getBlock() instanceof WoodPostBlock) {
             event.setBurnTime(100);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity().getVehicle() instanceof SeatEntity seat) {
+            // This event precedes PlayerList.save: persist a safe standing position.
+            event.getEntity().stopRiding();
+            if (seat.getPassengers().isEmpty()) {
+                seat.discard();
+            }
         }
     }
 }

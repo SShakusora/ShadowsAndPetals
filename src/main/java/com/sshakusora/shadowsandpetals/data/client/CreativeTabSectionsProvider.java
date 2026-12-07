@@ -85,6 +85,17 @@ public class CreativeTabSectionsProvider implements DataProvider {
                                         ModBlocks.ROOF_TILE_FAMILIES.stream().flatMap(family -> family.getBlocks().stream())))
                         .map(block -> block.getId()).toArray(ResourceLocation[]::new))
                 .build());
+
+        output.accept(CreativeTabSection.builder()
+                .id(ShadowsAndPetals.asResource("furnishings"))
+                .tab(ModCreativeTabs.MAIN.getId())
+                .priority(2)
+                .title(Component.translatable("shadowsandpetals.creative_tab.furnishings"))
+                .solidFill(0xFFB89A82)
+                .color(0xFFFFFFFF).secondaryColor(0xFFFFFFFF).background(0xCC594738)
+                .itemIds(ModBlocks.CAFE_CHAIRS.values().stream().map(block -> block.getId())
+                        .toArray(ResourceLocation[]::new))
+                .build());
     }
 
     @Override

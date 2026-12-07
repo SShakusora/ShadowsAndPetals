@@ -7,6 +7,7 @@ import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindo
 import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
+import com.sshakusora.shadowsandpetals.common.block.seat.CafeChairBlock;
 import com.sshakusora.shadowsandpetals.common.item.HedgeItem;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -539,6 +540,8 @@ public final class ModBlocks {
                     .properties(p -> windowPaneProperties(Blocks.OAK_PLANKS).mapColor(MapColor.COLOR_RED))
                     .withItem().register();
     public static final List<WoodPillarFamily> WOOD_PILLAR_FAMILIES = registerWoodPillars();
+    public static final Map<DyeColor, DeferredBlock<CafeChairBlock>> CAFE_CHAIRS = registerCafeChairs();
+
     public static final Map<DyeColor, DeferredBlock<PlasterBlock>> PLASTER_BLOCKS = registerPlasterBlocks();
     public static final List<PlasterFamily> PLASTER_FAMILIES = registerPlasterFamilies();
     public static final Map<DyeColor, DeferredBlock<RoofTileBlock>> ROOF_TILES = registerRoofTiles();
@@ -621,6 +624,18 @@ public final class ModBlocks {
     }
 
     public static void init() {
+    }
+
+    private static Map<DyeColor, DeferredBlock<CafeChairBlock>> registerCafeChairs() {
+        Map<DyeColor, DeferredBlock<CafeChairBlock>> blocks = new EnumMap<>(DyeColor.class);
+        for (DyeColor color : DyeColor.values()) {
+            blocks.put(color, REGISTRIES.block(color.getName() + "_cafe_chair", p -> new CafeChairBlock(color, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                            .strength(2.0F, 3.0F).sound(SoundType.WOOD)
+                            .mapColor(color.getMapColor()).noOcclusion())
+                    .withItem().register());
+        }
+        return Collections.unmodifiableMap(blocks);
     }
 
     private static Map<DyeColor, DeferredBlock<RoofTileBlock>> registerRoofTiles() {

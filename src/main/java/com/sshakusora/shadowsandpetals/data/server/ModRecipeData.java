@@ -3,6 +3,7 @@ package com.sshakusora.shadowsandpetals.data.server;
 import com.sshakusora.registration.datagen.DatagenRecipeRegistry;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.recipe.HedgeRecipe;
+import com.sshakusora.shadowsandpetals.common.util.WoolUtils;
 import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -20,6 +21,15 @@ public final class ModRecipeData {
     }
 
     public static void register(DatagenRecipeRegistry recipes) {
+        ModBlocks.CAFE_CHAIRS.forEach((color, chair) -> recipes.add(chair.getId(), provider -> provider
+                .shaped(RecipeCategory.DECORATIONS, chair.get())
+                .define('W', WoolUtils.getWool(color))
+                .define('S', Items.STICK)
+                .pattern(" W ")
+                .pattern(" S ")
+                .pattern("SSS")
+                .unlockedBy("has_wool", provider.hasItem(WoolUtils.getWool(color)))
+                .save(provider.output())));
         recipes.add(ModBlocks.RAW_CONCRETE.getId(), provider -> {
             provider.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_CONCRETE.get(), 8)
                     .define('P', ItemTags.PLANKS)

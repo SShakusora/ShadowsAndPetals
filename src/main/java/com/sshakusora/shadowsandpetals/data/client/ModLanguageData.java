@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals.data.client;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.registration.datagen.DatagenLangRegistry;
+import com.sshakusora.shadowsandpetals.init.ModEntities;
 import net.minecraft.world.item.BlockItem;
 
 public final class ModLanguageData {
@@ -21,8 +22,10 @@ public final class ModLanguageData {
         // Explicit names take precedence over names derived from registry paths.
         languages.add("shadowsandpetals.creative_tab.nature", "Nature");
         languages.add("shadowsandpetals.creative_tab.architecture", "Architecture");
+        languages.add("shadowsandpetals.creative_tab.furnishings", "Furnishings");
         languages.add("shadowsandpetals.creative_tab.other", "Other");
         languages.add("item.shadowsandpetals.hedge.variant", "%s Hedge");
         languages.add("item.shadowsandpetals.tall_hedge.variant", "%s Tall Hedge");
+        languages.add(ModEntities.SEAT.get().getDescriptionId(), "Seat");
     }
 }
