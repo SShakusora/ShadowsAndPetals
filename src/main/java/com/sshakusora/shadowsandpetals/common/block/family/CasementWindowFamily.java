@@ -1,6 +1,6 @@
 package com.sshakusora.shadowsandpetals.common.block.family;
 
-import com.sshakusora.shadowsandpetals.common.block.window.CasementWindowBlock;
+import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowBlock;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredBlock;
 

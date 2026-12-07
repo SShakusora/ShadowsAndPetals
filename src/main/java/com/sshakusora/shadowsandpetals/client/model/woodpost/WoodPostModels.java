@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.model.wood_post;
+package com.sshakusora.shadowsandpetals.client.model.woodpost;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;

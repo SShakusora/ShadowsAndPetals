@@ -1,8 +1,8 @@
 package com.sshakusora.shadowsandpetals.common.blockentity;
 
-import com.sshakusora.shadowsandpetals.common.block.window.CasementWindowAnimation;
-import com.sshakusora.shadowsandpetals.common.block.window.CasementWindowBlock;
-import com.sshakusora.shadowsandpetals.common.block.window.CasementWindowModelData;
+import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowAnimation;
+import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowBlock;
+import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowModelData;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;

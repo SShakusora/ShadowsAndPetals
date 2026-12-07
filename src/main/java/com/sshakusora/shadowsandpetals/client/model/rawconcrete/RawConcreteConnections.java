@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.model.raw_concrete;
+package com.sshakusora.shadowsandpetals.client.model.rawconcrete;
 
 import com.sshakusora.shadowsandpetals.client.ct.CTContext;
 import net.minecraft.core.BlockPos;

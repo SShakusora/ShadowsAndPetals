@@ -1,6 +1,6 @@
-package com.sshakusora.shadowsandpetals.client.model.casement_window;
+package com.sshakusora.shadowsandpetals.client.model.casementwindow;
 
-import com.sshakusora.shadowsandpetals.common.block.window.CasementWindowBlock;
+import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowBlock;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.resources.model.BakedModel;

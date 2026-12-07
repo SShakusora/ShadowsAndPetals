@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.model.wood_post;
+package com.sshakusora.shadowsandpetals.client.model.woodpost;
 
 import com.sshakusora.shadowsandpetals.common.block.WoodPostBlock;
 import net.minecraft.client.renderer.RenderType;

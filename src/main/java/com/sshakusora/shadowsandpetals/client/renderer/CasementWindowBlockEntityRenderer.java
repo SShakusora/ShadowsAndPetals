@@ -2,8 +2,8 @@ package com.sshakusora.shadowsandpetals.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.sshakusora.shadowsandpetals.common.block.window.CasementWindowBlock;
-import com.sshakusora.shadowsandpetals.common.block.window.CasementWindowGeometry;
+import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowBlock;
+import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowGeometry;
 import com.sshakusora.shadowsandpetals.common.blockentity.CasementWindowBlockEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;

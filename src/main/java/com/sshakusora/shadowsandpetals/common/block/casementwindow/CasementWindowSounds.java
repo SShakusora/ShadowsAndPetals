@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.common.block.window;
+package com.sshakusora.shadowsandpetals.common.block.casementwindow;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;

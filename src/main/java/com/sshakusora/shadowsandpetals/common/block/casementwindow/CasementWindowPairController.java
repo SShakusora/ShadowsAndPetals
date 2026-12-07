@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.common.block.window;
+package com.sshakusora.shadowsandpetals.common.block.casementwindow;
 
 import com.sshakusora.shadowsandpetals.common.blockentity.CasementWindowBlockEntity;
 import net.minecraft.core.BlockPos;

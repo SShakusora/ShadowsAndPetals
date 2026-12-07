@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.common.block.window;
+package com.sshakusora.shadowsandpetals.common.block.casementwindow;
 
 /**
  * Client display state. Packet clocks identify transitions, but never rewind a live animation.
