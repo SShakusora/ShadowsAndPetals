@@ -24,7 +24,7 @@ import java.util.Map;
 
 public final class HedgeModels {
     public static final ModelResourceLocation TALL_HEDGE_PREVIEW = ModelResourceLocation.standalone(
-            ShadowsAndPetals.asResource("block/hedge/tall_hedge"));
+            ShadowsAndPetals.asResource("item/hedge/tall_hedge"));
 
     private HedgeModels() {
     }

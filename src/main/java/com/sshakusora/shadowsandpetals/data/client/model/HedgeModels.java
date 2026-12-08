@@ -13,7 +13,7 @@ public final class HedgeModels {
     private static final ResourceLocation HEDGE_PARENT = ShadowsAndPetals.asResource("block/hedge/hedge");
     private static final ResourceLocation TALL_HEDGE_LOWER_PARENT = ShadowsAndPetals.asResource("block/hedge/tall_hedge_lower");
     private static final ResourceLocation TALL_HEDGE_UPPER_PARENT = ShadowsAndPetals.asResource("block/hedge/tall_hedge_upper");
-    private static final ResourceLocation TALL_HEDGE_ITEM_PARENT = ShadowsAndPetals.asResource("block/hedge/tall_hedge");
+    private static final ResourceLocation TALL_HEDGE_ITEM_PARENT = ShadowsAndPetals.asResource("item/hedge/tall_hedge");
 
     private HedgeModels() {
     }
