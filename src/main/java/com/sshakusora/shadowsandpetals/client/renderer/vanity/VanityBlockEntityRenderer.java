@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.renderer;
+package com.sshakusora.shadowsandpetals.client.renderer.vanity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -29,6 +29,7 @@ public final class VanityBlockEntityRenderer implements BlockEntityRenderer<Vani
     @Override
     public void render(VanityBlockEntity vanity, float partialTick, PoseStack poses,
                        MultiBufferSource buffers, int light, int overlay) {
+        VanityMirrorRenderer.render(vanity, poses, buffers);
         var state = vanity.getBlockState();
         var model = VanityModels.drawer(state.getBlock());
         poses.pushPose();
