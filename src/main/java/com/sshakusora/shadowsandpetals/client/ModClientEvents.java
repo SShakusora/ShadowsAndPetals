@@ -11,7 +11,7 @@ import com.sshakusora.shadowsandpetals.client.model.rawconcrete.RawConcreteModel
 import com.sshakusora.shadowsandpetals.client.model.vanity.VanityModels;
 import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
-import com.sshakusora.shadowsandpetals.client.renderer.VanityBlockEntityRenderer;
+import com.sshakusora.shadowsandpetals.client.renderer.vanity.VanityBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModEntities;

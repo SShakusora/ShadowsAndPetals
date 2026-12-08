@@ -3,11 +3,12 @@
 	"credit": "Made with Blockbench",
 	"texture_size": [32, 32],
 	"textures": {
-		"particle": "#vanity",
-		"2": "shadowsandpetals:block/vanity/other"
+		"2": "shadowsandpetals:block/vanity/other",
+		"particle": "#vanity"
 	},
 	"elements": [
 		{
+			"name": "mirror",
 			"from": [2.5, 1, 12.5],
 			"to": [13.5, 12, 13.5],
 			"rotation": {"angle": 0, "axis": "y", "origin": [7.5, 0, 2.5]},
@@ -16,6 +17,7 @@
 			}
 		},
 		{
+			"name": "mirror",
 			"from": [3.75, 12, 12.5],
 			"to": [12.25, 13, 13.5],
 			"rotation": {"angle": 0, "axis": "y", "origin": [6, 0, 2.5]},
