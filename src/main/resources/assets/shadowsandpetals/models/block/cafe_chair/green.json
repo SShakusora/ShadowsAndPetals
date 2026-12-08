@@ -1,10 +1,13 @@
 {
-	"format_version": "1.9.0",
-	"credit": "Made with Blockbench",
-	"parent": "shadowsandpetals:block/cafe_chair/cafe_chair",
-	"texture_size": [32, 32],
-	"textures": {
-		"particle": "minecraft:block/green_wool",
-		"cushion": "shadowsandpetals:block/cafe_chair/green"
-	}
+  "format_version": "1.9.0",
+  "credit": "Made with Blockbench",
+  "parent": "shadowsandpetals:block/cafe_chair/cafe_chair",
+  "texture_size": [
+    32,
+    32
+  ],
+  "textures": {
+    "particle": "minecraft:block/green_wool",
+    "cushion": "shadowsandpetals:block/cafe_chair/green"
+  }
 }
