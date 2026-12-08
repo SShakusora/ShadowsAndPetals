@@ -8,8 +8,11 @@ import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeBlockClientExtens
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientBlockExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeModels;
 import com.sshakusora.shadowsandpetals.client.model.rawconcrete.RawConcreteModels;
+import com.sshakusora.shadowsandpetals.client.model.vanity.VanityModels;
 import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
+import com.sshakusora.shadowsandpetals.client.outline.VanityOutlineRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
+import com.sshakusora.shadowsandpetals.client.renderer.VanityBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModEntities;
@@ -35,6 +38,7 @@ public final class ModClientEvents {
     @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         WoodPostModels.registerAdditional(event);
+        VanityModels.registerAdditional(event);
         HedgeModels.registerAdditional(event);
     }
 
@@ -59,12 +63,14 @@ public final class ModClientEvents {
     @SubscribeEvent
     public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.CASEMENT_WINDOW.get(), CasementWindowBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.VANITY.get(), VanityBlockEntityRenderer::new);
         event.registerEntityRenderer(ModEntities.SEAT.get(), NoopRenderer::new);
     }
 
     @SubscribeEvent
     public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener(CreativeTabSections.INSTANCE);
+        event.registerReloadListener(VanityOutlineRenderer.INSTANCE);
     }
 
     @SubscribeEvent

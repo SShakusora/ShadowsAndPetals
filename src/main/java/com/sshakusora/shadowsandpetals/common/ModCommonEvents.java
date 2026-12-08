@@ -28,6 +28,8 @@ public final class ModCommonEvents {
             ModBlocks.WINDOW_PANE_FAMILIES.stream().filter(family -> family.flammable())
                     .forEach(family -> fire.setFlammable(family.pane().get(), 5, 20));
             fire.setFlammable(ModBlocks.RED_LACQUERED_WINDOW_PANE.get(), 5, 20);
+            ModBlocks.VANITY_FAMILIES.stream().filter(family -> family.flammable())
+                    .forEach(family -> fire.setFlammable(family.vanity().get(), 5, 20));
             ModBlocks.CASEMENT_WINDOW_FAMILIES.stream().filter(family -> family.flammable())
                     .forEach(family -> fire.setFlammable(family.window().get(), 5, 20));
             ModBlocks.TREE_FAMILIES.forEach(family -> {

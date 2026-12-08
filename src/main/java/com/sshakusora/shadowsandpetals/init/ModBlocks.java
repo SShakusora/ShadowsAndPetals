@@ -9,6 +9,7 @@ import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.CafeChairBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.sofa.SofaBlock;
+import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
 import com.sshakusora.shadowsandpetals.common.item.HedgeItem;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -540,6 +541,8 @@ public final class ModBlocks {
             REGISTRIES.block("red_lacquered_window_pane", WindowPaneBlock::new)
                     .properties(p -> windowPaneProperties(Blocks.OAK_PLANKS).mapColor(MapColor.COLOR_RED))
                     .withItem().register();
+    public static final List<VanityFamily> VANITY_FAMILIES = registerVanities();
+
     public static final List<WoodPillarFamily> WOOD_PILLAR_FAMILIES = registerWoodPillars();
     public static final Map<DyeColor, DeferredBlock<CafeChairBlock>> CAFE_CHAIRS = registerCafeChairs();
     public static final Map<DyeColor, DeferredBlock<SofaBlock>> SOFAS = registerSofas();
@@ -623,6 +626,34 @@ public final class ModBlocks {
                         .isViewBlocking((state, level, pos) -> false))
                 .withItem().register();
         return new CasementWindowFamily(name, planks, window, flammable);
+    }
+
+    private static List<VanityFamily> registerVanities() {
+        List<VanityFamily> families = new ArrayList<>();
+        families.add(registerVanity("oak", () -> Blocks.OAK_PLANKS, () -> Blocks.OAK_SLAB, true));
+        families.add(registerVanity("spruce", () -> Blocks.SPRUCE_PLANKS, () -> Blocks.SPRUCE_SLAB, true));
+        families.add(registerVanity("birch", () -> Blocks.BIRCH_PLANKS, () -> Blocks.BIRCH_SLAB, true));
+        families.add(registerVanity("jungle", () -> Blocks.JUNGLE_PLANKS, () -> Blocks.JUNGLE_SLAB, true));
+        families.add(registerVanity("acacia", () -> Blocks.ACACIA_PLANKS, () -> Blocks.ACACIA_SLAB, true));
+        families.add(registerVanity("dark_oak", () -> Blocks.DARK_OAK_PLANKS, () -> Blocks.DARK_OAK_SLAB, true));
+        families.add(registerVanity("mangrove", () -> Blocks.MANGROVE_PLANKS, () -> Blocks.MANGROVE_SLAB, true));
+        families.add(registerVanity("cherry", () -> Blocks.CHERRY_PLANKS, () -> Blocks.CHERRY_SLAB, true));
+        families.add(registerVanity("bamboo", () -> Blocks.BAMBOO_PLANKS, () -> Blocks.BAMBOO_SLAB, true));
+        families.add(registerVanity("crimson", () -> Blocks.CRIMSON_PLANKS, () -> Blocks.CRIMSON_SLAB, false));
+        families.add(registerVanity("warped", () -> Blocks.WARPED_PLANKS, () -> Blocks.WARPED_SLAB, false));
+        for (WoodFamily family : WOOD_FAMILIES) {
+            families.add(registerVanity(family.name(), family.planks(), family.slab(), true));
+        }
+        return List.copyOf(families);
+    }
+
+    private static VanityFamily registerVanity(String name, Supplier<? extends Block> planks,
+                                               Supplier<? extends Block> slab, boolean flammable) {
+        var vanity = REGISTRIES.block(name + "_vanity", VanityBlock::new)
+                .properties(p -> BlockBehaviour.Properties.ofFullCopy(planks.get())
+                        .strength(2.5F, 3.0F).sound(SoundType.WOOD).noOcclusion())
+                .withItem().register();
+        return new VanityFamily(name, planks, slab, vanity, flammable);
     }
 
     public static void init() {

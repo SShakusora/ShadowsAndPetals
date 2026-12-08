@@ -7,6 +7,7 @@ import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
+import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
 import com.sshakusora.shadowsandpetals.data.client.model.*;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModTags;
@@ -44,6 +45,21 @@ public final class ModBlockData {
     }
 
     public static void register(DatagenRegistries datagen) {
+        ModBlocks.VANITY_FAMILIES.forEach(family -> {
+            var vanity = family.vanity();
+            datagen.blockStates().add(vanity, provider -> VanityModels.generate(provider, family));
+            datagen.blockLoot().add(vanity, provider -> provider.addTable(vanity.get(),
+                    LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                            .add(LootItem.lootTableItem(vanity.get())
+                                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(vanity.get())
+                                            .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                    .hasProperty(VanityBlock.HALF, DoubleBlockHalf.LOWER)))
+                                    .apply(ApplyExplosionDecay.explosionDecay())))));
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, vanity);
+            if (!family.flammable()) {
+                datagen.itemTags().add(ItemTags.NON_FLAMMABLE_WOOD, () -> vanity.get().asItem());
+            }
+        });
         ModBlocks.SOFAS.forEach((color, sofa) -> {
             datagen.blockStates().add(sofa, provider -> SofaModels.generate(provider, sofa.get()));
             datagen.blockLoot().dropSelf(sofa);

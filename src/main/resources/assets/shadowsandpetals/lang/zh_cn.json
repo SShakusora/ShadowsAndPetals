@@ -312,5 +312,20 @@
   "block.shadowsandpetals.brown_sofa": "棕色沙发",
   "block.shadowsandpetals.green_sofa": "绿色沙发",
   "block.shadowsandpetals.red_sofa": "红色沙发",
-  "block.shadowsandpetals.black_sofa": "黑色沙发"
+  "block.shadowsandpetals.black_sofa": "黑色沙发",
+  "block.shadowsandpetals.oak_vanity": "橡木梳妆台",
+  "block.shadowsandpetals.spruce_vanity": "云杉木梳妆台",
+  "block.shadowsandpetals.birch_vanity": "白桦木梳妆台",
+  "block.shadowsandpetals.jungle_vanity": "丛林木梳妆台",
+  "block.shadowsandpetals.acacia_vanity": "金合欢木梳妆台",
+  "block.shadowsandpetals.dark_oak_vanity": "深色橡木梳妆台",
+  "block.shadowsandpetals.mangrove_vanity": "红树木梳妆台",
+  "block.shadowsandpetals.cherry_vanity": "樱花木梳妆台",
+  "block.shadowsandpetals.bamboo_vanity": "竹梳妆台",
+  "block.shadowsandpetals.crimson_vanity": "绯红木梳妆台",
+  "block.shadowsandpetals.warped_vanity": "诡异木梳妆台",
+  "block.shadowsandpetals.sakura_vanity": "樱木梳妆台",
+  "block.shadowsandpetals.maple_vanity": "枫木梳妆台",
+  "block.shadowsandpetals.ginkgo_vanity": "银杏木梳妆台",
+  "container.shadowsandpetals.vanity": "梳妆台"
 }

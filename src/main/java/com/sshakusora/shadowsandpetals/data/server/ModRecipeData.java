@@ -21,6 +21,14 @@ public final class ModRecipeData {
     }
 
     public static void register(DatagenRecipeRegistry recipes) {
+        ModBlocks.VANITY_FAMILIES.forEach(family -> recipes.add(family.vanity().getId(), provider -> provider
+                .shaped(RecipeCategory.DECORATIONS, family.vanity().get())
+                .define('S', family.slab().get())
+                .define('G', Items.GLASS_PANE)
+                .pattern("S  ")
+                .pattern("G  ")
+                .pattern("SSS")
+                .unlockedBy("has_planks", provider.hasItem(family.planks().get())).save(provider.output())));
         ModBlocks.SOFAS.forEach((color, sofa) -> recipes.add(sofa.getId(), provider -> provider
                 .shaped(RecipeCategory.DECORATIONS, sofa.get(), 4)
                 .define('P', ItemTags.PLANKS)
