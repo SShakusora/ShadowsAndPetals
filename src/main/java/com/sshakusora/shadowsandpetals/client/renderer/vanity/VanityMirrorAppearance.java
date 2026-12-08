@@ -6,7 +6,7 @@ import net.minecraft.util.Mth;
  * View-dependent, quantized silver colours shared by both parts of the mirror.
  */
 final class VanityMirrorAppearance {
-    private static final float MAX_LOOK_SHIFT = 0.08F;
+    private static final float MAX_LOOK_SHIFT = 0.025F;
     private static final float FULL_HIGHLIGHT_ALIGNMENT = 0.95F;
     private static final int[] PALETTE = {
             0xFF697587, 0xFF818D9E, 0xFF99A8B6, 0xFFB1C2CA,
@@ -24,7 +24,7 @@ final class VanityMirrorAppearance {
         float horizontal = (float) (x / length);
         float vertical = (float) (y / length);
         float grazing = 1 - (float) Mth.clamp(-z / length, 0, 1);
-        float positionShift = horizontal * 0.65F + vertical * 0.25F;
+        float positionShift = horizontal * 0.50F + vertical * 0.18F;
         double lookLength = Math.sqrt(lookX * lookX + lookY * lookY + lookZ * lookZ);
         if (lookLength < 1.0E-6) {
             return new View(positionShift, grazing * grazing * 0.12F, 0);
@@ -35,8 +35,8 @@ final class VanityMirrorAppearance {
         // The direction towards the mirror is the negative of its view vector.
         double alignment = -(lookX * x + lookY * y + lookZ * z) / length;
         float strength = smoothStep((float) alignment / FULL_HIGHLIGHT_ALIGNMENT);
-        float lookShift = Mth.clamp((float) ((lookX + horizontal) * 0.07
-                + (lookY + vertical) * 0.035), -MAX_LOOK_SHIFT, MAX_LOOK_SHIFT);
+        float lookShift = Mth.clamp((float) ((lookX + horizontal) * 0.02
+                + (lookY + vertical) * 0.01), -MAX_LOOK_SHIFT, MAX_LOOK_SHIFT);
         return new View(positionShift + lookShift * strength, grazing * grazing * 0.12F, strength);
     }
 
