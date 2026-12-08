@@ -20,7 +20,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Like boxes, hedge previews render from the material data on the actual item stack.
  */
-public final class HedgeItemClientBlockExtensions implements IClientItemExtensions {
+public final class HedgeItemClientExtensions implements IClientItemExtensions {
     private @Nullable BlockEntityWithoutLevelRenderer renderer;
 
     @Override
@@ -44,10 +44,10 @@ public final class HedgeItemClientBlockExtensions implements IClientItemExtensio
             BakedModel base = stack.is(ModBlocks.TALL_HEDGE.get().asItem())
                     ? minecraft.getModelManager().getModel(HedgeModels.TALL_HEDGE_PREVIEW)
                     : minecraft.getBlockRenderer().getBlockModel(ModBlocks.HEDGE.get().defaultBlockState());
-            if (!(base instanceof HedgeBakedModel hedge)) {
+            if (!(base instanceof HedgeBlockBakedModel hedge)) {
                 return;
             }
-            HedgeBakedModel model = hedge.forItem(HedgeContents.get(stack));
+            HedgeBlockBakedModel model = hedge.forItem(HedgeContents.get(stack));
             for (RenderType renderType : model.getRenderTypes(stack, false)) {
                 VertexConsumer vertices = ItemRenderer.getFoilBuffer(buffers, renderType, true, stack.hasFoil());
                 minecraft.getItemRenderer().renderModelLists(model, stack, packedLight, packedOverlay, poseStack, vertices);

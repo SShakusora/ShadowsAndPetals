@@ -31,7 +31,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Baked hedge geometry with foliage and trunk textures supplied by the selected materials.
  */
-public final class HedgeBakedModel extends BakedModelWrapper<BakedModel> implements IDynamicBakedModel {
+public final class HedgeBlockBakedModel extends BakedModelWrapper<BakedModel> implements IDynamicBakedModel {
     public static final int FOLIAGE_TINT_INDEX = 0;
     public static final int TRUNK_TINT_INDEX = 1;
 
@@ -42,13 +42,13 @@ public final class HedgeBakedModel extends BakedModelWrapper<BakedModel> impleme
     private final @Nullable Materials fixedMaterials;
     private final Map<CacheKey, List<BakedQuad>> quadCache = new ConcurrentHashMap<>();
     private final Map<Materials, ChunkRenderTypeSet> renderTypeCache = new ConcurrentHashMap<>();
-    private final Map<Materials, HedgeBakedModel> itemModelCache = new ConcurrentHashMap<>();
+    private final Map<Materials, HedgeBlockBakedModel> itemModelCache = new ConcurrentHashMap<>();
 
-    public HedgeBakedModel(BakedModel originalModel) {
+    public HedgeBlockBakedModel(BakedModel originalModel) {
         this(originalModel, null);
     }
 
-    private HedgeBakedModel(BakedModel originalModel, @Nullable Materials fixedMaterials) {
+    private HedgeBlockBakedModel(BakedModel originalModel, @Nullable Materials fixedMaterials) {
         super(originalModel);
         this.fixedMaterials = fixedMaterials;
     }
@@ -185,7 +185,7 @@ public final class HedgeBakedModel extends BakedModelWrapper<BakedModel> impleme
             return originalTypes;
         }
         return ChunkRenderTypeSet.union(originalTypes, renderTypeCache.computeIfAbsent(materials,
-                HedgeBakedModel::materialRenderTypes));
+                HedgeBlockBakedModel::materialRenderTypes));
     }
 
     @Override
@@ -201,9 +201,9 @@ public final class HedgeBakedModel extends BakedModelWrapper<BakedModel> impleme
     /**
      * Shares the placed hedge's geometry with the custom item renderer.
      */
-    public HedgeBakedModel forItem(Materials materials) {
+    public HedgeBlockBakedModel forItem(Materials materials) {
         return itemModelCache.computeIfAbsent(materials,
-                selected -> new HedgeBakedModel(originalModel, selected));
+                selected -> new HedgeBlockBakedModel(originalModel, selected));
     }
 
     private @Nullable Materials materials(@Nullable BlockState state, ModelData data) {

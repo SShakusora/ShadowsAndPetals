@@ -51,11 +51,11 @@ public final class HedgeModels {
                 continue;
             }
             BakedModel model = entry.getValue();
-            if (!(model instanceof HedgeBakedModel)) {
-                entry.setValue(new HedgeBakedModel(model));
+            if (!(model instanceof HedgeBlockBakedModel)) {
+                entry.setValue(new HedgeBlockBakedModel(model));
             }
         }
-        HedgeBakedModel.invalidateCaches();
+        HedgeBlockBakedModel.invalidateCaches();
     }
 
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
@@ -91,7 +91,7 @@ public final class HedgeModels {
             return 0xFFFFFFFF;
         }
         BlockState targetState = target.defaultBlockState();
-        int sourceTint = HedgeBakedModel.targetTintIndex(targetId, targetState);
+        int sourceTint = HedgeBlockBakedModel.targetTintIndex(targetId, targetState);
         if (sourceTint < 0) {
             return 0xFFFFFFFF;
         }
@@ -109,7 +109,7 @@ public final class HedgeModels {
             return 0xFFFFFFFF;
         }
         BlockState targetState = target.defaultBlockState();
-        int sourceTint = HedgeBakedModel.targetTintIndex(targetId, targetState);
+        int sourceTint = HedgeBlockBakedModel.targetTintIndex(targetId, targetState);
         if (sourceTint < 0) {
             return 0xFFFFFFFF;
         }
@@ -119,10 +119,10 @@ public final class HedgeModels {
 
     @Nullable
     private static ResourceLocation targetId(Materials materials, int tintIndex) {
-        if (tintIndex == HedgeBakedModel.FOLIAGE_TINT_INDEX) {
+        if (tintIndex == HedgeBlockBakedModel.FOLIAGE_TINT_INDEX) {
             return materials.leavesBlockId();
         }
-        if (tintIndex == HedgeBakedModel.TRUNK_TINT_INDEX) {
+        if (tintIndex == HedgeBlockBakedModel.TRUNK_TINT_INDEX) {
             return materials.trunkBlockId();
         }
         return null;

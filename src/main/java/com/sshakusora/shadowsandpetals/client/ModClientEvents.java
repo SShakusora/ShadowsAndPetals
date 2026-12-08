@@ -5,7 +5,7 @@ import com.sshakusora.shadowsandpetals.api.client.BlockHighlightRenderable;
 import com.sshakusora.shadowsandpetals.client.creativetab.CreativeTabSections;
 import com.sshakusora.shadowsandpetals.client.model.casementwindow.CasementWindowModels;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeBlockClientExtensions;
-import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientBlockExtensions;
+import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeModels;
 import com.sshakusora.shadowsandpetals.client.model.rawconcrete.RawConcreteModels;
 import com.sshakusora.shadowsandpetals.client.model.vanity.VanityModels;
@@ -31,7 +31,7 @@ public final class ModClientEvents {
 
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
-        event.registerItem(new HedgeItemClientBlockExtensions(), ModBlocks.HEDGE.get().asItem(), ModBlocks.TALL_HEDGE.get().asItem());
+        event.registerItem(new HedgeItemClientExtensions(), ModBlocks.HEDGE.get().asItem(), ModBlocks.TALL_HEDGE.get().asItem());
         event.registerBlock(new HedgeBlockClientExtensions(), ModBlocks.TALL_HEDGE.get());
     }
 
