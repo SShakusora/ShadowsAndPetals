@@ -8,39 +8,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.EnumMap;
 import java.util.Map;
 
 public final class VanityGeometry {
-    private static final VoxelShape LOWER_NORTH_SHAPE = Shapes.or(
-            Block.box(1.0D, 2.25D, 2.5D, 3.0D, 13.0D, 13.5D),
-            Block.box(13.0D, 2.25D, 2.5D, 15.0D, 13.0D, 13.5D),
-            Block.box(3.5D, 7.75D, 2.0D, 12.5D, 8.75D, 14.0D),
-            Block.box(3.5D, 8.75D, 3.0D, 4.5D, 13.75D, 13.75D),
-            Block.box(11.5D, 8.75D, 3.0D, 12.5D, 13.75D, 13.75D),
-            Block.box(4.5D, 8.75D, 12.5D, 11.5D, 13.75D, 13.5D),
-            Block.box(3.5D, 4.75D, 13.0D, 12.5D, 7.75D, 14.0D),
-            Block.box(1.5D, 13.0D, 2.0D, 14.5D, 15.0D, 14.0D),
-            Block.box(0.0D, 14.0D, 1.0D, 16.0D, 15.0D, 15.0D),
-            Block.box(0.25D, 15.0D, 10.75D, 15.75D, 16.0D, 14.75D)
-    );
-    private static final VoxelShape UPPER_NORTH_SHAPE = Shapes.or(
-            Block.box(0.25D, 0.0D, 10.75D, 3.25D, 1.0D, 14.75D),
-            Block.box(3.25D, 0.0D, 12.0D, 12.75D, 1.0D, 14.0D),
-            Block.box(12.75D, 0.0D, 10.75D, 15.75D, 1.0D, 14.75D),
-            Block.box(0.5D, 1.0D, 11.5D, 2.5D, 13.5D, 14.5D),
-            Block.box(13.5D, 1.0D, 11.5D, 15.5D, 13.5D, 14.5D),
-            Block.box(2.5D, 1.0D, 12.5D, 13.5D, 12.0D, 13.5D),
-            Block.box(0.5D, 12.5D, 11.5D, 2.5D, 13.5D, 14.5D),
-            Block.box(13.5D, 12.5D, 11.5D, 15.5D, 13.5D, 14.5D),
-            Block.box(3.75D, 12.0D, 12.5D, 12.25D, 13.0D, 13.5D),
-            Block.box(5.0D, 13.0D, 11.5D, 11.0D, 14.82513D, 14.5D)
-    );
-    private static final Map<Direction, VoxelShape> LOWER_SHAPES = new EnumMap<>(Direction.class);
-    private static final Map<Direction, VoxelShape> UPPER_SHAPES = new EnumMap<>(Direction.class);
+    private static final Map<Direction, VoxelShape> LOWER_SHAPES = VoxelShapeUtils.rotateHorizontal(
+            Block.box(0.0D, 0.0D, 0.94D, 16.0D, 16.0D, 15.06D));
+    private static final Map<Direction, VoxelShape> UPPER_SHAPES = VoxelShapeUtils.rotateHorizontal(
+            Block.box(0.25D, 0.0D, 10.75D, 15.75D, 14.82513D, 14.75D));
     public static final float BASE_DRAWER_TRAVEL_DISTANCE = 7.0F / 16.0F;
     public static final float MAX_DRAWER_TRAVEL_SCALE = 1.16F;
     public static final float MAX_DRAWER_TRAVEL_DISTANCE = BASE_DRAWER_TRAVEL_DISTANCE * MAX_DRAWER_TRAVEL_SCALE;
@@ -51,17 +27,13 @@ public final class VanityGeometry {
     private static final double DRAWER_FRONT_INSET = 2.25D / 16.0D;
     public static final float MIN_DRAWER_OPEN_DISTANCE = (float) DRAWER_FRONT_INSET;
 
-    static {
-        LOWER_SHAPES.putAll(VoxelShapeUtils.rotateHorizontal(LOWER_NORTH_SHAPE));
-        UPPER_SHAPES.putAll(VoxelShapeUtils.rotateHorizontal(UPPER_NORTH_SHAPE));
-    }
-
     private VanityGeometry() {
     }
 
     public static VoxelShape shape(BlockState state) {
-        return (state.getValue(VanityBlock.HALF) == DoubleBlockHalf.LOWER ? LOWER_SHAPES : UPPER_SHAPES)
-                .get(state.getValue(VanityBlock.FACING));
+        return state.getValue(VanityBlock.HALF) == DoubleBlockHalf.LOWER
+                ? LOWER_SHAPES.get(state.getValue(VanityBlock.FACING))
+                : UPPER_SHAPES.get(state.getValue(VanityBlock.FACING));
     }
 
     public static float computeDrawerTravelLimit(Level level, BlockPos basePos, Direction facing) {

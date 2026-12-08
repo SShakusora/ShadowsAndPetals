@@ -1,8 +1,6 @@
 package com.sshakusora.shadowsandpetals.common.block.vanity;
 
 import com.mojang.serialization.MapCodec;
-import com.sshakusora.shadowsandpetals.api.client.BlockHighlightRenderable;
-import com.sshakusora.shadowsandpetals.client.outline.VanityOutlineRenderer;
 import com.sshakusora.shadowsandpetals.common.blockentity.VanityBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,14 +33,11 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.client.event.RenderHighlightEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class VanityBlock extends BaseEntityBlock implements SimpleWaterloggedBlock, BlockHighlightRenderable {
+public class VanityBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     public static final MapCodec<VanityBlock> CODEC = simpleCodec(VanityBlock::new);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
@@ -284,12 +279,6 @@ public class VanityBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
     @Override
     protected @Nullable MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
         return getVanityBlockEntity(level, state, pos);
-    }
-
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public boolean render(BlockState state, RenderHighlightEvent.Block event) {
-        return VanityOutlineRenderer.render(state, event);
     }
 
     public static BlockPos getBasePos(BlockState state, BlockPos pos) {

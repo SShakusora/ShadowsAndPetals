@@ -10,7 +10,6 @@ import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeModels;
 import com.sshakusora.shadowsandpetals.client.model.rawconcrete.RawConcreteModels;
 import com.sshakusora.shadowsandpetals.client.model.vanity.VanityModels;
 import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
-import com.sshakusora.shadowsandpetals.client.outline.VanityOutlineRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.VanityBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
@@ -70,7 +69,6 @@ public final class ModClientEvents {
     @SubscribeEvent
     public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener(CreativeTabSections.INSTANCE);
-        event.registerReloadListener(VanityOutlineRenderer.INSTANCE);
     }
 
     @SubscribeEvent
