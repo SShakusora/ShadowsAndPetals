@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.common.block.casementwindow;
+package com.sshakusora.shadowsandpetals.client.model.casementwindow;
 
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.client.model.data.ModelProperty;

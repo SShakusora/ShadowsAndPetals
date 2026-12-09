@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.IDynamicBakedModel;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
@@ -22,7 +21,6 @@ import java.util.List;
 import java.util.Map;
 
 public final class RawConcreteBakedModel extends BakedModelWrapper<BakedModel> implements IDynamicBakedModel {
-    private static final ModelProperty<Map<Direction, Integer>> TILES = new ModelProperty<>();
     private final RawConcreteBlock block;
     private final TextureAtlasSprite base;
     private final List<TextureAtlasSprite> textures;
@@ -46,14 +44,14 @@ public final class RawConcreteBakedModel extends BakedModelWrapper<BakedModel> i
             tiles.put(face, CTTextureType.OMNIDIRECTIONAL.getTextureIndex(
                     RawConcreteConnections.context(level, pos, state, face)));
         }
-        return original.derive().with(TILES, Map.copyOf(tiles)).build();
+        return original.derive().with(RawConcreteModelData.TILES, Map.copyOf(tiles)).build();
     }
 
     @Override
     public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource random,
                                     ModelData data, @Nullable RenderType renderType) {
         List<BakedQuad> quads = originalModel.getQuads(state, side, random, data, renderType);
-        Map<Direction, Integer> tiles = data.get(TILES);
+        Map<Direction, Integer> tiles = data.get(RawConcreteModelData.TILES);
         if (state == null || !state.is(block) || tiles == null) {
             return quads;
         }

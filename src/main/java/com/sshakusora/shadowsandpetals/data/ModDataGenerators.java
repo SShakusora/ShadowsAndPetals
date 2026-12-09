@@ -27,7 +27,6 @@ public final class ModDataGenerators {
         // Track the generated sprites before the block model provider validates its texture references.
         event.getGenerator().addProvider(event.includeClient(),
                 new RawConcreteTextureProvider(event.getGenerator().getPackOutput(), event.getExistingFileHelper()));
-
         event.getGenerator().addProvider(event.includeServer(),
                 new ModWorldgenData(event.getGenerator().getPackOutput(), event.getLookupProvider()));
         event.getGenerator().addProvider(event.includeServer(),

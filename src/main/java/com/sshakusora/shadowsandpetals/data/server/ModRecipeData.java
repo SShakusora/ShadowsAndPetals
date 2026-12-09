@@ -6,6 +6,7 @@ import com.sshakusora.shadowsandpetals.common.recipe.HedgeRecipe;
 import com.sshakusora.shadowsandpetals.common.util.WoolUtils;
 import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
+import com.sshakusora.shadowsandpetals.init.ModItems;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.tags.ItemTags;
@@ -116,10 +117,10 @@ public final class ModRecipeData {
                     .pattern("LLL")
                     .unlockedBy("has_leaves", provider.hasItem(family.leaves().get())).save(provider.output()));
         });
-        var hedgeId = ShadowsAndPetals.asResource("hedge");
-        recipes.add(hedgeId, provider -> provider.output().accept(hedgeId, new HedgeRecipe(false), null));
-        var tallHedgeId = ShadowsAndPetals.asResource("tall_hedge");
-        recipes.add(tallHedgeId, provider -> provider.output().accept(tallHedgeId, new HedgeRecipe(true), null));
+        recipes.add(ModBlocks.HEDGE.getId(), provider ->
+                provider.output().accept(ModBlocks.HEDGE.getId(), new HedgeRecipe(false), null));
+        recipes.add(ModBlocks.TALL_HEDGE.getId(), provider ->
+                provider.output().accept(ModBlocks.TALL_HEDGE.getId(), new HedgeRecipe(true), null));
         ModBlocks.WOOD_FAMILIES.forEach(family -> {
             recipes.add(family.planks().getId(), provider -> {
                 Ingredient logs = Ingredient.of(family.log().get(), family.strippedLog().get(),
@@ -201,19 +202,28 @@ public final class ModRecipeData {
             recipes.add(family.block().getId(), provider -> provider
                     .shaped(RecipeCategory.BUILDING_BLOCKS, family.block().get(), 8)
                     .define('S', Items.STONE_BRICKS).define('D', family.color().getTag())
-                    .pattern("SSS").pattern("SDS").pattern("SSS")
+                    .pattern("SSS")
+                    .pattern("SDS")
+                    .pattern("SSS")
                     .unlockedBy("has_stone_bricks", provider.hasItem(Items.STONE_BRICKS)).save(provider.output()));
             recipes.add(family.slab().getId(), provider -> provider
                     .shaped(RecipeCategory.BUILDING_BLOCKS, family.slab().get(), 6)
-                    .define('#', family.block().get()).pattern("###")
+                    .define('#', family.block().get())
+                    .pattern("###")
                     .unlockedBy("has_roof_tile", provider.hasItem(family.block().get())).save(provider.output()));
             recipes.add(family.stairs().getId(), provider -> provider
                     .shaped(RecipeCategory.BUILDING_BLOCKS, family.stairs().get(), 4)
-                    .define('#', family.block().get()).pattern("#  ").pattern("## ").pattern("###")
+                    .define('#', family.block().get())
+                    .pattern("#  ")
+                    .pattern("## ")
+                    .pattern("###")
                     .unlockedBy("has_roof_tile", provider.hasItem(family.block().get())).save(provider.output()));
             recipes.add(family.verticalSlab().getId(), provider -> {
                 provider.shaped(RecipeCategory.BUILDING_BLOCKS, family.verticalSlab().get(), 3)
-                        .define('S', family.slab().get()).pattern("S").pattern("S").pattern("S")
+                        .define('S', family.slab().get())
+                        .pattern("S")
+                        .pattern("S")
+                        .pattern("S")
                         .unlockedBy("has_slab", provider.hasItem(family.slab().get())).save(provider.output());
                 provider.shapeless(RecipeCategory.BUILDING_BLOCKS, family.slab().get())
                         .requires(family.verticalSlab().get())
@@ -268,6 +278,64 @@ public final class ModRecipeData {
                     .unlockedBy("has_plaster", provider.hasItem(family.block().get())).save(provider.output()));
             plasterStonecutting(recipes, family.loophole(), family.wall(), 1);
         });
+        recipes.add(ModBlocks.BEDROOM_LAMP.getId(), provider ->
+                provider.shapeless(RecipeCategory.DECORATIONS, ModBlocks.BEDROOM_LAMP.get(), 2)
+                        .requires(Ingredient.of(Tags.Items.DUSTS_REDSTONE), 2)
+                        .requires(Items.GLOWSTONE)
+                        .requires(Tags.Items.INGOTS_IRON)
+                        .unlockedBy("has_glowstone", provider.hasItem(Items.GLOWSTONE))
+                        .save(provider.output()));
+        recipes.add(ModBlocks.DESK_LAMP.getId(), provider ->
+                provider.shapeless(RecipeCategory.DECORATIONS, ModBlocks.DESK_LAMP.get(), 2)
+                        .requires(Ingredient.of(Tags.Items.DUSTS_REDSTONE), 2)
+                        .requires(Items.GLOWSTONE)
+                        .requires(ModItems.ALUMINUM_INGOT.get(), 2)
+                        .unlockedBy("has_glowstone", provider.hasItem(Items.GLOWSTONE))
+                        .save(provider.output()));
+        recipes.add(ModBlocks.WALL_LAMP.getId(), provider ->
+                provider.shapeless(RecipeCategory.DECORATIONS, ModBlocks.WALL_LAMP.get(), 2)
+                        .requires(Ingredient.of(Tags.Items.DUSTS_REDSTONE), 2)
+                        .requires(Items.GLOWSTONE)
+                        .requires(ModItems.ALUMINUM_INGOT.get(), 2)
+                        .unlockedBy("has_glowstone", provider.hasItem(Items.GLOWSTONE))
+                        .save(provider.output()));
+        recipes.add(ModBlocks.RECESSED_LAMP.getId(), provider ->
+                provider.shaped(RecipeCategory.DECORATIONS, ModBlocks.RECESSED_LAMP.get(), 4)
+                        .define('I', Tags.Items.INGOTS_IRON)
+                        .define('L', Items.GLOWSTONE)
+                        .define('G', Tags.Items.GLASS_PANES_COLORLESS)
+                        .pattern("GIG")
+                        .pattern("ILI")
+                        .pattern("GIG")
+                        .unlockedBy("has_iron_ingot", provider.hasTag(Tags.Items.INGOTS_IRON))
+                        .save(provider.output()));
+        recipes.add(ShadowsAndPetals.asResource("emergency_lamp_from_iron"), provider ->
+                provider.shapeless(RecipeCategory.DECORATIONS,
+                                ModBlocks.EMERGENCY_LAMP.get(), 2)
+                        .requires(Ingredient.of(Tags.Items.DUSTS_REDSTONE), 2)
+                        .requires(Items.WHITE_STAINED_GLASS)
+                        .requires(Items.GLOWSTONE)
+                        .requires(Tags.Items.INGOTS_IRON)
+                        .unlockedBy("has_glowstone", provider.hasItem(Items.GLOWSTONE))
+                        .save(provider.output()));
+        recipes.add(ShadowsAndPetals.asResource("emergency_lamp_from_aluminum"), provider ->
+                provider.shapeless(RecipeCategory.DECORATIONS, ModBlocks.EMERGENCY_LAMP.get(), 2)
+                        .requires(Ingredient.of(Tags.Items.DUSTS_REDSTONE), 2)
+                        .requires(Items.WHITE_STAINED_GLASS)
+                        .requires(Items.GLOWSTONE)
+                        .requires(ModItems.ALUMINUM_INGOT.get())
+                        .unlockedBy("has_glowstone", provider.hasItem(Items.GLOWSTONE))
+                        .save(provider.output(), ShadowsAndPetals.asResource("emergency_lamp_from_aluminum")));
+        recipes.add(ShadowsAndPetals.asResource("recessed_lamp_from_aluminum"), provider ->
+                provider.shaped(RecipeCategory.DECORATIONS, ModBlocks.RECESSED_LAMP.get(), 4)
+                        .define('I', ModItems.ALUMINUM_INGOT.get())
+                        .define('L', Items.GLOWSTONE)
+                        .define('G', Tags.Items.GLASS_PANES_COLORLESS)
+                        .pattern("GIG")
+                        .pattern("ILI")
+                        .pattern("GIG")
+                        .unlockedBy("has_aluminum_ingot", provider.hasItem(ModItems.ALUMINUM_INGOT.get()))
+                        .save(provider.output(), ShadowsAndPetals.asResource("recessed_lamp_from_aluminum")));
     }
 
     private static void roofTileStonecutting(DatagenRecipeRegistry recipes, DeferredBlock<? extends Block> result,

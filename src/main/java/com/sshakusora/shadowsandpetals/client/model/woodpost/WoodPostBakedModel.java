@@ -13,7 +13,6 @@ import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.IDynamicBakedModel;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -21,7 +20,6 @@ import java.util.List;
 import java.util.Map;
 
 public final class WoodPostBakedModel extends BakedModelWrapper<BakedModel> implements IDynamicBakedModel {
-    private static final ModelProperty<WoodPostBlock.Connections> CONNECTIONS = new ModelProperty<>();
     private final Map<Direction, BakedModel> links;
     private final Map<Direction, BakedModel> chains;
 
@@ -42,14 +40,14 @@ public final class WoodPostBakedModel extends BakedModelWrapper<BakedModel> impl
     @Override
     public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData data) {
         return super.getModelData(level, pos, state, data).derive()
-                .with(CONNECTIONS, WoodPostBlock.connections(level, pos)).build();
+                .with(WoodPostModelData.CONNECTIONS, WoodPostBlock.connections(level, pos)).build();
     }
 
     @Override
     public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource random, ModelData data) {
         List<ChunkRenderTypeSet> layers = new ArrayList<>();
         layers.add(originalModel.getRenderTypes(state, random, data));
-        WoodPostBlock.Connections connections = data.get(CONNECTIONS);
+        WoodPostBlock.Connections connections = data.get(WoodPostModelData.CONNECTIONS);
         if (connections != null) {
             for (Direction direction : Direction.values()) {
                 BakedModel model = connectionModel(state, connections, direction);
@@ -71,7 +69,7 @@ public final class WoodPostBakedModel extends BakedModelWrapper<BakedModel> impl
                                     ModelData data, @Nullable RenderType renderType) {
         List<BakedQuad> quads = new ArrayList<>();
         append(quads, originalModel, state, face, random, data, renderType);
-        WoodPostBlock.Connections connections = data.get(CONNECTIONS);
+        WoodPostBlock.Connections connections = data.get(WoodPostModelData.CONNECTIONS);
         if (state != null && connections != null) {
             for (Direction direction : Direction.values()) {
                 BakedModel model = connectionModel(state, connections, direction);

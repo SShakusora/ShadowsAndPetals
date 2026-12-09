@@ -7,10 +7,12 @@ import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindo
 import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
+import com.sshakusora.shadowsandpetals.common.block.lamp.*;
 import com.sshakusora.shadowsandpetals.common.block.seat.CafeChairBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.sofa.SofaBlock;
 import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
 import com.sshakusora.shadowsandpetals.common.item.HedgeItem;
+import com.sshakusora.shadowsandpetals.common.item.RecessedLampBlockItem;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.DoubleHighBlockItem;
@@ -29,42 +31,67 @@ import java.util.function.Supplier;
 
 public final class ModBlocks {
     private static final RegistryHub REGISTRIES = ShadowsAndPetals.getRegistries();
-
+    public static final DeferredBlock<BedroomLampBlock> BEDROOM_LAMP = REGISTRIES
+            .block("bedroom_lamp", BedroomLampBlock::new)
+            .properties(p -> lampProperties().lightLevel(state -> state.getValue(BedroomLampBlock.LIT) ? 10 : 0))
+            .withItem()
+            .register();
+    public static final DeferredBlock<DeskLampBlock> DESK_LAMP = REGISTRIES
+            .block("desk_lamp", DeskLampBlock::new)
+            .properties(p -> lampProperties().lightLevel(state -> state.getValue(DeskLampBlock.LIT) ? 10 : 0))
+            .withItem()
+            .register();
+    public static final DeferredBlock<WallLampBlock> WALL_LAMP = REGISTRIES
+            .block("wall_lamp", WallLampBlock::new)
+            .properties(p -> lampProperties().lightLevel(state -> state.getValue(WallLampBlock.LIT) ? 10 : 0))
+            .withItem()
+            .register();
+    public static final DeferredBlock<EmergencyLampBlock> EMERGENCY_LAMP = REGISTRIES
+            .block("emergency_lamp", EmergencyLampBlock::new)
+            .properties(p -> lampProperties().lightLevel(state -> state.getValue(EmergencyLampBlock.LIT) ? 10 : 0))
+            .withItem()
+            .register();
+    public static final DeferredBlock<RecessedLampBlock> RECESSED_LAMP = REGISTRIES
+            .block("recessed_lamp", RecessedLampBlock::new)
+            .properties(p -> lampProperties().lightLevel(state -> state.getValue(RecessedLampBlock.LIT) ? 10 : 0))
+            .withCustomItem(block -> new RecessedLampBlockItem(block, new Item.Properties()))
+            .register();
+    public static final List<DeferredBlock<? extends Block>> LAMPS = List.of(
+            BEDROOM_LAMP, DESK_LAMP, WALL_LAMP, EMERGENCY_LAMP, RECESSED_LAMP);
+    public static final DeferredBlock<RecessedLampCompositeBlock> RECESSED_LAMP_COMPOSITE = REGISTRIES
+            .block("recessed_lamp_composite", RecessedLampCompositeBlock::new)
+            .properties(p -> lampProperties().dynamicShape()
+                    .lightLevel(state -> state.getValue(RecessedLampBlock.LIT) ? 10 : 0)).register();
     public static final DeferredBlock<RawConcreteBlock> RAW_CONCRETE =
             REGISTRIES.block("raw_concrete", RawConcreteBlock::new)
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
                             .strength(2.5F, 6.0F).mapColor(MapColor.CLAY).requiresCorrectToolForDrops())
                     .withItem()
                     .register();
-
     public static final DeferredBlock<RawConcreteBlock> ISOLATED_RAW_CONCRETE =
             REGISTRIES.block("isolated_raw_concrete", RawConcreteBlock::new)
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
                             .strength(2.5F, 6.0F).mapColor(MapColor.CLAY).requiresCorrectToolForDrops())
                     .withItem()
                     .register();
-
     public static final DeferredBlock<DropExperienceBlock> BAUXITE_ORE =
             REGISTRIES.block("bauxite_ore", p -> new DropExperienceBlock(UniformInt.of(1, 3), p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE)
                             .strength(3.0F, 3.0F).requiresCorrectToolForDrops())
                     .withItem()
                     .register();
-
     public static final DeferredBlock<DropExperienceBlock> DEEPSLATE_BAUXITE_ORE =
             REGISTRIES.block("deepslate_bauxite_ore", p -> new DropExperienceBlock(UniformInt.of(1, 3), p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_IRON_ORE)
                             .strength(4.5F, 3.0F).requiresCorrectToolForDrops())
                     .withItem()
                     .register();
-
     public static final DeferredBlock<Block> RAW_BAUXITE_BLOCK =
             REGISTRIES.block("raw_bauxite_block")
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK)
                             .strength(5.0F, 6.0F).requiresCorrectToolForDrops())
                     .withItem()
                     .register();
-
     public static final DeferredBlock<Block> ALUMINUM_BLOCK =
             REGISTRIES.block("aluminum_block")
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
@@ -537,16 +564,14 @@ public final class ModBlocks {
                     GINKGO_PRESSURE_PLATE, GINKGO_BUTTON, GINKGO_DOOR,
                     GINKGO_POST, STRIPPED_GINKGO_POST, GINKGO_WOOD_POST, STRIPPED_GINKGO_WOOD_POST));
     public static final List<WindowPaneFamily> WINDOW_PANE_FAMILIES = registerWindowPanes();
+    public static final List<VanityFamily> VANITY_FAMILIES = registerVanities();
+    public static final List<WoodPillarFamily> WOOD_PILLAR_FAMILIES = registerWoodPillars();
     public static final DeferredBlock<WindowPaneBlock> RED_LACQUERED_WINDOW_PANE =
             REGISTRIES.block("red_lacquered_window_pane", WindowPaneBlock::new)
                     .properties(p -> windowPaneProperties(Blocks.OAK_PLANKS).mapColor(MapColor.COLOR_RED))
                     .withItem().register();
-    public static final List<VanityFamily> VANITY_FAMILIES = registerVanities();
-
-    public static final List<WoodPillarFamily> WOOD_PILLAR_FAMILIES = registerWoodPillars();
     public static final Map<DyeColor, DeferredBlock<CafeChairBlock>> CAFE_CHAIRS = registerCafeChairs();
     public static final Map<DyeColor, DeferredBlock<SofaBlock>> SOFAS = registerSofas();
-
     public static final Map<DyeColor, DeferredBlock<PlasterBlock>> PLASTER_BLOCKS = registerPlasterBlocks();
     public static final List<PlasterFamily> PLASTER_FAMILIES = registerPlasterFamilies();
     public static final Map<DyeColor, DeferredBlock<RoofTileBlock>> ROOF_TILES = registerRoofTiles();
@@ -559,6 +584,11 @@ public final class ModBlocks {
                     .register();
 
     private ModBlocks() {
+    }
+
+    private static BlockBehaviour.Properties lampProperties() {
+        return BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.METAL)
+                .mapColor(MapColor.METAL).noOcclusion();
     }
 
     private static List<WindowPaneFamily> registerWindowPanes() {

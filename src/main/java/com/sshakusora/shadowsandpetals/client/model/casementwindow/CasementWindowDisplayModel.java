@@ -1,7 +1,6 @@
 package com.sshakusora.shadowsandpetals.client.model.casementwindow;
 
 import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowBlock;
-import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowModelData;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;

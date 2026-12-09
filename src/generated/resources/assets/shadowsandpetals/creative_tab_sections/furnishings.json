@@ -52,7 +52,12 @@
     "shadowsandpetals:brown_sofa",
     "shadowsandpetals:green_sofa",
     "shadowsandpetals:red_sofa",
-    "shadowsandpetals:black_sofa"
+    "shadowsandpetals:black_sofa",
+    "shadowsandpetals:bedroom_lamp",
+    "shadowsandpetals:desk_lamp",
+    "shadowsandpetals:wall_lamp",
+    "shadowsandpetals:emergency_lamp",
+    "shadowsandpetals:recessed_lamp"
   ],
   "only_animate_on_hover": false,
   "priority": 2,

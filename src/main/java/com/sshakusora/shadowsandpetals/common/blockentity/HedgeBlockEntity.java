@@ -1,5 +1,6 @@
 package com.sshakusora.shadowsandpetals.common.blockentity;
 
+import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeModelData;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -17,13 +18,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
 
 /**
  * Stores the leaf and trunk blocks used by the hedge's dynamic template model.
  */
 public final class HedgeBlockEntity extends BlockEntity {
-    public static final ModelProperty<HedgeContents.Materials> RENDER_DATA = new ModelProperty<>();
 
     private HedgeContents.Materials materials = HedgeContents.DEFAULT;
 
@@ -104,6 +103,6 @@ public final class HedgeBlockEntity extends BlockEntity {
 
     @Override
     public ModelData getModelData() {
-        return ModelData.builder().with(RENDER_DATA, materials).build();
+        return ModelData.builder().with(HedgeModelData.RENDER_DATA, materials).build();
     }
 }

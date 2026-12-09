@@ -7,21 +7,27 @@ import com.sshakusora.shadowsandpetals.client.model.casementwindow.CasementWindo
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeBlockClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeModels;
+import com.sshakusora.shadowsandpetals.client.model.lamp.LampModels;
 import com.sshakusora.shadowsandpetals.client.model.rawconcrete.RawConcreteModels;
 import com.sshakusora.shadowsandpetals.client.model.vanity.VanityModels;
 import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.vanity.VanityBlockEntityRenderer;
+import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampCompositeBlock;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModEntities;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 @EventBusSubscriber(modid = ShadowsAndPetals.MOD_ID, value = Dist.CLIENT)
 public final class ModClientEvents {
@@ -39,6 +45,7 @@ public final class ModClientEvents {
         WoodPostModels.registerAdditional(event);
         VanityModels.registerAdditional(event);
         HedgeModels.registerAdditional(event);
+        LampModels.registerAdditional(event);
     }
 
     @SubscribeEvent
@@ -47,6 +54,7 @@ public final class ModClientEvents {
         RawConcreteModels.modifyBakingResult(event);
         CasementWindowModels.modifyBakingResult(event);
         HedgeModels.modifyBakingResult(event);
+        LampModels.modifyBakingResult(event);
     }
 
     @SubscribeEvent
@@ -86,5 +94,15 @@ public final class ModClientEvents {
                 && renderable.render(state, event)) {
             event.setCanceled(true);
         }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onHarvestCheck(PlayerEvent.HarvestCheck event) {
+        if (!(event.getLevel() instanceof ClientLevel)
+                || !(event.getTargetBlock().getBlock() instanceof RecessedLampCompositeBlock)) return;
+        BlockState slab = RecessedLampCompositeBlock.getEffectiveStoredSlab(
+                event.getLevel(), event.getPos(), event.getTargetBlock());
+        if (slab != null)
+            event.setCanHarvest(slab.canHarvestBlock(event.getLevel(), event.getPos(), event.getEntity()));
     }
 }

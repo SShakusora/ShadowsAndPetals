@@ -1,15 +1,13 @@
 package com.sshakusora.shadowsandpetals.client.model.hedge;
 
+import com.sshakusora.shadowsandpetals.client.model.ModelBakeUtil;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents.Materials;
-import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -69,7 +67,7 @@ public final class HedgeBlockBakedModel extends BakedModelWrapper<BakedModel> im
     }
 
     private static BakedModel targetModel(BlockState state) {
-        return blockModel(state);
+        return ModelBakeUtil.blockModel(state);
     }
 
     private static @Nullable TextureAtlasSprite targetSprite(ResourceLocation blockId) {
@@ -89,13 +87,13 @@ public final class HedgeBlockBakedModel extends BakedModelWrapper<BakedModel> im
         TextureAtlasSprite particle = model.getParticleIcon();
         RandomSource random = RandomSource.create(RANDOM_SEED);
         for (Direction direction : Direction.values()) {
-            for (BakedQuad quad : getQuads(model, state, direction, random, ModelData.EMPTY, null)) {
+            for (BakedQuad quad : ModelBakeUtil.getQuads(model, state, direction, random, ModelData.EMPTY, null)) {
                 if (spritesMatch(quad.getSprite(), particle) && quad.getTintIndex() >= 0) {
                     return quad.getTintIndex();
                 }
             }
         }
-        for (BakedQuad quad : getQuads(model, state, null, random, ModelData.EMPTY, null)) {
+        for (BakedQuad quad : ModelBakeUtil.getQuads(model, state, null, random, ModelData.EMPTY, null)) {
             if (spritesMatch(quad.getSprite(), particle) && quad.getTintIndex() >= 0) {
                 return quad.getTintIndex();
             }
@@ -135,24 +133,6 @@ public final class HedgeBlockBakedModel extends BakedModelWrapper<BakedModel> im
 
     public static void invalidateCaches() {
         TARGET_TINT_CACHE.clear();
-    }
-
-    public static List<BakedQuad> getQuads(
-            BakedModel model,
-            BlockState state,
-            @Nullable Direction face,
-            RandomSource random,
-            ModelData data,
-            @Nullable RenderType renderType
-    ) {
-        return model instanceof IDynamicBakedModel dynamic
-                ? dynamic.getQuads(state, face, random, data, renderType)
-                : model.getQuads(state, face, random, data, renderType);
-    }
-
-    public static BakedModel blockModel(BlockState state) {
-        ModelResourceLocation location = BlockModelShaper.stateToModelLocation(state);
-        return Minecraft.getInstance().getModelManager().getModel(location);
     }
 
     @Override
@@ -210,8 +190,8 @@ public final class HedgeBlockBakedModel extends BakedModelWrapper<BakedModel> im
         if (fixedMaterials != null) {
             return fixedMaterials;
         }
-        if (data.has(HedgeBlockEntity.RENDER_DATA)) {
-            return data.get(HedgeBlockEntity.RENDER_DATA);
+        if (data.has(HedgeModelData.RENDER_DATA)) {
+            return data.get(HedgeModelData.RENDER_DATA);
         }
         return null;
     }
@@ -220,7 +200,7 @@ public final class HedgeBlockBakedModel extends BakedModelWrapper<BakedModel> im
                                       Materials materials, @Nullable RenderType renderType) {
         RandomSource random = RandomSource.create(RANDOM_SEED);
         List<BakedQuad> result = new ArrayList<>();
-        for (BakedQuad source : getQuads(originalModel, state, side, random, data, null)) {
+        for (BakedQuad source : ModelBakeUtil.getQuads(originalModel, state, side, random, data, null)) {
             boolean foliage = spritesMatch(source.getSprite(), baseSprite(BASE_FOLIAGE));
             boolean trunk = spritesMatch(source.getSprite(), baseSprite(BASE_TRUNK));
             if (!foliage && !trunk) {

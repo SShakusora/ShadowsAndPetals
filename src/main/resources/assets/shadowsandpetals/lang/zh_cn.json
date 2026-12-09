@@ -327,5 +327,12 @@
   "block.shadowsandpetals.sakura_vanity": "樱木梳妆台",
   "block.shadowsandpetals.maple_vanity": "枫木梳妆台",
   "block.shadowsandpetals.ginkgo_vanity": "银杏木梳妆台",
-  "container.shadowsandpetals.vanity": "梳妆台"
+  "container.shadowsandpetals.vanity": "梳妆台",
+  "block.shadowsandpetals.bedroom_lamp": "卧室台灯",
+  "block.shadowsandpetals.desk_lamp": "台灯",
+  "block.shadowsandpetals.emergency_lamp": "防爆灯",
+  "block.shadowsandpetals.recessed_lamp": "嵌灯",
+  "block.shadowsandpetals.recessed_lamp_composite": "嵌灯",
+  "block.shadowsandpetals.wall_lamp": "壁灯",
+  "config.jade.plugin_shadowsandpetals.jade.recessed_lamp_harvest": "显示嵌灯挖掘工具"
 }

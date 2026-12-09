@@ -225,6 +225,29 @@ public final class ModBlockData {
             addTags(datagen, family.slab(), BlockTags.SLABS, ItemTags.SLABS);
             addTags(datagen, family.wall(), BlockTags.WALLS, ItemTags.WALLS);
         });
+        for (DeferredBlock<? extends Block> lamp : ModBlocks.LAMPS) {
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, lamp);
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, lamp);
+        }
+        datagen.blockLoot().dropSelf(ModBlocks.BEDROOM_LAMP);
+        datagen.blockLoot().dropSelf(ModBlocks.DESK_LAMP);
+        datagen.blockLoot().dropSelf(ModBlocks.WALL_LAMP);
+        datagen.blockLoot().dropSelf(ModBlocks.EMERGENCY_LAMP);
+        datagen.blockLoot().dropSelf(ModBlocks.RECESSED_LAMP);
+        datagen.blockLoot().add(ModBlocks.RECESSED_LAMP_COMPOSITE, provider -> provider.addTable(
+                ModBlocks.RECESSED_LAMP_COMPOSITE.get(), LootTable.lootTable()));
+        datagen.blockStates().add(ModBlocks.BEDROOM_LAMP, provider ->
+                LampModels.generate(provider, ModBlocks.BEDROOM_LAMP.get(), "bedroom_lamp"));
+        datagen.blockStates().add(ModBlocks.DESK_LAMP, provider ->
+                LampModels.generate(provider, ModBlocks.DESK_LAMP.get(), "desk_lamp"));
+        datagen.blockStates().add(ModBlocks.WALL_LAMP, provider ->
+                LampModels.generate(provider, ModBlocks.WALL_LAMP.get(), "wall_lamp"));
+        datagen.blockStates().add(ModBlocks.EMERGENCY_LAMP, provider ->
+                LampModels.generate(provider, ModBlocks.EMERGENCY_LAMP.get(), "emergency_lamp"));
+        datagen.blockStates().add(ModBlocks.RECESSED_LAMP, provider ->
+                LampModels.generateRecessed(provider, ModBlocks.RECESSED_LAMP.get(), false));
+        datagen.blockStates().add(ModBlocks.RECESSED_LAMP_COMPOSITE, provider ->
+                LampModels.generateRecessed(provider, ModBlocks.RECESSED_LAMP_COMPOSITE.get(), true));
     }
 
     private static LootTable.Builder doorLoot(Block block) {

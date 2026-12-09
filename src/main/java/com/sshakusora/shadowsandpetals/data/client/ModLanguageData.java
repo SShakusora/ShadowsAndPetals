@@ -28,5 +28,7 @@ public final class ModLanguageData {
         languages.add("item.shadowsandpetals.hedge.variant", "%s Hedge");
         languages.add("item.shadowsandpetals.tall_hedge.variant", "%s Tall Hedge");
         languages.add("container.shadowsandpetals.vanity", "Vanity");
+        languages.add("block.shadowsandpetals.recessed_lamp_composite", "Recessed Lamp");
+        languages.add("config.jade.plugin_shadowsandpetals.jade.recessed_lamp_harvest", "Show recessed lamp harvest tool");
     }
 }
