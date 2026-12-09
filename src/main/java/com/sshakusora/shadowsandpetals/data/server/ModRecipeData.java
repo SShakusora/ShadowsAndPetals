@@ -296,7 +296,7 @@ public final class ModRecipeData {
                 provider.shapeless(RecipeCategory.DECORATIONS, ModBlocks.WALL_LAMP.get(), 2)
                         .requires(Ingredient.of(Tags.Items.DUSTS_REDSTONE), 2)
                         .requires(Items.GLOWSTONE)
-                        .requires(ModItems.ALUMINUM_INGOT.get(), 2)
+                        .requires(ModItems.ALUMINUM_INGOT.get())
                         .unlockedBy("has_glowstone", provider.hasItem(Items.GLOWSTONE))
                         .save(provider.output()));
         recipes.add(ModBlocks.RECESSED_LAMP.getId(), provider ->
