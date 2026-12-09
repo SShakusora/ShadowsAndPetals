@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.model.lamp;
+package com.sshakusora.shadowsandpetals.client.model.recessedlamp;
 
 import com.sshakusora.shadowsandpetals.client.model.ModelBakeUtil;
 import com.sshakusora.shadowsandpetals.common.blockentity.RecessedLampBlockEntity;

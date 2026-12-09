@@ -7,7 +7,7 @@ import com.sshakusora.shadowsandpetals.client.model.casementwindow.CasementWindo
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeBlockClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeModels;
-import com.sshakusora.shadowsandpetals.client.model.lamp.LampModels;
+import com.sshakusora.shadowsandpetals.client.model.recessedlamp.RecessedLampModels;
 import com.sshakusora.shadowsandpetals.client.model.rawconcrete.RawConcreteModels;
 import com.sshakusora.shadowsandpetals.client.model.vanity.VanityModels;
 import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
@@ -45,7 +45,7 @@ public final class ModClientEvents {
         WoodPostModels.registerAdditional(event);
         VanityModels.registerAdditional(event);
         HedgeModels.registerAdditional(event);
-        LampModels.registerAdditional(event);
+        RecessedLampModels.registerAdditional(event);
     }
 
     @SubscribeEvent
@@ -54,7 +54,7 @@ public final class ModClientEvents {
         RawConcreteModels.modifyBakingResult(event);
         CasementWindowModels.modifyBakingResult(event);
         HedgeModels.modifyBakingResult(event);
-        LampModels.modifyBakingResult(event);
+        RecessedLampModels.modifyBakingResult(event);
     }
 
     @SubscribeEvent

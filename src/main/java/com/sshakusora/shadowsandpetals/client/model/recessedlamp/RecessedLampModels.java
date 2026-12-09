@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.model.lamp;
+package com.sshakusora.shadowsandpetals.client.model.recessedlamp;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
@@ -11,10 +11,10 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashMap;
 import java.util.Map;
 
-public final class LampModels {
+public final class RecessedLampModels {
     private static final Map<ModelResourceLocation, BakedModel> RECESSED_MODELS = new HashMap<>();
 
-    private LampModels() {
+    private RecessedLampModels() {
     }
 
     public static void registerAdditional(ModelEvent.RegisterAdditional event) {

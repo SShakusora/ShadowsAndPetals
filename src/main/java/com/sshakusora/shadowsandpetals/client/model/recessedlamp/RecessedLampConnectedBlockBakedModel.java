@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.model.lamp;
+package com.sshakusora.shadowsandpetals.client.model.recessedlamp;
 
 import com.sshakusora.shadowsandpetals.client.model.ModelBakeUtil;
 import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampBlock;
@@ -113,7 +113,7 @@ public final class RecessedLampConnectedBlockBakedModel extends BakedModelWrappe
     private static void appendCorner(List<BakedQuad> result, int modelIndex, Corner corner,
                                      boolean ceiling, boolean lit, BlockState state,
                                      @Nullable Direction face, RandomSource random, float yTranslation) {
-        BakedModel model = LampModels.get(ceiling, lit, modelIndex);
+        BakedModel model = RecessedLampModels.get(ceiling, lit, modelIndex);
         if (model == null) {
             return;
         }
