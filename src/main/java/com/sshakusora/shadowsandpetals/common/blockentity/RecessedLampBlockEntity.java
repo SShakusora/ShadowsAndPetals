@@ -20,23 +20,40 @@ import net.neoforged.neoforge.client.model.data.ModelProperty;
 import org.jetbrains.annotations.Nullable;
 
 public final class RecessedLampBlockEntity extends BlockEntity {
-    private static final String STORED_SLAB_KEY = "StoredSlab";
-
     public static final ModelProperty<BlockState> STORED_SLAB_MODEL_PROPERTY =
             new ModelProperty<>(RecessedLampBlockEntity::isValidStoredSlab);
-
+    private static final String STORED_SLAB_KEY = "StoredSlab";
     private @Nullable BlockState storedSlab;
 
     public RecessedLampBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlockEntities.RECESSED_LAMP.get(), pos, blockState);
     }
 
-    public @Nullable BlockState getStoredSlab() {
-        return storedSlab;
+    public static boolean isValidStoredSlab(@Nullable BlockState state) {
+        return state != null
+                && state.getBlock() instanceof SlabBlock
+                && state.hasProperty(BlockStateProperties.SLAB_TYPE)
+                && state.getValue(BlockStateProperties.SLAB_TYPE) != SlabType.DOUBLE
+                && !state.hasBlockEntity();
     }
 
-    public @Nullable BlockState getEffectiveStoredSlab() {
-        return applyHostWaterlogged(storedSlab, getBlockState());
+    public static @Nullable BlockState applyHostWaterlogged(
+            @Nullable BlockState storedSlab,
+            BlockState hostState
+    ) {
+        if (storedSlab == null
+                || !storedSlab.hasProperty(BlockStateProperties.WATERLOGGED)
+                || !hostState.hasProperty(BlockStateProperties.WATERLOGGED)) {
+            return storedSlab;
+        }
+        return storedSlab.setValue(
+                BlockStateProperties.WATERLOGGED,
+                hostState.getValue(BlockStateProperties.WATERLOGGED)
+        );
+    }
+
+    public @Nullable BlockState getStoredSlab() {
+        return storedSlab;
     }
 
     public void setStoredSlab(BlockState storedSlab) {
@@ -52,6 +69,10 @@ public final class RecessedLampBlockEntity extends BlockEntity {
             BlockState state = getBlockState();
             level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
         }
+    }
+
+    public @Nullable BlockState getEffectiveStoredSlab() {
+        return applyHostWaterlogged(storedSlab, getBlockState());
     }
 
     @Override
@@ -90,28 +111,5 @@ public final class RecessedLampBlockEntity extends BlockEntity {
         return effectiveSlab == null
                 ? ModelData.EMPTY
                 : ModelData.of(STORED_SLAB_MODEL_PROPERTY, effectiveSlab);
-    }
-
-    public static boolean isValidStoredSlab(@Nullable BlockState state) {
-        return state != null
-                && state.getBlock() instanceof SlabBlock
-                && state.hasProperty(BlockStateProperties.SLAB_TYPE)
-                && state.getValue(BlockStateProperties.SLAB_TYPE) != SlabType.DOUBLE
-                && !state.hasBlockEntity();
-    }
-
-    public static @Nullable BlockState applyHostWaterlogged(
-            @Nullable BlockState storedSlab,
-            BlockState hostState
-    ) {
-        if (storedSlab == null
-                || !storedSlab.hasProperty(BlockStateProperties.WATERLOGGED)
-                || !hostState.hasProperty(BlockStateProperties.WATERLOGGED)) {
-            return storedSlab;
-        }
-        return storedSlab.setValue(
-                BlockStateProperties.WATERLOGGED,
-                hostState.getValue(BlockStateProperties.WATERLOGGED)
-        );
     }
 }

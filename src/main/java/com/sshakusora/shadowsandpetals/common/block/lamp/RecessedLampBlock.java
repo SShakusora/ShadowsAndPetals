@@ -39,6 +39,11 @@ public class RecessedLampBlock extends Block implements SimpleWaterloggedBlock {
                 .setValue(WATERLOGGED, false));
     }
 
+    private static boolean isSlabType(BlockState state, SlabType type) {
+        return state.hasProperty(BlockStateProperties.SLAB_TYPE)
+                && state.getValue(BlockStateProperties.SLAB_TYPE) == type;
+    }
+
     @Override
     protected MapCodec<RecessedLampBlock> codec() {
         return CODEC;
@@ -126,11 +131,6 @@ public class RecessedLampBlock extends Block implements SimpleWaterloggedBlock {
         return LampToggle.toggle(state, level, pos, player, LIT);
     }
 
-    private static boolean isSlabType(BlockState state, SlabType type) {
-        return state.hasProperty(BlockStateProperties.SLAB_TYPE)
-                && state.getValue(BlockStateProperties.SLAB_TYPE) == type;
-    }
-
     public enum Mount implements StringRepresentable {
         FLOOR("floor", Direction.UP, null),
         FLOOR_SLAB("floor_slab", Direction.UP, SlabType.BOTTOM),
@@ -147,6 +147,13 @@ public class RecessedLampBlock extends Block implements SimpleWaterloggedBlock {
             this.slabType = slabType;
         }
 
+        private static Mount forPlacement(Direction face, BlockState supportState) {
+            if (face == Direction.UP) {
+                return isSlabType(supportState, SlabType.BOTTOM) ? FLOOR_SLAB : FLOOR;
+            }
+            return isSlabType(supportState, SlabType.TOP) ? CEILING_SLAB : CEILING;
+        }
+
         public Direction face() {
             return face;
         }
@@ -158,13 +165,6 @@ public class RecessedLampBlock extends Block implements SimpleWaterloggedBlock {
         @Override
         public String getSerializedName() {
             return name;
-        }
-
-        private static Mount forPlacement(Direction face, BlockState supportState) {
-            if (face == Direction.UP) {
-                return isSlabType(supportState, SlabType.BOTTOM) ? FLOOR_SLAB : FLOOR;
-            }
-            return isSlabType(supportState, SlabType.TOP) ? CEILING_SLAB : CEILING;
         }
     }
 }

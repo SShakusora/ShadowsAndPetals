@@ -61,6 +61,56 @@ public class CafeChairBlock extends AbstractSeatBlock {
         this.color = color;
     }
 
+    public static BlockState getDyedState(BlockState state, DyeColor dyeColor) {
+        return ModBlocks.CAFE_CHAIRS.get(dyeColor).get().defaultBlockState()
+                .setValue(WATERLOGGED, state.getValue(WATERLOGGED));
+    }
+
+    public static DyeColor getColor(BlockState state) {
+        return ((CafeChairBlock) state.getBlock()).getColor();
+    }
+
+    public static boolean canApplyDye(BlockState state, DyeColor dyeColor) {
+        return state.getBlock() instanceof CafeChairBlock && dyeColor != null && getColor(state) != dyeColor;
+    }
+
+    private static void spawnDyeParticles(ServerLevel level, BlockHitResult hitResult, Vec3 viewVector, HumanoidArm brushArm, DyeColor sourceColor, DyeColor targetColor) {
+        BlockParticleOption sourceParticle = new BlockParticleOption(ParticleTypes.BLOCK, WoolUtils.getWool(sourceColor).defaultBlockState());
+        BlockParticleOption targetParticle = new BlockParticleOption(ParticleTypes.BLOCK, WoolUtils.getWool(targetColor).defaultBlockState());
+        int armDirection = brushArm == HumanoidArm.RIGHT ? 1 : -1;
+        DustParticlesDelta delta = DustParticlesDelta.fromDirection(viewVector, hitResult.getDirection());
+        spawnDyeParticleBurst(level, hitResult, targetParticle, 7, delta, armDirection, 1.0D);
+        spawnDyeParticleBurst(level, hitResult, sourceParticle, 1, delta, armDirection, -1.0D);
+    }
+
+    private static void spawnDyeParticleBurst(
+            ServerLevel level,
+            BlockHitResult hitResult,
+            BlockParticleOption particle,
+            int count,
+            DustParticlesDelta delta,
+            int armDirection,
+            double sweepDirection
+    ) {
+        Vec3 location = hitResult.getLocation();
+        Direction direction = hitResult.getDirection();
+        for (int i = 0; i < count; i++) {
+            RandomSource random = level.getRandom();
+            double x = location.x + (random.nextDouble() - 0.5D) * 0.28D + surfaceOffset(direction.getStepX());
+            double y = location.y + (random.nextDouble() - 0.5D) * 0.012D + surfaceOffset(direction.getStepY());
+            double z = location.z + (random.nextDouble() - 0.5D) * 0.28D + surfaceOffset(direction.getStepZ());
+            double sweepSpeed = (0.02D + random.nextDouble() * 0.025D) * armDirection * sweepDirection;
+            double speedX = delta.xd() * sweepSpeed + (random.nextDouble() - 0.5D) * 0.006D;
+            double speedY = delta.yd() * sweepSpeed + random.nextDouble() * 0.003D;
+            double speedZ = delta.zd() * sweepSpeed + (random.nextDouble() - 0.5D) * 0.006D;
+            level.sendParticles(particle, x, y, z, 0, speedX, speedY, speedZ, 1.0D);
+        }
+    }
+
+    private static double surfaceOffset(int axisStep) {
+        return axisStep == 0 ? 0.0D : axisStep * 1.0E-4D;
+    }
+
     @Override
     protected MapCodec<CafeChairBlock> codec() {
         return CODEC;
@@ -109,70 +159,8 @@ public class CafeChairBlock extends AbstractSeatBlock {
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 
-    public static BlockState getDyedState(BlockState state, DyeColor dyeColor) {
-        return ModBlocks.CAFE_CHAIRS.get(dyeColor).get().defaultBlockState()
-                .setValue(WATERLOGGED, state.getValue(WATERLOGGED));
-    }
-
     public DyeColor getColor() {
         return color;
-    }
-
-    public static DyeColor getColor(BlockState state) {
-        return ((CafeChairBlock) state.getBlock()).getColor();
-    }
-
-    public static boolean canApplyDye(BlockState state, DyeColor dyeColor) {
-        return state.getBlock() instanceof CafeChairBlock && dyeColor != null && getColor(state) != dyeColor;
-    }
-
-    private static void spawnDyeParticles(ServerLevel level, BlockHitResult hitResult, Vec3 viewVector, HumanoidArm brushArm, DyeColor sourceColor, DyeColor targetColor) {
-        BlockParticleOption sourceParticle = new BlockParticleOption(ParticleTypes.BLOCK, WoolUtils.getWool(sourceColor).defaultBlockState());
-        BlockParticleOption targetParticle = new BlockParticleOption(ParticleTypes.BLOCK, WoolUtils.getWool(targetColor).defaultBlockState());
-        int armDirection = brushArm == HumanoidArm.RIGHT ? 1 : -1;
-        DustParticlesDelta delta = DustParticlesDelta.fromDirection(viewVector, hitResult.getDirection());
-        spawnDyeParticleBurst(level, hitResult, targetParticle, 7, delta, armDirection, 1.0D);
-        spawnDyeParticleBurst(level, hitResult, sourceParticle, 1, delta, armDirection, -1.0D);
-    }
-
-    private static void spawnDyeParticleBurst(
-            ServerLevel level,
-            BlockHitResult hitResult,
-            BlockParticleOption particle,
-            int count,
-            DustParticlesDelta delta,
-            int armDirection,
-            double sweepDirection
-    ) {
-        Vec3 location = hitResult.getLocation();
-        Direction direction = hitResult.getDirection();
-        for (int i = 0; i < count; i++) {
-            RandomSource random = level.getRandom();
-            double x = location.x + (random.nextDouble() - 0.5D) * 0.28D + surfaceOffset(direction.getStepX());
-            double y = location.y + (random.nextDouble() - 0.5D) * 0.012D + surfaceOffset(direction.getStepY());
-            double z = location.z + (random.nextDouble() - 0.5D) * 0.28D + surfaceOffset(direction.getStepZ());
-            double sweepSpeed = (0.02D + random.nextDouble() * 0.025D) * armDirection * sweepDirection;
-            double speedX = delta.xd() * sweepSpeed + (random.nextDouble() - 0.5D) * 0.006D;
-            double speedY = delta.yd() * sweepSpeed + random.nextDouble() * 0.003D;
-            double speedZ = delta.zd() * sweepSpeed + (random.nextDouble() - 0.5D) * 0.006D;
-            level.sendParticles(particle, x, y, z, 0, speedX, speedY, speedZ, 1.0D);
-        }
-    }
-
-    private static double surfaceOffset(int axisStep) {
-        return axisStep == 0 ? 0.0D : axisStep * 1.0E-4D;
-    }
-
-    private record DustParticlesDelta(double xd, double yd, double zd) {
-        public static DustParticlesDelta fromDirection(Vec3 viewVector, Direction direction) {
-            return switch (direction) {
-                case DOWN, UP -> new DustParticlesDelta(viewVector.z(), 0.0D, -viewVector.x());
-                case NORTH -> new DustParticlesDelta(1.0D, 0.0D, -0.1D);
-                case SOUTH -> new DustParticlesDelta(-1.0D, 0.0D, 0.1D);
-                case WEST -> new DustParticlesDelta(-0.1D, 0.0D, -1.0D);
-                case EAST -> new DustParticlesDelta(0.1D, 0.0D, 1.0D);
-            };
-        }
     }
 
     @Override
@@ -228,6 +216,18 @@ public class CafeChairBlock extends AbstractSeatBlock {
         if (deltaMovement.y < 0.0D) {
             double bounceScale = entity instanceof LivingEntity ? 1.0D : 0.8D;
             entity.setDeltaMovement(deltaMovement.x, -deltaMovement.y * 0.66D * bounceScale, deltaMovement.z);
+        }
+    }
+
+    private record DustParticlesDelta(double xd, double yd, double zd) {
+        public static DustParticlesDelta fromDirection(Vec3 viewVector, Direction direction) {
+            return switch (direction) {
+                case DOWN, UP -> new DustParticlesDelta(viewVector.z(), 0.0D, -viewVector.x());
+                case NORTH -> new DustParticlesDelta(1.0D, 0.0D, -0.1D);
+                case SOUTH -> new DustParticlesDelta(-1.0D, 0.0D, 0.1D);
+                case WEST -> new DustParticlesDelta(-0.1D, 0.0D, -1.0D);
+                case EAST -> new DustParticlesDelta(0.1D, 0.0D, 1.0D);
+            };
         }
     }
 }

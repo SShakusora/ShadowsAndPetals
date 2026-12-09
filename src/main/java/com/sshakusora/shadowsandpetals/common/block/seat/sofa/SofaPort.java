@@ -16,17 +16,17 @@ record SofaPort(Direction face, Direction back) {
         }
     }
 
-    SofaPort rotateClockwise(int quarterTurns) {
-        return new SofaPort(
-                rotate(face, quarterTurns),
-                rotate(back, quarterTurns));
-    }
-
     private static Direction rotate(Direction direction, int quarterTurns) {
         Direction rotated = direction;
         for (int turn = 0; turn < Math.floorMod(quarterTurns, 4); turn++) {
             rotated = rotated.getClockWise();
         }
         return rotated;
+    }
+
+    SofaPort rotateClockwise(int quarterTurns) {
+        return new SofaPort(
+                rotate(face, quarterTurns),
+                rotate(back, quarterTurns));
     }
 }

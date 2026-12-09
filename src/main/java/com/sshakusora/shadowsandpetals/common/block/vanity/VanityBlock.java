@@ -51,6 +51,19 @@ public class VanityBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
                 .setValue(WATERLOGGED, false));
     }
 
+    public static BlockPos getBasePos(BlockState state, BlockPos pos) {
+        return state.getValue(HALF) == DoubleBlockHalf.LOWER ? pos : pos.below();
+    }
+
+    private static @Nullable BlockEntity getBaseBlockEntity(Level level, BlockState state, BlockPos pos) {
+        return level.getBlockEntity(getBasePos(state, pos));
+    }
+
+    private static @Nullable VanityBlockEntity getVanityBlockEntity(Level level, BlockState state, BlockPos pos) {
+        BlockEntity blockEntity = getBaseBlockEntity(level, state, pos);
+        return blockEntity instanceof VanityBlockEntity vanityBlockEntity ? vanityBlockEntity : null;
+    }
+
     @Override
     protected MapCodec<VanityBlock> codec() {
         return CODEC;
@@ -279,19 +292,6 @@ public class VanityBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
     @Override
     protected @Nullable MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
         return getVanityBlockEntity(level, state, pos);
-    }
-
-    public static BlockPos getBasePos(BlockState state, BlockPos pos) {
-        return state.getValue(HALF) == DoubleBlockHalf.LOWER ? pos : pos.below();
-    }
-
-    private static @Nullable BlockEntity getBaseBlockEntity(Level level, BlockState state, BlockPos pos) {
-        return level.getBlockEntity(getBasePos(state, pos));
-    }
-
-    private static @Nullable VanityBlockEntity getVanityBlockEntity(Level level, BlockState state, BlockPos pos) {
-        BlockEntity blockEntity = getBaseBlockEntity(level, state, pos);
-        return blockEntity instanceof VanityBlockEntity vanityBlockEntity ? vanityBlockEntity : null;
     }
 
 }

@@ -27,6 +27,23 @@ public final class RecessedLampBlockItem extends BlockItem {
         super(block, properties);
     }
 
+    private static RecessedLampBlock.@Nullable Mount getSlabMount(UseOnContext context) {
+        BlockState state = context.getLevel().getBlockState(context.getClickedPos());
+        if (!state.hasProperty(BlockStateProperties.SLAB_TYPE)) {
+            return null;
+        }
+
+        SlabType slabType = state.getValue(BlockStateProperties.SLAB_TYPE);
+        Direction clickedFace = context.getClickedFace();
+        if (slabType == SlabType.BOTTOM && clickedFace == Direction.UP) {
+            return RecessedLampBlock.Mount.FLOOR_SLAB;
+        }
+        if (slabType == SlabType.TOP && clickedFace == Direction.DOWN) {
+            return RecessedLampBlock.Mount.CEILING_SLAB;
+        }
+        return null;
+    }
+
     @Override
     public InteractionResult useOn(UseOnContext context) {
         RecessedLampBlock.Mount mount = getSlabMount(context);
@@ -91,23 +108,6 @@ public final class RecessedLampBlockItem extends BlockItem {
             @Nullable Player player
     ) {
         return SoundType.METAL.getPlaceSound();
-    }
-
-    private static RecessedLampBlock.@Nullable Mount getSlabMount(UseOnContext context) {
-        BlockState state = context.getLevel().getBlockState(context.getClickedPos());
-        if (!state.hasProperty(BlockStateProperties.SLAB_TYPE)) {
-            return null;
-        }
-
-        SlabType slabType = state.getValue(BlockStateProperties.SLAB_TYPE);
-        Direction clickedFace = context.getClickedFace();
-        if (slabType == SlabType.BOTTOM && clickedFace == Direction.UP) {
-            return RecessedLampBlock.Mount.FLOOR_SLAB;
-        }
-        if (slabType == SlabType.TOP && clickedFace == Direction.DOWN) {
-            return RecessedLampBlock.Mount.CEILING_SLAB;
-        }
-        return null;
     }
 
     private static final class CompositePlaceContext extends BlockPlaceContext {

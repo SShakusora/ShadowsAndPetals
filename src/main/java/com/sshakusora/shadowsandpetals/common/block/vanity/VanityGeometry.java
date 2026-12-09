@@ -13,13 +13,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.Map;
 
 public final class VanityGeometry {
+    public static final float BASE_DRAWER_TRAVEL_DISTANCE = 7.0F / 16.0F;
+    public static final float MAX_DRAWER_TRAVEL_SCALE = 1.16F;
+    public static final float MAX_DRAWER_TRAVEL_DISTANCE = BASE_DRAWER_TRAVEL_DISTANCE * MAX_DRAWER_TRAVEL_SCALE;
     private static final Map<Direction, VoxelShape> LOWER_SHAPES = VoxelShapeUtils.rotateHorizontal(
             Block.box(0.0D, 0.0D, 0.94D, 16.0D, 16.0D, 15.06D));
     private static final Map<Direction, VoxelShape> UPPER_SHAPES = VoxelShapeUtils.rotateHorizontal(
             Block.box(0.25D, 0.0D, 10.75D, 15.75D, 14.82513D, 14.75D));
-    public static final float BASE_DRAWER_TRAVEL_DISTANCE = 7.0F / 16.0F;
-    public static final float MAX_DRAWER_TRAVEL_SCALE = 1.16F;
-    public static final float MAX_DRAWER_TRAVEL_DISTANCE = BASE_DRAWER_TRAVEL_DISTANCE * MAX_DRAWER_TRAVEL_SCALE;
     private static final double DRAWER_FRONT_MIN_X = 4.0D / 16.0D;
     private static final double DRAWER_FRONT_MAX_X = 12.0D / 16.0D;
     private static final double DRAWER_FRONT_MIN_Y = 8.75D / 16.0D;

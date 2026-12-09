@@ -51,8 +51,6 @@ public class SofaBlock extends AbstractSeatBlock {
     public static final EnumProperty<SofaShape> SHAPE = EnumProperty.create("shape", SofaShape.class);
 
     private static final double SEAT_HEIGHT = 7.0D / 16.0D;
-    private final DyeColor color;
-
     private static final VoxelShape NORTH_SINGLE = Shapes.or(
             Block.box(13.5D, 0.0D, 0.5D, 15.5D, 4.0D, 14.5D),
             Block.box(13.0D, 4.0D, 0.5D, 17.0D, 11.0D, 14.5D),
@@ -63,14 +61,12 @@ public class SofaBlock extends AbstractSeatBlock {
             Block.box(1.0D, 5.025D, 12.0D, 15.0D, 15.025D, 14.0D),
             Block.box(2.5D, 4.0D, 0.0D, 13.5D, 7.0D, 12.0D)
     ).optimize();
-
     private static final VoxelShape NORTH_CENTER = Shapes.or(
             Block.box(0.0D, 0.5D, 0.55D, 16.0D, 4.5D, 14.55D),
             Block.box(0.0D, 5.025D, 12.0D, 16.0D, 15.025D, 14.0D),
             Block.box(0.0D, 4.0D, 0.0D, 16.0D, 7.0D, 12.0D),
             Block.box(0.0D, 0.025D, 14.0D, 16.0D, 15.025D, 16.0D)
     ).optimize();
-
     private static final VoxelShape NORTH_LEFT_EDGE = Shapes.or(
             Block.box(0.5D, 0.0D, 0.5D, 2.5D, 4.0D, 14.5D),
             Block.box(-1.0D, 4.0D, 0.5D, 3.0D, 11.0D, 14.5D),
@@ -79,7 +75,6 @@ public class SofaBlock extends AbstractSeatBlock {
             Block.box(1.0D, 5.025D, 12.0D, 16.0D, 15.025D, 14.0D),
             Block.box(2.0D, 4.0D, 0.0D, 16.0D, 7.0D, 12.0D)
     ).optimize();
-
     private static final VoxelShape NORTH_RIGHT_EDGE = Shapes.or(
             Block.box(13.5D, 0.0D, 0.5D, 15.5D, 4.0D, 14.5D),
             Block.box(13.0D, 4.0D, 0.5D, 17.0D, 11.0D, 14.5D),
@@ -88,7 +83,6 @@ public class SofaBlock extends AbstractSeatBlock {
             Block.box(0.0D, 5.025D, 12.0D, 15.0D, 15.025D, 14.0D),
             Block.box(0.0D, 4.0D, 0.0D, 14.0D, 7.0D, 12.0D)
     ).optimize();
-
     /**
      * The unrotated contents of sofa_inner_corner.json.
      */
@@ -103,7 +97,6 @@ public class SofaBlock extends AbstractSeatBlock {
             Block.box(2.0D, 0.5D, 0.0D, 16.0D, 4.5D, 14.0D),
             Block.box(2.0D, 13.025D, 12.0D, 4.0D, 15.025D, 14.0D)
     ).optimize();
-
     /**
      * The unrotated contents of sofa_outer_corner.json.
      */
@@ -121,12 +114,10 @@ public class SofaBlock extends AbstractSeatBlock {
             Block.box(12.0D, 5.025D, 12.0D, 14.0D, 15.025D, 14.0D),
             Block.box(0.75D, 0.0D, 0.75D, 2.75D, 1.0D, 2.75D)
     ).optimize();
-
     private static final VoxelShape NORTH_INNER_LEFT = rotateModel(INNER_CORNER_MODEL, 270);
     private static final VoxelShape NORTH_INNER_RIGHT = INNER_CORNER_MODEL;
     private static final VoxelShape NORTH_OUTER_LEFT = OUTER_CORNER_MODEL;
     private static final VoxelShape NORTH_OUTER_RIGHT = rotateModel(OUTER_CORNER_MODEL, 90);
-
     private static final Map<Direction, VoxelShape> SINGLE_SHAPES =
             VoxelShapeUtils.rotateHorizontal(NORTH_SINGLE);
     private static final Map<Direction, VoxelShape> CENTER_SHAPES =
@@ -143,6 +134,7 @@ public class SofaBlock extends AbstractSeatBlock {
             VoxelShapeUtils.rotateHorizontal(NORTH_OUTER_LEFT);
     private static final Map<Direction, VoxelShape> OUTER_RIGHT_SHAPES =
             VoxelShapeUtils.rotateHorizontal(NORTH_OUTER_RIGHT);
+    private final DyeColor color;
 
     public SofaBlock(DyeColor color, BlockBehaviour.Properties properties) {
         super(properties, SEAT_HEIGHT);
@@ -151,6 +143,66 @@ public class SofaBlock extends AbstractSeatBlock {
                 .setValue(FACING, Direction.NORTH)
                 .setValue(SHAPE, SofaShape.SINGLE)
                 .setValue(WATERLOGGED, false));
+    }
+
+    public static BlockState getDyedState(BlockState state, DyeColor dyeColor) {
+        return ModBlocks.SOFAS.get(dyeColor).get().defaultBlockState()
+                .setValue(FACING, state.getValue(FACING))
+                .setValue(SHAPE, state.getValue(SHAPE))
+                .setValue(WATERLOGGED, state.getValue(WATERLOGGED));
+    }
+
+    private static boolean isRecolor(BlockState before, BlockState after) {
+        return before.getBlock() instanceof SofaBlock && after.getBlock() instanceof SofaBlock
+                && before.getValue(FACING) == after.getValue(FACING)
+                && before.getValue(SHAPE) == after.getValue(SHAPE)
+                && before.getValue(WATERLOGGED).equals(after.getValue(WATERLOGGED));
+    }
+
+    public static DyeColor getColor(BlockState state) {
+        return ((SofaBlock) state.getBlock()).getColor();
+    }
+
+    public static boolean canApplyDye(BlockState state, DyeColor dyeColor) {
+        return state.getBlock() instanceof SofaBlock
+                && dyeColor != null
+                && getColor(state) != dyeColor;
+    }
+
+    private static SofaShape mirrorShape(SofaShape shape) {
+        return switch (shape) {
+            case LEFT_EDGE -> SofaShape.RIGHT_EDGE;
+            case RIGHT_EDGE -> SofaShape.LEFT_EDGE;
+            case INNER_LEFT -> SofaShape.INNER_RIGHT;
+            case INNER_RIGHT -> SofaShape.INNER_LEFT;
+            case OUTER_LEFT -> SofaShape.OUTER_RIGHT;
+            case OUTER_RIGHT -> SofaShape.OUTER_LEFT;
+            default -> shape;
+        };
+    }
+
+    private static VoxelShape shapeFor(BlockState state) {
+        Direction facing = state.getValue(FACING);
+        return switch (state.getValue(SHAPE)) {
+            case SINGLE -> SINGLE_SHAPES.get(facing);
+            case CENTER -> CENTER_SHAPES.get(facing);
+            case LEFT_EDGE -> LEFT_EDGE_SHAPES.get(facing);
+            case RIGHT_EDGE -> RIGHT_EDGE_SHAPES.get(facing);
+            case INNER_LEFT -> INNER_LEFT_SHAPES.get(facing);
+            case INNER_RIGHT -> INNER_RIGHT_SHAPES.get(facing);
+            case OUTER_LEFT -> OUTER_LEFT_SHAPES.get(facing);
+            case OUTER_RIGHT -> OUTER_RIGHT_SHAPES.get(facing);
+        };
+    }
+
+    private static VoxelShape rotateModel(VoxelShape shape, int degrees) {
+        return switch (Math.floorMod(degrees, 360)) {
+            case 0 -> shape;
+            case 90 -> VoxelShapeUtils.rotateHorizontal(shape).get(Direction.EAST);
+            case 180 -> VoxelShapeUtils.rotateHorizontal(shape).get(Direction.SOUTH);
+            case 270 -> VoxelShapeUtils.rotateHorizontal(shape).get(Direction.WEST);
+            default -> throw new IllegalArgumentException("Sofa model rotation must be a quarter turn");
+        };
     }
 
     @Override
@@ -288,32 +340,8 @@ public class SofaBlock extends AbstractSeatBlock {
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 
-    public static BlockState getDyedState(BlockState state, DyeColor dyeColor) {
-        return ModBlocks.SOFAS.get(dyeColor).get().defaultBlockState()
-                .setValue(FACING, state.getValue(FACING))
-                .setValue(SHAPE, state.getValue(SHAPE))
-                .setValue(WATERLOGGED, state.getValue(WATERLOGGED));
-    }
-
-    private static boolean isRecolor(BlockState before, BlockState after) {
-        return before.getBlock() instanceof SofaBlock && after.getBlock() instanceof SofaBlock
-                && before.getValue(FACING) == after.getValue(FACING)
-                && before.getValue(SHAPE) == after.getValue(SHAPE)
-                && before.getValue(WATERLOGGED).equals(after.getValue(WATERLOGGED));
-    }
-
     public DyeColor getColor() {
         return color;
-    }
-
-    public static DyeColor getColor(BlockState state) {
-        return ((SofaBlock) state.getBlock()).getColor();
-    }
-
-    public static boolean canApplyDye(BlockState state, DyeColor dyeColor) {
-        return state.getBlock() instanceof SofaBlock
-                && dyeColor != null
-                && getColor(state) != dyeColor;
     }
 
     @Override
@@ -344,42 +372,6 @@ public class SofaBlock extends AbstractSeatBlock {
             double bounceScale = entity instanceof LivingEntity ? 1.0D : 0.8D;
             entity.setDeltaMovement(deltaMovement.x, -deltaMovement.y * 0.66D * bounceScale, deltaMovement.z);
         }
-    }
-
-    private static SofaShape mirrorShape(SofaShape shape) {
-        return switch (shape) {
-            case LEFT_EDGE -> SofaShape.RIGHT_EDGE;
-            case RIGHT_EDGE -> SofaShape.LEFT_EDGE;
-            case INNER_LEFT -> SofaShape.INNER_RIGHT;
-            case INNER_RIGHT -> SofaShape.INNER_LEFT;
-            case OUTER_LEFT -> SofaShape.OUTER_RIGHT;
-            case OUTER_RIGHT -> SofaShape.OUTER_LEFT;
-            default -> shape;
-        };
-    }
-
-    private static VoxelShape shapeFor(BlockState state) {
-        Direction facing = state.getValue(FACING);
-        return switch (state.getValue(SHAPE)) {
-            case SINGLE -> SINGLE_SHAPES.get(facing);
-            case CENTER -> CENTER_SHAPES.get(facing);
-            case LEFT_EDGE -> LEFT_EDGE_SHAPES.get(facing);
-            case RIGHT_EDGE -> RIGHT_EDGE_SHAPES.get(facing);
-            case INNER_LEFT -> INNER_LEFT_SHAPES.get(facing);
-            case INNER_RIGHT -> INNER_RIGHT_SHAPES.get(facing);
-            case OUTER_LEFT -> OUTER_LEFT_SHAPES.get(facing);
-            case OUTER_RIGHT -> OUTER_RIGHT_SHAPES.get(facing);
-        };
-    }
-
-    private static VoxelShape rotateModel(VoxelShape shape, int degrees) {
-        return switch (Math.floorMod(degrees, 360)) {
-            case 0 -> shape;
-            case 90 -> VoxelShapeUtils.rotateHorizontal(shape).get(Direction.EAST);
-            case 180 -> VoxelShapeUtils.rotateHorizontal(shape).get(Direction.SOUTH);
-            case 270 -> VoxelShapeUtils.rotateHorizontal(shape).get(Direction.WEST);
-            default -> throw new IllegalArgumentException("Sofa model rotation must be a quarter turn");
-        };
     }
 
     public enum SofaShape implements StringRepresentable {

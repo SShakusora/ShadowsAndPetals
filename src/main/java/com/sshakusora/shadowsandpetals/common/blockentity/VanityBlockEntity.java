@@ -30,16 +30,6 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class VanityBlockEntity extends RandomizableContainerBlockEntity {
     public static final int CONTAINER_SIZE = 9;
     private static final String LIMIT_KEY = "drawer_travel_limit";
-    private NonNullList<ItemStack> items = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
-    private int openCount;
-    private int openCycle;
-    private float travelScale = 1;
-    private float travelLimit = VanityGeometry.MAX_DRAWER_TRAVEL_DISTANCE;
-    private float transitionFrom;
-    private float target;
-    private long transitionTick;
-    private int duration;
-
     private final ContainerOpenersCounter openers = new ContainerOpenersCounter() {
         @Override
         protected void onOpen(Level level, BlockPos pos, BlockState state) {
@@ -69,9 +59,23 @@ public final class VanityBlockEntity extends RandomizableContainerBlockEntity {
             return player.containerMenu instanceof ChestMenu menu && menu.getContainer() == VanityBlockEntity.this;
         }
     };
+    private NonNullList<ItemStack> items = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
+    private int openCount;
+    private int openCycle;
+    private float travelScale = 1;
+    private float travelLimit = VanityGeometry.MAX_DRAWER_TRAVEL_DISTANCE;
+    private float transitionFrom;
+    private float target;
+    private long transitionTick;
+    private int duration;
 
     public VanityBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.VANITY.get(), pos, state);
+    }
+
+    private static float clampLimit(float limit) {
+        return Float.isFinite(limit) ? Mth.clamp(limit, 0, VanityGeometry.MAX_DRAWER_TRAVEL_DISTANCE)
+                : VanityGeometry.MAX_DRAWER_TRAVEL_DISTANCE;
     }
 
     public float drawerDistance(float partialTick) {
@@ -116,11 +120,6 @@ public final class VanityBlockEntity extends RandomizableContainerBlockEntity {
         }
         setChanged();
         sync();
-    }
-
-    private static float clampLimit(float limit) {
-        return Float.isFinite(limit) ? Mth.clamp(limit, 0, VanityGeometry.MAX_DRAWER_TRAVEL_DISTANCE)
-                : VanityGeometry.MAX_DRAWER_TRAVEL_DISTANCE;
     }
 
     public void recheckOpen() {

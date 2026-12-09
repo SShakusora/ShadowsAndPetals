@@ -18,54 +18,6 @@ final class SofaConnectionPlanner {
     private SofaConnectionPlanner() {
     }
 
-    @FunctionalInterface
-    interface SofaLayout {
-        @Nullable SofaState stateAt(BlockPos pos);
-    }
-
-    record SofaState(Direction facing, SofaBlock.SofaShape shape) {
-    }
-
-    record Connection(
-            BlockPos first,
-            BlockPos second,
-            SofaPort firstPort,
-            SofaPort secondPort
-    ) {
-        Connection {
-            if (first.equals(second)
-                    || !SofaConnectionGeometry.matches(first, firstPort, second, secondPort)
-                    && !SofaConnectionGeometry.matches(second, secondPort, first, firstPort)) {
-                throw new IllegalArgumentException("Invalid sofa connection");
-            }
-        }
-
-        static Connection between(
-                BlockPos first,
-                SofaPort firstPort,
-                BlockPos second,
-                SofaPort secondPort
-        ) {
-            if (first.asLong() <= second.asLong()) {
-                return new Connection(
-                        first.immutable(),
-                        second.immutable(),
-                        firstPort,
-                        secondPort);
-            }
-            return new Connection(
-                    second.immutable(),
-                    first.immutable(),
-                    secondPort,
-                    firstPort);
-        }
-
-        boolean touches(BlockPos pos) {
-            return first.equals(pos) || second.equals(pos);
-        }
-
-    }
-
     static Map<BlockPos, SofaBlock.SofaShape> planPlacement(
             SofaLayout layout,
             BlockPos placedPos
@@ -220,6 +172,62 @@ final class SofaConnectionPlanner {
         return result;
     }
 
+    private static Comparator<Connection> connectionComparator() {
+        return Comparator
+                .comparingLong((Connection connection) -> connection.first().asLong())
+                .thenComparingLong(connection -> connection.second().asLong())
+                .thenComparingInt(connection -> connection.firstPort().face().ordinal())
+                .thenComparingInt(connection -> connection.firstPort().back().ordinal());
+    }
+
+    @FunctionalInterface
+    interface SofaLayout {
+        @Nullable SofaState stateAt(BlockPos pos);
+    }
+
+    record SofaState(Direction facing, SofaBlock.SofaShape shape) {
+    }
+
+    record Connection(
+            BlockPos first,
+            BlockPos second,
+            SofaPort firstPort,
+            SofaPort secondPort
+    ) {
+        Connection {
+            if (first.equals(second)
+                    || !SofaConnectionGeometry.matches(first, firstPort, second, secondPort)
+                    && !SofaConnectionGeometry.matches(second, secondPort, first, firstPort)) {
+                throw new IllegalArgumentException("Invalid sofa connection");
+            }
+        }
+
+        static Connection between(
+                BlockPos first,
+                SofaPort firstPort,
+                BlockPos second,
+                SofaPort secondPort
+        ) {
+            if (first.asLong() <= second.asLong()) {
+                return new Connection(
+                        first.immutable(),
+                        second.immutable(),
+                        firstPort,
+                        secondPort);
+            }
+            return new Connection(
+                    second.immutable(),
+                    first.immutable(),
+                    secondPort,
+                    firstPort);
+        }
+
+        boolean touches(BlockPos pos) {
+            return first.equals(pos) || second.equals(pos);
+        }
+
+    }
+
     /**
      * Caches the immutable sofa view used by one planning operation.
      */
@@ -301,14 +309,6 @@ final class SofaConnectionPlanner {
         private List<Connection> connectionsAt(BlockPos pos) {
             return connectionsByPosition.getOrDefault(pos, List.of());
         }
-    }
-
-    private static Comparator<Connection> connectionComparator() {
-        return Comparator
-                .comparingLong((Connection connection) -> connection.first().asLong())
-                .thenComparingLong(connection -> connection.second().asLong())
-                .thenComparingInt(connection -> connection.firstPort().face().ordinal())
-                .thenComparingInt(connection -> connection.firstPort().back().ordinal());
     }
 
     private static final class Search {

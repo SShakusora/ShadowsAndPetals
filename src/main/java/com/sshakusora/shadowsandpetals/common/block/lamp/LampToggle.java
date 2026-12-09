@@ -11,6 +11,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 final class LampToggle {
+    private LampToggle() {
+    }
+
     static InteractionResult toggle(
             BlockState state,
             Level level,
@@ -29,8 +32,5 @@ final class LampToggle {
 
         level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.3F, lit ? 0.6F : 0.5F);
         return InteractionResult.SUCCESS;
-    }
-
-    private LampToggle() {
     }
 }

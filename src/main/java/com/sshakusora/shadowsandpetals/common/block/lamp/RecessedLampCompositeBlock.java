@@ -51,6 +51,54 @@ public final class RecessedLampCompositeBlock extends BaseEntityBlock implements
                 .setValue(OCCLUDES, false));
     }
 
+    public static @Nullable BlockState getEffectiveStoredSlab(
+            BlockGetter level,
+            BlockPos pos,
+            BlockState hostState
+    ) {
+        if (level.getBlockEntity(pos) instanceof RecessedLampBlockEntity blockEntity) {
+            return RecessedLampBlockEntity.applyHostWaterlogged(blockEntity.getStoredSlab(), hostState);
+        }
+        return null;
+    }
+
+    public static boolean usesFullSlabOcclusion(BlockState slabState) {
+        if (!RecessedLampBlockEntity.isValidStoredSlab(slabState) || !slabState.canOcclude()) {
+            return false;
+        }
+
+        VoxelShape expectedShape =
+                slabState.getValue(BlockStateProperties.SLAB_TYPE) == SlabType.TOP
+                        ? TOP_SLAB_SHAPE
+                        : BOTTOM_SLAB_SHAPE;
+
+        return !Shapes.joinIsNotEmpty(
+                slabState.getOcclusionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO),
+                expectedShape,
+                BooleanOp.NOT_SAME
+        );
+    }
+
+    private static VoxelShape fallbackSlabShape(BlockState state) {
+        return slabType(state) == SlabType.TOP ? TOP_SLAB_SHAPE : BOTTOM_SLAB_SHAPE;
+    }
+
+    private static VoxelShape lampShape(BlockState state, BlockGetter level, BlockPos pos) {
+        double minX = RecessedLampConnection.hasConnection(level, pos, state, Direction.WEST) ? 0.0 : 1.0;
+        double maxX = RecessedLampConnection.hasConnection(level, pos, state, Direction.EAST) ? 16.0 : 15.0;
+        double minZ = RecessedLampConnection.hasConnection(level, pos, state, Direction.NORTH) ? 0.0 : 1.0;
+        double maxZ = RecessedLampConnection.hasConnection(level, pos, state, Direction.SOUTH) ? 16.0 : 15.0;
+        return slabType(state) == SlabType.TOP
+                ? box(minX, 7.0, minZ, maxX, 11.0, maxZ)
+                : box(minX, 5.0, minZ, maxX, 9.0, maxZ);
+    }
+
+    private static SlabType slabType(BlockState state) {
+        return state.getValue(RecessedLampBlock.MOUNT) == RecessedLampBlock.Mount.CEILING_SLAB
+                ? SlabType.TOP
+                : SlabType.BOTTOM;
+    }
+
     @Override
     protected MapCodec<RecessedLampCompositeBlock> codec() {
         return CODEC;
@@ -298,53 +346,5 @@ public final class RecessedLampCompositeBlock extends BaseEntityBlock implements
     @Override
     public PushReaction getPistonPushReaction(BlockState state) {
         return PushReaction.BLOCK;
-    }
-
-    public static @Nullable BlockState getEffectiveStoredSlab(
-            BlockGetter level,
-            BlockPos pos,
-            BlockState hostState
-    ) {
-        if (level.getBlockEntity(pos) instanceof RecessedLampBlockEntity blockEntity) {
-            return RecessedLampBlockEntity.applyHostWaterlogged(blockEntity.getStoredSlab(), hostState);
-        }
-        return null;
-    }
-
-    public static boolean usesFullSlabOcclusion(BlockState slabState) {
-        if (!RecessedLampBlockEntity.isValidStoredSlab(slabState) || !slabState.canOcclude()) {
-            return false;
-        }
-
-        VoxelShape expectedShape =
-                slabState.getValue(BlockStateProperties.SLAB_TYPE) == SlabType.TOP
-                        ? TOP_SLAB_SHAPE
-                        : BOTTOM_SLAB_SHAPE;
-
-        return !Shapes.joinIsNotEmpty(
-                slabState.getOcclusionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO),
-                expectedShape,
-                BooleanOp.NOT_SAME
-        );
-    }
-
-    private static VoxelShape fallbackSlabShape(BlockState state) {
-        return slabType(state) == SlabType.TOP ? TOP_SLAB_SHAPE : BOTTOM_SLAB_SHAPE;
-    }
-
-    private static VoxelShape lampShape(BlockState state, BlockGetter level, BlockPos pos) {
-        double minX = RecessedLampConnection.hasConnection(level, pos, state, Direction.WEST) ? 0.0 : 1.0;
-        double maxX = RecessedLampConnection.hasConnection(level, pos, state, Direction.EAST) ? 16.0 : 15.0;
-        double minZ = RecessedLampConnection.hasConnection(level, pos, state, Direction.NORTH) ? 0.0 : 1.0;
-        double maxZ = RecessedLampConnection.hasConnection(level, pos, state, Direction.SOUTH) ? 16.0 : 15.0;
-        return slabType(state) == SlabType.TOP
-                ? box(minX, 7.0, minZ, maxX, 11.0, maxZ)
-                : box(minX, 5.0, minZ, maxX, 9.0, maxZ);
-    }
-
-    private static SlabType slabType(BlockState state) {
-        return state.getValue(RecessedLampBlock.MOUNT) == RecessedLampBlock.Mount.CEILING_SLAB
-                ? SlabType.TOP
-                : SlabType.BOTTOM;
     }
 }

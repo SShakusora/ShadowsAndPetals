@@ -210,6 +210,10 @@ final class SofaConnectionManager {
                 });
     }
 
+    private enum MutationKind {
+        PLACEMENT, REMOVAL, REPAIR
+    }
+
     private record PendingPlacement(
             long tick,
             Direction facing,
@@ -220,10 +224,6 @@ final class SofaConnectionManager {
                     && state.getValue(SofaBlock.FACING) == facing
                     && state.getValue(SofaBlock.SHAPE) == shape;
         }
-    }
-
-    private enum MutationKind {
-        PLACEMENT, REMOVAL, REPAIR
     }
 
     private record DeferredMutation(BlockPos anchor, MutationKind kind) {

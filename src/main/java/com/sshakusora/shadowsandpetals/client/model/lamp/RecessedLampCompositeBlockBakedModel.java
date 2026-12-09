@@ -32,6 +32,20 @@ public final class RecessedLampCompositeBlockBakedModel extends BakedModelWrappe
         this.expectedBlock = expectedBlock;
     }
 
+    private static List<BakedQuad> getQuadsForRenderType(
+            BakedModel model,
+            BlockState state,
+            @Nullable Direction face,
+            RandomSource random,
+            ModelData data,
+            @Nullable RenderType renderType
+    ) {
+        if (renderType != null && !model.getRenderTypes(state, random, data).contains(renderType)) {
+            return List.of();
+        }
+        return model.getQuads(state, face, random, data, renderType);
+    }
+
     @Override
     public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData originalData) {
         ModelData base = super.getModelData(level, pos, state, originalData);
@@ -83,20 +97,6 @@ public final class RecessedLampCompositeBlockBakedModel extends BakedModelWrappe
                 slabModel, storedSlab, face, random, ModelData.EMPTY, renderType);
         result.addAll(slabQuads);
         return result;
-    }
-
-    private static List<BakedQuad> getQuadsForRenderType(
-            BakedModel model,
-            BlockState state,
-            @Nullable Direction face,
-            RandomSource random,
-            ModelData data,
-            @Nullable RenderType renderType
-    ) {
-        if (renderType != null && !model.getRenderTypes(state, random, data).contains(renderType)) {
-            return List.of();
-        }
-        return model.getQuads(state, face, random, data, renderType);
     }
 
 }

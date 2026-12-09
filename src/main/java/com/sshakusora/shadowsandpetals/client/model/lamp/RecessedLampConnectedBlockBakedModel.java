@@ -45,15 +45,6 @@ public final class RecessedLampConnectedBlockBakedModel extends BakedModelWrappe
         QUAD_CACHE.clear();
     }
 
-    @Override
-    public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData originalData) {
-        ModelData base = super.getModelData(level, pos, state, originalData);
-        if (state.getBlock() != expectedBlock) {
-            return base;
-        }
-        return addConnectionData(level, pos, state, base);
-    }
-
     public static ModelData addConnectionData(BlockAndTintGetter level, BlockPos pos,
                                               BlockState state, ModelData base) {
         if (!RecessedLampConnection.isLamp(state)) {
@@ -79,28 +70,6 @@ public final class RecessedLampConnectedBlockBakedModel extends BakedModelWrappe
                 4 | (east ? 8 : 0) | (south ? 1 : 0) | (southEast ? 2 : 0)
         );
         return base.derive().with(CONNECTION_DATA, data).build();
-    }
-
-    @Override
-    public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource random, ModelData data) {
-        if (state.getBlock() == expectedBlock) {
-            return ChunkRenderTypeSet.of(RenderType.cutout());
-        }
-        return super.getRenderTypes(state, random, data);
-    }
-
-    @Override
-    public List<BakedQuad> getQuads(BlockState state, @Nullable Direction face, RandomSource random) {
-        return originalModel.getQuads(state, face, random, ModelData.EMPTY, null);
-    }
-
-    @Override
-    public List<BakedQuad> getQuads(BlockState state, @Nullable Direction face, RandomSource random,
-                                    ModelData data, @Nullable RenderType renderType) {
-        if (state.getBlock() != expectedBlock) {
-            return ModelBakeUtil.getQuads(originalModel, state, face, random, data, renderType);
-        }
-        return getConnectedLampQuads(state, face, random, data, renderType, originalModel);
     }
 
     public static List<BakedQuad> getConnectedLampQuads(
@@ -263,6 +232,37 @@ public final class RecessedLampConnectedBlockBakedModel extends BakedModelWrappe
                 source.getSprite(), !emissive && source.isShade(), !emissive && source.hasAmbientOcclusion());
     }
 
+    @Override
+    public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData originalData) {
+        ModelData base = super.getModelData(level, pos, state, originalData);
+        if (state.getBlock() != expectedBlock) {
+            return base;
+        }
+        return addConnectionData(level, pos, state, base);
+    }
+
+    @Override
+    public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource random, ModelData data) {
+        if (state.getBlock() == expectedBlock) {
+            return ChunkRenderTypeSet.of(RenderType.cutout());
+        }
+        return super.getRenderTypes(state, random, data);
+    }
+
+    @Override
+    public List<BakedQuad> getQuads(BlockState state, @Nullable Direction face, RandomSource random) {
+        return originalModel.getQuads(state, face, random, ModelData.EMPTY, null);
+    }
+
+    @Override
+    public List<BakedQuad> getQuads(BlockState state, @Nullable Direction face, RandomSource random,
+                                    ModelData data, @Nullable RenderType renderType) {
+        if (state.getBlock() != expectedBlock) {
+            return ModelBakeUtil.getQuads(originalModel, state, face, random, data, renderType);
+        }
+        return getConnectedLampQuads(state, face, random, data, renderType, originalModel);
+    }
+
     private enum Axis {
         X,
         Z
@@ -299,14 +299,14 @@ public final class RecessedLampConnectedBlockBakedModel extends BakedModelWrappe
     }
 
     private static final class Vertex {
-        private float x;
-        private float y;
-        private float z;
         private final int color;
         private final float u;
         private final float v;
         private final int light;
         private final int normal;
+        private float x;
+        private float y;
+        private float z;
 
         private Vertex(float x, float y, float z, int color, float u, float v, int light, int normal) {
             this.x = x;
@@ -332,6 +332,10 @@ public final class RecessedLampConnectedBlockBakedModel extends BakedModelWrappe
             );
         }
 
+        private static float lerp(float first, float second, float amount) {
+            return first + (second - first) * amount;
+        }
+
         private Vertex lerp(Vertex other, float amount) {
             return new Vertex(
                     lerp(x, other.x, amount),
@@ -354,10 +358,6 @@ public final class RecessedLampConnectedBlockBakedModel extends BakedModelWrappe
             data[offset + 5] = Float.floatToRawIntBits(v);
             data[offset + 6] = light;
             data[offset + 7] = normal;
-        }
-
-        private static float lerp(float first, float second, float amount) {
-            return first + (second - first) * amount;
         }
     }
 }
