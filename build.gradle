@@ -12,6 +12,17 @@ repositories {
     exclusiveContent {
         forRepository {
             maven {
+                name = 'Parchment'
+                url = 'https://maven.parchmentmc.org/'
+            }
+        }
+        filter {
+            includeGroup 'org.parchmentmc.data'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
                 name = 'JEI'
                 url = 'https://maven.blamejared.com/'
             }
@@ -76,6 +87,11 @@ file('src/generated/resources').mkdirs()
 
 neoForge {
     version = project.neo_version
+
+    parchment {
+        minecraftVersion = project.parchment_minecraft_version
+        mappingsVersion = project.parchment_mappings_version
+    }
 
     runs {
         client {
