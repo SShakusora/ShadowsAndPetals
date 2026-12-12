@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "axis=x,type=bottom": {
+      "model": "shadowsandpetals:block/ingot_pile/gold_bottom"
+    },
+    "axis=x,type=double": {
+      "model": "shadowsandpetals:block/ingot_pile/gold_double"
+    },
+    "axis=x,type=top": {
+      "model": "shadowsandpetals:block/ingot_pile/gold_bottom"
+    },
+    "axis=z,type=bottom": {
+      "model": "shadowsandpetals:block/ingot_pile/gold_bottom",
+      "y": 90
+    },
+    "axis=z,type=double": {
+      "model": "shadowsandpetals:block/ingot_pile/gold_double",
+      "y": 90
+    },
+    "axis=z,type=top": {
+      "model": "shadowsandpetals:block/ingot_pile/gold_bottom",
+      "y": 90
+    }
+  }
+}

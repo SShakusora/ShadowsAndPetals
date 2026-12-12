@@ -100,6 +100,19 @@ public final class ModBlocks {
                     .register();
     public static final List<DeferredBlock<? extends Block>> METAL_BLOCKS = List.of(
             BAUXITE_ORE, DEEPSLATE_BAUXITE_ORE, RAW_BAUXITE_BLOCK, ALUMINUM_BLOCK);
+    public static final DeferredBlock<IngotPileBlock> ALUMINUM_INGOT_PILE =
+            ingotPile("aluminum", Blocks.IRON_BLOCK, 2.5F, 6.0F);
+    public static final DeferredBlock<IngotPileBlock> IRON_INGOT_PILE =
+            ingotPile("iron", Blocks.IRON_BLOCK, 2.5F, 6.0F);
+    public static final DeferredBlock<IngotPileBlock> COPPER_INGOT_PILE =
+            ingotPile("copper", Blocks.COPPER_BLOCK, 3.0F, 6.0F);
+    public static final DeferredBlock<IngotPileBlock> GOLD_INGOT_PILE =
+            ingotPile("gold", Blocks.GOLD_BLOCK, 3.0F, 6.0F);
+    public static final DeferredBlock<IngotPileBlock> NETHERITE_INGOT_PILE =
+            ingotPile("netherite", Blocks.NETHERITE_BLOCK, 50.0F, 1200.0F);
+    public static final List<DeferredBlock<IngotPileBlock>> INGOT_PILES = List.of(
+            ALUMINUM_INGOT_PILE, IRON_INGOT_PILE, COPPER_INGOT_PILE, GOLD_INGOT_PILE, NETHERITE_INGOT_PILE);
+
     public static final DeferredBlock<SaplingBlock> SAKURA_SAPLING =
             REGISTRIES.block("sakura_sapling", p -> new SaplingBlock(ModTreeGrowers.SAKURA, p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_SAPLING))
@@ -584,6 +597,14 @@ public final class ModBlocks {
                     .register();
 
     private ModBlocks() {
+    }
+
+    private static DeferredBlock<IngotPileBlock> ingotPile(String metal, Block base, float hardness, float resistance) {
+        return REGISTRIES.block(metal + "_ingot_pile", IngotPileBlock::new)
+                .properties(p -> BlockBehaviour.Properties.ofFullCopy(base)
+                        .strength(hardness, resistance).noOcclusion().requiresCorrectToolForDrops())
+                .withItem()
+                .register();
     }
 
     private static BlockBehaviour.Properties lampProperties() {

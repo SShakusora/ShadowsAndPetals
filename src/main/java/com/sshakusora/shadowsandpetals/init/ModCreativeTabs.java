@@ -37,6 +37,7 @@ public final class ModCreativeTabs {
                         ModBlocks.VANITY_FAMILIES.forEach(family -> output.accept(family.vanity().get()));
                         ModBlocks.SOFAS.values().forEach(block -> output.accept(block.get()));
                         ModBlocks.LAMPS.forEach(block -> output.accept(block.get()));
+                        ModBlocks.INGOT_PILES.forEach(block -> output.accept(block.get()));
                     })
                     .register(ShadowsAndPetals.getDatagen());
 

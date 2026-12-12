@@ -57,7 +57,12 @@
     "shadowsandpetals:desk_lamp",
     "shadowsandpetals:wall_lamp",
     "shadowsandpetals:emergency_lamp",
-    "shadowsandpetals:recessed_lamp"
+    "shadowsandpetals:recessed_lamp",
+    "shadowsandpetals:aluminum_ingot_pile",
+    "shadowsandpetals:iron_ingot_pile",
+    "shadowsandpetals:copper_ingot_pile",
+    "shadowsandpetals:gold_ingot_pile",
+    "shadowsandpetals:netherite_ingot_pile"
   ],
   "only_animate_on_hover": false,
   "priority": 2,

@@ -3,6 +3,8 @@ package com.sshakusora.shadowsandpetals.data.common;
 import com.sshakusora.registration.datagen.DatagenRecipeRegistry;
 import com.sshakusora.registration.datagen.DatagenRegistries;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
+import com.sshakusora.shadowsandpetals.common.block.IngotPileBlock;
+import com.sshakusora.shadowsandpetals.data.client.model.IngotPileModels;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModItems;
 import net.minecraft.core.registries.Registries;
@@ -12,13 +14,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 public final class ModMetalData {
     private ModMetalData() {
@@ -70,6 +75,31 @@ public final class ModMetalData {
         });
         storageRecipes(recipes, ModBlocks.RAW_BAUXITE_BLOCK, ModItems.RAW_BAUXITE);
         storageRecipes(recipes, ModBlocks.ALUMINUM_BLOCK, ModItems.ALUMINUM_INGOT);
+        ingotPile(datagen, ModBlocks.ALUMINUM_INGOT_PILE, ModItems.ALUMINUM_INGOT);
+        ingotPile(datagen, ModBlocks.IRON_INGOT_PILE, () -> Items.IRON_INGOT);
+        ingotPile(datagen, ModBlocks.COPPER_INGOT_PILE, () -> Items.COPPER_INGOT);
+        ingotPile(datagen, ModBlocks.GOLD_INGOT_PILE, () -> Items.GOLD_INGOT);
+        ingotPile(datagen, ModBlocks.NETHERITE_INGOT_PILE, () -> Items.NETHERITE_INGOT);
+    }
+
+    private static void ingotPile(DatagenRegistries datagen, DeferredBlock<IngotPileBlock> pile,
+                                  Supplier<? extends ItemLike> ingot) {
+        datagen.blockStates().add(pile, provider -> IngotPileModels.generate(provider, pile.get()));
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, pile);
+        datagen.blockLoot().add(pile, provider -> provider.dropSlab(pile.get()));
+        datagen.recipes().add(pile.getId(), provider -> {
+            provider.shaped(RecipeCategory.DECORATIONS, pile.get(), 2)
+                    .define('I', ingot.get())
+                    .pattern("III")
+                    .pattern("I I")
+                    .pattern("III")
+                    .unlockedBy("has_ingot", provider.hasItem(ingot.get()))
+                    .save(provider.output());
+            provider.shapeless(RecipeCategory.MISC, ingot.get(), 4).requires(pile.get())
+                    .unlockedBy("has_ingot_pile", provider.hasItem(pile.get()))
+                    .save(provider.output(), ShadowsAndPetals.asResource(
+                            pile.getId().getPath().replace("_pile", "_from_pile")));
+        });
     }
 
     private static void storageRecipes(DatagenRecipeRegistry recipes, DeferredBlock<Block> block, DeferredItem<Item> material) {

@@ -98,7 +98,8 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .itemIds(Stream.concat(Stream.concat(ModBlocks.VANITY_FAMILIES.stream().map(family -> family.vanity().getId()),
                                         Stream.concat(ModBlocks.CAFE_CHAIRS.values().stream().map(block -> block.getId()),
                                                 ModBlocks.SOFAS.values().stream().map(block -> block.getId()))),
-                                ModBlocks.LAMPS.stream().map(block -> block.getId()))
+                                Stream.concat(ModBlocks.LAMPS.stream(), ModBlocks.INGOT_PILES.stream())
+                                        .map(block -> block.getId()))
                         .toArray(ResourceLocation[]::new))
                 .build());
     }
