@@ -87,12 +87,14 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .build());
 
         output.accept(CreativeTabSection.builder()
-                .id(ShadowsAndPetals.asResource("furnishings"))
+                .id(ShadowsAndPetals.asResource("furnishing"))
                 .tab(ModCreativeTabs.MAIN.getId())
                 .priority(2)
-                .title(Component.translatable("shadowsandpetals.creative_tab.furnishings"))
+                .title(Component.translatable("shadowsandpetals.creative_tab.furnishing"))
                 .solidFill(0xFFB89A82)
-                .color(0xFFFFFFFF).secondaryColor(0xFFFFFFFF).background(0xCC594738)
+                .color(0xFFFFFFFF)
+                .secondaryColor(0xFFFFFFFF)
+                .background(0xCC594738)
                 .itemIds(Stream.concat(Stream.concat(ModBlocks.VANITY_FAMILIES.stream().map(family -> family.vanity().getId()),
                                         Stream.concat(ModBlocks.CAFE_CHAIRS.values().stream().map(block -> block.getId()),
                                                 ModBlocks.SOFAS.values().stream().map(block -> block.getId()))),

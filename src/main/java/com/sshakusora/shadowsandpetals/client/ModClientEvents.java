@@ -7,8 +7,8 @@ import com.sshakusora.shadowsandpetals.client.model.casementwindow.CasementWindo
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeBlockClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeModels;
-import com.sshakusora.shadowsandpetals.client.model.recessedlamp.RecessedLampModels;
 import com.sshakusora.shadowsandpetals.client.model.rawconcrete.RawConcreteModels;
+import com.sshakusora.shadowsandpetals.client.model.recessedlamp.RecessedLampModels;
 import com.sshakusora.shadowsandpetals.client.model.vanity.VanityModels;
 import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;

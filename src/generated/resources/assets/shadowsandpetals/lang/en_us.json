@@ -332,7 +332,7 @@
   "item.shadowsandpetals.tall_hedge.variant": "%s Tall Hedge",
   "itemGroup.shadowsandpetals.main": "Shadows And Petals",
   "shadowsandpetals.creative_tab.architecture": "Architecture",
-  "shadowsandpetals.creative_tab.furnishings": "Furnishings",
+  "shadowsandpetals.creative_tab.furnishing": "Furnishing",
   "shadowsandpetals.creative_tab.nature": "Nature",
   "shadowsandpetals.creative_tab.other": "Other"
 }
