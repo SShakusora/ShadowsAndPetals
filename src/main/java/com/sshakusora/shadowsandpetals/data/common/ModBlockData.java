@@ -12,6 +12,7 @@ import com.sshakusora.shadowsandpetals.data.client.model.*;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModTags;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -26,7 +27,9 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
+import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -45,6 +48,15 @@ public final class ModBlockData {
     }
 
     public static void register(DatagenRegistries datagen) {
+        datagen.blockStates().add(ModBlocks.BOX, BoxModels::generate);
+        datagen.blockLoot().add(ModBlocks.BOX, provider -> provider.addTable(ModBlocks.BOX.get(),
+                LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .when(ExplosionCondition.survivesExplosion())
+                        .add(LootItem.lootTableItem(ModBlocks.BOX.get())
+                                .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                        .include(DataComponents.BLOCK_ENTITY_DATA))))));
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, ModBlocks.BOX);
+
         ModBlocks.VANITY_FAMILIES.forEach(family -> {
             var vanity = family.vanity();
             datagen.blockStates().add(vanity, provider -> VanityModels.generate(provider, family));

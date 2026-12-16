@@ -25,6 +25,9 @@ public final class ModLanguageData {
         languages.add("shadowsandpetals.creative_tab.architecture", "Architecture");
         languages.add("shadowsandpetals.creative_tab.furnishing", "Furnishing");
         languages.add("shadowsandpetals.creative_tab.other", "Other");
+        languages.add("item.shadowsandpetals.box.content_name", "%s Box");
+        languages.add("item.shadowsandpetals.box.double_name", "%s + %s Box");
+        languages.add("item.shadowsandpetals.box.empty_name", "Empty Box");
         languages.add("item.shadowsandpetals.hedge.variant", "%s Hedge");
         languages.add("item.shadowsandpetals.tall_hedge.variant", "%s Tall Hedge");
         languages.add("container.shadowsandpetals.vanity", "Vanity");

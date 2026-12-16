@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals.init;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
+import com.sshakusora.shadowsandpetals.common.blockentity.BoxBlockEntity;
 import com.sshakusora.shadowsandpetals.common.blockentity.CasementWindowBlockEntity;
 import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
 import com.sshakusora.shadowsandpetals.common.blockentity.RecessedLampBlockEntity;
@@ -14,6 +15,12 @@ public final class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CasementWindowBlockEntity>> CASEMENT_WINDOW =
             registerCasementWindow();
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoxBlockEntity>> BOX =
+            REGISTRIES.<BoxBlockEntity>blockEntity("box")
+                    .factory(BoxBlockEntity::new)
+                    .validBlocks(ModBlocks.BOX)
+                    .register();
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HedgeBlockEntity>> HEDGE =
             REGISTRIES.<HedgeBlockEntity>blockEntity("hedge")

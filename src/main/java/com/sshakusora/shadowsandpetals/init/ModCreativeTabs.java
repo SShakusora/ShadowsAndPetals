@@ -3,6 +3,7 @@ package com.sshakusora.shadowsandpetals.init;
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
+import com.sshakusora.shadowsandpetals.common.util.BoxContents;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -39,6 +40,14 @@ public final class ModCreativeTabs {
                         ModBlocks.LAMPS.forEach(block -> output.accept(block.get()));
                         ModBlocks.INGOT_PILES.forEach(block -> output.accept(block.get()));
                     })
+                    .register(ShadowsAndPetals.getDatagen());
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BOXES =
+            REGISTRIES.creativeTab("boxes")
+                    .lang("Shadows & Petals: Boxes")
+                    .icon(() -> ModBlocks.BOX)
+                    .displayItems((parameters, output) -> BoxContents.creativeTabStacks(
+                            ModBlocks.BOX.get().asItem(), ModBlockEntities.BOX.get()).forEach(output::accept))
                     .register(ShadowsAndPetals.getDatagen());
 
     private ModCreativeTabs() {
