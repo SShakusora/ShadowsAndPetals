@@ -339,9 +339,9 @@
   "item.shadowsandpetals.hedge.variant": "%s树篱",
   "item.shadowsandpetals.raw_bauxite": "粗矾土",
   "item.shadowsandpetals.tall_hedge.variant": "%s高树篱",
-  "itemGroup.shadowsandpetals.boxes": "织影落花：盒子",
   "itemGroup.shadowsandpetals.main": "织影落花",
   "shadowsandpetals.creative_tab.architecture": "建材",
+  "shadowsandpetals.creative_tab.food": "食物",
   "shadowsandpetals.creative_tab.furnishing": "家具",
   "shadowsandpetals.creative_tab.nature": "自然",
   "shadowsandpetals.creative_tab.other": "其他"

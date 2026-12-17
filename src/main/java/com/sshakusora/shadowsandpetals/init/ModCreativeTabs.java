@@ -39,15 +39,9 @@ public final class ModCreativeTabs {
                         ModBlocks.SOFAS.values().forEach(block -> output.accept(block.get()));
                         ModBlocks.LAMPS.forEach(block -> output.accept(block.get()));
                         ModBlocks.INGOT_PILES.forEach(block -> output.accept(block.get()));
+                        BoxContents.creativeTabStacks(ModBlocks.BOX.get().asItem(), ModBlockEntities.BOX.get())
+                                .forEach(output::accept);
                     })
-                    .register(ShadowsAndPetals.getDatagen());
-
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BOXES =
-            REGISTRIES.creativeTab("boxes")
-                    .lang("Shadows & Petals: Boxes")
-                    .icon(() -> ModBlocks.BOX)
-                    .displayItems((parameters, output) -> BoxContents.creativeTabStacks(
-                            ModBlocks.BOX.get().asItem(), ModBlockEntities.BOX.get()).forEach(output::accept))
                     .register(ShadowsAndPetals.getDatagen());
 
     private ModCreativeTabs() {

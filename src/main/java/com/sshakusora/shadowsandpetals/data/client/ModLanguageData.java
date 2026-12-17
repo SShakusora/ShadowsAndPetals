@@ -24,6 +24,7 @@ public final class ModLanguageData {
         languages.add("shadowsandpetals.creative_tab.nature", "Nature");
         languages.add("shadowsandpetals.creative_tab.architecture", "Architecture");
         languages.add("shadowsandpetals.creative_tab.furnishing", "Furnishing");
+        languages.add("shadowsandpetals.creative_tab.food", "Food");
         languages.add("shadowsandpetals.creative_tab.other", "Other");
         languages.add("item.shadowsandpetals.box.content_name", "%s Box");
         languages.add("item.shadowsandpetals.box.double_name", "%s + %s Box");

@@ -339,9 +339,9 @@
   "item.shadowsandpetals.hedge.variant": "%s Hedge",
   "item.shadowsandpetals.raw_bauxite": "Raw Bauxite",
   "item.shadowsandpetals.tall_hedge.variant": "%s Tall Hedge",
-  "itemGroup.shadowsandpetals.boxes": "Shadows & Petals: Boxes",
   "itemGroup.shadowsandpetals.main": "Shadows And Petals",
   "shadowsandpetals.creative_tab.architecture": "Architecture",
+  "shadowsandpetals.creative_tab.food": "Food",
   "shadowsandpetals.creative_tab.furnishing": "Furnishing",
   "shadowsandpetals.creative_tab.nature": "Nature",
   "shadowsandpetals.creative_tab.other": "Other"

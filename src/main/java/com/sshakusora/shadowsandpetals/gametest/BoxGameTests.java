@@ -3,7 +3,6 @@ package com.sshakusora.shadowsandpetals.gametest;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.BoxBlock;
 import com.sshakusora.shadowsandpetals.common.blockentity.BoxBlockEntity;
-import com.sshakusora.shadowsandpetals.common.item.BoxItem;
 import com.sshakusora.shadowsandpetals.common.util.BoxContents;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
@@ -198,17 +197,15 @@ public final class BoxGameTests {
                 ShadowsAndPetals.asResource("empty_box")).isEmpty(),
                 "the empty_box item registration should be gone");
 
-        // The bare box is the first boxes tab entry and the tab icon.
-        CreativeModeTab tab = ModCreativeTabs.BOXES.get();
+        CreativeModeTab tab = ModCreativeTabs.MAIN.get();
         tab.buildContents(new CreativeModeTab.ItemDisplayParameters(level.enabledFeatures(), true, level.registryAccess()));
-        List<ItemStack> contents = List.copyOf(tab.getDisplayItems());
-        helper.assertTrue(!contents.isEmpty(), "boxes tab should not be empty");
-        helper.assertTrue(contents.get(0).is(boxItem), "empty box should be the first boxes tab entry, got " + contents.get(0));
-        helper.assertTrue(BoxContents.contentStack(contents.get(0)).isEmpty(), "the first tab entry should be empty");
-        helper.assertTrue(tab.getIconItem().is(boxItem), "boxes tab icon should be the box item, got " + tab.getIconItem());
-        for (int i = 1; i < contents.size(); i++) {
-            helper.assertTrue(contents.get(i).getItem() instanceof BoxItem,
-                    "boxes tab entry " + i + " should be a box, got " + contents.get(i));
+        List<ItemStack> boxes = tab.getDisplayItems().stream().filter(stack -> stack.is(boxItem)).toList();
+        helper.assertTrue(!boxes.isEmpty(), "the main tab should include boxes");
+        helper.assertTrue(ItemStack.isSameItemSameComponents(boxes.getFirst(), emptyBox),
+                "the first box in the food section should be empty");
+        for (int i = 1; i < boxes.size(); i++) {
+            helper.assertTrue(!BoxContents.contentStack(boxes.get(i)).isEmpty(),
+                    "expected a filled box after the bare box, got " + boxes.get(i));
         }
 
         // Place a bare box: it is a bottom half with no content and half-block collision.

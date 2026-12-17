@@ -15,9 +15,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
 /**
- * Shared check for items whose default item model directly inherits
- * {@code minecraft:item/generated}. Boxes can only display generated sprites cleanly, so both
- * the client creative tab and recipe datagen skip items that fail this check.
+ * The food section only lists boxes whose contents have a model that directly inherits
+ * {@code minecraft:item/generated}.
  */
 public final class GeneratedItemModels {
     private static final ResourceLocation GENERATED_MODEL_PARENT =
