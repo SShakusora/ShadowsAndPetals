@@ -11,8 +11,7 @@ import net.minecraft.world.item.Item;
  * {@code minecraft:item/generated}.
  *
  * <p>The model JSON is read from the current {@link ResourceManager} on every call so resource
- * pack changes take effect immediately without reload bookkeeping. Recipe datagen reuses the
- * same check from {@link GeneratedItemModels}.</p>
+ * pack changes take effect immediately without reload bookkeeping.</p>
  */
 public final class GeneratedItemModelFilter {
     private GeneratedItemModelFilter() {

@@ -2,20 +2,17 @@ package com.sshakusora.shadowsandpetals.data.server;
 
 import com.sshakusora.registration.datagen.DatagenRecipeRegistry;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
+import com.sshakusora.shadowsandpetals.common.recipe.BoxRecipe;
 import com.sshakusora.shadowsandpetals.common.recipe.HedgeRecipe;
-import com.sshakusora.shadowsandpetals.common.util.BoxContents;
-import com.sshakusora.shadowsandpetals.common.util.GeneratedItemModels;
 import com.sshakusora.shadowsandpetals.common.util.WoolUtils;
 import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
-import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModItems;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
-import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -26,31 +23,13 @@ public final class ModRecipeData {
     private ModRecipeData() {
     }
 
-    public static void registerBoxes(DatagenRecipeRegistry recipes, ResourceManager serverData, ResourceManager assets) {
+    public static void register(DatagenRecipeRegistry recipes) {
         recipes.add(ModBlocks.BOX.getId(), provider -> {
-            var box = ModBlocks.BOX.get().asItem();
-            SingleItemRecipeBuilder.stonecutting(Ingredient.of(ItemTags.PLANKS), RecipeCategory.DECORATIONS, box)
+            SingleItemRecipeBuilder.stonecutting(Ingredient.of(ItemTags.PLANKS), RecipeCategory.DECORATIONS, ModBlocks.BOX.get())
                     .unlockedBy("has_planks", provider.hasTag(ItemTags.PLANKS))
                     .save(provider.output(), ShadowsAndPetals.asResource("box_from_planks"));
-
-            // Other mods supply their own tags at runtime. Avoid hard references to optional items.
-            for (var content : BoxContents.taggedContentItems(serverData,
-                    item -> GeneratedItemModels.hasGeneratedParent(assets, item))) {
-                var id = content.builtInRegistryHolder().key().location();
-                if (!id.getNamespace().equals("minecraft")) {
-                    continue;
-                }
-                var result = BoxContents.createContentBox(box, content, ModBlockEntities.BOX.get());
-                ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, result)
-                        .requires(box)
-                        .requires(content, 8)
-                        .unlockedBy("has_" + id.getPath(), provider.hasItem(content))
-                        .save(provider.output(), ShadowsAndPetals.asResource(id.getPath() + "_box"));
-            }
+            provider.output().accept(ModBlocks.BOX.getId(), new BoxRecipe(CraftingBookCategory.MISC), null);
         });
-    }
-
-    public static void register(DatagenRecipeRegistry recipes) {
         ModBlocks.VANITY_FAMILIES.forEach(family -> recipes.add(family.vanity().getId(), provider -> provider
                 .shaped(RecipeCategory.DECORATIONS, family.vanity().get())
                 .define('S', family.slab().get())

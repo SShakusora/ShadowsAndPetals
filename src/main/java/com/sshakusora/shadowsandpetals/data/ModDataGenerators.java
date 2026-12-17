@@ -10,7 +10,6 @@ import com.sshakusora.shadowsandpetals.data.common.ModMetalData;
 import com.sshakusora.shadowsandpetals.data.server.ModDataMapProvider;
 import com.sshakusora.shadowsandpetals.data.server.ModRecipeData;
 import com.sshakusora.shadowsandpetals.data.server.ModWorldgenData;
-import net.minecraft.server.packs.PackType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
@@ -37,8 +36,6 @@ public final class ModDataGenerators {
         ModMetalData.register(datagen);
         ModLanguageData.register(registries, datagen.languages());
         ModRecipeData.register(datagen.recipes());
-        ModRecipeData.registerBoxes(datagen.recipes(), event.getResourceManager(PackType.SERVER_DATA),
-                event.getResourceManager(PackType.CLIENT_RESOURCES));
 
         datagen.addClientProvider(context -> new CreativeTabSectionsProvider(context.output()));
         new RegistrationDataGen(registries, datagen).gatherData(event);

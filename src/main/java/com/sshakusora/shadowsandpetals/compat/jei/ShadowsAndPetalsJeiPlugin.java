@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals.compat.jei;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
+import com.sshakusora.shadowsandpetals.common.recipe.BoxRecipe;
 import com.sshakusora.shadowsandpetals.common.recipe.HedgeRecipe;
 import com.sshakusora.shadowsandpetals.common.util.BoxContents;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
@@ -59,6 +60,7 @@ public final class ShadowsAndPetalsJeiPlugin implements IModPlugin {
 
     @Override
     public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration registration) {
+        registration.getCraftingCategory().addExtension(BoxRecipe.class, BoxRecipeExtension.INSTANCE);
         registration.getCraftingCategory().addExtension(HedgeRecipe.class, HedgeRecipeExtension.INSTANCE);
     }
 }

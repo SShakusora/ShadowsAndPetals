@@ -7,9 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.tags.TagKey;
-import net.minecraft.tags.TagLoader;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -19,12 +17,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 import java.util.TreeMap;
 import java.util.function.Predicate;
 
@@ -137,7 +132,7 @@ public final class BoxContents {
 
         List<Item> items = taggedContentItems(contentFilter);
         List<ItemStack> stacks = new ArrayList<>(items.size() + 1);
-        // The bare box is the empty box; keep it first in the tab.
+        // Keep the empty box first in its section.
         stacks.add(new ItemStack(boxItem));
         for (Item content : items) {
             if (content != boxItem) {
@@ -147,11 +142,17 @@ public final class BoxContents {
         return stacks;
     }
 
-    /**
-     * Collects unique items from the currently bound runtime tags, sorted by item id. Unlike the
-     * datagen overload below, this sees tags contributed by every mod and datapack in the current
-     * instance. The caller supplies the filter because client model checks must not run on a server.
-     */
+    /** Crafting checks the input directly against the current tags on both sides. */
+    public static boolean isValidContent(ItemStack stack) {
+        for (TagKey<Item> tag : CONTENT_TAGS) {
+            if (stack.is(tag)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Lists distinct tagged items for the creative tab and JEI display. */
     public static List<Item> taggedContentItems(Predicate<Item> filter) {
         Map<ResourceLocation, Item> sortedItems = new TreeMap<>();
         for (TagKey<Item> tag : CONTENT_TAGS) {
@@ -168,29 +169,6 @@ public final class BoxContents {
             }
         }
         return List.copyOf(sortedItems.values());
-    }
-
-    /**
-     * Collects the unique items reachable from the content tags by reading real tag files
-     * from the datagen resource manager. The registry lookup passed to data providers does not
-     * carry tags, so enumerating tag contents has to go through {@link TagLoader}. The filter is
-     * the same model check the client applies to the boxes tab.
-     */
-    public static List<Item> taggedContentItems(ResourceManager resourceManager, Predicate<Item> filter) {
-        Map<ResourceLocation, Collection<Item>> tags = new TagLoader<Item>(
-                id -> BuiltInRegistries.ITEM.getOptional(id),
-                "tags/item"
-        ).loadAndBuild(resourceManager);
-
-        Set<Item> items = new LinkedHashSet<>();
-        for (TagKey<Item> tag : CONTENT_TAGS) {
-            for (Item item : tags.getOrDefault(tag.location(), List.of())) {
-                if (item != Items.AIR && filter.test(item)) {
-                    items.add(item);
-                }
-            }
-        }
-        return List.copyOf(items);
     }
 
     /**
