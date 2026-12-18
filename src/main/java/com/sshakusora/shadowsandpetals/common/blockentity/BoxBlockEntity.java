@@ -151,14 +151,16 @@ public class BoxBlockEntity extends BlockEntity {
 
         CompoundTag tag = new CompoundTag();
         boolean hasData = false;
-        if (this.contentRaw != null) {
-            tag.putString(BoxContents.CONTENT_TAG, this.contentRaw);
-            hasData = true;
-        }
         if (type == SlabType.DOUBLE) {
-            // Always present so a full box item stays full even when a half is empty.
+            if (this.contentRaw != null) {
+                tag.putString(BoxContents.CONTENT_TAG, this.contentRaw);
+            }
             tag.putString(BoxContents.TOP_CONTENT_TAG,
                     this.topContentRaw != null ? this.topContentRaw : BoxContents.EMPTY_CONTENT_ID);
+            tag.putBoolean(BoxContents.DOUBLE_BOX_TAG, true);
+            hasData = true;
+        } else if (this.contentRaw != null) {
+            tag.putString(BoxContents.CONTENT_TAG, this.contentRaw);
             hasData = true;
         }
 
@@ -176,9 +178,7 @@ public class BoxBlockEntity extends BlockEntity {
         CustomData data = input.get(DataComponents.BLOCK_ENTITY_DATA);
         CompoundTag tag = data != null ? data.copyTag() : null;
         SlabType type = this.slabType();
-        boolean hasTopTag = tag != null && tag.contains(BoxContents.TOP_CONTENT_TAG, Tag.TAG_STRING);
-
-        if (this.mergePending && !hasTopTag) {
+        if (this.mergePending) {
             String incoming = contentTag(tag);
             if (this.primaryIsTop) {
                 this.topContentRaw = this.contentRaw;
@@ -187,13 +187,7 @@ public class BoxBlockEntity extends BlockEntity {
                 this.topContentRaw = incoming;
             }
             this.primaryIsTop = false;
-            this.mergePending = false;
-            this.refreshRenderData();
-            this.setChanged();
-            return;
-        }
-
-        if (type == SlabType.DOUBLE) {
+        } else if (type == SlabType.DOUBLE) {
             this.contentRaw = contentTag(tag);
             this.topContentRaw = tag != null && tag.contains(BoxContents.TOP_CONTENT_TAG, Tag.TAG_STRING)
                     ? tag.getString(BoxContents.TOP_CONTENT_TAG)

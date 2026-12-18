@@ -46,7 +46,7 @@ public final class BoxRecipe extends CustomRecipe {
                 continue;
             }
             if (stack.is(box)) {
-                if (hasBox || BoxContents.contentId(stack) != null || BoxContents.isDoubleItem(stack)) {
+                if (hasBox || BoxContents.contentId(stack) != null) {
                     return null;
                 }
                 hasBox = true;

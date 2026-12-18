@@ -334,7 +334,7 @@
   "entity.shadowsandpetals.seat": "座位",
   "item.shadowsandpetals.aluminum_ingot": "铝锭",
   "item.shadowsandpetals.box.content_name": "%s盒子",
-  "item.shadowsandpetals.box.double_name": "%s + %s盒子",
+  "item.shadowsandpetals.box.double_name": "%s 和 %s盒子",
   "item.shadowsandpetals.box.empty_name": "空盒子",
   "item.shadowsandpetals.hedge.variant": "%s树篱",
   "item.shadowsandpetals.raw_bauxite": "粗矾土",

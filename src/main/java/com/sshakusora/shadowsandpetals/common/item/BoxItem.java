@@ -17,7 +17,7 @@ public class BoxItem extends BlockItem {
     @Override
     public Component getName(ItemStack stack) {
         ItemStack bottom = BoxContents.contentStack(stack);
-        ItemStack top = BoxContents.isDoubleItem(stack) ? BoxContents.topContentStack(stack) : ItemStack.EMPTY;
+        ItemStack top = BoxContents.isDoubleBox(stack) ? BoxContents.topContentStack(stack) : ItemStack.EMPTY;
 
         if (!bottom.isEmpty() && !top.isEmpty()) {
             return Component.translatable(

@@ -25,19 +25,12 @@ public final class BoxContentRenderer {
     private BoxContentRenderer() {
     }
 
-    public static void renderShell(PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay) {
-        renderShell(poseStack, buffer, packedLight, packedOverlay, SlabType.BOTTOM);
-    }
-
-    public static void renderShell(
-            PoseStack poseStack,
-            MultiBufferSource buffer,
-            int packedLight,
-            int packedOverlay,
-            SlabType type
-    ) {
-        BlockState state = ModBlocks.BOX.get().defaultBlockState()
-                .setValue(BoxBlock.TYPE, type);
+    public static void renderShell(PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay,
+                                   boolean doubleBox) {
+        BlockState state = ModBlocks.BOX.get().defaultBlockState();
+        if (doubleBox) {
+            state = state.setValue(BoxBlock.TYPE, SlabType.DOUBLE);
+        }
         // Let NeoForge pick the entity render type (cutout shader with normal-based diffuse
         // lighting) so the shell shades identically to the plain empty-box item in GUIs.
         // The block model is the dynamic wrapper, but ModelData.EMPTY carries no content, so
@@ -51,17 +44,23 @@ public final class BoxContentRenderer {
         );
     }
 
-    public static void renderContents(ItemStack content, PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay) {
-        renderContents(content, poseStack, buffer, packedLight, packedOverlay, 0.0F);
-    }
-
     public static void renderContents(
             ItemStack content,
             PoseStack poseStack,
             MultiBufferSource buffer,
             int packedLight,
-            int packedOverlay,
-            float yOffset
+            int packedOverlay
+    ) {
+        renderContents(content, 0.0F, poseStack, buffer, packedLight, packedOverlay);
+    }
+
+    public static void renderContents(
+            ItemStack content,
+            float yOffset,
+            PoseStack poseStack,
+            MultiBufferSource buffer,
+            int packedLight,
+            int packedOverlay
     ) {
         if (content.isEmpty()) {
             return;

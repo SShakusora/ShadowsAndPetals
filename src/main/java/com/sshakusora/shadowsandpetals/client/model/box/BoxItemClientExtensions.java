@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.state.properties.SlabType;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import org.jetbrains.annotations.Nullable;
 
@@ -42,14 +41,8 @@ public final class BoxItemClientExtensions implements IClientItemExtensions {
                 int packedLight,
                 int packedOverlay
         ) {
-            if (BoxContents.isDoubleItem(stack)) {
-                BoxContentRenderer.renderShell(poseStack, buffer, packedLight, packedOverlay, SlabType.DOUBLE);
-                BoxContentRenderer.renderContents(BoxContents.contentStack(stack), poseStack, buffer, packedLight, packedOverlay);
-                BoxContentRenderer.renderContents(BoxContents.topContentStack(stack), poseStack, buffer, packedLight, packedOverlay, 0.5F);
-                return;
-            }
-
-            BoxContentRenderer.renderShell(poseStack, buffer, packedLight, packedOverlay, SlabType.BOTTOM);
+            boolean doubleBox = BoxContents.isDoubleBox(stack);
+            BoxContentRenderer.renderShell(poseStack, buffer, packedLight, packedOverlay, doubleBox);
             BoxContentRenderer.renderContents(
                     BoxContents.contentStack(stack),
                     poseStack,
@@ -57,6 +50,16 @@ public final class BoxItemClientExtensions implements IClientItemExtensions {
                     packedLight,
                     packedOverlay
             );
+            if (doubleBox) {
+                BoxContentRenderer.renderContents(
+                        BoxContents.topContentStack(stack),
+                        BoxContentGeometry.TOP_Y_OFFSET,
+                        poseStack,
+                        buffer,
+                        packedLight,
+                        packedOverlay
+                );
+            }
         }
     }
 }

@@ -5,11 +5,8 @@ import com.sshakusora.shadowsandpetals.common.blockentity.BoxBlockEntity;
 import com.sshakusora.shadowsandpetals.common.util.BoxContents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -23,11 +20,15 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 /**
  * A half-block-tall open box that stores its content in a block entity. Two boxes can be
@@ -92,37 +93,33 @@ public class BoxBlock extends BaseEntityBlock {
         };
     }
 
-    /**
-     * Rebuilds the picked stack from the block entity so middle-click pick block and Jade show
-     * the stored content instead of a bare box. A double box yields a regular single box item
-     * carrying the topmost content, never the stacked double item. Single halves use the same
-     * implicit components as the loot drop, so a top half never yields an "upper" item variant.
-     */
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
-        ItemStack stack = new ItemStack(asItem());
-        BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (blockEntity instanceof BoxBlockEntity boxEntity) {
-            if (state.getValue(TYPE) == SlabType.DOUBLE) {
-                return topContentItem(boxEntity);
-            }
-            stack.applyComponents(boxEntity.collectComponents());
+    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        List<ItemStack> drops = super.getDrops(state, params);
+        if (state.getValue(TYPE) != SlabType.DOUBLE || drops.isEmpty()) {
+            return drops;
         }
-        return stack;
+
+        if (!(params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof BoxBlockEntity box)) {
+            return List.of(new ItemStack(asItem()), new ItemStack(asItem()));
+        }
+        return List.of(
+                BoxContents.createSingleBox(asItem(), box.contentStack(), box.getType()),
+                BoxContents.createSingleBox(asItem(), box.topContentStack(), box.getType())
+        );
     }
 
-    /**
-     * Builds a regular single box stack carrying the upper content of a double box, so the
-     * picked item renders like and stacks with other boxes holding the same content.
-     */
-    private static ItemStack topContentItem(BoxBlockEntity boxEntity) {
-        ItemStack stack = new ItemStack(boxEntity.getBlockState().getBlock().asItem());
-        ItemStack topContent = boxEntity.topContentStack();
-        if (!topContent.isEmpty()) {
-            CompoundTag tag = new CompoundTag();
-            tag.putString(BoxContents.CONTENT_TAG, BuiltInRegistries.ITEM.getKey(topContent.getItem()).toString());
-            BlockItem.setBlockEntityData(stack, boxEntity.getType(), tag);
+    @Override
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+        if (!(level.getBlockEntity(pos) instanceof BoxBlockEntity box)) {
+            return new ItemStack(asItem());
         }
+        if (state.getValue(TYPE) == SlabType.DOUBLE) {
+            boolean top = target.getLocation().y - pos.getY() >= 0.5D;
+            return BoxContents.createSingleBox(asItem(), top ? box.topContentStack() : box.contentStack(), box.getType());
+        }
+        ItemStack stack = new ItemStack(asItem());
+        stack.applyComponents(box.collectComponents());
         return stack;
     }
 
@@ -136,9 +133,9 @@ public class BoxBlock extends BaseEntityBlock {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState currentState = context.getLevel().getBlockState(context.getClickedPos());
-        boolean doubleItem = BoxContents.isDoubleItem(context.getItemInHand());
         if (currentState.is(this)) {
-            if (doubleItem || currentState.getValue(TYPE) == SlabType.DOUBLE) {
+            if (currentState.getValue(TYPE) == SlabType.DOUBLE
+                    || BoxContents.isDoubleBox(context.getItemInHand())) {
                 return null;
             }
 
@@ -147,7 +144,7 @@ public class BoxBlock extends BaseEntityBlock {
 
         BlockState state = defaultBlockState()
                 .setValue(FACING, context.getHorizontalDirection().getOpposite());
-        if (doubleItem) {
+        if (BoxContents.isDoubleBox(context.getItemInHand())) {
             return state.setValue(TYPE, SlabType.DOUBLE);
         }
 
@@ -159,7 +156,7 @@ public class BoxBlock extends BaseEntityBlock {
 
     @Override
     public boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
-        if (!context.getItemInHand().is(asItem()) || BoxContents.isDoubleItem(context.getItemInHand())) {
+        if (!context.getItemInHand().is(asItem()) || BoxContents.isDoubleBox(context.getItemInHand())) {
             return false;
         }
 

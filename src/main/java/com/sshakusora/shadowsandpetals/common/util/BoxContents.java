@@ -29,9 +29,10 @@ import java.util.function.Predicate;
 public final class BoxContents {
     public static final String CONTENT_TAG = "Content";
     public static final String TOP_CONTENT_TAG = "TopContent";
+    public static final String DOUBLE_BOX_TAG = "DoubleBox";
     public static final String PRIMARY_IS_TOP_TAG = "PrimaryIsTop";
     /**
-     * Marker written for an empty top half so a double box round-trips as double.
+     * Marker for an empty upper half in the block entity's saved and synced data.
      */
     public static final String EMPTY_CONTENT_ID = "minecraft:air";
 
@@ -85,40 +86,34 @@ public final class BoxContents {
     }
 
     /**
-     * Resolves the upper content of a double box stack. Missing data means that half is empty.
+     * Resolves the upper half content carried by a Ctrl-picked full box.
      */
     public static ItemStack topContentStack(ItemStack boxStack) {
-        return resolveContent(topContentId(boxStack));
-    }
-
-    /**
-     * A box stack with a stored top content represents a full (double) box. The top value is
-     * always written for double boxes so the item round-trips even when a half is empty.
-     */
-    public static boolean isDoubleItem(ItemStack boxStack) {
-        return topContentId(boxStack) != null;
+        CustomData data = boxStack.get(DataComponents.BLOCK_ENTITY_DATA);
+        CompoundTag tag = data == null ? null : data.copyTag();
+        return resolveContent(tag != null && tag.contains(TOP_CONTENT_TAG, Tag.TAG_STRING)
+                ? tag.getString(TOP_CONTENT_TAG)
+                : null);
     }
 
     @Nullable
     public static String contentId(ItemStack boxStack) {
-        CompoundTag tag = blockEntityTag(boxStack);
+        CustomData data = boxStack.get(DataComponents.BLOCK_ENTITY_DATA);
+        CompoundTag tag = data == null ? null : data.copyTag();
         return tag != null && tag.contains(CONTENT_TAG, Tag.TAG_STRING)
                 ? tag.getString(CONTENT_TAG)
                 : null;
     }
 
-    @Nullable
-    public static String topContentId(ItemStack boxStack) {
-        CompoundTag tag = blockEntityTag(boxStack);
-        return tag != null && tag.contains(TOP_CONTENT_TAG, Tag.TAG_STRING)
-                ? tag.getString(TOP_CONTENT_TAG)
-                : null;
-    }
-
-    @Nullable
-    private static CompoundTag blockEntityTag(ItemStack boxStack) {
+    /**
+     * Ctrl-picked full boxes carry both content ids and this marker so they can be placed back
+     * as a full block. Ordinary box drops and crafted items never receive the marker.
+     */
+    public static boolean isDoubleBox(ItemStack boxStack) {
         CustomData data = boxStack.get(DataComponents.BLOCK_ENTITY_DATA);
-        return data == null ? null : data.copyTag();
+        CompoundTag tag = data == null ? null : data.copyTag();
+        return tag != null && (tag.getBoolean(DOUBLE_BOX_TAG)
+                || tag.contains(TOP_CONTENT_TAG, Tag.TAG_STRING));
     }
 
     /**
@@ -186,6 +181,10 @@ public final class BoxContents {
             }
         }
         return List.copyOf(sortedItems.values());
+    }
+
+    public static ItemStack createSingleBox(Item boxItem, ItemStack content, BlockEntityType<?> boxType) {
+        return content.isEmpty() ? new ItemStack(boxItem) : createContentBox(boxItem, content.getItem(), boxType);
     }
 
     /**

@@ -42,12 +42,7 @@ public final class ShadowsAndPetalsJeiPlugin implements IModPlugin {
         @Nullable
         @Override
         public Object getSubtypeData(ItemStack stack, UidContext context) {
-            String content = BoxContents.contentId(stack);
-            String topContent = BoxContents.topContentId(stack);
-            if (content == null && topContent == null) {
-                return null;
-            }
-            return (content != null ? content : "") + '|' + (topContent != null ? topContent : "");
+            return BoxContents.contentId(stack);
         }
 
         @SuppressWarnings("deprecation")
