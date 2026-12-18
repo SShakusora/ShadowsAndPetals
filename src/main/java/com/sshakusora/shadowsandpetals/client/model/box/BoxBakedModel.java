@@ -36,7 +36,9 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class BoxBakedModel extends BakedModelWrapper<BakedModel> {
     private static final long RENDER_TYPE_SEED = 42L;
 
-    /** Shell render types per state; independent of the content and constant per variant. */
+    /**
+     * Shell render types per state; independent of the content and constant per variant.
+     */
     private final Map<BlockState, ChunkRenderTypeSet> shellRenderTypes = new ConcurrentHashMap<>();
 
     public BoxBakedModel(BakedModel originalModel) {

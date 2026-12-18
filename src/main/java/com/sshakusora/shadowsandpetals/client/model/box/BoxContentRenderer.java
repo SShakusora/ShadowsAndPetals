@@ -22,7 +22,8 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * cannot drift apart.</p>
  */
 public final class BoxContentRenderer {
-    private BoxContentRenderer() {}
+    private BoxContentRenderer() {
+    }
 
     public static void renderShell(PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay) {
         renderShell(poseStack, buffer, packedLight, packedOverlay, SlabType.BOTTOM);

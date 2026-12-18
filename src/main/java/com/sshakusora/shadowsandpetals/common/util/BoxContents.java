@@ -30,7 +30,9 @@ public final class BoxContents {
     public static final String CONTENT_TAG = "Content";
     public static final String TOP_CONTENT_TAG = "TopContent";
     public static final String PRIMARY_IS_TOP_TAG = "PrimaryIsTop";
-    /** Marker written for an empty top half so a double box round-trips as double. */
+    /**
+     * Marker written for an empty top half so a double box round-trips as double.
+     */
     public static final String EMPTY_CONTENT_ID = "minecraft:air";
 
     public static final TagKey<Item> RAW_FISH = commonTag("foods/raw_fish");
@@ -71,7 +73,8 @@ public final class BoxContents {
             Items.WHEAT
     );
 
-    private BoxContents() {}
+    private BoxContents() {
+    }
 
     /**
      * Resolves the content held by a box stack. A stack without stored data is an empty box;
@@ -136,7 +139,9 @@ public final class BoxContents {
         return item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
     }
 
-    /** Shows the empty box first, followed by the manually selected variants. */
+    /**
+     * Shows the empty box first, followed by the manually selected variants.
+     */
     public static List<ItemStack> creativeTabStacks(Item boxItem, BlockEntityType<?> boxType) {
         if (boxItem == Items.AIR) {
             return List.of();
@@ -150,7 +155,9 @@ public final class BoxContents {
         return stacks;
     }
 
-    /** Crafting checks the input directly against the current tags on both sides. */
+    /**
+     * Crafting checks the input directly against the current tags on both sides.
+     */
     public static boolean isValidContent(ItemStack stack) {
         for (TagKey<Item> tag : CONTENT_TAGS) {
             if (stack.is(tag)) {
@@ -160,7 +167,9 @@ public final class BoxContents {
         return false;
     }
 
-    /** Lists distinct tagged items for JEI. */
+    /**
+     * Lists distinct tagged items for JEI.
+     */
     public static List<Item> taggedContentItems(Predicate<Item> filter) {
         Map<ResourceLocation, Item> sortedItems = new TreeMap<>();
         for (TagKey<Item> tag : CONTENT_TAGS) {

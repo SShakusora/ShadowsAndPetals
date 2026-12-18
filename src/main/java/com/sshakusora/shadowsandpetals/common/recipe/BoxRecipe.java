@@ -7,15 +7,13 @@ import com.sshakusora.shadowsandpetals.init.ModRecipeSerializers;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
-import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.CustomRecipe;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
-/** One empty box and eight matching contents, in any order. */
+/**
+ * One empty box and eight matching contents, in any order.
+ */
 public final class BoxRecipe extends CustomRecipe {
     public static final RecipeSerializer<BoxRecipe> SERIALIZER = new SimpleCraftingRecipeSerializer<>(BoxRecipe::new);
 

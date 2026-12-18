@@ -2,11 +2,7 @@ package com.sshakusora.shadowsandpetals.init;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.blockentity.BoxBlockEntity;
-import com.sshakusora.shadowsandpetals.common.blockentity.CasementWindowBlockEntity;
-import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
-import com.sshakusora.shadowsandpetals.common.blockentity.RecessedLampBlockEntity;
-import com.sshakusora.shadowsandpetals.common.blockentity.VanityBlockEntity;
+import com.sshakusora.shadowsandpetals.common.blockentity.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 

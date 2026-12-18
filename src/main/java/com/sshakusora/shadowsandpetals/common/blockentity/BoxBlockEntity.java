@@ -44,7 +44,8 @@ public class BoxBlockEntity extends BlockEntity {
      * half of the box is empty. {@code content} is the lower half (or the only half of a
      * single box), {@code topContent} is only present on a full box's upper half.
      */
-    public record RenderData(@Nullable ResourceLocation content, @Nullable ResourceLocation topContent) {}
+    public record RenderData(@Nullable ResourceLocation content, @Nullable ResourceLocation topContent) {
+    }
 
     private static final RenderData EMPTY_RENDER_DATA = new RenderData(null, null);
 
