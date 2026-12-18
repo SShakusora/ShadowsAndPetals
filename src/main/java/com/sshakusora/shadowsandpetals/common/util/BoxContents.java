@@ -13,13 +13,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.TreeMap;
 import java.util.function.Predicate;
 
@@ -42,21 +42,36 @@ public final class BoxContents {
 
     private static final List<TagKey<Item>> CONTENT_TAGS = List.of(RAW_FISH, RAW_MEAT, VEGETABLE, FRUIT, BERRY, CROPS);
 
-    /**
-     * Optional filter applied to tag candidates before they become creative box stacks. It stays
-     * accept-all by default so dedicated-server code never depends on client-only model data.
-     */
-    private static volatile Predicate<Item> contentFilter = item -> true;
+    // Creative tab display order only. Add our own deferred items here as they become available.
+    // Crafting and JEI continue to use CONTENT_TAGS.
+    private static final List<ItemLike> CREATIVE_BOX_WHITELIST = List.of(
+            Items.APPLE,
+            Items.BEEF,
+            Items.BEETROOT,
+            Items.CARROT,
+            Items.CHICKEN,
+            Items.CHORUS_FRUIT,
+            Items.COCOA_BEANS,
+            Items.COD,
+            Items.ENCHANTED_GOLDEN_APPLE,
+            Items.GLOW_BERRIES,
+            Items.GOLDEN_APPLE,
+            Items.GOLDEN_CARROT,
+            Items.MELON_SLICE,
+            Items.MUTTON,
+            Items.NETHER_WART,
+            Items.PORKCHOP,
+            Items.POTATO,
+            Items.PUFFERFISH,
+            Items.RABBIT,
+            Items.SALMON,
+            Items.SUGAR_CANE,
+            Items.SWEET_BERRIES,
+            Items.TROPICAL_FISH,
+            Items.WHEAT
+    );
 
     private BoxContents() {}
-
-    /**
-     * Installs the candidate filter, replacing any previously installed one. Client setup installs
-     * a model-based filter; the default accepts every tagged item.
-     */
-    public static void setContentFilter(Predicate<Item> filter) {
-        contentFilter = Objects.requireNonNull(filter, "filter");
-    }
 
     /**
      * Resolves the content held by a box stack. A stack without stored data is an empty box;
@@ -121,23 +136,16 @@ public final class BoxContents {
         return item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
     }
 
-    /**
-     * Builds the creative-tab entries: the bare (empty) box first, then one box per unique item
-     * in the content tags.
-     */
+    /** Shows the empty box first, followed by the manually selected variants. */
     public static List<ItemStack> creativeTabStacks(Item boxItem, BlockEntityType<?> boxType) {
         if (boxItem == Items.AIR) {
             return List.of();
         }
 
-        List<Item> items = taggedContentItems(contentFilter);
-        List<ItemStack> stacks = new ArrayList<>(items.size() + 1);
-        // Keep the empty box first in its section.
+        List<ItemStack> stacks = new ArrayList<>(CREATIVE_BOX_WHITELIST.size() + 1);
         stacks.add(new ItemStack(boxItem));
-        for (Item content : items) {
-            if (content != boxItem) {
-                stacks.add(createContentBox(boxItem, content, boxType));
-            }
+        for (ItemLike content : CREATIVE_BOX_WHITELIST) {
+            stacks.add(createContentBox(boxItem, content.asItem(), boxType));
         }
         return stacks;
     }
@@ -152,7 +160,7 @@ public final class BoxContents {
         return false;
     }
 
-    /** Lists distinct tagged items for the creative tab and JEI display. */
+    /** Lists distinct tagged items for JEI. */
     public static List<Item> taggedContentItems(Predicate<Item> filter) {
         Map<ResourceLocation, Item> sortedItems = new TreeMap<>();
         for (TagKey<Item> tag : CONTENT_TAGS) {
