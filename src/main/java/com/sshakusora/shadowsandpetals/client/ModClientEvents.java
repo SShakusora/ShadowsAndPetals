@@ -3,6 +3,8 @@ package com.sshakusora.shadowsandpetals.client;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.api.client.BlockHighlightRenderable;
 import com.sshakusora.shadowsandpetals.client.creativetab.CreativeTabSections;
+import com.sshakusora.shadowsandpetals.client.model.box.BoxItemClientExtensions;
+import com.sshakusora.shadowsandpetals.client.model.box.BoxModels;
 import com.sshakusora.shadowsandpetals.client.model.casementwindow.CasementWindowModels;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeBlockClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientExtensions;
@@ -36,6 +38,7 @@ public final class ModClientEvents {
 
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerItem(new BoxItemClientExtensions(), ModBlocks.BOX.get().asItem());
         event.registerItem(new HedgeItemClientExtensions(), ModBlocks.HEDGE.get().asItem(), ModBlocks.TALL_HEDGE.get().asItem());
         event.registerBlock(new HedgeBlockClientExtensions(), ModBlocks.TALL_HEDGE.get());
     }
@@ -50,11 +53,17 @@ public final class ModClientEvents {
 
     @SubscribeEvent
     public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
+        BoxModels.modifyBakingResult(event);
         WoodPostModels.modifyBakingResult(event);
         RawConcreteModels.modifyBakingResult(event);
         CasementWindowModels.modifyBakingResult(event);
         HedgeModels.modifyBakingResult(event);
         RecessedLampModels.modifyBakingResult(event);
+    }
+
+    @SubscribeEvent
+    public static void bakingCompleted(ModelEvent.BakingCompleted event) {
+        BoxModels.bakingCompleted(event);
     }
 
     @SubscribeEvent

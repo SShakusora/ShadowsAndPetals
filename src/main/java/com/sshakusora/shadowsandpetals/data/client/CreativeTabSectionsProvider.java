@@ -102,6 +102,18 @@ public class CreativeTabSectionsProvider implements DataProvider {
                                         .map(block -> block.getId()))
                         .toArray(ResourceLocation[]::new))
                 .build());
+
+        output.accept(CreativeTabSection.builder()
+                .id(ShadowsAndPetals.asResource("food"))
+                .tab(ModCreativeTabs.MAIN.getId())
+                .priority(3)
+                .title(Component.translatable("shadowsandpetals.creative_tab.food"))
+                .solidFill(0xFFBD905C)
+                .color(0xFFFFFFFF)
+                .secondaryColor(0xFFFFFFFF)
+                .background(0xCC593C24)
+                .items(ModBlocks.BOX.get())
+                .build());
     }
 
     @Override

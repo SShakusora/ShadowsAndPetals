@@ -1,0 +1,19 @@
+{
+  "background": "#CC593C24",
+  "color": "#FFFFFFFF",
+  "fill": {
+    "type": "solid",
+    "color": "#FFBD905C"
+  },
+  "frame_time": 3,
+  "items": [
+    "shadowsandpetals:box"
+  ],
+  "only_animate_on_hover": false,
+  "priority": 3,
+  "secondary_color": "#FFFFFFFF",
+  "tab": "shadowsandpetals:main",
+  "title": {
+    "translate": "shadowsandpetals.creative_tab.food"
+  }
+}

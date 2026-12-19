@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals.data.server;
 
 import com.sshakusora.registration.datagen.DatagenRecipeRegistry;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
+import com.sshakusora.shadowsandpetals.common.recipe.BoxRecipe;
 import com.sshakusora.shadowsandpetals.common.recipe.HedgeRecipe;
 import com.sshakusora.shadowsandpetals.common.util.WoolUtils;
 import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
@@ -11,6 +12,7 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -22,6 +24,12 @@ public final class ModRecipeData {
     }
 
     public static void register(DatagenRecipeRegistry recipes) {
+        recipes.add(ModBlocks.BOX.getId(), provider -> {
+            SingleItemRecipeBuilder.stonecutting(Ingredient.of(ItemTags.PLANKS), RecipeCategory.DECORATIONS, ModBlocks.BOX.get())
+                    .unlockedBy("has_planks", provider.hasTag(ItemTags.PLANKS))
+                    .save(provider.output(), ShadowsAndPetals.asResource("box_from_planks"));
+            provider.output().accept(ModBlocks.BOX.getId(), new BoxRecipe(CraftingBookCategory.MISC), null);
+        });
         ModBlocks.VANITY_FAMILIES.forEach(family -> recipes.add(family.vanity().getId(), provider -> provider
                 .shaped(RecipeCategory.DECORATIONS, family.vanity().get())
                 .define('S', family.slab().get())
