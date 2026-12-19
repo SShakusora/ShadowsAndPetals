@@ -30,10 +30,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/**
- * A half-block-tall open box that stores its content in a block entity. Two boxes can be
- * stacked into a full block, keeping one content stack per vertical half.
- */
 public class BoxBlock extends BaseEntityBlock {
     public static final MapCodec<BoxBlock> CODEC = simpleCodec(BoxBlock::new);
     public static final EnumProperty<SlabType> TYPE = BlockStateProperties.SLAB_TYPE;

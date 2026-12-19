@@ -4,7 +4,6 @@ import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.api.client.BlockHighlightRenderable;
 import com.sshakusora.shadowsandpetals.client.creativetab.CreativeTabSections;
 import com.sshakusora.shadowsandpetals.client.model.box.BoxItemClientExtensions;
-import com.sshakusora.shadowsandpetals.client.model.box.BoxModels;
 import com.sshakusora.shadowsandpetals.client.model.casementwindow.CasementWindowModels;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeBlockClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientExtensions;
@@ -14,6 +13,8 @@ import com.sshakusora.shadowsandpetals.client.model.recessedlamp.RecessedLampMod
 import com.sshakusora.shadowsandpetals.client.model.vanity.VanityModels;
 import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
+import com.sshakusora.shadowsandpetals.client.renderer.box.BoxBlockEntityRenderer;
+import com.sshakusora.shadowsandpetals.client.renderer.box.BoxSectionRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.vanity.VanityBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampCompositeBlock;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
@@ -53,17 +54,11 @@ public final class ModClientEvents {
 
     @SubscribeEvent
     public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
-        BoxModels.modifyBakingResult(event);
         WoodPostModels.modifyBakingResult(event);
         RawConcreteModels.modifyBakingResult(event);
         CasementWindowModels.modifyBakingResult(event);
         HedgeModels.modifyBakingResult(event);
         RecessedLampModels.modifyBakingResult(event);
-    }
-
-    @SubscribeEvent
-    public static void bakingCompleted(ModelEvent.BakingCompleted event) {
-        BoxModels.bakingCompleted(event);
     }
 
     @SubscribeEvent
@@ -78,9 +73,15 @@ public final class ModClientEvents {
 
     @SubscribeEvent
     public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlockEntities.BOX.get(), BoxBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CASEMENT_WINDOW.get(), CasementWindowBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.VANITY.get(), VanityBlockEntityRenderer::new);
         event.registerEntityRenderer(ModEntities.SEAT.get(), NoopRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void addSectionGeometry(AddSectionGeometryEvent event) {
+        BoxSectionRenderer.addSectionGeometry(event);
     }
 
     @SubscribeEvent
