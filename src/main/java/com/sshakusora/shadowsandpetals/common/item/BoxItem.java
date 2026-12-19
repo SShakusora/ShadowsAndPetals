@@ -1,6 +1,6 @@
 package com.sshakusora.shadowsandpetals.common.item;
 
-import com.sshakusora.shadowsandpetals.common.util.BoxContents;
+import com.sshakusora.shadowsandpetals.common.block.box.BoxContents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;

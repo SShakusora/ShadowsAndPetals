@@ -1,7 +1,7 @@
 package com.sshakusora.shadowsandpetals.common.blockentity;
 
-import com.sshakusora.shadowsandpetals.common.block.BoxBlock;
-import com.sshakusora.shadowsandpetals.common.util.BoxContents;
+import com.sshakusora.shadowsandpetals.common.block.box.BoxBlock;
+import com.sshakusora.shadowsandpetals.common.block.box.BoxContents;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;

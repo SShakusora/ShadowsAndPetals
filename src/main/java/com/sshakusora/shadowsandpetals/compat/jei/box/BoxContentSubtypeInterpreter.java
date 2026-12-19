@@ -1,6 +1,6 @@
 package com.sshakusora.shadowsandpetals.compat.jei.box;
 
-import com.sshakusora.shadowsandpetals.common.util.BoxContents;
+import com.sshakusora.shadowsandpetals.common.block.box.BoxContents;
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
 import net.minecraft.world.item.ItemStack;

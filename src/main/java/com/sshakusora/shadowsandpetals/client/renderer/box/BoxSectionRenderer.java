@@ -3,6 +3,7 @@ package com.sshakusora.shadowsandpetals.client.renderer.box;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.sshakusora.shadowsandpetals.client.model.box.BoxContentGeometry;
+import com.sshakusora.shadowsandpetals.common.block.box.BoxBlock;
 import com.sshakusora.shadowsandpetals.common.blockentity.BoxBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -46,7 +47,7 @@ public final class BoxSectionRenderer {
             if (pos.getY() < origin.getY() || pos.getY() >= origin.getY() + 16) {
                 continue;
             }
-            SlabType type = box.getBlockState().getValue(com.sshakusora.shadowsandpetals.common.block.BoxBlock.TYPE);
+            SlabType type = box.getBlockState().getValue(BoxBlock.TYPE);
             if (type == SlabType.DOUBLE) {
                 addSnapshot(snapshots, box, box.contentStack(), false);
                 addSnapshot(snapshots, box, box.topContentStack(), true);
@@ -67,7 +68,7 @@ public final class BoxSectionRenderer {
         }
         ItemRenderer renderer = Minecraft.getInstance().getItemRenderer();
         snapshots.add(new BoxRenderSnapshot(box.getBlockPos(),
-                box.getBlockState().getValue(com.sshakusora.shadowsandpetals.common.block.BoxBlock.FACING),
+                box.getBlockState().getValue(BoxBlock.FACING),
                 stack, topHalf, renderer.getModel(stack, box.getLevel(), null, 0)));
     }
 

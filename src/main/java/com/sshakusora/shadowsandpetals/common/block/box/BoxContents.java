@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.common.util;
+package com.sshakusora.shadowsandpetals.common.block.box;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,45 +17,16 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Shared content validation and serialization for boxes.
- */
 public final class BoxContents {
     public static final String CONTENT_TAG = "Content";
     public static final String TOP_CONTENT_TAG = "TopContent";
     public static final String DOUBLE_BOX_TAG = "DoubleBox";
     public static final String PRIMARY_IS_TOP_TAG = "PrimaryIsTop";
-    /**
-     * Marker for an empty upper half in the block entity's saved and synced data.
-     */
-    public static final String EMPTY_CONTENT_ID = "minecraft:air";
-
-    // Creative tab display order only. Add our own deferred items here as they become available.
+    public static final String EMPTY_CONTENT_ID = BuiltInRegistries.ITEM.getKey(Items.AIR).toString();
     private static final List<ItemLike> CREATIVE_BOX_WHITELIST = List.of(
             Items.APPLE,
             Items.BEEF,
-            Items.BEETROOT,
-            Items.CARROT,
-            Items.CHICKEN,
-            Items.CHORUS_FRUIT,
-            Items.COCOA_BEANS,
-            Items.COD,
-            Items.ENCHANTED_GOLDEN_APPLE,
-            Items.GLOW_BERRIES,
-            Items.GOLDEN_APPLE,
-            Items.GOLDEN_CARROT,
-            Items.MELON_SLICE,
-            Items.MUTTON,
-            Items.NETHER_WART,
-            Items.PORKCHOP,
-            Items.POTATO,
-            Items.PUFFERFISH,
-            Items.RABBIT,
-            Items.SALMON,
-            Items.SUGAR_CANE,
-            Items.SWEET_BERRIES,
-            Items.TROPICAL_FISH,
-            Items.WHEAT
+            Items.BEETROOT
     );
 
     private BoxContents() {
@@ -155,14 +126,11 @@ public final class BoxContents {
         if (contentId == null) {
             throw new IllegalArgumentException("Unregistered content item " + content);
         }
-        return createBoxStack(boxItem, contentId, boxType);
-    }
-
-    private static ItemStack createBoxStack(Item boxItem, ResourceLocation contentId, BlockEntityType<?> boxType) {
         ItemStack stack = new ItemStack(boxItem);
         CompoundTag tag = new CompoundTag();
         tag.putString(CONTENT_TAG, contentId.toString());
         BlockItem.setBlockEntityData(stack, boxType, tag);
         return stack;
     }
+
 }

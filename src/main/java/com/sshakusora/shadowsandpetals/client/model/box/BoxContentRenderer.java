@@ -1,7 +1,7 @@
 package com.sshakusora.shadowsandpetals.client.model.box;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.sshakusora.shadowsandpetals.common.block.BoxBlock;
+import com.sshakusora.shadowsandpetals.common.block.box.BoxBlock;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;

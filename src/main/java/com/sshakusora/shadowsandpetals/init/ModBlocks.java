@@ -3,6 +3,7 @@ package com.sshakusora.shadowsandpetals.init;
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.*;
+import com.sshakusora.shadowsandpetals.common.block.box.BoxBlock;
 import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;

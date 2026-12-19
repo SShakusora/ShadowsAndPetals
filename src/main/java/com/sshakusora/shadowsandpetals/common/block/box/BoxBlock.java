@@ -1,8 +1,7 @@
-package com.sshakusora.shadowsandpetals.common.block;
+package com.sshakusora.shadowsandpetals.common.block.box;
 
 import com.mojang.serialization.MapCodec;
 import com.sshakusora.shadowsandpetals.common.blockentity.BoxBlockEntity;
-import com.sshakusora.shadowsandpetals.common.util.BoxContents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;

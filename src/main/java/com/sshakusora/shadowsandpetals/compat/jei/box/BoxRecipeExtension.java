@@ -1,7 +1,7 @@
 package com.sshakusora.shadowsandpetals.compat.jei.box;
 
 import com.sshakusora.shadowsandpetals.common.recipe.BoxRecipe;
-import com.sshakusora.shadowsandpetals.common.util.BoxContents;
+import com.sshakusora.shadowsandpetals.common.block.box.BoxContents;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;

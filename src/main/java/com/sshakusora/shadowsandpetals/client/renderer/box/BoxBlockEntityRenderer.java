@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals.client.renderer.box;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.sshakusora.shadowsandpetals.client.model.box.BoxContentGeometry;
+import com.sshakusora.shadowsandpetals.common.block.box.BoxBlock;
 import com.sshakusora.shadowsandpetals.common.blockentity.BoxBlockEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -26,7 +27,7 @@ public final class BoxBlockEntityRenderer implements BlockEntityRenderer<BoxBloc
     @Override
     public void render(BoxBlockEntity box, float partialTick, PoseStack poses,
                        MultiBufferSource buffers, int light, int overlay) {
-        SlabType type = box.getBlockState().getValue(com.sshakusora.shadowsandpetals.common.block.BoxBlock.TYPE);
+        SlabType type = box.getBlockState().getValue(BoxBlock.TYPE);
         if (type == SlabType.DOUBLE) {
             renderHalf(box, box.contentStack(), false, 0.0F, poses, buffers, light, overlay);
             renderHalf(box, box.topContentStack(), true, 0.5F, poses, buffers, light, overlay);
@@ -47,7 +48,7 @@ public final class BoxBlockEntityRenderer implements BlockEntityRenderer<BoxBloc
         for (int layer = 0; layer < BoxContentGeometry.LAYER_COUNT; layer++) {
             poses.pushPose();
             BoxContentGeometry.applyFacing(poses, box.getBlockState().getValue(
-                    com.sshakusora.shadowsandpetals.common.block.BoxBlock.FACING));
+                    BoxBlock.FACING));
             BoxContentGeometry.applyLayer(poses, pos, topHalf, layer, yOffset, scale, model.isGui3d());
             itemRenderer.render(stack, ItemDisplayContext.NONE, false, poses, buffers, light, overlay, model);
             poses.popPose();

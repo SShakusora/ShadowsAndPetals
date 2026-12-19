@@ -1,7 +1,7 @@
 package com.sshakusora.shadowsandpetals.data.client.model;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.block.BoxBlock;
+import com.sshakusora.shadowsandpetals.common.block.box.BoxBlock;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.world.item.ItemDisplayContext;
