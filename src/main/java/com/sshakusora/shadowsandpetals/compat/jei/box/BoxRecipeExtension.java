@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.compat.jei;
+package com.sshakusora.shadowsandpetals.compat.jei.box;
 
 import com.sshakusora.shadowsandpetals.common.recipe.BoxRecipe;
 import com.sshakusora.shadowsandpetals.common.util.BoxContents;
@@ -7,7 +7,9 @@ import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.ingredient.ICraftingGridHelper;
+import mezz.jei.api.recipe.IFocus;
 import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -18,9 +20,10 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
-final class BoxRecipeExtension implements ICraftingCategoryExtension<BoxRecipe> {
-    static final BoxRecipeExtension INSTANCE = new BoxRecipeExtension();
+public final class BoxRecipeExtension implements ICraftingCategoryExtension<BoxRecipe> {
+    public static final BoxRecipeExtension INSTANCE = new BoxRecipeExtension();
 
     private BoxRecipeExtension() {
     }
@@ -29,7 +32,8 @@ final class BoxRecipeExtension implements ICraftingCategoryExtension<BoxRecipe> 
     public void setRecipe(RecipeHolder<BoxRecipe> holder, IRecipeLayoutBuilder builder,
                           ICraftingGridHelper craftingGridHelper, IFocusGroup focuses) {
         Item box = ModBlocks.BOX.get().asItem();
-        List<ItemStack> example = List.of(new ItemStack(Items.STONE));
+        Item content = focusedContent(focuses);
+        List<ItemStack> example = List.of(new ItemStack(content));
         List<List<ItemStack>> inputs = new ArrayList<>(Collections.nCopies(9, example));
         inputs.set(4, List.of(new ItemStack(box)));
         List<IRecipeSlotBuilder> slots = craftingGridHelper.createAndSetInputs(builder, inputs, 3, 3);
@@ -40,9 +44,28 @@ final class BoxRecipeExtension implements ICraftingCategoryExtension<BoxRecipe> 
             }
         }
 
-        IRecipeSlotBuilder output = craftingGridHelper.createAndSetOutputs(builder,
-                List.of(BoxContents.createContentBox(box, Items.STONE, ModBlockEntities.BOX.get())));
-        builder.createFocusLink(slots.get(0), slots.get(1), slots.get(2), slots.get(3),
-                slots.get(5), slots.get(6), slots.get(7), slots.get(8), output);
+        craftingGridHelper.createAndSetOutputs(builder,
+                List.of(BoxContents.createContentBox(box, content, ModBlockEntities.BOX.get())));
+    }
+
+    private static Item focusedContent(IFocusGroup focuses) {
+        List<Item> contents = focuses.getAllFocuses().stream()
+                .map(BoxRecipeExtension::contentForFocus)
+                .flatMap(Optional::stream)
+                .distinct()
+                .limit(2)
+                .toList();
+        return contents.size() == 1 ? contents.getFirst() : Items.STONE;
+    }
+
+    static Optional<Item> contentForFocus(IFocus<?> focus) {
+        Item box = ModBlocks.BOX.get().asItem();
+        ItemStack stack = focus.getTypedValue().getItemStack().orElse(ItemStack.EMPTY);
+        if (focus.getRole() == RecipeIngredientRole.OUTPUT && stack.is(box) && !BoxContents.isDoubleBox(stack)) {
+            stack = BoxContents.contentStack(stack);
+        } else if (focus.getRole() != RecipeIngredientRole.INPUT) {
+            return Optional.empty();
+        }
+        return BoxContents.isValidContent(stack, box) ? Optional.of(stack.getItem()) : Optional.empty();
     }
 }
