@@ -334,6 +334,7 @@
   "entity.shadowsandpetals.seat": "座位",
   "item.shadowsandpetals.aluminum_ingot": "铝锭",
   "item.shadowsandpetals.box.content_name": "%s盒子",
+  "jei.shadowsandpetals.box.any_matching_item": "八个槽位需要放入同一种物品",
   "item.shadowsandpetals.box.double_name": "%s 和 %s盒子",
   "item.shadowsandpetals.box.empty_name": "空盒子",
   "item.shadowsandpetals.hedge.variant": "%s树篱",

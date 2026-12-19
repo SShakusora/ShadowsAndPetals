@@ -5,10 +5,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.item.ItemColors;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.block.model.BlockElementFace;
+import net.minecraft.client.renderer.block.model.BlockFaceUV;
 import net.minecraft.client.renderer.block.model.FaceBakery;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
@@ -27,6 +30,7 @@ import net.neoforged.neoforge.client.model.IQuadTransformer;
 import net.neoforged.neoforge.client.model.QuadTransformers;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -94,9 +98,13 @@ public final class BoxContentQuadCache {
         // threads. Reading baked models straight from the (reload-swapped) ModelManager and
         // resolving overrides ourselves is the thread-safety-preserving equivalent.
         BakedModel model = resolveModel(item, stack, modelManager);
-        if (model == null || model == modelManager.getMissingModel() || model.isCustomRenderer()) {
-            // Nothing that can be baked into a chunk mesh (e.g. another BEWLR item).
+        if (model == null || model == modelManager.getMissingModel()) {
             return ContentQuads.EMPTY;
+        }
+        if (model.isCustomRenderer()) {
+            // BEWLR geometry needs a live renderer and cannot be baked into a chunk mesh.
+            // Keep a visible representation by baking the item's particle sprite as a flat icon.
+            return particleIconFallback(key, model, stack, minecraft.getItemColors());
         }
 
         BlockItem blockItem = item instanceof BlockItem typed ? typed : null;
@@ -159,6 +167,38 @@ public final class BoxContentQuadCache {
 
         if (quadsByType.isEmpty()) {
             return ContentQuads.EMPTY;
+        }
+        return new ContentQuads(quadsByType);
+    }
+
+    private static ContentQuads particleIconFallback(Key key, BakedModel model, ItemStack stack, ItemColors itemColors) {
+        var sprite = model.getParticleIcon();
+        BlockElementFace face = new BlockElementFace(
+                null,
+                -1,
+                "particle",
+                new BlockFaceUV(new float[]{0.0F, 0.0F, 16.0F, 16.0F}, 0)
+        );
+        BakedQuad icon = new FaceBakery().bakeQuad(
+                new Vector3f(0.0F, 0.0F, 8.0F),
+                new Vector3f(16.0F, 16.0F, 8.0F),
+                face,
+                sprite,
+                Direction.SOUTH,
+                BlockModelRotation.X0_Y0,
+                null,
+                false
+        );
+
+        Map<RenderType, List<BakedQuad>> quadsByType = new LinkedHashMap<>();
+        float yOffset = key.topHalf() ? BoxContentGeometry.TOP_Y_OFFSET : BoxContentGeometry.LOWER_Y_OFFSET;
+        IQuadTransformer transform;
+        for (int layer = 0; layer < BoxContentGeometry.LAYER_COUNT; layer++) {
+            transform = QuadTransformers.applying(new Transformation(
+                    BoxContentGeometry.contentMatrix(layer, yOffset, BoxContentGeometry.depthScale(false), key.facing())
+            ));
+            List<BakedQuad> layerQuads = quadsByType.computeIfAbsent(RenderType.cutout(), type -> new ArrayList<>());
+            appendQuads(List.of(icon), stack, itemColors, transform, layerQuads);
         }
         return new ContentQuads(quadsByType);
     }

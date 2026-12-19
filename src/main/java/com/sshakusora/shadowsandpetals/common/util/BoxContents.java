@@ -1,13 +1,10 @@
 package com.sshakusora.shadowsandpetals.common.util;
 
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -19,12 +16,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-import java.util.function.Predicate;
 
 /**
- * Shared content discovery and serialization for the tagged food boxes.
+ * Shared content validation and serialization for boxes.
  */
 public final class BoxContents {
     public static final String CONTENT_TAG = "Content";
@@ -36,17 +30,7 @@ public final class BoxContents {
      */
     public static final String EMPTY_CONTENT_ID = "minecraft:air";
 
-    public static final TagKey<Item> RAW_FISH = commonTag("foods/raw_fish");
-    public static final TagKey<Item> RAW_MEAT = commonTag("foods/raw_meat");
-    public static final TagKey<Item> VEGETABLE = commonTag("foods/vegetable");
-    public static final TagKey<Item> FRUIT = commonTag("foods/fruit");
-    public static final TagKey<Item> BERRY = commonTag("foods/berry");
-    public static final TagKey<Item> CROPS = commonTag("crops");
-
-    private static final List<TagKey<Item>> CONTENT_TAGS = List.of(RAW_FISH, RAW_MEAT, VEGETABLE, FRUIT, BERRY, CROPS);
-
     // Creative tab display order only. Add our own deferred items here as they become available.
-    // Crafting and JEI continue to use CONTENT_TAGS.
     private static final List<ItemLike> CREATIVE_BOX_WHITELIST = List.of(
             Items.APPLE,
             Items.BEEF,
@@ -151,36 +135,11 @@ public final class BoxContents {
     }
 
     /**
-     * Crafting checks the input directly against the current tags on both sides.
+     * Boxes store only the item type, so any registered item can be used except air and the
+     * box item itself. Excluding the box also keeps recipe parsing unambiguous.
      */
-    public static boolean isValidContent(ItemStack stack) {
-        for (TagKey<Item> tag : CONTENT_TAGS) {
-            if (stack.is(tag)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Lists distinct tagged items for JEI.
-     */
-    public static List<Item> taggedContentItems(Predicate<Item> filter) {
-        Map<ResourceLocation, Item> sortedItems = new TreeMap<>();
-        for (TagKey<Item> tag : CONTENT_TAGS) {
-            for (Holder<Item> holder : BuiltInRegistries.ITEM.getTagOrEmpty(tag)) {
-                Item item = holder.value();
-                if (item == Items.AIR || !filter.test(item)) {
-                    continue;
-                }
-
-                ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-                if (id != null) {
-                    sortedItems.putIfAbsent(id, item);
-                }
-            }
-        }
-        return List.copyOf(sortedItems.values());
+    public static boolean isValidContent(ItemStack stack, Item boxItem) {
+        return !stack.isEmpty() && stack.getItem() != Items.AIR && !stack.is(boxItem);
     }
 
     public static ItemStack createSingleBox(Item boxItem, ItemStack content, BlockEntityType<?> boxType) {
@@ -205,9 +164,5 @@ public final class BoxContents {
         tag.putString(CONTENT_TAG, contentId.toString());
         BlockItem.setBlockEntityData(stack, boxType, tag);
         return stack;
-    }
-
-    private static TagKey<Item> commonTag(String path) {
-        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path));
     }
 }

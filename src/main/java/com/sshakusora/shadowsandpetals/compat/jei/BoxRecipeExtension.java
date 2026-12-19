@@ -9,8 +9,10 @@ import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.ingredient.ICraftingGridHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import java.util.ArrayList;
@@ -27,17 +29,19 @@ final class BoxRecipeExtension implements ICraftingCategoryExtension<BoxRecipe> 
     public void setRecipe(RecipeHolder<BoxRecipe> holder, IRecipeLayoutBuilder builder,
                           ICraftingGridHelper craftingGridHelper, IFocusGroup focuses) {
         Item box = ModBlocks.BOX.get().asItem();
-        List<Item> contents = BoxContents.taggedContentItems(item -> item != box);
-        List<ItemStack> ingredients = contents.stream().map(ItemStack::new).toList();
-        List<ItemStack> outputs = contents.stream()
-                .map(item -> BoxContents.createContentBox(box, item, ModBlockEntities.BOX.get()))
-                .toList();
-
-        List<List<ItemStack>> inputs = new ArrayList<>(Collections.nCopies(9, ingredients));
+        List<ItemStack> example = List.of(new ItemStack(Items.STONE));
+        List<List<ItemStack>> inputs = new ArrayList<>(Collections.nCopies(9, example));
         inputs.set(4, List.of(new ItemStack(box)));
         List<IRecipeSlotBuilder> slots = craftingGridHelper.createAndSetInputs(builder, inputs, 3, 3);
-        IRecipeSlotBuilder output = craftingGridHelper.createAndSetOutputs(builder, outputs);
-        // Cycle the eight identical ingredients together with the corresponding filled box.
+        for (int i = 0; i < slots.size(); i++) {
+            if (i != 4) {
+                slots.get(i).addRichTooltipCallback((view, tooltip) ->
+                        tooltip.add(Component.translatable("jei.shadowsandpetals.box.any_matching_item")));
+            }
+        }
+
+        IRecipeSlotBuilder output = craftingGridHelper.createAndSetOutputs(builder,
+                List.of(BoxContents.createContentBox(box, Items.STONE, ModBlockEntities.BOX.get())));
         builder.createFocusLink(slots.get(0), slots.get(1), slots.get(2), slots.get(3),
                 slots.get(5), slots.get(6), slots.get(7), slots.get(8), output);
     }

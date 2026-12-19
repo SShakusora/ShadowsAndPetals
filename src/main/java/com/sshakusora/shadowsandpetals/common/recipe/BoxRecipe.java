@@ -46,12 +46,12 @@ public final class BoxRecipe extends CustomRecipe {
                 continue;
             }
             if (stack.is(box)) {
-                if (hasBox || BoxContents.contentId(stack) != null) {
+                if (hasBox || BoxContents.contentId(stack) != null || BoxContents.isDoubleBox(stack)) {
                     return null;
                 }
                 hasBox = true;
             } else if (content == null) {
-                if (!BoxContents.isValidContent(stack)) {
+                if (!BoxContents.isValidContent(stack, box)) {
                     return null;
                 }
                 content = stack.getItem();
