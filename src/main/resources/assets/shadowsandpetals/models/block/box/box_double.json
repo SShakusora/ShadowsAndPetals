@@ -1,0 +1,16 @@
+{
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "shadowsandpetals:block/box"
+  },
+  "render_type": "minecraft:cutout",
+  "children": {
+    "bottom": {
+      "parent": "shadowsandpetals:block/box/box"
+    },
+    "top": {
+      "parent": "shadowsandpetals:block/box/box_top"
+    }
+  },
+  "item_render_order": ["bottom", "top"]
+}

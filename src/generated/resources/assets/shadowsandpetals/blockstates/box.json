@@ -1,48 +1,48 @@
 {
   "variants": {
     "facing=east,type=bottom": {
-      "model": "shadowsandpetals:block/box",
+      "model": "shadowsandpetals:block/box/box",
       "y": 90
     },
     "facing=east,type=double": {
-      "model": "shadowsandpetals:block/box_double",
+      "model": "shadowsandpetals:block/box/box_double",
       "y": 90
     },
     "facing=east,type=top": {
-      "model": "shadowsandpetals:block/box_top",
+      "model": "shadowsandpetals:block/box/box_top",
       "y": 90
     },
     "facing=north,type=bottom": {
-      "model": "shadowsandpetals:block/box"
+      "model": "shadowsandpetals:block/box/box"
     },
     "facing=north,type=double": {
-      "model": "shadowsandpetals:block/box_double"
+      "model": "shadowsandpetals:block/box/box_double"
     },
     "facing=north,type=top": {
-      "model": "shadowsandpetals:block/box_top"
+      "model": "shadowsandpetals:block/box/box_top"
     },
     "facing=south,type=bottom": {
-      "model": "shadowsandpetals:block/box",
+      "model": "shadowsandpetals:block/box/box",
       "y": 180
     },
     "facing=south,type=double": {
-      "model": "shadowsandpetals:block/box_double",
+      "model": "shadowsandpetals:block/box/box_double",
       "y": 180
     },
     "facing=south,type=top": {
-      "model": "shadowsandpetals:block/box_top",
+      "model": "shadowsandpetals:block/box/box_top",
       "y": 180
     },
     "facing=west,type=bottom": {
-      "model": "shadowsandpetals:block/box",
+      "model": "shadowsandpetals:block/box/box",
       "y": 270
     },
     "facing=west,type=double": {
-      "model": "shadowsandpetals:block/box_double",
+      "model": "shadowsandpetals:block/box/box_double",
       "y": 270
     },
     "facing=west,type=top": {
-      "model": "shadowsandpetals:block/box_top",
+      "model": "shadowsandpetals:block/box/box_top",
       "y": 270
     }
   }

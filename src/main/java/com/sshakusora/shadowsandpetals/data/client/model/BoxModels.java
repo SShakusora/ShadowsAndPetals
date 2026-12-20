@@ -15,9 +15,9 @@ public final class BoxModels {
     }
 
     public static void generate(BlockStateProvider provider) {
-        var bottom = provider.models().getExistingFile(ShadowsAndPetals.asResource("block/box"));
-        var top = provider.models().getExistingFile(ShadowsAndPetals.asResource("block/box_top"));
-        var full = provider.models().getExistingFile(ShadowsAndPetals.asResource("block/box_double"));
+        var bottom = provider.models().getExistingFile(ShadowsAndPetals.asResource("block/box/box"));
+        var top = provider.models().getExistingFile(ShadowsAndPetals.asResource("block/box/box_top"));
+        var full = provider.models().getExistingFile(ShadowsAndPetals.asResource("block/box/box_double"));
         provider.getVariantBuilder(ModBlocks.BOX.get()).forAllStates(state -> {
             var model = switch (state.getValue(BoxBlock.TYPE)) {
                 case DOUBLE -> full;
@@ -29,7 +29,7 @@ public final class BoxModels {
         });
         var item = provider.itemModels().getBuilder(ModBlocks.BOX.getId().getPath())
                 .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
-                .texture("particle", ShadowsAndPetals.asResource("block/empty_box"))
+                .texture("particle", ShadowsAndPetals.asResource("block/box"))
                 .guiLight(BlockModel.GuiLight.SIDE);
         boxDisplay(item);
     }

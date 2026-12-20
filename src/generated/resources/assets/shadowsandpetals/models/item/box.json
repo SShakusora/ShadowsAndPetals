@@ -76,6 +76,6 @@
   },
   "gui_light": "side",
   "textures": {
-    "particle": "shadowsandpetals:block/empty_box"
+    "particle": "shadowsandpetals:block/box"
   }
 }
