@@ -11,6 +11,7 @@ import mezz.jei.api.recipe.IFocus;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -32,8 +33,8 @@ public final class BoxRecipeExtension implements ICraftingCategoryExtension<BoxR
     public void setRecipe(RecipeHolder<BoxRecipe> holder, IRecipeLayoutBuilder builder,
                           ICraftingGridHelper craftingGridHelper, IFocusGroup focuses) {
         Item box = ModBlocks.BOX.get().asItem();
-        Item content = focusedContent(focuses);
-        List<ItemStack> example = List.of(new ItemStack(content));
+        ItemStack content = focusedContent(focuses);
+        List<ItemStack> example = List.of(content);
         List<List<ItemStack>> inputs = new ArrayList<>(Collections.nCopies(9, example));
         inputs.set(4, List.of(new ItemStack(box)));
         List<IRecipeSlotBuilder> slots = craftingGridHelper.createAndSetInputs(builder, inputs, 3, 3);
@@ -44,28 +45,49 @@ public final class BoxRecipeExtension implements ICraftingCategoryExtension<BoxR
             }
         }
 
-        craftingGridHelper.createAndSetOutputs(builder,
-                List.of(BoxContents.createContentBox(box, content, ModBlockEntities.BOX.get())));
+        var level = Minecraft.getInstance().level;
+        if (level != null) {
+            craftingGridHelper.createAndSetOutputs(builder,
+                    List.of(BoxContents.createFilledBox(
+                            box, content, ModBlockEntities.BOX.get(), level.registryAccess())));
+        } else {
+            craftingGridHelper.createAndSetOutputs(builder, List.of(new ItemStack(box)));
+        }
     }
 
-    private static Item focusedContent(IFocusGroup focuses) {
-        List<Item> contents = focuses.getAllFocuses().stream()
-                .map(BoxRecipeExtension::contentForFocus)
-                .flatMap(Optional::stream)
-                .distinct()
-                .limit(2)
-                .toList();
-        return contents.size() == 1 ? contents.getFirst() : Items.STONE;
+    private static ItemStack focusedContent(IFocusGroup focuses) {
+        List<ItemStack> contents = new ArrayList<>();
+        for (IFocus<?> focus : focuses.getAllFocuses()) {
+            Optional<ItemStack> candidate = contentForFocus(focus);
+            if (candidate.isPresent() && contentsNotDuplicate(candidate.get(), contents)) {
+                contents.add(candidate.get());
+                if (contents.size() == 2) {
+                    break;
+                }
+            }
+        }
+        return contents.size() == 1 ? contents.getFirst().copyWithCount(1) : new ItemStack(Items.STONE);
     }
 
-    static Optional<Item> contentForFocus(IFocus<?> focus) {
+    private static boolean contentsNotDuplicate(ItemStack stack, List<ItemStack> seen) {
+        return seen.stream().noneMatch(previous -> ItemStack.isSameItemSameComponents(stack, previous));
+    }
+
+    static Optional<ItemStack> contentForFocus(IFocus<?> focus) {
         Item box = ModBlocks.BOX.get().asItem();
         ItemStack stack = focus.getTypedValue().getItemStack().orElse(ItemStack.EMPTY);
         if (focus.getRole() == RecipeIngredientRole.OUTPUT && stack.is(box) && !BoxContents.isDoubleBox(stack)) {
-            stack = BoxContents.contentStack(stack);
+            var level = Minecraft.getInstance().level;
+            if (level == null) {
+                return Optional.empty();
+            }
+            ItemStack content = BoxContents.firstContentStack(stack, false, level.registryAccess());
+            return Optional.ofNullable(content);
         } else if (focus.getRole() != RecipeIngredientRole.INPUT) {
             return Optional.empty();
         }
-        return BoxContents.isValidContent(stack, box) ? Optional.of(stack.getItem()) : Optional.empty();
+        return BoxContents.isValidContent(stack, box)
+                ? Optional.of(stack.copyWithCount(1))
+                : Optional.empty();
     }
 }

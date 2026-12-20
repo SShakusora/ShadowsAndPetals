@@ -43,7 +43,9 @@ public final class BoxRecipeManagerPlugin implements IRecipeManagerPlugin {
 
     private static boolean handles(IFocus<?> focus) {
         // JEI already indexes the Stone example with an empty focus.
-        return BoxRecipeExtension.contentForFocus(focus).filter(item -> item != Items.STONE).isPresent();
+        return BoxRecipeExtension.contentForFocus(focus)
+                .filter(stack -> stack.getItem() != Items.STONE)
+                .isPresent();
     }
 
     private static Optional<RecipeHolder<?>> boxRecipe() {

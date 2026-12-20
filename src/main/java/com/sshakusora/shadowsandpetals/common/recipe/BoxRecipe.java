@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * One empty box and eight matching contents, in any order.
+ * One empty box and eight identical items, in any order.
  */
 public final class BoxRecipe extends CustomRecipe {
     public static final RecipeSerializer<BoxRecipe> SERIALIZER = new SimpleCraftingRecipeSerializer<>(BoxRecipe::new);
@@ -23,43 +23,44 @@ public final class BoxRecipe extends CustomRecipe {
 
     @Override
     public boolean matches(CraftingInput input, Level level) {
-        return findContent(input) != null;
+        return findContent(input, level.registryAccess()) != null;
     }
 
     @Override
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
-        Item content = findContent(input);
+        ItemStack content = findContent(input, registries);
         return content == null ? ItemStack.EMPTY
-                : BoxContents.createContentBox(ModBlocks.BOX.get().asItem(), content, ModBlockEntities.BOX.get());
+                : BoxContents.createFilledBox(
+                ModBlocks.BOX.get().asItem(), content, ModBlockEntities.BOX.get(), registries);
     }
 
-    private static @Nullable Item findContent(CraftingInput input) {
+    private static @Nullable ItemStack findContent(CraftingInput input, HolderLookup.Provider registries) {
         if (input.ingredientCount() != 9) {
             return null;
         }
 
         Item box = ModBlocks.BOX.get().asItem();
         boolean hasBox = false;
-        Item content = null;
+        ItemStack content = ItemStack.EMPTY;
         for (ItemStack stack : input.items()) {
             if (stack.isEmpty()) {
                 continue;
             }
             if (stack.is(box)) {
-                if (hasBox || BoxContents.contentId(stack) != null || BoxContents.isDoubleBox(stack)) {
+                if (hasBox || !BoxContents.isEmptyBox(stack, registries)) {
                     return null;
                 }
                 hasBox = true;
-            } else if (content == null) {
+            } else if (content.isEmpty()) {
                 if (!BoxContents.isValidContent(stack, box)) {
                     return null;
                 }
-                content = stack.getItem();
-            } else if (!stack.is(content)) {
+                content = stack.copyWithCount(1);
+            } else if (!ItemStack.isSameItemSameComponents(stack, content)) {
                 return null;
             }
         }
-        return hasBox ? content : null;
+        return hasBox && !content.isEmpty() ? content : null;
     }
 
     @Override

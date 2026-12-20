@@ -2,8 +2,14 @@ package com.sshakusora.shadowsandpetals.init;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.blockentity.*;
+import com.sshakusora.shadowsandpetals.common.blockentity.CasementWindowBlockEntity;
+import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
+import com.sshakusora.shadowsandpetals.common.blockentity.RecessedLampBlockEntity;
+import com.sshakusora.shadowsandpetals.common.blockentity.VanityBlockEntity;
+import com.sshakusora.shadowsandpetals.common.blockentity.box.BoxBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class ModBlockEntities {
@@ -47,5 +53,12 @@ public final class ModBlockEntities {
     }
 
     public static void init() {
+    }
+
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                BOX.get(),
+                (box, side) -> box.itemHandler());
     }
 }

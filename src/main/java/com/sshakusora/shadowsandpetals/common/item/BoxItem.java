@@ -3,6 +3,7 @@ package com.sshakusora.shadowsandpetals.common.item;
 import com.sshakusora.shadowsandpetals.common.block.box.BoxContents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
@@ -16,8 +17,10 @@ public class BoxItem extends BlockItem {
 
     @Override
     public Component getName(ItemStack stack) {
-        ItemStack bottom = BoxContents.contentStack(stack);
-        ItemStack top = BoxContents.isDoubleBox(stack) ? BoxContents.topContentStack(stack) : ItemStack.EMPTY;
+        Item bottomItem = BoxContents.firstContentItem(stack, false);
+        Item topItem = BoxContents.isDoubleBox(stack) ? BoxContents.firstContentItem(stack, true) : null;
+        ItemStack bottom = bottomItem == null ? ItemStack.EMPTY : new ItemStack(bottomItem);
+        ItemStack top = topItem == null ? ItemStack.EMPTY : new ItemStack(topItem);
 
         if (!bottom.isEmpty() && !top.isEmpty()) {
             return Component.translatable(
@@ -29,7 +32,7 @@ public class BoxItem extends BlockItem {
 
         ItemStack content = bottom.isEmpty() ? top : bottom;
         if (content.isEmpty()) {
-            return Component.translatable("item.shadowsandpetals.box.empty_name");
+            return super.getName(stack);
         }
 
         return Component.translatable(

@@ -39,52 +39,30 @@ public final class BoxContentRenderer {
         );
     }
 
-    public static void renderContents(
-            ItemStack content,
-            PoseStack poseStack,
-            MultiBufferSource buffer,
-            int packedLight,
-            int packedOverlay
-    ) {
-        renderContents(content, BlockPos.ZERO, false, 0.0F, poseStack, buffer, packedLight, packedOverlay);
-    }
-
-    public static void renderContents(
-            ItemStack content,
-            float yOffset,
-            PoseStack poseStack,
-            MultiBufferSource buffer,
-            int packedLight,
-            int packedOverlay
-    ) {
+    public static void renderContent(ItemStack content, BlockPos pos, boolean topHalf, int layer,
+                                     PoseStack poseStack, MultiBufferSource buffer,
+                                     int packedLight, int packedOverlay) {
         if (content.isEmpty()) {
             return;
         }
-
-        renderContents(content, BlockPos.ZERO, yOffset != 0, yOffset, poseStack, buffer, packedLight, packedOverlay);
-    }
-
-    public static void renderContents(ItemStack content, BlockPos pos, boolean topHalf, float yOffset,
-                                      PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay) {
         BoxContentResolver.ResolvedContent resolved = BoxContentResolver.resolve(content, null);
         ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
         BakedModel model = resolved.model();
         float scale = BoxContentGeometry.scale(model.isGui3d());
 
-        for (int layer = 0; layer < BoxContentGeometry.LAYER_COUNT; layer++) {
-            poseStack.pushPose();
-            if (resolved.usesBlockGeometry()) {
-                BoxModelBounds bounds = resolved.boundsOrThrow();
-                BoxContentGeometry.applyBlockModelLayer(poseStack, pos, topHalf, layer,
-                        BoxContentGeometry.blockModelScale(bounds), bounds);
-                renderBlockModel(content, resolved, itemRenderer, poseStack, buffer, packedLight, packedOverlay);
-            } else {
-                BoxContentGeometry.applyLayer(poseStack, pos, topHalf, layer, yOffset, scale, model.isGui3d());
-                itemRenderer.render(content, ItemDisplayContext.NONE, false, poseStack, buffer,
-                        packedLight, packedOverlay, model);
-            }
-            poseStack.popPose();
+        poseStack.pushPose();
+        if (resolved.usesBlockGeometry()) {
+            BoxModelBounds bounds = resolved.boundsOrThrow();
+            BoxContentGeometry.applyBlockModelLayer(poseStack, pos, topHalf, layer,
+                    BoxContentGeometry.blockModelScale(bounds), bounds);
+            renderBlockModel(content, resolved, itemRenderer, poseStack, buffer, packedLight, packedOverlay);
+        } else {
+            BoxContentGeometry.applyLayer(poseStack, pos, topHalf, layer, topHalf ? 0.5F : 0.0F,
+                    scale, model.isGui3d());
+            itemRenderer.render(content, ItemDisplayContext.NONE, false, poseStack, buffer,
+                    packedLight, packedOverlay, model);
         }
+        poseStack.popPose();
     }
 
     public static void renderBlockModel(ItemStack stack, BoxContentResolver.ResolvedContent resolved,

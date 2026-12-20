@@ -5,7 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 
 public record BoxRenderSnapshot(BlockPos pos, Direction facing, ItemStack content,
-                                boolean topHalf, BoxContentResolver.ResolvedContent resolved) {
+                                boolean topHalf, int layer, BoxContentResolver.ResolvedContent resolved) {
     public BoxRenderSnapshot {
         pos = pos.immutable();
         content = content.copy();

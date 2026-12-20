@@ -28,7 +28,6 @@ public final class ModLanguageData {
         languages.add("shadowsandpetals.creative_tab.other", "Other");
         languages.add("item.shadowsandpetals.box.content_name", "%s Box");
         languages.add("item.shadowsandpetals.box.double_name", "%s and %s Box");
-        languages.add("item.shadowsandpetals.box.empty_name", "Empty Box");
         languages.add("jei.shadowsandpetals.box.any_matching_item", "Use the same item in all eight slots");
         languages.add("item.shadowsandpetals.hedge.variant", "%s Hedge");
         languages.add("item.shadowsandpetals.tall_hedge.variant", "%s Tall Hedge");

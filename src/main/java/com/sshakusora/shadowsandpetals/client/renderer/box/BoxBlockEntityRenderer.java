@@ -5,7 +5,7 @@ import com.sshakusora.shadowsandpetals.client.model.box.BoxContentGeometry;
 import com.sshakusora.shadowsandpetals.client.model.box.BoxContentRenderer;
 import com.sshakusora.shadowsandpetals.client.model.box.BoxModelBounds;
 import com.sshakusora.shadowsandpetals.common.block.box.BoxBlock;
-import com.sshakusora.shadowsandpetals.common.blockentity.BoxBlockEntity;
+import com.sshakusora.shadowsandpetals.common.blockentity.box.BoxBlockEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -31,24 +31,28 @@ public final class BoxBlockEntityRenderer implements BlockEntityRenderer<BoxBloc
                        MultiBufferSource buffers, int light, int overlay) {
         SlabType type = box.getBlockState().getValue(BoxBlock.TYPE);
         if (type == SlabType.DOUBLE) {
-            renderHalf(box, box.contentStack(), false, 0.0F, poses, buffers, light, overlay);
-            renderHalf(box, box.topContentStack(), true, 0.5F, poses, buffers, light, overlay);
+            renderHalf(box, false, poses, buffers, light, overlay);
+            renderHalf(box, true, poses, buffers, light, overlay);
         } else {
-            renderHalf(box, box.contentStack(), type == SlabType.TOP, type == SlabType.TOP ? 0.5F : 0.0F,
-                    poses, buffers, light, overlay);
+            renderHalf(box, type == SlabType.TOP, poses, buffers, light, overlay);
         }
     }
 
-    private void renderHalf(BoxBlockEntity box, ItemStack stack, boolean topHalf, float yOffset,
+    private void renderHalf(BoxBlockEntity box, boolean topHalf,
                             PoseStack poses, MultiBufferSource buffers, int light, int overlay) {
-        BoxContentResolver.ResolvedContent resolved = BoxContentResolver.resolve(stack, box.getLevel());
-        if (resolved.path() != BoxContentResolver.RenderPath.DYNAMIC) {
-            return;
-        }
-        BakedModel model = resolved.model();
-        float scale = BoxContentGeometry.scale(model.isGui3d());
         BlockPos pos = box.getBlockPos();
-        for (int layer = 0; layer < BoxContentGeometry.LAYER_COUNT; layer++) {
+        var contents = box.halfContents(topHalf);
+        for (int layer = 0; layer < contents.size(); layer++) {
+            ItemStack stack = contents.get(layer);
+            if (stack.isEmpty()) {
+                continue;
+            }
+            BoxContentResolver.ResolvedContent resolved = BoxContentResolver.resolve(stack, box.getLevel());
+            if (resolved.path() != BoxContentResolver.RenderPath.DYNAMIC) {
+                continue;
+            }
+            BakedModel model = resolved.model();
+            float scale = BoxContentGeometry.scale(model.isGui3d());
             poses.pushPose();
             BoxContentGeometry.applyFacing(poses, box.getBlockState().getValue(
                     BoxBlock.FACING));
@@ -58,7 +62,8 @@ public final class BoxBlockEntityRenderer implements BlockEntityRenderer<BoxBloc
                         BoxContentGeometry.blockModelScale(bounds), bounds);
                 BoxContentRenderer.renderBlockModel(stack, resolved, itemRenderer, poses, buffers, light, overlay);
             } else {
-                BoxContentGeometry.applyLayer(poses, pos, topHalf, layer, yOffset, scale, model.isGui3d());
+                BoxContentGeometry.applyLayer(
+                        poses, pos, topHalf, layer, topHalf ? 0.5F : 0.0F, scale, model.isGui3d());
                 itemRenderer.render(stack, ItemDisplayContext.NONE, false, poses, buffers, light, overlay, model);
             }
             poses.popPose();

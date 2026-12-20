@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.sshakusora.shadowsandpetals.client.model.box.BoxContentGeometry;
 import com.sshakusora.shadowsandpetals.client.model.box.BoxModelBounds;
 import com.sshakusora.shadowsandpetals.common.block.box.BoxBlock;
-import com.sshakusora.shadowsandpetals.common.blockentity.BoxBlockEntity;
+import com.sshakusora.shadowsandpetals.common.blockentity.box.BoxBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -49,10 +49,10 @@ public final class BoxSectionRenderer {
             }
             SlabType type = box.getBlockState().getValue(BoxBlock.TYPE);
             if (type == SlabType.DOUBLE) {
-                addSnapshot(snapshots, box, box.contentStack(), false);
-                addSnapshot(snapshots, box, box.topContentStack(), true);
+                addHalfSnapshots(snapshots, box, false);
+                addHalfSnapshots(snapshots, box, true);
             } else {
-                addSnapshot(snapshots, box, box.contentStack(), type == SlabType.TOP);
+                addHalfSnapshots(snapshots, box, type == SlabType.TOP);
             }
         }
         if (!snapshots.isEmpty()) {
@@ -60,14 +60,19 @@ public final class BoxSectionRenderer {
         }
     }
 
-    private static void addSnapshot(List<BoxRenderSnapshot> snapshots, BoxBlockEntity box,
-                                    ItemStack stack, boolean topHalf) {
-        BoxContentResolver.ResolvedContent resolved = BoxContentResolver.resolve(stack, box.getLevel());
-        if (resolved.path() != BoxContentResolver.RenderPath.STATIC) {
-            return;
+    private static void addHalfSnapshots(List<BoxRenderSnapshot> snapshots, BoxBlockEntity box, boolean topHalf) {
+        List<ItemStack> contents = box.halfContents(topHalf);
+        for (int layer = 0; layer < contents.size(); layer++) {
+            ItemStack stack = contents.get(layer);
+            if (stack.isEmpty()) {
+                continue;
+            }
+            BoxContentResolver.ResolvedContent resolved = BoxContentResolver.resolve(stack, box.getLevel());
+            if (resolved.path() == BoxContentResolver.RenderPath.STATIC) {
+                snapshots.add(new BoxRenderSnapshot(box.getBlockPos(),
+                        box.getBlockState().getValue(BoxBlock.FACING), stack, topHalf, layer, resolved));
+            }
         }
-        snapshots.add(new BoxRenderSnapshot(box.getBlockPos(),
-                box.getBlockState().getValue(BoxBlock.FACING), stack, topHalf, resolved));
     }
 
     private static void render(AddSectionGeometryEvent.SectionRenderingContext context, BlockPos origin,
@@ -88,42 +93,40 @@ public final class BoxSectionRenderer {
         boolean gui3d = model.isGui3d();
         float scale = BoxContentGeometry.scale(gui3d);
         float yOffset = snapshot.topHalf() ? 0.5F : 0.0F;
-        for (int layer = 0; layer < BoxContentGeometry.LAYER_COUNT; layer++) {
-            poses.pushPose();
-            poses.translate(snapshot.pos().getX() - origin.getX(),
-                    snapshot.pos().getY() - origin.getY(),
-                    snapshot.pos().getZ() - origin.getZ());
-            BoxContentGeometry.applyFacing(poses, snapshot.facing());
-            if (resolved.usesBlockGeometry()) {
-                BoxModelBounds bounds = resolved.boundsOrThrow();
-                BoxContentGeometry.applyBlockModelLayer(poses, snapshot.pos(), snapshot.topHalf(), layer,
-                        BoxContentGeometry.blockModelScale(bounds), bounds);
-            } else {
-                BoxContentGeometry.applyLayer(poses, snapshot.pos(), snapshot.topHalf(), layer,
-                        yOffset, scale, gui3d);
-                poses.translate(-0.5D, -0.5D, -0.5D);
-            }
+        poses.pushPose();
+        poses.translate(snapshot.pos().getX() - origin.getX(),
+                snapshot.pos().getY() - origin.getY(),
+                snapshot.pos().getZ() - origin.getZ());
+        BoxContentGeometry.applyFacing(poses, snapshot.facing());
+        if (resolved.usesBlockGeometry()) {
+            BoxModelBounds bounds = resolved.boundsOrThrow();
+            BoxContentGeometry.applyBlockModelLayer(poses, snapshot.pos(), snapshot.topHalf(), snapshot.layer(),
+                    BoxContentGeometry.blockModelScale(bounds), bounds);
+        } else {
+            BoxContentGeometry.applyLayer(poses, snapshot.pos(), snapshot.topHalf(), snapshot.layer(),
+                    yOffset, scale, gui3d);
+            poses.translate(-0.5D, -0.5D, -0.5D);
+        }
 
-            for (BakedModel pass : model.getRenderPasses(snapshot.content(), false)) {
-                var blockState = resolved.usesBlockGeometry() ? resolved.blockStateOrThrow() : null;
-                List<RenderType> renderTypes = resolved.usesBlockGeometry()
-                        ? pass.getRenderTypes(blockState, RandomSource.create(42L), ModelData.EMPTY).asList()
-                        : List.of(RenderType.cutout());
-                for (RenderType renderType : renderTypes) {
-                    VertexConsumer buffer = context.getOrCreateChunkBuffer(renderType);
-                    for (Direction direction : Direction.values()) {
-                        itemRenderer.renderQuadList(poses, buffer,
-                                pass.getQuads(blockState, direction, RandomSource.create(42L),
-                                        ModelData.EMPTY, resolved.usesBlockGeometry() ? renderType : null),
-                                snapshot.content(), light, 0);
-                    }
+        for (BakedModel pass : model.getRenderPasses(snapshot.content(), false)) {
+            var blockState = resolved.usesBlockGeometry() ? resolved.blockStateOrThrow() : null;
+            List<RenderType> renderTypes = resolved.usesBlockGeometry()
+                    ? pass.getRenderTypes(blockState, RandomSource.create(42L), ModelData.EMPTY).asList()
+                    : List.of(RenderType.cutout());
+            for (RenderType renderType : renderTypes) {
+                VertexConsumer buffer = context.getOrCreateChunkBuffer(renderType);
+                for (Direction direction : Direction.values()) {
                     itemRenderer.renderQuadList(poses, buffer,
-                            pass.getQuads(blockState, null, RandomSource.create(42L),
+                            pass.getQuads(blockState, direction, RandomSource.create(42L),
                                     ModelData.EMPTY, resolved.usesBlockGeometry() ? renderType : null),
                             snapshot.content(), light, 0);
                 }
+                itemRenderer.renderQuadList(poses, buffer,
+                        pass.getQuads(blockState, null, RandomSource.create(42L),
+                                ModelData.EMPTY, resolved.usesBlockGeometry() ? renderType : null),
+                        snapshot.content(), light, 0);
             }
-            poses.popPose();
         }
+        poses.popPose();
     }
 }

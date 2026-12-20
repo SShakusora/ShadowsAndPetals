@@ -7,6 +7,7 @@ import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
@@ -41,24 +42,28 @@ public final class BoxItemClientExtensions implements IClientItemExtensions {
                 int packedLight,
                 int packedOverlay
         ) {
+            Minecraft minecraft = Minecraft.getInstance();
             boolean doubleBox = BoxContents.isDoubleBox(stack);
             BoxContentRenderer.renderShell(poseStack, buffer, packedLight, packedOverlay, doubleBox);
-            BoxContentRenderer.renderContents(
-                    BoxContents.contentStack(stack),
-                    poseStack,
-                    buffer,
-                    packedLight,
-                    packedOverlay
-            );
+            if (minecraft.level == null) {
+                return;
+            }
+            renderHalf(stack, false, minecraft.level.registryAccess(),
+                    poseStack, buffer, packedLight, packedOverlay);
             if (doubleBox) {
-                BoxContentRenderer.renderContents(
-                        BoxContents.topContentStack(stack),
-                        BoxContentGeometry.TOP_Y_OFFSET,
-                        poseStack,
-                        buffer,
-                        packedLight,
-                        packedOverlay
-                );
+                renderHalf(stack, true, minecraft.level.registryAccess(),
+                        poseStack, buffer, packedLight, packedOverlay);
+            }
+        }
+
+        private static void renderHalf(ItemStack boxStack, boolean topHalf,
+                                       net.minecraft.core.HolderLookup.Provider registries,
+                                       PoseStack poseStack, MultiBufferSource buffer,
+                                       int packedLight, int packedOverlay) {
+            var contents = BoxContents.readHalf(boxStack, topHalf, registries);
+            for (int slot = 0; slot < contents.size(); slot++) {
+                BoxContentRenderer.renderContent(contents.get(slot), BlockPos.ZERO, topHalf, slot,
+                        poseStack, buffer, packedLight, packedOverlay);
             }
         }
     }

@@ -39,7 +39,8 @@ public final class ModCreativeTabs {
                         ModBlocks.SOFAS.values().forEach(block -> output.accept(block.get()));
                         ModBlocks.LAMPS.forEach(block -> output.accept(block.get()));
                         ModBlocks.INGOT_PILES.forEach(block -> output.accept(block.get()));
-                        BoxContents.creativeTabStacks(ModBlocks.BOX.get().asItem(), ModBlockEntities.BOX.get())
+                        BoxContents.creativeTabStacks(
+                                        ModBlocks.BOX.get().asItem(), ModBlockEntities.BOX.get(), parameters.holders())
                                 .forEach(output::accept);
                     })
                     .register(ShadowsAndPetals.getDatagen());

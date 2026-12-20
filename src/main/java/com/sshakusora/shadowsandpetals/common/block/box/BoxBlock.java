@@ -1,7 +1,7 @@
 package com.sshakusora.shadowsandpetals.common.block.box;
 
 import com.mojang.serialization.MapCodec;
-import com.sshakusora.shadowsandpetals.common.blockentity.BoxBlockEntity;
+import com.sshakusora.shadowsandpetals.common.blockentity.box.BoxBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
@@ -91,17 +91,25 @@ public class BoxBlock extends BaseEntityBlock {
     @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         List<ItemStack> drops = super.getDrops(state, params);
-        if (state.getValue(TYPE) != SlabType.DOUBLE || drops.isEmpty()) {
+        if (drops.isEmpty()) {
             return drops;
         }
 
         if (!(params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof BoxBlockEntity box)) {
-            return List.of(new ItemStack(asItem()), new ItemStack(asItem()));
+            return state.getValue(TYPE) == SlabType.DOUBLE
+                    ? List.of(new ItemStack(asItem()), new ItemStack(asItem()))
+                    : List.of(new ItemStack(asItem()));
         }
-        return List.of(
-                BoxContents.createSingleBox(asItem(), box.contentStack(), box.getType()),
-                BoxContents.createSingleBox(asItem(), box.topContentStack(), box.getType())
-        );
+        if (state.getValue(TYPE) == SlabType.DOUBLE) {
+            return List.of(
+                    BoxContents.createSingleBox(asItem(), box.halfContents(false),
+                            box.getType(), params.getLevel().registryAccess()),
+                    BoxContents.createSingleBox(asItem(), box.halfContents(true),
+                            box.getType(), params.getLevel().registryAccess()));
+        }
+        return List.of(BoxContents.createSingleBox(
+                asItem(), box.halfContents(state.getValue(TYPE) == SlabType.TOP),
+                box.getType(), params.getLevel().registryAccess()));
     }
 
     @Override
@@ -110,12 +118,18 @@ public class BoxBlock extends BaseEntityBlock {
             return new ItemStack(asItem());
         }
         if (state.getValue(TYPE) == SlabType.DOUBLE) {
+            if (player.isCreative()) {
+                return BoxContents.createDoubleBox(
+                        asItem(), box.halfContents(false), box.halfContents(true),
+                        box.getType(), level.registryAccess());
+            }
             boolean top = target.getLocation().y - pos.getY() >= 0.5D;
-            return BoxContents.createSingleBox(asItem(), top ? box.topContentStack() : box.contentStack(), box.getType());
+            return BoxContents.createSingleBox(
+                    asItem(), box.halfContents(top), box.getType(), level.registryAccess());
         }
-        ItemStack stack = new ItemStack(asItem());
-        stack.applyComponents(box.collectComponents());
-        return stack;
+        return BoxContents.createSingleBox(
+                asItem(), box.halfContents(state.getValue(TYPE) == SlabType.TOP),
+                box.getType(), level.registryAccess());
     }
 
     @Nullable
