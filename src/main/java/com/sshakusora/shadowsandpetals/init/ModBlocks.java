@@ -119,7 +119,8 @@ public final class ModBlocks {
                     .withItem()
                     .register();
     public static final DeferredBlock<LeavesBlock> SAKURA_LEAVES =
-            REGISTRIES.block("sakura_leaves", LeavesBlock::new)
+            REGISTRIES.<LeavesBlock>block("sakura_leaves",
+                            p -> new FallingLeavesBlock(0.01F, p, ModParticles.SAKURA))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_LEAVES)
                             .mapColor(MapColor.COLOR_PINK))
                     .withItem()
@@ -155,7 +156,8 @@ public final class ModBlocks {
                     .withItem()
                     .register();
     public static final DeferredBlock<LeavesBlock> MAPLE_LEAVES =
-            REGISTRIES.block("maple_leaves", LeavesBlock::new)
+            REGISTRIES.<LeavesBlock>block("maple_leaves",
+                            p -> new FallingLeavesBlock(0.01F, p, ModParticles.MAPLE))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
                             .mapColor(MapColor.COLOR_RED))
                     .withItem()
@@ -191,7 +193,8 @@ public final class ModBlocks {
                     .withItem()
                     .register();
     public static final DeferredBlock<LeavesBlock> GINKGO_LEAVES =
-            REGISTRIES.block("ginkgo_leaves", LeavesBlock::new)
+            REGISTRIES.<LeavesBlock>block("ginkgo_leaves",
+                            p -> new FallingLeavesBlock(0.01F, p, ModParticles.GINKGO))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
                             .mapColor(MapColor.COLOR_YELLOW))
                     .withItem()

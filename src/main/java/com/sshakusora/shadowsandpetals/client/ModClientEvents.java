@@ -11,12 +11,14 @@ import com.sshakusora.shadowsandpetals.client.model.rawconcrete.RawConcreteModel
 import com.sshakusora.shadowsandpetals.client.model.recessedlamp.RecessedLampModels;
 import com.sshakusora.shadowsandpetals.client.model.vanity.VanityModels;
 import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
+import com.sshakusora.shadowsandpetals.client.particle.FallingLeafParticle;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.vanity.VanityBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampCompositeBlock;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModEntities;
+import com.sshakusora.shadowsandpetals.init.ModParticles;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.entity.NoopRenderer;
@@ -32,6 +34,13 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 @EventBusSubscriber(modid = ShadowsAndPetals.MOD_ID, value = Dist.CLIENT)
 public final class ModClientEvents {
     private ModClientEvents() {
+    }
+
+    @SubscribeEvent
+    public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ModParticles.GINKGO.get(), FallingLeafParticle.GinkgoProvider::new);
+        event.registerSpriteSet(ModParticles.MAPLE.get(), FallingLeafParticle.MapleProvider::new);
+        event.registerSpriteSet(ModParticles.SAKURA.get(), FallingLeafParticle.SakuraProvider::new);
     }
 
     @SubscribeEvent
