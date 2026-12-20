@@ -2,8 +2,8 @@ package com.sshakusora.shadowsandpetals.init;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
 import com.sshakusora.shadowsandpetals.common.block.box.BoxContents;
+import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.neoforge.registries.DeferredHolder;
 

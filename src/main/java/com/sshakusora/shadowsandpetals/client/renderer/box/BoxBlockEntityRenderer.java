@@ -2,6 +2,8 @@ package com.sshakusora.shadowsandpetals.client.renderer.box;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.sshakusora.shadowsandpetals.client.model.box.BoxContentGeometry;
+import com.sshakusora.shadowsandpetals.client.model.box.BoxContentRenderer;
+import com.sshakusora.shadowsandpetals.client.model.box.BoxModelBounds;
 import com.sshakusora.shadowsandpetals.common.block.box.BoxBlock;
 import com.sshakusora.shadowsandpetals.common.blockentity.BoxBlockEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -39,19 +41,28 @@ public final class BoxBlockEntityRenderer implements BlockEntityRenderer<BoxBloc
 
     private void renderHalf(BoxBlockEntity box, ItemStack stack, boolean topHalf, float yOffset,
                             PoseStack poses, MultiBufferSource buffers, int light, int overlay) {
-        if (BoxContentResolver.path(stack) != BoxContentResolver.RenderPath.DYNAMIC) {
+        BoxContentResolver.ResolvedContent resolved = BoxContentResolver.resolve(stack, box.getLevel());
+        if (resolved.path() != BoxContentResolver.RenderPath.DYNAMIC) {
             return;
         }
-        BakedModel model = itemRenderer.getModel(stack, box.getLevel(), null, 0);
+        BakedModel model = resolved.model();
         float scale = BoxContentGeometry.scale(model.isGui3d());
         BlockPos pos = box.getBlockPos();
         for (int layer = 0; layer < BoxContentGeometry.LAYER_COUNT; layer++) {
             poses.pushPose();
             BoxContentGeometry.applyFacing(poses, box.getBlockState().getValue(
                     BoxBlock.FACING));
-            BoxContentGeometry.applyLayer(poses, pos, topHalf, layer, yOffset, scale, model.isGui3d());
-            itemRenderer.render(stack, ItemDisplayContext.NONE, false, poses, buffers, light, overlay, model);
+            if (resolved.usesBlockGeometry()) {
+                BoxModelBounds bounds = resolved.boundsOrThrow();
+                BoxContentGeometry.applyBlockModelLayer(poses, pos, topHalf, layer,
+                        BoxContentGeometry.blockModelScale(bounds), bounds);
+                BoxContentRenderer.renderBlockModel(stack, resolved, itemRenderer, poses, buffers, light, overlay);
+            } else {
+                BoxContentGeometry.applyLayer(poses, pos, topHalf, layer, yOffset, scale, model.isGui3d());
+                itemRenderer.render(stack, ItemDisplayContext.NONE, false, poses, buffers, light, overlay, model);
+            }
             poses.popPose();
         }
     }
+
 }

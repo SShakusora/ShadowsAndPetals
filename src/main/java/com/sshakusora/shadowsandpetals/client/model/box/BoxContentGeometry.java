@@ -8,6 +8,7 @@ import net.minecraft.core.Direction;
 public final class BoxContentGeometry {
     public static final int LAYER_COUNT = 8;
     public static final float TOP_Y_OFFSET = 0.5F;
+    private static final float MAX_MODEL_PROTRUSION = 1.0F / 16.0F;
     private static final float[][] LAYER_TRANSLATIONS = {
             {0.06878F, 0.0625F, 0.01436F},
             {-0.02615F, 0.1000F, -0.03102F},
@@ -29,6 +30,16 @@ public final class BoxContentGeometry {
         return gui3d ? 0.24F : 0.65F;
     }
 
+    public static float blockModelScale(BoxModelBounds bounds) {
+        float largestExtent = Math.max(bounds.maxX() - bounds.minX(),
+                Math.max(bounds.maxY() - bounds.minY(), bounds.maxZ() - bounds.minZ()));
+        if (largestExtent <= 1.0E-4F) {
+            return scale(true);
+        }
+
+        return Math.min(scale(true), (0.5F + MAX_MODEL_PROTRUSION) / largestExtent);
+    }
+
     public static float rotation(BlockPos pos, boolean topHalf, int layer) {
         return randomUnit(pos, topHalf, layer, 0xD1B54A32D192ED03L) * 360.0F;
     }
@@ -46,14 +57,8 @@ public final class BoxContentGeometry {
                                   float yOffset, float scale, boolean gui3d) {
         float[] translation = LAYER_TRANSLATIONS[layer];
         if (gui3d) {
-            int cell = layer % 4;
-            float x = cell % 2 == 0 ? 0.30F : 0.70F;
-            float z = cell < 2 ? 0.30F : 0.70F;
-            x += (randomUnit(pos, topHalf, layer, POSITION_X_SALT) - 0.5F) * 0.12F;
-            z += (randomUnit(pos, topHalf, layer, POSITION_Z_SALT) - 0.5F) * 0.12F;
-            poseStack.translate(x,
-                    yOffset + (layer / 4 == 0 ? 0.18D : 0.38D),
-                    z);
+            float y = yOffset + (layer / 4 == 0 ? 0.18F : 0.38F);
+            translateCell(poseStack, pos, topHalf, layer, y);
             poseStack.mulPose(Axis.YP.rotationDegrees(rotation(pos, topHalf, layer)));
         } else {
             poseStack.translate(0.5D + translation[0], 0.5D + yOffset + translation[1], 0.5D + translation[2]);
@@ -62,6 +67,32 @@ public final class BoxContentGeometry {
             poseStack.mulPose(Axis.XN.rotationDegrees(90.0F));
         }
         poseStack.scale(scale, scale, scale);
+    }
+
+    /**
+     * Places a block model by its measured geometry, anchoring half-facing layers at the seam.
+     */
+    public static void applyBlockModelLayer(PoseStack poseStack, BlockPos pos, boolean topHalf, int layer,
+                                            float scale, BoxModelBounds bounds) {
+        float modelHeight = (bounds.maxY() - bounds.minY()) * scale;
+        float groupBase = topHalf ? 0.5F : 0.0F;
+        float centerY = groupBase + 1 / 16F + (bounds.centerY() - bounds.minY()) * scale
+                + (layer < 4 ? 0.0F : modelHeight);
+
+        int cell = layer % 4;
+        translateCell(poseStack, pos, false, cell, centerY);
+        poseStack.mulPose(Axis.YP.rotationDegrees(rotation(pos, topHalf, layer)));
+        poseStack.scale(scale, scale, scale);
+        poseStack.translate(-bounds.centerX(), -bounds.centerY(), -bounds.centerZ());
+    }
+
+    private static void translateCell(PoseStack poseStack, BlockPos pos, boolean topHalf, int layer, float y) {
+        int cell = layer % 4;
+        float x = cell % 2 == 0 ? 0.30F : 0.70F;
+        float z = cell < 2 ? 0.30F : 0.70F;
+        x += (randomUnit(pos, topHalf, layer, POSITION_X_SALT) - 0.5F) * 0.12F;
+        z += (randomUnit(pos, topHalf, layer, POSITION_Z_SALT) - 0.5F) * 0.12F;
+        poseStack.translate(x, y, z);
     }
 
     public static void applyFacing(PoseStack poseStack, Direction facing) {
