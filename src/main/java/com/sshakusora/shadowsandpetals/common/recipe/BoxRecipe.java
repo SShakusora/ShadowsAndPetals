@@ -5,6 +5,7 @@ import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModRecipeSerializers;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
@@ -32,6 +33,12 @@ public final class BoxRecipe extends CustomRecipe {
         return content == null ? ItemStack.EMPTY
                 : BoxContents.createFilledBox(
                 ModBlocks.BOX.get().asItem(), content, ModBlockEntities.BOX.get(), registries);
+    }
+
+    @Override
+    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
+        // The box stores each item intact, including its container.
+        return NonNullList.withSize(input.size(), ItemStack.EMPTY);
     }
 
     private static @Nullable ItemStack findContent(CraftingInput input, HolderLookup.Provider registries) {
