@@ -3,10 +3,9 @@ package com.sshakusora.shadowsandpetals.common.block.box;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -169,18 +168,6 @@ public final class BoxContents {
     @Nullable
     public static ItemStack firstContentStack(ItemStack boxStack, boolean topHalf,
                                               HolderLookup.Provider registries) {
-        return readHalf(boxStack, topHalf, registries).stream()
-                .filter(stack -> !stack.isEmpty())
-                .findFirst()
-                .map(ItemStack::copy)
-                .orElse(null);
-    }
-
-    /**
-     * Returns the first serialized item id for the content-based item name and JEI focus lookup.
-     */
-    @Nullable
-    public static Item firstContentItem(ItemStack boxStack, boolean topHalf) {
         CompoundTag tag = blockEntityTag(boxStack);
         if (tag == null) {
             return null;
@@ -189,19 +176,12 @@ public final class BoxContents {
                 ? tag.getCompound(topHalf ? UPPER_INVENTORY_TAG : LOWER_INVENTORY_TAG)
                 : tag.getCompound(INVENTORY_TAG);
         var items = half.getList("Items", Tag.TAG_COMPOUND);
-        if (items.isEmpty()) {
-            return null;
-        }
+        // Names and JEI focus need the original components, but only for one occupied slot.
+        var ops = registries.createSerializationContext(NbtOps.INSTANCE);
         for (int i = 0; i < items.size(); i++) {
-            CompoundTag itemTag = items.getCompound(i);
-            if (itemTag.contains("id", Tag.TAG_STRING)) {
-                ResourceLocation id = ResourceLocation.tryParse(itemTag.getString("id"));
-                if (id != null) {
-                    Item item = BuiltInRegistries.ITEM.getOptional(id).orElse(Items.AIR);
-                    if (item != Items.AIR) {
-                        return item;
-                    }
-                }
+            ItemStack content = ItemStack.CODEC.parse(ops, items.getCompound(i)).result().orElse(ItemStack.EMPTY);
+            if (isValidContent(content, boxStack.getItem())) {
+                return content;
             }
         }
         return null;

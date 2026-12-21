@@ -42,8 +42,19 @@ public final class BoxItemHandler extends ItemStackHandler {
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
         this.validateSlotIndex(slot);
-        return this.owner.isSlotActive(slot)
-                && BoxContents.isValidContent(stack, ModBlocks.BOX.get().asItem());
+        if (!this.owner.isSlotActive(slot) || !BoxContents.isValidContent(stack, ModBlocks.BOX.get().asItem())) {
+            return false;
+        }
+
+        // Automation can empty the first slot while the rest of the half is still occupied.
+        int start = slot - slot % BoxContents.SLOTS_PER_HALF;
+        for (int i = start; i < start + BoxContents.SLOTS_PER_HALF; i++) {
+            ItemStack existing = this.stacks.get(i);
+            if (!existing.isEmpty() && !ItemStack.isSameItemSameComponents(existing, stack)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override

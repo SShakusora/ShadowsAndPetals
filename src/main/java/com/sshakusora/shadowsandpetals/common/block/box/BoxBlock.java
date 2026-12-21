@@ -4,7 +4,11 @@ import com.mojang.serialization.MapCodec;
 import com.sshakusora.shadowsandpetals.common.blockentity.box.BoxBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -21,12 +25,14 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class BoxBlock extends BaseEntityBlock {
@@ -89,6 +95,32 @@ public class BoxBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                              Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (stack.isEmpty()) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (stack.is(asItem())) {
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof BoxBlockEntity box) {
+            stack.consume(box.insertIntoExposedHalf(stack), player);
+        }
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
+                                               Player player, BlockHitResult hitResult) {
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof BoxBlockEntity box) {
+            for (ItemStack stack : box.takeExposedContents()) {
+                player.getInventory().placeItemBackInInventory(stack);
+            }
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         List<ItemStack> drops = super.getDrops(state, params);
         if (drops.isEmpty()) {
@@ -100,16 +132,37 @@ public class BoxBlock extends BaseEntityBlock {
                     ? List.of(new ItemStack(asItem()), new ItemStack(asItem()))
                     : List.of(new ItemStack(asItem()));
         }
-        if (state.getValue(TYPE) == SlabType.DOUBLE) {
-            return List.of(
-                    BoxContents.createSingleBox(asItem(), box.halfContents(false),
-                            box.getType(), params.getLevel().registryAccess()),
-                    BoxContents.createSingleBox(asItem(), box.halfContents(true),
-                            box.getType(), params.getLevel().registryAccess()));
+        SlabType type = state.getValue(TYPE);
+        List<ItemStack> result = new ArrayList<>();
+        if (type != SlabType.TOP) {
+            addHalfDrops(result, box, false, params.getLevel());
         }
-        return List.of(BoxContents.createSingleBox(
-                asItem(), box.halfContents(state.getValue(TYPE) == SlabType.TOP),
-                box.getType(), params.getLevel().registryAccess()));
+        if (type != SlabType.BOTTOM) {
+            addHalfDrops(result, box, true, params.getLevel());
+        }
+        return result;
+    }
+
+    private void addHalfDrops(List<ItemStack> drops, BoxBlockEntity box, boolean top, Level level) {
+        List<ItemStack> contents = box.halfContents(top);
+        ItemStack first = contents.getFirst();
+        if (!first.isEmpty() && contents.stream().allMatch(stack -> ItemStack.isSameItemSameComponents(first, stack))) {
+            drops.add(BoxContents.createSingleBox(asItem(), contents, box.getType(), level.registryAccess()));
+            return;
+        }
+
+        // Preserve each original stack even when loading a mixed box from an older save.
+        drops.add(new ItemStack(asItem()));
+        for (ItemStack stack : contents) {
+            if (stack.isEmpty()) {
+                continue;
+            }
+            if (ItemEntity.areMergable(drops.getLast(), stack)) {
+                drops.getLast().grow(stack.getCount());
+            } else {
+                drops.add(stack);
+            }
+        }
     }
 
     @Override

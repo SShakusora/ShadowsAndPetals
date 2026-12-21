@@ -59,6 +59,46 @@ public class BoxBlockEntity extends BlockEntity {
         return List.copyOf(contents);
     }
 
+    private int exposedHalfStart() {
+        // A double box can only be accessed from its upper half, regardless of the hit position.
+        return this.slabType() == SlabType.BOTTOM ? 0 : BoxContents.SLOTS_PER_HALF;
+    }
+
+    public int insertIntoExposedHalf(ItemStack stack) {
+        int start = this.exposedHalfStart();
+        if (!this.itemHandler.isItemValid(start, stack)) {
+            return 0;
+        }
+
+        int inserted = 0;
+        for (int slot = start; slot < start + BoxContents.SLOTS_PER_HALF && inserted < stack.getCount(); slot++) {
+            if (this.itemHandler.getStackInSlot(slot).isEmpty()) {
+                this.itemHandler.setSilently(slot, stack);
+                inserted++;
+            }
+        }
+        if (inserted > 0) {
+            this.onInventoryChanged();
+        }
+        return inserted;
+    }
+
+    public List<ItemStack> takeExposedContents() {
+        int start = this.exposedHalfStart();
+        List<ItemStack> taken = new ArrayList<>(BoxContents.SLOTS_PER_HALF);
+        for (int slot = start; slot < start + BoxContents.SLOTS_PER_HALF; slot++) {
+            ItemStack stack = this.itemHandler.getStackInSlot(slot);
+            if (!stack.isEmpty()) {
+                this.itemHandler.setSilently(slot, ItemStack.EMPTY);
+                taken.add(stack);
+            }
+        }
+        if (!taken.isEmpty()) {
+            this.onInventoryChanged();
+        }
+        return taken;
+    }
+
     @Override
     @SuppressWarnings("deprecation")
     public void setBlockState(BlockState state) {
