@@ -41,6 +41,7 @@
   "block.shadowsandpetals.blue_roof_tile_stairs": "蓝色瓦楼梯",
   "block.shadowsandpetals.blue_roof_tile_vertical_slab": "竖直蓝色瓦台阶",
   "block.shadowsandpetals.blue_sofa": "蓝色沙发",
+  "block.shadowsandpetals.bonsai": "盆栽",
   "block.shadowsandpetals.brown_cafe_chair": "棕色咖啡椅",
   "block.shadowsandpetals.brown_plaster": "棕色灰泥块",
   "block.shadowsandpetals.brown_plaster_loophole": "棕色灰泥射击孔",
@@ -339,5 +340,6 @@
   "shadowsandpetals.creative_tab.architecture": "建材",
   "shadowsandpetals.creative_tab.furnishing": "家具",
   "shadowsandpetals.creative_tab.nature": "自然",
-  "shadowsandpetals.creative_tab.other": "其他"
+  "shadowsandpetals.creative_tab.other": "其他",
+  "shadowsandpetals.creative_tab.tradition": "传统"
 }

@@ -3,6 +3,8 @@ package com.sshakusora.shadowsandpetals.client;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.api.client.BlockHighlightRenderable;
 import com.sshakusora.shadowsandpetals.client.creativetab.CreativeTabSections;
+import com.sshakusora.shadowsandpetals.client.model.bonsai.BonsaiModels;
+import com.sshakusora.shadowsandpetals.client.model.bonsai.BonsaiTreeGeometryCache;
 import com.sshakusora.shadowsandpetals.client.model.casementwindow.CasementWindowModels;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeBlockClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientExtensions;
@@ -12,6 +14,7 @@ import com.sshakusora.shadowsandpetals.client.model.recessedlamp.RecessedLampMod
 import com.sshakusora.shadowsandpetals.client.model.vanity.VanityModels;
 import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
 import com.sshakusora.shadowsandpetals.client.particle.FallingLeafParticle;
+import com.sshakusora.shadowsandpetals.client.renderer.BonsaiBlockTintSources;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.vanity.VanityBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampCompositeBlock;
@@ -54,6 +57,7 @@ public final class ModClientEvents {
         WoodPostModels.registerAdditional(event);
         VanityModels.registerAdditional(event);
         HedgeModels.registerAdditional(event);
+        BonsaiModels.registerAdditional(event);
         RecessedLampModels.registerAdditional(event);
     }
 
@@ -63,12 +67,14 @@ public final class ModClientEvents {
         RawConcreteModels.modifyBakingResult(event);
         CasementWindowModels.modifyBakingResult(event);
         HedgeModels.modifyBakingResult(event);
+        BonsaiModels.modifyBakingResult(event);
         RecessedLampModels.modifyBakingResult(event);
     }
 
     @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
         HedgeModels.registerBlockColors(event);
+        BonsaiBlockTintSources.register(event);
     }
 
     @SubscribeEvent
@@ -86,6 +92,7 @@ public final class ModClientEvents {
     @SubscribeEvent
     public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener(CreativeTabSections.INSTANCE);
+        event.registerReloadListener(BonsaiTreeGeometryCache.INSTANCE);
     }
 
     @SubscribeEvent

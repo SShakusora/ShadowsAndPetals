@@ -41,6 +41,7 @@
   "block.shadowsandpetals.blue_roof_tile_stairs": "Blue Roof Tile Stairs",
   "block.shadowsandpetals.blue_roof_tile_vertical_slab": "Blue Roof Tile Vertical Slab",
   "block.shadowsandpetals.blue_sofa": "Blue Sofa",
+  "block.shadowsandpetals.bonsai": "Bonsai",
   "block.shadowsandpetals.brown_cafe_chair": "Brown Cafe Chair",
   "block.shadowsandpetals.brown_plaster": "Brown Plaster",
   "block.shadowsandpetals.brown_plaster_loophole": "Brown Plaster Loophole",
@@ -339,5 +340,6 @@
   "shadowsandpetals.creative_tab.architecture": "Architecture",
   "shadowsandpetals.creative_tab.furnishing": "Furnishing",
   "shadowsandpetals.creative_tab.nature": "Nature",
-  "shadowsandpetals.creative_tab.other": "Other"
+  "shadowsandpetals.creative_tab.other": "Other",
+  "shadowsandpetals.creative_tab.tradition": "Tradition"
 }

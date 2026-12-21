@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals.common;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.WoodPostBlock;
+import com.sshakusora.shadowsandpetals.common.block.bonsai.BonsaiTreeResolver;
 import com.sshakusora.shadowsandpetals.common.entity.SeatEntity;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.world.item.BlockItem;
@@ -10,6 +11,7 @@ import net.minecraft.world.level.block.FireBlock;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 
@@ -59,6 +61,11 @@ public final class ModCommonEvents {
         if (event.getItemStack().getItem() instanceof BlockItem item && item.getBlock() instanceof WoodPostBlock) {
             event.setBurnTime(100);
         }
+    }
+
+    @SubscribeEvent
+    public static void addReloadListeners(AddReloadListenerEvent event) {
+        BonsaiTreeResolver.addReloadListener(event);
     }
 
     @SubscribeEvent

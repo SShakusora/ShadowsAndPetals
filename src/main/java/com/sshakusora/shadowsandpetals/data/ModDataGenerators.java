@@ -8,6 +8,7 @@ import com.sshakusora.shadowsandpetals.data.client.RawConcreteTextureProvider;
 import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
 import com.sshakusora.shadowsandpetals.data.common.ModMetalData;
 import com.sshakusora.shadowsandpetals.data.server.ModDataMapProvider;
+import com.sshakusora.shadowsandpetals.data.server.ModBonsaiTreeProvider;
 import com.sshakusora.shadowsandpetals.data.server.ModRecipeData;
 import com.sshakusora.shadowsandpetals.data.server.ModWorldgenData;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -31,6 +32,8 @@ public final class ModDataGenerators {
                 new ModWorldgenData(event.getGenerator().getPackOutput(), event.getLookupProvider()));
         event.getGenerator().addProvider(event.includeServer(),
                 new ModDataMapProvider(event.getGenerator().getPackOutput(), event.getLookupProvider()));
+        event.getGenerator().addProvider(event.includeServer(),
+                new ModBonsaiTreeProvider(event.getGenerator().getPackOutput()));
 
         ModBlockData.register(datagen);
         ModMetalData.register(datagen);
