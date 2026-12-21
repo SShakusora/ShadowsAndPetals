@@ -145,6 +145,9 @@ public final class ModBlockData {
         }
         datagen.blockStates().add(ModBlocks.HEDGE, HedgeModels::generateHedge);
         datagen.blockStates().add(ModBlocks.TALL_HEDGE, HedgeModels::generateTallHedge);
+        datagen.blockStates().add(ModBlocks.BONSAI, BonsaiModels::generate);
+        datagen.blockLoot().dropSelf(ModBlocks.BONSAI);
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, ModBlocks.BONSAI);
         datagen.blockLoot().dropSelf(ModBlocks.HEDGE);
         datagen.blockLoot().add(ModBlocks.TALL_HEDGE, provider -> provider.addTable(ModBlocks.TALL_HEDGE.get(),
                 LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))

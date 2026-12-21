@@ -3,6 +3,7 @@ package com.sshakusora.shadowsandpetals.init;
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.*;
+import com.sshakusora.shadowsandpetals.common.block.bonsai.BonsaiBlock;
 import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
@@ -282,6 +283,16 @@ public final class ModBlocks {
             REGISTRIES.block("tall_hedge", TallHedgeBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_GREEN))
                     .withCustomItem(block -> new HedgeItem(block, new Item.Properties()))
+                    .register();
+    public static final DeferredBlock<BonsaiBlock> BONSAI =
+            REGISTRIES.block("bonsai", BonsaiBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.of()
+                            .strength(0.5F)
+                            .sound(SoundType.STONE)
+                            .mapColor(MapColor.STONE)
+                            .noOcclusion()
+                            .pushReaction(PushReaction.DESTROY))
+                    .withItem()
                     .register();
     public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SAKURA_LOG =
             REGISTRIES.block("stripped_sakura_log", RotatedPillarBlock::new)

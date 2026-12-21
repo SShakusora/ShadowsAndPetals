@@ -121,6 +121,14 @@ public final class ModRecipeData {
                 provider.output().accept(ModBlocks.HEDGE.getId(), new HedgeRecipe(false), null));
         recipes.add(ModBlocks.TALL_HEDGE.getId(), provider ->
                 provider.output().accept(ModBlocks.TALL_HEDGE.getId(), new HedgeRecipe(true), null));
+        recipes.add(ModBlocks.BONSAI.getId(), provider -> provider
+                .shaped(RecipeCategory.DECORATIONS, ModBlocks.BONSAI.get(), 3)
+                .define('A', ModItems.ALUMINUM_INGOT.get())
+                .define('D', ItemTags.DIRT)
+                .pattern("ADA")
+                .pattern(" A ")
+                .unlockedBy("has_aluminum_ingot", provider.hasItem(ModItems.ALUMINUM_INGOT.get()))
+                .save(provider.output()));
         ModBlocks.WOOD_FAMILIES.forEach(family -> {
             recipes.add(family.planks().getId(), provider -> {
                 Ingredient logs = Ingredient.of(family.log().get(), family.strippedLog().get(),
