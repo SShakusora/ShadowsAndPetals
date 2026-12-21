@@ -6,7 +6,10 @@ import com.sshakusora.shadowsandpetals.common.blockentity.CasementWindowBlockEnt
 import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
 import com.sshakusora.shadowsandpetals.common.blockentity.RecessedLampBlockEntity;
 import com.sshakusora.shadowsandpetals.common.blockentity.VanityBlockEntity;
+import com.sshakusora.shadowsandpetals.common.blockentity.box.BoxBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class ModBlockEntities {
@@ -14,6 +17,12 @@ public final class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CasementWindowBlockEntity>> CASEMENT_WINDOW =
             registerCasementWindow();
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoxBlockEntity>> BOX =
+            REGISTRIES.<BoxBlockEntity>blockEntity("box")
+                    .factory(BoxBlockEntity::new)
+                    .validBlocks(ModBlocks.BOX)
+                    .register();
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HedgeBlockEntity>> HEDGE =
             REGISTRIES.<HedgeBlockEntity>blockEntity("hedge")
@@ -44,5 +53,12 @@ public final class ModBlockEntities {
     }
 
     public static void init() {
+    }
+
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                BOX.get(),
+                (box, side) -> box.itemHandler());
     }
 }

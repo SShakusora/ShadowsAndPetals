@@ -21,6 +21,7 @@ public class ShadowsAndPetals {
         ModItems.init();
         ModBlocks.init();
         ModBlockEntities.init();
+        modBus.addListener(ModBlockEntities::registerCapabilities);
         ModEntities.init();
         ModCreativeTabs.init();
     }

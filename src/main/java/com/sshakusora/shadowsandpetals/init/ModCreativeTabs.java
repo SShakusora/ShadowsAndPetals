@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals.init;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
+import com.sshakusora.shadowsandpetals.common.block.box.BoxContents;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -38,6 +39,9 @@ public final class ModCreativeTabs {
                         ModBlocks.SOFAS.values().forEach(block -> output.accept(block.get()));
                         ModBlocks.LAMPS.forEach(block -> output.accept(block.get()));
                         ModBlocks.INGOT_PILES.forEach(block -> output.accept(block.get()));
+                        BoxContents.creativeTabStacks(
+                                        ModBlocks.BOX.get().asItem(), ModBlockEntities.BOX.get(), parameters.holders())
+                                .forEach(output::accept);
                     })
                     .register(ShadowsAndPetals.getDatagen());
 

@@ -3,6 +3,7 @@ package com.sshakusora.shadowsandpetals.init;
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.*;
+import com.sshakusora.shadowsandpetals.common.block.box.BoxBlock;
 import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
@@ -11,6 +12,7 @@ import com.sshakusora.shadowsandpetals.common.block.lamp.*;
 import com.sshakusora.shadowsandpetals.common.block.seat.CafeChairBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.sofa.SofaBlock;
 import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
+import com.sshakusora.shadowsandpetals.common.item.BoxItem;
 import com.sshakusora.shadowsandpetals.common.item.HedgeItem;
 import com.sshakusora.shadowsandpetals.common.item.RecessedLampBlockItem;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
@@ -31,6 +33,12 @@ import java.util.function.Supplier;
 
 public final class ModBlocks {
     private static final RegistryHub REGISTRIES = ShadowsAndPetals.getRegistries();
+    public static final DeferredBlock<BoxBlock> BOX = REGISTRIES
+            .block("box", BoxBlock::new)
+            .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(1.0F).sound(SoundType.WOOD).noOcclusion())
+            .withCustomItem(block -> new BoxItem(block, new Item.Properties()))
+            .register();
     public static final DeferredBlock<BedroomLampBlock> BEDROOM_LAMP = REGISTRIES
             .block("bedroom_lamp", BedroomLampBlock::new)
             .properties(p -> lampProperties().lightLevel(state -> state.getValue(BedroomLampBlock.LIT) ? 10 : 0))
