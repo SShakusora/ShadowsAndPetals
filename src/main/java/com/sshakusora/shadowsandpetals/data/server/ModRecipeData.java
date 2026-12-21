@@ -25,7 +25,11 @@ public final class ModRecipeData {
 
     public static void register(DatagenRecipeRegistry recipes) {
         recipes.add(ModBlocks.BOX.getId(), provider -> {
-            SingleItemRecipeBuilder.stonecutting(Ingredient.of(ItemTags.PLANKS), RecipeCategory.DECORATIONS, ModBlocks.BOX.get())
+            provider.shaped(RecipeCategory.DECORATIONS, ModBlocks.BOX.get())
+                    .define('P', ItemTags.PLANKS)
+                    .define('S', Items.STICK)
+                    .pattern("S S")
+                    .pattern("PPP")
                     .unlockedBy("has_planks", provider.hasTag(ItemTags.PLANKS))
                     .save(provider.output(), ShadowsAndPetals.asResource("box_from_planks"));
             provider.output().accept(ModBlocks.BOX.getId(), new BoxRecipe(CraftingBookCategory.MISC), null);

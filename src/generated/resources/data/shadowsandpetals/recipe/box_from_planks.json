@@ -1,8 +1,18 @@
 {
-  "type": "minecraft:stonecutting",
-  "ingredient": {
-    "tag": "minecraft:planks"
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
+  "pattern": [
+    "S S",
+    "PPP"
+  ],
   "result": {
     "count": 1,
     "id": "shadowsandpetals:box"
