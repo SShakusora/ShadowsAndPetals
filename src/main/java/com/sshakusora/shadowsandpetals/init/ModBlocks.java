@@ -9,6 +9,7 @@ import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.lamp.*;
+import com.sshakusora.shadowsandpetals.common.block.seat.BenchBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.CafeChairBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.sofa.SofaBlock;
 import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
@@ -597,6 +598,12 @@ public final class ModBlocks {
             REGISTRIES.block("red_lacquered_window_pane", WindowPaneBlock::new)
                     .properties(p -> windowPaneProperties(Blocks.OAK_PLANKS).mapColor(MapColor.COLOR_RED))
                     .withItem().register();
+    public static final DeferredBlock<BenchBlock> BENCH =
+            REGISTRIES.block("bench", BenchBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                            .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion())
+                    .withItem()
+                    .register();
     public static final Map<DyeColor, DeferredBlock<CafeChairBlock>> CAFE_CHAIRS = registerCafeChairs();
     public static final Map<DyeColor, DeferredBlock<SofaBlock>> SOFAS = registerSofas();
     public static final Map<DyeColor, DeferredBlock<PlasterBlock>> PLASTER_BLOCKS = registerPlasterBlocks();

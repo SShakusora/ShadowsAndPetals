@@ -16,6 +16,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.RAW_BAUXITE.get());
                         output.accept(ModItems.ALUMINUM_INGOT.get());
                         output.accept(ModBlocks.BONSAI.get());
+                        output.accept(ModBlocks.BENCH.get());
                         ModBlocks.METAL_BLOCKS.forEach(block -> output.accept(block.get()));
                         ModBlocks.TREE_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));

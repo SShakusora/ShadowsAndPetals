@@ -62,7 +62,8 @@
     "shadowsandpetals:iron_ingot_pile",
     "shadowsandpetals:copper_ingot_pile",
     "shadowsandpetals:gold_ingot_pile",
-    "shadowsandpetals:netherite_ingot_pile"
+    "shadowsandpetals:netherite_ingot_pile",
+    "shadowsandpetals:bench"
   ],
   "only_animate_on_hover": false,
   "priority": 2,

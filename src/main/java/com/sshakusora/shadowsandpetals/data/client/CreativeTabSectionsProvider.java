@@ -101,6 +101,7 @@ public class CreativeTabSectionsProvider implements DataProvider {
                                 Stream.concat(ModBlocks.LAMPS.stream(), ModBlocks.INGOT_PILES.stream())
                                         .map(block -> block.getId()))
                         .toArray(ResourceLocation[]::new))
+                .items(ModBlocks.BENCH.get())
                 .build());
 
         output.accept(CreativeTabSection.builder()

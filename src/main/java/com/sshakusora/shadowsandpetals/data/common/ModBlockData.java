@@ -65,6 +65,9 @@ public final class ModBlockData {
             datagen.blockLoot().dropSelf(sofa);
             datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, sofa);
         });
+        datagen.blockStates().add(ModBlocks.BENCH, provider -> BenchModels.generate(provider, ModBlocks.BENCH.get()));
+        datagen.blockLoot().dropSelf(ModBlocks.BENCH);
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, ModBlocks.BENCH);
         ModBlocks.CAFE_CHAIRS.forEach((color, chair) -> {
             datagen.blockStates().add(chair, provider -> {
                 var model = provider.models().getExistingFile(

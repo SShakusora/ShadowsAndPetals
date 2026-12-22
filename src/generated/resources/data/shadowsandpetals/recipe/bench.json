@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "shadowsandpetals:aluminum_ingot"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "S  ",
+    "ASA"
+  ],
+  "result": {
+    "count": 4,
+    "id": "shadowsandpetals:bench"
+  }
+}

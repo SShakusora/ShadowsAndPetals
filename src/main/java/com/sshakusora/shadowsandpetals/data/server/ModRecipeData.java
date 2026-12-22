@@ -22,6 +22,14 @@ public final class ModRecipeData {
     }
 
     public static void register(DatagenRecipeRegistry recipes) {
+        recipes.add(ModBlocks.BENCH.getId(), provider -> provider
+                .shaped(RecipeCategory.DECORATIONS, ModBlocks.BENCH.get(), 4)
+                .define('S', ItemTags.WOODEN_SLABS)
+                .define('A', ModItems.ALUMINUM_INGOT.get())
+                .pattern("S  ")
+                .pattern("ASA")
+                .unlockedBy("has_wooden_slab", provider.hasTag(ItemTags.WOODEN_SLABS))
+                .save(provider.output()));
         ModBlocks.VANITY_FAMILIES.forEach(family -> recipes.add(family.vanity().getId(), provider -> provider
                 .shaped(RecipeCategory.DECORATIONS, family.vanity().get())
                 .define('S', family.slab().get())
