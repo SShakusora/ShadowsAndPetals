@@ -11,6 +11,7 @@ import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientExtensi
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeModels;
 import com.sshakusora.shadowsandpetals.client.model.rawconcrete.RawConcreteModels;
 import com.sshakusora.shadowsandpetals.client.model.recessedlamp.RecessedLampModels;
+import com.sshakusora.shadowsandpetals.client.model.sofa.SofaModels;
 import com.sshakusora.shadowsandpetals.client.model.vanity.VanityModels;
 import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
 import com.sshakusora.shadowsandpetals.client.particle.FallingLeafParticle;
@@ -69,6 +70,7 @@ public final class ModClientEvents {
         HedgeModels.modifyBakingResult(event);
         BonsaiModels.modifyBakingResult(event);
         RecessedLampModels.modifyBakingResult(event);
+        SofaModels.modifyBakingResult(event);
     }
 
     @SubscribeEvent

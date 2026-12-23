@@ -169,6 +169,22 @@ public class SofaBlock extends AbstractSeatBlock {
                 && getColor(state) != dyeColor;
     }
 
+    /**
+     * Returns whether the state is a sofa with an armrest on the given world-space side.
+     */
+    public static boolean hasArm(BlockState state, Direction side) {
+        if (!(state.getBlock() instanceof SofaBlock)) {
+            return false;
+        }
+        Direction facing = state.getValue(FACING);
+        return switch (state.getValue(SHAPE)) {
+            case SINGLE -> side.getAxis() == facing.getClockWise().getAxis();
+            case LEFT_EDGE -> side == facing.getCounterClockWise();
+            case RIGHT_EDGE -> side == facing.getClockWise();
+            default -> false;
+        };
+    }
+
     private static SofaShape mirrorShape(SofaShape shape) {
         return switch (shape) {
             case LEFT_EDGE -> SofaShape.RIGHT_EDGE;
