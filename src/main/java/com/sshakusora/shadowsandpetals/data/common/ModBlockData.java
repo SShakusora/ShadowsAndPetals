@@ -2,8 +2,8 @@ package com.sshakusora.shadowsandpetals.data.common;
 
 import com.sshakusora.registration.datagen.DatagenRegistries;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.block.*;
-import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
+import com.sshakusora.shadowsandpetals.common.block.PlasterLoopholeBlock;
+import com.sshakusora.shadowsandpetals.common.block.VerticalSlabBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
@@ -14,15 +14,14 @@ import com.sshakusora.shadowsandpetals.init.ModItems;
 import com.sshakusora.shadowsandpetals.init.ModTags;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.block.state.properties.Half;
-import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -30,9 +29,6 @@ import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
@@ -124,7 +120,7 @@ public final class ModBlockData {
         datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, ModBlocks.RED_LACQUERED_WOOD_PILLAR);
 
         for (TreeFamily family : ModBlocks.TREE_FAMILIES) {
-            datagen.blockStates().add(family.sapling(), provider -> generateTreeModels(provider, family));
+            datagen.blockStates().add(family.sapling(), provider -> TreeModels.generate(provider, family));
             datagen.blockLoot().dropSelf(family.sapling());
             datagen.blockLoot().add(family.leaves(), provider ->
                     provider.dropLeaves(family.leaves().get(), family.sapling().get()));
@@ -170,7 +166,7 @@ public final class ModBlockData {
                 if (family == ModBlocks.WOOD_FAMILIES.getFirst()) {
                     WoodPostModels.generateConnections(provider);
                 }
-                generateWoodModels(provider, family);
+                WoodModels.generate(provider, family);
             });
             family.getBlocks().forEach(block -> {
                 if (block == family.slab()) {
@@ -220,7 +216,7 @@ public final class ModBlockData {
             addTags(datagen, block, BlockTags.SLABS, ItemTags.SLABS);
         }
         ModBlocks.PLASTER_FAMILIES.forEach(family -> {
-            datagen.blockStates().add(family.block(), provider -> generatePlasterModels(provider, family));
+            datagen.blockStates().add(family.block(), provider -> PlasterModels.generate(provider, family));
             family.getBlocks().forEach(block -> {
                 if (block == family.slab()) {
                     datagen.blockLoot().add(block, provider -> provider.dropSlab(block.get()));
@@ -333,124 +329,10 @@ public final class ModBlockData {
                         .apply(ApplyExplosionDecay.explosionDecay())));
     }
 
-    private static void generateTreeModels(BlockStateProvider provider, TreeFamily family) {
-        ResourceLocation saplingTexture = provider.blockTexture(family.sapling().get());
-        provider.simpleBlock(family.sapling().get(), provider.models()
-                .cross(family.name() + "_sapling", saplingTexture).renderType("cutout"));
-        provider.itemModels().withExistingParent(family.name() + "_sapling", "minecraft:item/generated")
-                .texture("layer0", saplingTexture);
-
-        ConfiguredModel[] variants = new ConfiguredModel[4];
-        ModelFile firstModel = null;
-        for (int i = 0; i < variants.length; i++) {
-            // The vanilla leaves parent adds a tint index; these textures already contain their colors.
-            ModelFile model = provider.models().cubeAll(family.name() + "_leaves_" + i,
-                            provider.blockTexture(family.leaves().get()).withSuffix("_" + i))
-                    .renderType("cutout_mipped");
-            variants[i] = new ConfiguredModel(model);
-            if (i == 0) {
-                firstModel = model;
-            }
-        }
-        provider.getVariantBuilder(family.leaves().get()).partialState()
-                .with(LeavesBlock.PERSISTENT, false).addModels(variants)
-                .partialState().with(LeavesBlock.PERSISTENT, true).modelForState()
-                .modelFile(firstModel).addModel();
-        provider.simpleBlockItem(family.leaves().get(), firstModel);
-        LeafDecorationModels.generate(provider, family);
-    }
-
     private static void addTags(DatagenRegistries datagen, DeferredBlock<? extends Block> block,
                                 TagKey<Block> blockTag, TagKey<Item> itemTag) {
         datagen.blockTags().add(blockTag, block);
         datagen.itemTags().add(itemTag, () -> block.get().asItem());
     }
 
-    private static void generateWoodModels(BlockStateProvider provider, WoodFamily family) {
-        ResourceLocation bark = provider.blockTexture(family.log().get());
-        ResourceLocation strippedBark = provider.blockTexture(family.strippedLog().get());
-        ResourceLocation planks = provider.blockTexture(family.planks().get());
-        provider.logBlock(family.log().get());
-        provider.logBlock(family.strippedLog().get());
-        provider.axisBlock(family.wood().get(), bark, bark);
-        provider.axisBlock(family.strippedWood().get(), strippedBark, strippedBark);
-        provider.simpleBlock(family.planks().get());
-        provider.slabBlock(family.slab().get(), family.planks().getId().withPrefix("block/"), planks);
-        provider.stairsBlock(family.stairs().get(), planks);
-        provider.fenceBlock(family.fence().get(), planks);
-        provider.fenceGateBlock(family.fenceGate().get(), planks);
-        provider.pressurePlateBlock(family.pressurePlate().get(), planks);
-        provider.buttonBlock(family.button().get(), planks);
-        WoodPostModels.generate(provider, family);
-        DoorModels.generate(provider, family);
-
-        family.getBlocks().stream()
-                .filter(block -> !family.getPosts().contains(block) && block != family.door()).forEach(block -> {
-                    String name = block.getId().getPath();
-                    if (block == family.fence()) {
-                        provider.simpleBlockItem(block.get(), provider.models().fenceInventory(name + "_inventory", planks));
-                    } else if (block == family.button()) {
-                        provider.simpleBlockItem(block.get(), provider.models().buttonInventory(name + "_inventory", planks));
-                    } else {
-                        provider.simpleBlockItem(block.get(), provider.models().getExistingFile(block.getId().withPrefix("block/")));
-                    }
-                });
-    }
-
-    private static void generatePlasterModels(BlockStateProvider provider, PlasterFamily family) {
-        String name = family.block().getId().getPath();
-        String stairsName = family.stairs().getId().getPath();
-        String slabName = family.slab().getId().getPath();
-        ModelFile[] cubes = new ModelFile[2];
-        ModelFile[][] stairs = new ModelFile[2][3];
-        ModelFile[][] slabs = new ModelFile[2][2];
-        for (int i = 0; i < 2; i++) {
-            String suffix = i == 0 ? "" : "_cracked";
-            ResourceLocation texture = ShadowsAndPetals.asResource("block/plaster/" + family.color().getName()
-                    + (i == 0 ? "" : "_crack"));
-            cubes[i] = provider.models().cubeAll(name + suffix, texture);
-            stairs[i][0] = provider.models().stairs(stairsName + suffix, texture, texture, texture);
-            stairs[i][1] = provider.models().stairsInner(stairsName + suffix + "_inner", texture, texture, texture);
-            stairs[i][2] = provider.models().stairsOuter(stairsName + suffix + "_outer", texture, texture, texture);
-            slabs[i][0] = provider.models().slab(slabName + suffix, texture, texture, texture);
-            slabs[i][1] = provider.models().slabTop(slabName + suffix + "_top", texture, texture, texture);
-        }
-        provider.getVariantBuilder(family.block().get()).partialState()
-                .with(PlasterBlock.CRACKED, false).modelForState().modelFile(cubes[0]).addModel()
-                .partialState().with(PlasterBlock.CRACKED, true).modelForState().modelFile(cubes[1]).addModel();
-        provider.getVariantBuilder(family.slab().get()).forAllStatesExcept(state -> {
-            int variant = state.getValue(PlasterSlabBlock.CRACKED) ? 1 : 0;
-            ModelFile model = switch (state.getValue(SlabBlock.TYPE)) {
-                case BOTTOM -> slabs[variant][0];
-                case TOP -> slabs[variant][1];
-                case DOUBLE -> cubes[variant];
-            };
-            return ConfiguredModel.builder().modelFile(model).build();
-        }, SlabBlock.WATERLOGGED);
-        provider.getVariantBuilder(family.stairs().get()).forAllStatesExcept(state -> {
-            int variant = state.getValue(PlasterStairBlock.CRACKED) ? 1 : 0;
-            Half half = state.getValue(StairBlock.HALF);
-            StairsShape shape = state.getValue(StairBlock.SHAPE);
-            int yRotation = (int) state.getValue(StairBlock.FACING).getClockWise().toYRot();
-            if (shape == StairsShape.INNER_LEFT || shape == StairsShape.OUTER_LEFT) {
-                yRotation += 270;
-            }
-            if (shape != StairsShape.STRAIGHT && half == Half.TOP) {
-                yRotation += 90;
-            }
-            yRotation %= 360;
-            int modelIndex = switch (shape) {
-                case STRAIGHT -> 0;
-                case INNER_LEFT, INNER_RIGHT -> 1;
-                case OUTER_LEFT, OUTER_RIGHT -> 2;
-            };
-            return ConfiguredModel.builder().modelFile(stairs[variant][modelIndex])
-                    .rotationX(half == Half.BOTTOM ? 0 : 180).rotationY(yRotation)
-                    .uvLock(yRotation != 0 || half == Half.TOP).build();
-        }, StairBlock.WATERLOGGED);
-        provider.simpleBlockItem(family.block().get(), cubes[0]);
-        provider.simpleBlockItem(family.stairs().get(), stairs[0][0]);
-        provider.simpleBlockItem(family.slab().get(), slabs[0][0]);
-        PlasterDecorationModels.generate(provider, family);
-    }
 }
