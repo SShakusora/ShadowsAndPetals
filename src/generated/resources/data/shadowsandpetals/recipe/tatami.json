@@ -6,7 +6,7 @@
       "tag": "minecraft:wooden_slabs"
     },
     "W": {
-      "item": "minecraft:wheat"
+      "item": "shadowsandpetals:straw"
     }
   },
   "pattern": [

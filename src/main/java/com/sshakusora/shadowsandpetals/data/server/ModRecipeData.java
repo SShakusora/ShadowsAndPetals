@@ -25,13 +25,13 @@ public final class ModRecipeData {
     public static void register(DatagenRecipeRegistry recipes) {
         recipes.add(ModBlocks.TATAMI.getId(), provider -> provider
                 .shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.TATAMI.get(), 4)
-                .define('W', Items.WHEAT)
+                .define('W', ModItems.STRAW)
                 .define('S', ItemTags.WOODEN_SLABS)
                 .pattern("WWW")
                 .pattern("WSW")
                 .pattern("WWW")
                 .unlockedBy("has_wooden_slab", provider.hasTag(ItemTags.WOODEN_SLABS))
-                .unlockedBy("has_wheat", provider.hasItem(Items.WHEAT))
+                .unlockedBy("has_straw", provider.hasItem(ModItems.STRAW))
                 .save(provider.output()));
         recipes.add(ModBlocks.SUN_DRIED_TATAMI.getId(), provider ->
                 SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModBlocks.TATAMI.get()),
