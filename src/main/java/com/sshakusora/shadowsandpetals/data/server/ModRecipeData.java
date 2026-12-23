@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals.data.server;
 
 import com.sshakusora.registration.datagen.DatagenRecipeRegistry;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
+import com.sshakusora.shadowsandpetals.common.block.IngotPileBlock;
 import com.sshakusora.shadowsandpetals.common.recipe.HedgeRecipe;
 import com.sshakusora.shadowsandpetals.common.util.WoolUtils;
 import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
@@ -11,12 +12,17 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+
+import java.util.function.Supplier;
 
 public final class ModRecipeData {
     private ModRecipeData() {
@@ -368,6 +374,62 @@ public final class ModRecipeData {
                         .pattern("GIG")
                         .unlockedBy("has_aluminum_ingot", provider.hasItem(ModItems.ALUMINUM_INGOT.get()))
                         .save(provider.output(), ShadowsAndPetals.asResource("recessed_lamp_from_aluminum")));
+
+        recipes.add(ModItems.ORANGE_SEED.getId(), provider ->
+                provider.shapeless(RecipeCategory.FOOD, ModItems.ORANGE_SEED.get())
+                        .requires(Ingredient.of(ModItems.ORANGE.get()))
+                        .unlockedBy("has_orange", provider.hasItem(ModItems.ORANGE.get()))
+                        .save(provider.output()));
+        recipes.add(ShadowsAndPetals.asResource("aluminum_smelting"), provider -> {
+            var raw = ModItems.RAW_BAUXITE.get();
+            SimpleCookingRecipeBuilder.smelting(Ingredient.of(raw), RecipeCategory.MISC,
+                            ModItems.ALUMINUM_INGOT.get(), 0.7F, 200)
+                    .unlockedBy("has_raw_bauxite", provider.hasItem(raw))
+                    .save(provider.output(), ShadowsAndPetals.asResource("aluminum_ingot_from_smelting"));
+            SimpleCookingRecipeBuilder.blasting(Ingredient.of(raw), RecipeCategory.MISC,
+                            ModItems.ALUMINUM_INGOT.get(), 0.7F, 100)
+                    .unlockedBy("has_raw_bauxite", provider.hasItem(raw))
+                    .save(provider.output(), ShadowsAndPetals.asResource("aluminum_ingot_from_blasting"));
+        });
+        storageRecipes(recipes, ModBlocks.RAW_BAUXITE_BLOCK, ModItems.RAW_BAUXITE);
+        storageRecipes(recipes, ModBlocks.ALUMINUM_BLOCK, ModItems.ALUMINUM_INGOT);
+        ingotPileRecipes(recipes, ModBlocks.ALUMINUM_INGOT_PILE, ModItems.ALUMINUM_INGOT);
+        ingotPileRecipes(recipes, ModBlocks.IRON_INGOT_PILE, () -> Items.IRON_INGOT);
+        ingotPileRecipes(recipes, ModBlocks.COPPER_INGOT_PILE, () -> Items.COPPER_INGOT);
+        ingotPileRecipes(recipes, ModBlocks.GOLD_INGOT_PILE, () -> Items.GOLD_INGOT);
+        ingotPileRecipes(recipes, ModBlocks.NETHERITE_INGOT_PILE, () -> Items.NETHERITE_INGOT);
+    }
+
+    private static void ingotPileRecipes(DatagenRecipeRegistry recipes, DeferredBlock<IngotPileBlock> pile,
+                                         Supplier<? extends ItemLike> ingot) {
+        recipes.add(pile.getId(), provider -> {
+            provider.shaped(RecipeCategory.DECORATIONS, pile.get(), 2)
+                    .define('I', ingot.get())
+                    .pattern("III")
+                    .pattern("I I")
+                    .pattern("III")
+                    .unlockedBy("has_ingot", provider.hasItem(ingot.get()))
+                    .save(provider.output());
+            provider.shapeless(RecipeCategory.MISC, ingot.get(), 4).requires(pile.get())
+                    .unlockedBy("has_ingot_pile", provider.hasItem(pile.get()))
+                    .save(provider.output(), ShadowsAndPetals.asResource(
+                            pile.getId().getPath().replace("_pile", "_from_pile")));
+        });
+    }
+
+    private static void storageRecipes(DatagenRecipeRegistry recipes, DeferredBlock<Block> block,
+                                       DeferredItem<Item> material) {
+        recipes.add(block.getId(), provider -> {
+            provider.shaped(RecipeCategory.BUILDING_BLOCKS, block.get())
+                    .define('#', material.get())
+                    .pattern("###")
+                    .pattern("###")
+                    .pattern("###")
+                    .unlockedBy("has_material", provider.hasItem(material.get())).save(provider.output());
+            provider.shapeless(RecipeCategory.MISC, material.get(), 9).requires(block.get())
+                    .unlockedBy("has_storage_block", provider.hasItem(block.get()))
+                    .save(provider.output(), material.getId().withSuffix("_from_block"));
+        });
     }
 
     private static void roofTileStonecutting(DatagenRecipeRegistry recipes, DeferredBlock<? extends Block> result,

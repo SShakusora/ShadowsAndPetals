@@ -6,8 +6,7 @@ import com.sshakusora.shadowsandpetals.data.client.CreativeTabSectionsProvider;
 import com.sshakusora.shadowsandpetals.data.client.ModLanguageData;
 import com.sshakusora.shadowsandpetals.data.client.RawConcreteTextureProvider;
 import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
-import com.sshakusora.shadowsandpetals.data.common.ModCuisineData;
-import com.sshakusora.shadowsandpetals.data.common.ModMetalData;
+import com.sshakusora.shadowsandpetals.data.common.ModItemData;
 import com.sshakusora.shadowsandpetals.data.server.ModBonsaiTreeProvider;
 import com.sshakusora.shadowsandpetals.data.server.ModDataMapProvider;
 import com.sshakusora.shadowsandpetals.data.server.ModRecipeData;
@@ -37,8 +36,7 @@ public final class ModDataGenerators {
                 new ModBonsaiTreeProvider(event.getGenerator().getPackOutput()));
 
         ModBlockData.register(datagen);
-        ModMetalData.register(datagen);
-        ModCuisineData.register(datagen);
+        ModItemData.register(datagen);
         ModLanguageData.register(registries, datagen.languages());
         ModRecipeData.register(datagen.recipes());
 

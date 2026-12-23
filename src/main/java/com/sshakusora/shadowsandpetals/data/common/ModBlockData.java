@@ -10,6 +10,7 @@ import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
 import com.sshakusora.shadowsandpetals.data.client.model.*;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
+import com.sshakusora.shadowsandpetals.init.ModItems;
 import com.sshakusora.shadowsandpetals.init.ModTags;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
@@ -260,6 +261,47 @@ public final class ModBlockData {
                 LampModels.generateRecessed(provider, ModBlocks.RECESSED_LAMP.get(), false));
         datagen.blockStates().add(ModBlocks.RECESSED_LAMP_COMPOSITE, provider ->
                 LampModels.generateRecessed(provider, ModBlocks.RECESSED_LAMP_COMPOSITE.get(), true));
+        ModBlocks.METAL_BLOCKS.forEach(block -> {
+            boolean ore = block == ModBlocks.BAUXITE_ORE || block == ModBlocks.DEEPSLATE_BAUXITE_ORE;
+            datagen.blockStates().add(block, provider1 -> provider1.simpleBlockWithItem(block.get(),
+                    provider1.models().cubeAll(block.getId().getPath(), ShadowsAndPetals.asResource(
+                            "block/" + (ore ? "bauxite_ore/" : "") + block.getId().getPath()))));
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, block);
+            datagen.blockTags().add(ore ? BlockTags.NEEDS_IRON_TOOL : BlockTags.NEEDS_STONE_TOOL, block);
+            if (ore) {
+                datagen.blockLoot().add(block,
+                        provider1 -> provider1.dropOre(block.get(), ModItems.RAW_BAUXITE.get()));
+                datagen.blockTags().add(Tags.Blocks.ORE_RATES_SINGULAR, block);
+            } else {
+                datagen.blockLoot().dropSelf(block);
+            }
+        });
+        customBlockTag(datagen, ModTags.Blocks.ORES_BAUXITE, Tags.Blocks.ORES,
+                List.of(ModBlocks.BAUXITE_ORE, ModBlocks.DEEPSLATE_BAUXITE_ORE));
+        customBlockTag(datagen, ModTags.Blocks.STORAGE_BLOCKS_RAW_BAUXITE, Tags.Blocks.STORAGE_BLOCKS,
+                List.of(ModBlocks.RAW_BAUXITE_BLOCK));
+        customBlockTag(datagen, ModTags.Blocks.STORAGE_BLOCKS_ALUMINUM, Tags.Blocks.STORAGE_BLOCKS,
+                List.of(ModBlocks.ALUMINUM_BLOCK));
+        datagen.blockTags().add(Tags.Blocks.ORES_IN_GROUND_STONE, ModBlocks.BAUXITE_ORE);
+        datagen.blockTags().add(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, ModBlocks.DEEPSLATE_BAUXITE_ORE);
+        ModBlocks.INGOT_PILES.forEach(pile -> {
+            datagen.blockStates().add(pile, provider1 -> IngotPileModels.generate(provider1, pile.get()));
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, pile);
+            datagen.blockLoot().add(pile, provider1 -> provider1.dropSlab(pile.get()));
+        });
+        datagen.blockStates().add(ModBlocks.ORANGE_TREE,
+                provider -> OrangeTreeModels.generate(provider, ModBlocks.ORANGE_TREE.get()));
+        datagen.blockLoot().add(ModBlocks.ORANGE_TREE, provider -> provider.addTable(
+                ModBlocks.ORANGE_TREE.get(),
+                LootTable.lootTable().withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ModItems.ORANGE_SEED.get())))));
+    }
+
+    private static void customBlockTag(DatagenRegistries datagen, TagKey<Block> tag, TagKey<Block> parent,
+                                       List<? extends DeferredBlock<? extends Block>> blocks) {
+        blocks.forEach(block -> datagen.blockTags().add(tag, block));
+        datagen.blockTags().addTag(parent, tag);
     }
 
     private static LootTable.Builder doorLoot(Block block) {
