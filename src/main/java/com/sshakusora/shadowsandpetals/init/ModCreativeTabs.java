@@ -15,6 +15,25 @@ public final class ModCreativeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.RAW_BAUXITE.get());
                         output.accept(ModItems.ALUMINUM_INGOT.get());
+                        output.accept(ModItems.ORANGE_SEED.get());
+                        output.accept(ModItems.ORANGE.get());
+                        output.accept(ModItems.BEAN_POD.get());
+                        output.accept(ModItems.CABBAGE.get());
+                        output.accept(ModItems.CHERRY.get());
+                        output.accept(ModItems.CHESTNUT.get());
+                        output.accept(ModItems.CHILI_PEPPER.get());
+                        output.accept(ModItems.CHINESE_CABBAGE.get());
+                        output.accept(ModItems.CORN.get());
+                        output.accept(ModItems.DRIED_RICE.get());
+                        output.accept(ModItems.GRAPE.get());
+                        output.accept(ModItems.ONION.get());
+                        output.accept(ModItems.RICE.get());
+                        output.accept(ModItems.SPINACH.get());
+                        output.accept(ModItems.STRAW.get());
+                        output.accept(ModItems.TOMATO.get());
+                        output.accept(ModItems.PICKLED_CHINESE_CABBAGE.get());
+                        output.accept(ModItems.RICE_BALL.get());
+                        output.accept(ModItems.CLAM.get());
                         output.accept(ModBlocks.BONSAI.get());
                         output.accept(ModBlocks.BENCH.get());
                         ModBlocks.METAL_BLOCKS.forEach(block -> output.accept(block.get()));

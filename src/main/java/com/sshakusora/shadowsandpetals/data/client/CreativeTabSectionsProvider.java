@@ -136,6 +136,37 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .background(0xCC4A2E1D)
                 .items(ModBlocks.BONSAI.get())
                 .build());
+
+        output.accept(CreativeTabSection.builder()
+                .id(ShadowsAndPetals.asResource("cuisine"))
+                .tab(ModCreativeTabs.MAIN.getId())
+                .priority(4)
+                .title(Component.translatable("shadowsandpetals.creative_tab.cuisine"))
+                .solidFill(0xFFE3A15F)
+                .color(0xFFFFFFFF)
+                .secondaryColor(0xFFFFF3D6)
+                .background(0xCC4A2419)
+                .items(
+                        ModItems.ORANGE_SEED.get(),
+                        ModItems.ORANGE.get(),
+                        ModItems.BEAN_POD.get(),
+                        ModItems.CABBAGE.get(),
+                        ModItems.CHERRY.get(),
+                        ModItems.CHESTNUT.get(),
+                        ModItems.CHILI_PEPPER.get(),
+                        ModItems.CHINESE_CABBAGE.get(),
+                        ModItems.CORN.get(),
+                        ModItems.DRIED_RICE.get(),
+                        ModItems.GRAPE.get(),
+                        ModItems.ONION.get(),
+                        ModItems.RICE.get(),
+                        ModItems.SPINACH.get(),
+                        ModItems.STRAW.get(),
+                        ModItems.TOMATO.get(),
+                        ModItems.PICKLED_CHINESE_CABBAGE.get(),
+                        ModItems.RICE_BALL.get(),
+                        ModItems.CLAM.get())
+                .build());
     }
 
     @Override

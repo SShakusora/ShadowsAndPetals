@@ -1,0 +1,37 @@
+{
+  "background": "#CC4A2419",
+  "color": "#FFFFFFFF",
+  "fill": {
+    "type": "solid",
+    "color": "#FFE3A15F"
+  },
+  "frame_time": 3,
+  "items": [
+    "shadowsandpetals:orange_seed",
+    "shadowsandpetals:orange",
+    "shadowsandpetals:bean_pod",
+    "shadowsandpetals:cabbage",
+    "shadowsandpetals:cherry",
+    "shadowsandpetals:chestnut",
+    "shadowsandpetals:chili_pepper",
+    "shadowsandpetals:chinese_cabbage",
+    "shadowsandpetals:corn",
+    "shadowsandpetals:dried_rice",
+    "shadowsandpetals:grape",
+    "shadowsandpetals:onion",
+    "shadowsandpetals:rice",
+    "shadowsandpetals:spinach",
+    "shadowsandpetals:straw",
+    "shadowsandpetals:tomato",
+    "shadowsandpetals:pickled_chinese_cabbage",
+    "shadowsandpetals:rice_ball",
+    "shadowsandpetals:clam"
+  ],
+  "only_animate_on_hover": false,
+  "priority": 4,
+  "secondary_color": "#FFFFF3D6",
+  "tab": "shadowsandpetals:main",
+  "title": {
+    "translate": "shadowsandpetals.creative_tab.cuisine"
+  }
+}

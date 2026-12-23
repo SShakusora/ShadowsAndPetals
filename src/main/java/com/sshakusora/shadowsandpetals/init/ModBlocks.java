@@ -125,6 +125,17 @@ public final class ModBlocks {
     public static final List<DeferredBlock<IngotPileBlock>> INGOT_PILES = List.of(
             ALUMINUM_INGOT_PILE, IRON_INGOT_PILE, COPPER_INGOT_PILE, GOLD_INGOT_PILE, NETHERITE_INGOT_PILE);
 
+    public static final DeferredBlock<OrangeTreeBlock> ORANGE_TREE = REGISTRIES
+            .block("orange_tree", OrangeTreeBlock::new)
+            .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .noOcclusion()
+                    .offsetType(BlockBehaviour.OffsetType.XZ)
+                    .pushReaction(PushReaction.DESTROY))
+            .register();
+
     public static final DeferredBlock<SaplingBlock> SAKURA_SAPLING =
             REGISTRIES.block("sakura_sapling", p -> new SaplingBlock(ModTreeGrowers.SAKURA, p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_SAPLING))
