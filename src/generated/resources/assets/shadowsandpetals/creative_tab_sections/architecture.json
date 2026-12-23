@@ -208,7 +208,9 @@
     "shadowsandpetals:black_roof_tile",
     "shadowsandpetals:black_roof_tile_stairs",
     "shadowsandpetals:black_roof_tile_slab",
-    "shadowsandpetals:black_roof_tile_vertical_slab"
+    "shadowsandpetals:black_roof_tile_vertical_slab",
+    "shadowsandpetals:tatami",
+    "shadowsandpetals:sun_dried_tatami"
   ],
   "only_animate_on_hover": false,
   "priority": 1,

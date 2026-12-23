@@ -60,6 +60,16 @@ public final class ModBlocks {
             .register();
     public static final List<DeferredBlock<? extends Block>> LAMPS = List.of(
             BEDROOM_LAMP, DESK_LAMP, WALL_LAMP, EMERGENCY_LAMP, RECESSED_LAMP);
+    public static final DeferredBlock<TatamiSlabBlock> TATAMI = REGISTRIES
+            .block("tatami", TatamiSlabBlock::new)
+            .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB))
+            .withItem()
+            .register();
+    public static final DeferredBlock<TatamiSlabBlock> SUN_DRIED_TATAMI = REGISTRIES
+            .block("sun_dried_tatami", TatamiSlabBlock::new)
+            .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB))
+            .withItem()
+            .register();
     public static final DeferredBlock<RecessedLampCompositeBlock> RECESSED_LAMP_COMPOSITE = REGISTRIES
             .block("recessed_lamp_composite", RecessedLampCompositeBlock::new)
             .properties(p -> lampProperties().dynamicShape()

@@ -8,6 +8,7 @@ import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModItems;
 import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
@@ -22,6 +23,21 @@ public final class ModRecipeData {
     }
 
     public static void register(DatagenRecipeRegistry recipes) {
+        recipes.add(ModBlocks.TATAMI.getId(), provider -> provider
+                .shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.TATAMI.get(), 4)
+                .define('W', Items.WHEAT)
+                .define('S', ItemTags.WOODEN_SLABS)
+                .pattern("WWW")
+                .pattern("WSW")
+                .pattern("WWW")
+                .unlockedBy("has_wooden_slab", provider.hasTag(ItemTags.WOODEN_SLABS))
+                .unlockedBy("has_wheat", provider.hasItem(Items.WHEAT))
+                .save(provider.output()));
+        recipes.add(ModBlocks.SUN_DRIED_TATAMI.getId(), provider ->
+                SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModBlocks.TATAMI.get()),
+                                RecipeCategory.BUILDING_BLOCKS, ModBlocks.SUN_DRIED_TATAMI.get(), 0.1F, 200)
+                        .unlockedBy("has_tatami", provider.hasItem(ModBlocks.TATAMI.get()))
+                        .save(provider.output()));
         recipes.add(ModBlocks.BENCH.getId(), provider -> provider
                 .shaped(RecipeCategory.DECORATIONS, ModBlocks.BENCH.get(), 4)
                 .define('S', ItemTags.WOODEN_SLABS)

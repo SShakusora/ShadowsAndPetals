@@ -212,6 +212,12 @@ public final class ModBlockData {
             addTags(datagen, family.stairs(), BlockTags.STAIRS, ItemTags.STAIRS);
             addTags(datagen, family.slab(), BlockTags.SLABS, ItemTags.SLABS);
         });
+        for (var block : List.of(ModBlocks.TATAMI, ModBlocks.SUN_DRIED_TATAMI)) {
+            datagen.blockStates().add(block, provider -> TatamiModels.generate(provider, block.get()));
+            datagen.blockLoot().add(block, provider -> provider.dropSlab(block.get()));
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, block);
+            addTags(datagen, block, BlockTags.SLABS, ItemTags.SLABS);
+        }
         ModBlocks.PLASTER_FAMILIES.forEach(family -> {
             datagen.blockStates().add(family.block(), provider -> generatePlasterModels(provider, family));
             family.getBlocks().forEach(block -> {

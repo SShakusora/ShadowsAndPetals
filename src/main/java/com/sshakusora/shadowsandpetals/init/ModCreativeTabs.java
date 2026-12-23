@@ -35,6 +35,8 @@ public final class ModCreativeTabs {
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
                         ModBlocks.ROOF_TILE_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
+                        output.accept(ModBlocks.TATAMI.get());
+                        output.accept(ModBlocks.SUN_DRIED_TATAMI.get());
                         ModBlocks.CAFE_CHAIRS.values().forEach(block -> output.accept(block.get()));
                         ModBlocks.VANITY_FAMILIES.forEach(family -> output.accept(family.vanity().get()));
                         ModBlocks.SOFAS.values().forEach(block -> output.accept(block.get()));
