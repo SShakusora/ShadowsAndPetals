@@ -7,10 +7,8 @@ import com.sshakusora.shadowsandpetals.common.util.VoxelShapeUtils;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -24,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
@@ -37,7 +36,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.Set;
@@ -152,13 +150,6 @@ public class SofaBlock extends AbstractSeatBlock {
                 .setValue(WATERLOGGED, state.getValue(WATERLOGGED));
     }
 
-    private static boolean isRecolor(BlockState before, BlockState after) {
-        return before.getBlock() instanceof SofaBlock && after.getBlock() instanceof SofaBlock
-                && before.getValue(FACING) == after.getValue(FACING)
-                && before.getValue(SHAPE) == after.getValue(SHAPE)
-                && before.getValue(WATERLOGGED).equals(after.getValue(WATERLOGGED));
-    }
-
     public static DyeColor getColor(BlockState state) {
         return ((SofaBlock) state.getBlock()).getColor();
     }
@@ -228,9 +219,14 @@ public class SofaBlock extends AbstractSeatBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return super.getStateForPlacement(context)
-                .setValue(FACING, context.getHorizontalDirection().getOpposite())
-                .setValue(SHAPE, SofaShape.SINGLE);
+        Direction facing = context.getHorizontalDirection().getOpposite();
+        BlockState state = super.getStateForPlacement(context).setValue(FACING, facing);
+        if (context.isSecondaryUseActive()) {
+            // The closed SINGLE shape prevents existing neighbors from joining this placement.
+            return state;
+        }
+        return state.setValue(SHAPE, SofaConnections.shapeForPlacement(
+                context.getLevel(), context.getClickedPos(), facing));
     }
 
     @Override
@@ -240,73 +236,27 @@ public class SofaBlock extends AbstractSeatBlock {
     }
 
     @Override
-    protected void onPlace(
+    protected BlockState updateShape(
             BlockState state,
-            Level level,
+            Direction direction,
+            BlockState neighborState,
+            LevelAccessor level,
             BlockPos pos,
-            BlockState oldState,
-            boolean movedByPiston
+            BlockPos neighborPos
     ) {
-        super.onPlace(state, level, pos, oldState, movedByPiston);
-        if (level instanceof ServerLevel serverLevel && isRecolor(oldState, state)
-                && serverLevel.getBlockTicks().hasScheduledTick(pos, oldState.getBlock())) {
-            // Scheduled ticks are keyed by block type; transfer a deferred boundary retry on recolor.
-            serverLevel.scheduleTick(pos, this, 20);
+        BlockState updated = super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        if (direction.getAxis().isHorizontal()) {
+            updated = updated.setValue(SHAPE, SofaConnections.shapeAfterNeighbourChange(
+                    new SofaConnections.Section(updated.getValue(FACING), updated.getValue(SHAPE)),
+                    direction,
+                    SofaConnections.Section.of(neighborState)));
         }
-        if (level instanceof ServerLevel serverLevel
-                && oldState.getBlock() != state.getBlock()
-                && !isRecolor(oldState, state)) {
-            SofaConnectionManager.reconcileAfterPlacement(serverLevel, pos);
-        }
-    }
-
-    @Override
-    public void setPlacedBy(
-            Level level,
-            BlockPos pos,
-            BlockState state,
-            @Nullable LivingEntity placer,
-            ItemStack stack
-    ) {
-        super.setPlacedBy(level, pos, state, placer, stack);
-        if (level instanceof ServerLevel serverLevel) {
-            // NeoForge defers onPlace until after setPlacedBy for player item placement,
-            // so a sneaking placement is recorded here and honoured by onPlace.
-            boolean isolated = placer instanceof Player player && player.isSecondaryUseActive();
-            SofaConnectionManager.reconcileAfterItemPlacement(serverLevel, pos, state, isolated);
-        }
-    }
-
-    /**
-     * Recomputes the affected connection components after this sofa has been
-     * removed. The removal is never cancelled; invalid ports are closed by
-     * converting affected sections to a representable edge, corner, or single
-     * shape.
-     */
-    @Override
-    protected void onRemove(
-            BlockState state,
-            Level level,
-            BlockPos pos,
-            BlockState newState,
-            boolean movedByPiston
-    ) {
-        super.onRemove(state, level, pos, newState, movedByPiston);
-        if (level instanceof ServerLevel serverLevel
-                && state.getBlock() != newState.getBlock()
-                && !isRecolor(state, newState)) {
-            SofaConnectionManager.reconcileAfterRemoval(serverLevel, pos);
-        }
+        return updated;
     }
 
     @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
-    }
-
-    @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        SofaConnectionManager.retryDeferred(level, pos);
     }
 
     @Override

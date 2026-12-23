@@ -24,6 +24,13 @@ record SofaPort(Direction face, Direction back) {
         return rotated;
     }
 
+    /**
+     * Returns the port the neighbouring sofa needs to complete this connection.
+     */
+    SofaPort counterpart() {
+        return new SofaPort(face.getOpposite(), back);
+    }
+
     SofaPort rotateClockwise(int quarterTurns) {
         return new SofaPort(
                 rotate(face, quarterTurns),

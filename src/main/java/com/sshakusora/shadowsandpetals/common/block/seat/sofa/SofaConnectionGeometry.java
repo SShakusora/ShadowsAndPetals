@@ -1,13 +1,12 @@
 package com.sshakusora.shadowsandpetals.common.block.seat.sofa;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
 /**
- * Converts model-local sofa ports into world-space ports and matches them.
+ * Converts model-local sofa ports into world-space ports and back into shapes.
  */
 final class SofaConnectionGeometry {
     private static final Map<Direction, Map<SofaBlock.SofaShape, Set<SofaPort>>> WORLD_PORTS =
@@ -27,17 +26,6 @@ final class SofaConnectionGeometry {
             throw new IllegalArgumentException("Sofa facing must be horizontal: " + facing);
         }
         return portsForFacing.get(shape);
-    }
-
-    static boolean matches(
-            BlockPos firstPos,
-            SofaPort firstPort,
-            BlockPos secondPos,
-            SofaPort secondPort
-    ) {
-        return secondPos.equals(firstPos.relative(firstPort.face()))
-                && secondPort.face() == firstPort.face().getOpposite()
-                && secondPort.back() == firstPort.back();
     }
 
     /**
