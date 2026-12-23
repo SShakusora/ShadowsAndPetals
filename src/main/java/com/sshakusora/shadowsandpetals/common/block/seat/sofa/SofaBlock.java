@@ -254,10 +254,10 @@ public class SofaBlock extends AbstractSeatBlock {
     ) {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (level instanceof ServerLevel serverLevel) {
-            // BlockItem may apply a BLOCK_STATE component between onPlace and
-            // setPlacedBy. Reconcile again only when that final state differs
-            // from the state already processed by onPlace.
-            SofaConnectionManager.reconcileAfterItemPlacement(serverLevel, pos, state);
+            // NeoForge defers onPlace until after setPlacedBy for player item placement,
+            // so a sneaking placement is recorded here and honoured by onPlace.
+            boolean isolated = placer instanceof Player player && player.isSecondaryUseActive();
+            SofaConnectionManager.reconcileAfterItemPlacement(serverLevel, pos, state, isolated);
         }
     }
 

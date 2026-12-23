@@ -22,6 +22,8 @@ final class SofaConnectionManager {
             Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
     private static final Map<ServerLevel, Map<BlockPos, PendingPlacement>> PENDING_PLACEMENTS =
             new WeakHashMap<>();
+    private static final Map<ServerLevel, Map<BlockPos, Long>> ISOLATED_PLACEMENTS =
+            new WeakHashMap<>();
 
     private SofaConnectionManager() {
     }
@@ -31,7 +33,9 @@ final class SofaConnectionManager {
         if (!(state.getBlock() instanceof SofaBlock)) {
             return;
         }
-        reconcile(level, placedPos);
+        // A repair closes unmatched ports without creating new connections.
+        reconcile(level, placedPos, takeIsolatedPlacement(level, placedPos)
+                ? MutationKind.REPAIR : MutationKind.PLACEMENT);
         BlockState reconciledState = level.getBlockState(placedPos);
         if (reconciledState.getBlock() instanceof SofaBlock) {
             rememberPlacement(level, placedPos, reconciledState);
@@ -39,17 +43,23 @@ final class SofaConnectionManager {
     }
 
     /**
-     * Completes the item-placement lifecycle. BlockItem invokes onPlace before
-     * applying a possible BLOCK_STATE component, so a matching post-onPlace
-     * state means onPlace already performed the complete reconciliation.
+     * Completes the item-placement lifecycle. NeoForge captures player item
+     * placements and invokes onPlace after setPlacedBy, so an isolated placement
+     * is only recorded here. When BlockItem is placed without capturing, onPlace
+     * has already run and a matching state needs no further reconciliation.
      */
     static void reconcileAfterItemPlacement(
             ServerLevel level,
             BlockPos placedPos,
-            BlockState placedState
+            BlockState placedState,
+            boolean isolated
     ) {
         PendingPlacement pending = takePendingPlacement(level, placedPos);
         if (pending != null && pending.matches(placedState)) {
+            return;
+        }
+        if (pending == null && isolated) {
+            isolatedFor(level).put(placedPos.immutable(), level.getGameTime());
             return;
         }
         reconcile(level, placedPos);
@@ -57,6 +67,7 @@ final class SofaConnectionManager {
 
     static void reconcileAfterRemoval(ServerLevel level, BlockPos removedPos) {
         takePendingPlacement(level, removedPos);
+        takeIsolatedPlacement(level, removedPos);
         // A retry tick belongs to a block type and disappears if its anchor is removed.
         // Move affected retries before repairing this removal.
         for (var entry : new ArrayList<>(deferredFor(level).entrySet())) {
@@ -174,6 +185,19 @@ final class SofaConnectionManager {
         long currentTick = level.getGameTime();
         pending.entrySet().removeIf(entry -> entry.getValue().tick() != currentTick);
         return pending;
+    }
+
+    private static boolean takeIsolatedPlacement(ServerLevel level, BlockPos pos) {
+        return isolatedFor(level).remove(pos) != null;
+    }
+
+    private static Map<BlockPos, Long> isolatedFor(ServerLevel level) {
+        Map<BlockPos, Long> isolated = ISOLATED_PLACEMENTS.computeIfAbsent(
+                level,
+                ignored -> new HashMap<>());
+        long currentTick = level.getGameTime();
+        isolated.values().removeIf(tick -> tick != currentTick);
+        return isolated;
     }
 
     private static SofaConnectionPlanner.SofaLayout layout(ServerLevel level) {
