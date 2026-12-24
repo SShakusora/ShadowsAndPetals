@@ -7,20 +7,24 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.world.item.DyeColor;
 import net.neoforged.neoforge.client.event.ModelEvent;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 public final class WindChimeModels {
     private static final ModelResourceLocation ITEM_BODY = ModelResourceLocation.standalone(
             ShadowsAndPetals.asResource("item/wind_chime/body"));
+    private static final Map<DyeColor, ModelResourceLocation> BODIES = partIds("body");
+    private static final Map<DyeColor, ModelResourceLocation> MAIN_RIBBONS = partIds("main_ribbon");
+    private static final Map<DyeColor, ModelResourceLocation> VANES = partIds("vane");
 
     private WindChimeModels() {
     }
 
     public static void registerAdditional(ModelEvent.RegisterAdditional event) {
         event.register(ITEM_BODY);
-        for (DyeColor color : DyeColor.values()) {
-            event.register(partId("body", color));
-            event.register(partId("main_ribbon", color));
-            event.register(partId("vane", color));
-        }
+        BODIES.values().forEach(event::register);
+        MAIN_RIBBONS.values().forEach(event::register);
+        VANES.values().forEach(event::register);
     }
 
     public static BakedModel itemBody() {
@@ -28,23 +32,27 @@ public final class WindChimeModels {
     }
 
     public static BakedModel body(DyeColor ribbon) {
-        return get(partId("body", ribbon));
+        return get(BODIES.get(ribbon));
     }
 
     public static BakedModel mainRibbon(DyeColor ribbon) {
-        return get(partId("main_ribbon", ribbon));
+        return get(MAIN_RIBBONS.get(ribbon));
     }
 
     public static BakedModel vane(DyeColor vane) {
-        return get(partId("vane", vane));
+        return get(VANES.get(vane));
     }
 
     private static BakedModel get(ModelResourceLocation id) {
         return Minecraft.getInstance().getModelManager().getModel(id);
     }
 
-    private static ModelResourceLocation partId(String part, DyeColor color) {
-        return ModelResourceLocation.standalone(
-                ShadowsAndPetals.asResource("block/wind_chime/" + part + "_" + color.getName()));
+    private static Map<DyeColor, ModelResourceLocation> partIds(String part) {
+        Map<DyeColor, ModelResourceLocation> ids = new EnumMap<>(DyeColor.class);
+        for (DyeColor color : DyeColor.values()) {
+            ids.put(color, ModelResourceLocation.standalone(
+                    ShadowsAndPetals.asResource("block/wind_chime/" + part + "_" + color.getName())));
+        }
+        return ids;
     }
 }
