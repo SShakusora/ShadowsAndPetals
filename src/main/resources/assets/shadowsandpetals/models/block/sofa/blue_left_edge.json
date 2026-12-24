@@ -7,6 +7,7 @@
     48
   ],
   "textures": {
+    "particle": "minecraft:block/blue_wool",
     "sofaleftedge": "shadowsandpetals:block/sofa/blue"
   },
   "display": {

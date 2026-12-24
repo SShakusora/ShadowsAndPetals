@@ -7,6 +7,7 @@
     48
   ],
   "textures": {
+    "particle": "minecraft:block/orange_wool",
     "sofaoutercorner": "shadowsandpetals:block/sofa/orange"
   },
   "display": {
