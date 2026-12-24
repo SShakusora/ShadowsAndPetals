@@ -16,6 +16,8 @@ import com.sshakusora.shadowsandpetals.client.model.rockery.RockeryModels;
 import com.sshakusora.shadowsandpetals.client.model.shishiodoshi.ShishiOdoshiModels;
 import com.sshakusora.shadowsandpetals.client.model.sofa.SofaModels;
 import com.sshakusora.shadowsandpetals.client.model.vanity.VanityModels;
+import com.sshakusora.shadowsandpetals.client.model.windchime.WindChimeItemClientExtensions;
+import com.sshakusora.shadowsandpetals.client.model.windchime.WindChimeModels;
 import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
 import com.sshakusora.shadowsandpetals.client.particle.FallingLeafParticle;
 import com.sshakusora.shadowsandpetals.client.renderer.BonsaiBlockTintSources;
@@ -23,6 +25,7 @@ import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntity
 import com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi.ShishiOdoshiBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi.ShishiOdoshiPipeBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.vanity.VanityBlockEntityRenderer;
+import com.sshakusora.shadowsandpetals.client.renderer.windchime.WindChimeBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.tooltip.ClientRockeryTooltip;
 import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampCompositeBlock;
 import com.sshakusora.shadowsandpetals.common.item.RockeryBlockItem;
@@ -54,6 +57,7 @@ public final class ModClientEvents {
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerItem(new HedgeItemClientExtensions(), ModBlocks.HEDGE.get().asItem(), ModBlocks.TALL_HEDGE.get().asItem());
+        event.registerItem(new WindChimeItemClientExtensions(), ModBlocks.WIND_CHIME.get().asItem());
         event.registerItem(new HammerClientExtensions(), ModItems.HAMMER.get(), ModItems.CHISEL.get());
         event.registerBlock(new HedgeBlockClientExtensions(), ModBlocks.TALL_HEDGE.get());
     }
@@ -77,6 +81,7 @@ public final class ModClientEvents {
         BonsaiModels.registerAdditional(event);
         RecessedLampModels.registerAdditional(event);
         ShishiOdoshiModels.registerAdditional(event);
+        WindChimeModels.registerAdditional(event);
     }
 
     @SubscribeEvent
@@ -108,6 +113,7 @@ public final class ModClientEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.VANITY.get(), VanityBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SHISHI_ODOSHI.get(), ShishiOdoshiBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SHISHI_ODOSHI_PIPE.get(), ShishiOdoshiPipeBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.WIND_CHIME.get(), WindChimeBlockEntityRenderer::new);
         event.registerEntityRenderer(ModEntities.SEAT.get(), NoopRenderer::new);
     }
 

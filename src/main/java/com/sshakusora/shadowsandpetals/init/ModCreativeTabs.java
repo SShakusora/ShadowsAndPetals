@@ -39,6 +39,7 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.BONSAI.get());
                         output.accept(ModBlocks.SHISHI_ODOSHI.get());
                         output.accept(ModBlocks.SHISHI_ODOSHI_PIPE.get());
+                        output.accept(ModBlocks.WIND_CHIME.get());
                         output.accept(ModItems.HAMMER.get());
                         output.accept(ModItems.CHISEL.get());
                         RockeryDimensions.ALL.forEach(size -> output.accept(RockeryBlockItem.create(size)));

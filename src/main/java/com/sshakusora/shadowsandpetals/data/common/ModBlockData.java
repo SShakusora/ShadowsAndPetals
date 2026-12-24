@@ -156,6 +156,11 @@ public final class ModBlockData {
             datagen.blockLoot().dropSelf(block);
             datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, block);
         }
+        datagen.blockStates().add(ModBlocks.WIND_CHIME,
+                provider -> WindChimeModels.generate(provider, ModBlocks.WIND_CHIME.get()));
+        datagen.blockLoot().dropSelf(ModBlocks.WIND_CHIME);
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, ModBlocks.WIND_CHIME);
+        datagen.blockTags().add(ModTags.Blocks.WOOD_POST_HANGING_CONNECTIONS, ModBlocks.WIND_CHIME);
         datagen.blockStates().add(ModBlocks.ROCKERY,
                 provider -> RockeryModels.generate(provider, ModBlocks.ROCKERY.get()));
         datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, ModBlocks.ROCKERY);

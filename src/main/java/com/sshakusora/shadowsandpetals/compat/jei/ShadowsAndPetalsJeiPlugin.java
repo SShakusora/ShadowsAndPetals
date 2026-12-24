@@ -3,8 +3,10 @@ package com.sshakusora.shadowsandpetals.compat.jei;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
 import com.sshakusora.shadowsandpetals.common.block.rockery.RockeryDimensions;
+import com.sshakusora.shadowsandpetals.common.block.windchime.WindChimeColors;
 import com.sshakusora.shadowsandpetals.common.item.RockeryBlockItem;
 import com.sshakusora.shadowsandpetals.common.recipe.HedgeRecipe;
+import com.sshakusora.shadowsandpetals.common.recipe.WindChimeDyeRecipe;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModItems;
 import mezz.jei.api.IModPlugin;
@@ -32,6 +34,10 @@ public final class ShadowsAndPetalsJeiPlugin implements IModPlugin {
         registration.registerSubtypeInterpreter(ModBlocks.TALL_HEDGE.get().asItem(), subtype);
         registration.registerSubtypeInterpreter(ModBlocks.ROCKERY.get().asItem(),
                 (stack, context) -> RockeryBlockItem.getSize(stack).suffix());
+        registration.registerSubtypeInterpreter(ModBlocks.WIND_CHIME.get().asItem(), (stack, context) -> {
+            WindChimeColors colors = WindChimeColors.fromStack(stack);
+            return colors.ribbon().getName() + ":" + colors.vane().getName();
+        });
     }
 
     @Override
@@ -52,5 +58,6 @@ public final class ShadowsAndPetalsJeiPlugin implements IModPlugin {
     @Override
     public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration registration) {
         registration.getCraftingCategory().addExtension(HedgeRecipe.class, HedgeRecipeExtension.INSTANCE);
+        registration.getCraftingCategory().addExtension(WindChimeDyeRecipe.class, WindChimeDyeRecipeExtension.INSTANCE);
     }
 }

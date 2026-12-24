@@ -325,6 +325,7 @@
   "block.shadowsandpetals.white_roof_tile_stairs": "白色瓦楼梯",
   "block.shadowsandpetals.white_roof_tile_vertical_slab": "竖直白色瓦台阶",
   "block.shadowsandpetals.white_sofa": "白色沙发",
+  "block.shadowsandpetals.wind_chime": "风铃",
   "block.shadowsandpetals.yellow_cafe_chair": "黄色咖啡椅",
   "block.shadowsandpetals.yellow_plaster": "黄色灰泥块",
   "block.shadowsandpetals.yellow_plaster_loophole": "黄色灰泥射击孔",
@@ -374,6 +375,9 @@
   "shadowsandpetals.creative_tab.other": "其他",
   "shadowsandpetals.creative_tab.tradition": "传统",
   "subtitles.shadowsandpetals.shishi_odoshi": "添水：敲击",
+  "subtitles.shadowsandpetals.wind_chime": "风铃：铃响",
   "tooltip.shadowsandpetals.rockery.preview": "按住 [%s] 显示预览",
-  "tooltip.shadowsandpetals.rockery.size": "尺寸：%s×%s×%s"
+  "tooltip.shadowsandpetals.rockery.size": "尺寸：%s×%s×%s",
+  "tooltip.shadowsandpetals.wind_chime.ribbon_color": "悬绳：%s",
+  "tooltip.shadowsandpetals.wind_chime.vane_color": "短册：%s"
 }

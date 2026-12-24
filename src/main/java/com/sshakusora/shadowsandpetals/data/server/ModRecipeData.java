@@ -4,6 +4,7 @@ import com.sshakusora.registration.datagen.DatagenRecipeRegistry;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.IngotPileBlock;
 import com.sshakusora.shadowsandpetals.common.recipe.HedgeRecipe;
+import com.sshakusora.shadowsandpetals.common.recipe.WindChimeDyeRecipe;
 import com.sshakusora.shadowsandpetals.common.util.WoolUtils;
 import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
@@ -22,6 +23,7 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 
+import java.util.Map;
 import java.util.function.Supplier;
 
 public final class ModRecipeData {
@@ -67,6 +69,23 @@ public final class ModRecipeData {
                 .pattern("B")
                 .unlockedBy("has_bamboo", provider.hasItem(Items.BAMBOO))
                 .save(provider.output()));
+        recipes.add(ModBlocks.WIND_CHIME.getId(), provider -> provider
+                .shaped(RecipeCategory.DECORATIONS, ModBlocks.WIND_CHIME.get())
+                .define('S', Items.STRING)
+                .define('G', Items.GLASS_PANE)
+                .define('A', Items.AMETHYST_SHARD)
+                .define('P', Items.PAPER)
+                .pattern(" S ")
+                .pattern("GAG")
+                .pattern(" P ")
+                .unlockedBy("has_amethyst_shard", provider.hasItem(Items.AMETHYST_SHARD))
+                .save(provider.output()));
+        Map.of("ribbon", WindChimeDyeRecipe.Target.RIBBON,
+                "vane", WindChimeDyeRecipe.Target.VANE,
+                "dual", WindChimeDyeRecipe.Target.BOTH).forEach((name, target) -> {
+            var id = ShadowsAndPetals.asResource("wind_chime_" + name + "_dyeing");
+            recipes.add(id, provider -> provider.output().accept(id, new WindChimeDyeRecipe(target), null));
+        });
         recipes.add(ModItems.HAMMER.getId(), provider -> provider
                 .shaped(RecipeCategory.TOOLS, ModItems.HAMMER.get())
                 .define('A', ModItems.ALUMINUM_INGOT.get())

@@ -16,9 +16,11 @@ import com.sshakusora.shadowsandpetals.common.block.seat.sofa.SofaBlock;
 import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiBlock;
 import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiPipeBlock;
 import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
+import com.sshakusora.shadowsandpetals.common.block.windchime.WindChimeBlock;
 import com.sshakusora.shadowsandpetals.common.item.HedgeItem;
 import com.sshakusora.shadowsandpetals.common.item.RecessedLampBlockItem;
 import com.sshakusora.shadowsandpetals.common.item.RockeryBlockItem;
+import com.sshakusora.shadowsandpetals.common.item.WindChimeItem;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.DoubleHighBlockItem;
@@ -337,6 +339,15 @@ public final class ModBlocks {
                             .mapColor(MapColor.PLANT)
                             .noOcclusion())
                     .withItem()
+                    .register();
+    public static final DeferredBlock<WindChimeBlock> WIND_CHIME =
+            REGISTRIES.block("wind_chime", WindChimeBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.of()
+                            .strength(1.0F)
+                            .sound(SoundType.GLASS)
+                            .mapColor(MapColor.NONE)
+                            .noOcclusion())
+                    .withCustomItem(block -> new WindChimeItem(block, new Item.Properties()))
                     .register();
     public static final DeferredBlock<RockeryBlock> ROCKERY =
             REGISTRIES.block("rockery", RockeryBlock::new)

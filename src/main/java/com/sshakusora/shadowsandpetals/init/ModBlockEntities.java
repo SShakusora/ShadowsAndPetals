@@ -48,6 +48,12 @@ public final class ModBlockEntities {
                     .validBlocks(ModBlocks.ROCKERY)
                     .register();
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindChimeBlockEntity>> WIND_CHIME =
+            REGISTRIES.<WindChimeBlockEntity>blockEntity("wind_chime")
+                    .factory(WindChimeBlockEntity::new)
+                    .validBlocks(ModBlocks.WIND_CHIME)
+                    .register();
+
     private ModBlockEntities() {
     }
 

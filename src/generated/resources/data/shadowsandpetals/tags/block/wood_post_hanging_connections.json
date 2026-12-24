@@ -2,6 +2,7 @@
   "values": [
     "minecraft:lantern",
     "minecraft:soul_lantern",
+    "shadowsandpetals:wind_chime",
     "#minecraft:ceiling_hanging_signs"
   ]
 }

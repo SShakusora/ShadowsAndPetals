@@ -140,7 +140,8 @@ public class CreativeTabSectionsProvider implements DataProvider {
                         ModBlocks.ROCKERY.get(),
                         ModBlocks.BONSAI.get(),
                         ModBlocks.SHISHI_ODOSHI.get(),
-                        ModBlocks.SHISHI_ODOSHI_PIPE.get())
+                        ModBlocks.SHISHI_ODOSHI_PIPE.get(),
+                        ModBlocks.WIND_CHIME.get())
                 .build());
 
         output.accept(CreativeTabSection.builder()

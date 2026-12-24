@@ -12,7 +12,8 @@
     "shadowsandpetals:rockery",
     "shadowsandpetals:bonsai",
     "shadowsandpetals:shishi_odoshi",
-    "shadowsandpetals:shishi_odoshi_pipe"
+    "shadowsandpetals:shishi_odoshi_pipe",
+    "shadowsandpetals:wind_chime"
   ],
   "only_animate_on_hover": false,
   "priority": 3,
