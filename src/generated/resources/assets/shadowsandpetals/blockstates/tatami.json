@@ -1,49 +1,25 @@
 {
   "variants": {
-    "facing=east,type=bottom": {
+    "axis=x,type=bottom": {
       "model": "shadowsandpetals:block/tatami/tatami_bottom",
       "y": 90
     },
-    "facing=east,type=double": {
+    "axis=x,type=double": {
       "model": "shadowsandpetals:block/tatami/tatami_double",
       "y": 90
     },
-    "facing=east,type=top": {
+    "axis=x,type=top": {
       "model": "shadowsandpetals:block/tatami/tatami_top",
       "y": 90
     },
-    "facing=north,type=bottom": {
+    "axis=z,type=bottom": {
       "model": "shadowsandpetals:block/tatami/tatami_bottom"
     },
-    "facing=north,type=double": {
+    "axis=z,type=double": {
       "model": "shadowsandpetals:block/tatami/tatami_double"
     },
-    "facing=north,type=top": {
+    "axis=z,type=top": {
       "model": "shadowsandpetals:block/tatami/tatami_top"
-    },
-    "facing=south,type=bottom": {
-      "model": "shadowsandpetals:block/tatami/tatami_bottom",
-      "y": 180
-    },
-    "facing=south,type=double": {
-      "model": "shadowsandpetals:block/tatami/tatami_double",
-      "y": 180
-    },
-    "facing=south,type=top": {
-      "model": "shadowsandpetals:block/tatami/tatami_top",
-      "y": 180
-    },
-    "facing=west,type=bottom": {
-      "model": "shadowsandpetals:block/tatami/tatami_bottom",
-      "y": 270
-    },
-    "facing=west,type=double": {
-      "model": "shadowsandpetals:block/tatami/tatami_double",
-      "y": 270
-    },
-    "facing=west,type=top": {
-      "model": "shadowsandpetals:block/tatami/tatami_top",
-      "y": 270
     }
   }
 }

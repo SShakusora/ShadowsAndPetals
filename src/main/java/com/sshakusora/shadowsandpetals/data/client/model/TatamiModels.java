@@ -29,19 +29,9 @@ public final class TatamiModels {
                 case DOUBLE -> full;
             };
             return ConfiguredModel.builder().modelFile(model)
-                    .rotationY(facingRotation(state.getValue(TatamiSlabBlock.FACING)))
+                    .rotationY(state.getValue(TatamiSlabBlock.HORIZONTAL_AXIS) == Direction.Axis.Z ? 0 : 90)
                     .build();
         }, TatamiSlabBlock.WATERLOGGED);
         generator.simpleBlockItem(block, bottom);
-    }
-
-    private static int facingRotation(Direction facing) {
-        return switch (facing) {
-            case NORTH -> 0;
-            case EAST -> 90;
-            case SOUTH -> 180;
-            case WEST -> 270;
-            default -> throw new IllegalArgumentException("Tatami facing must be horizontal: " + facing);
-        };
     }
 }
