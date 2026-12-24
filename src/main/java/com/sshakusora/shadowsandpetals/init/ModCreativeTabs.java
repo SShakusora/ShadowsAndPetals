@@ -35,6 +35,8 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.RICE_BALL.get());
                         output.accept(ModItems.CLAM.get());
                         output.accept(ModBlocks.BONSAI.get());
+                        output.accept(ModBlocks.SHISHI_ODOSHI.get());
+                        output.accept(ModBlocks.SHISHI_ODOSHI_PIPE.get());
                         output.accept(ModBlocks.BENCH.get());
                         ModBlocks.METAL_BLOCKS.forEach(block -> output.accept(block.get()));
                         ModBlocks.TREE_FAMILIES.forEach(family ->

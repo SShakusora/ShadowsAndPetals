@@ -30,6 +30,18 @@ public final class ModBlockEntities {
                     .validBlocks(ModBlocks.BONSAI)
                     .register();
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShishiOdoshiBlockEntity>> SHISHI_ODOSHI =
+            REGISTRIES.<ShishiOdoshiBlockEntity>blockEntity("shishi_odoshi")
+                    .factory(ShishiOdoshiBlockEntity::new)
+                    .validBlocks(ModBlocks.SHISHI_ODOSHI)
+                    .register();
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShishiOdoshiPipeBlockEntity>> SHISHI_ODOSHI_PIPE =
+            REGISTRIES.<ShishiOdoshiPipeBlockEntity>blockEntity("shishi_odoshi_pipe")
+                    .factory(ShishiOdoshiPipeBlockEntity::new)
+                    .validBlocks(ModBlocks.SHISHI_ODOSHI_PIPE)
+                    .register();
+
     private ModBlockEntities() {
     }
 

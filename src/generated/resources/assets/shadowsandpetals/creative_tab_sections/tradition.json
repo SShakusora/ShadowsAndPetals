@@ -7,7 +7,9 @@
   },
   "frame_time": 3,
   "items": [
-    "shadowsandpetals:bonsai"
+    "shadowsandpetals:bonsai",
+    "shadowsandpetals:shishi_odoshi",
+    "shadowsandpetals:shishi_odoshi_pipe"
   ],
   "only_animate_on_hover": false,
   "priority": 3,

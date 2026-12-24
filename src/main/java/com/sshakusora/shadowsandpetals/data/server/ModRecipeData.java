@@ -52,6 +52,21 @@ public final class ModRecipeData {
                 .pattern("ASA")
                 .unlockedBy("has_wooden_slab", provider.hasTag(ItemTags.WOODEN_SLABS))
                 .save(provider.output()));
+        recipes.add(ModBlocks.SHISHI_ODOSHI.getId(), provider -> provider
+                .shaped(RecipeCategory.DECORATIONS, ModBlocks.SHISHI_ODOSHI.get())
+                .define('B', Items.BAMBOO)
+                .define('S', Items.COBBLESTONE)
+                .pattern("BBB")
+                .pattern("SSS")
+                .unlockedBy("has_bamboo", provider.hasItem(Items.BAMBOO))
+                .save(provider.output()));
+        recipes.add(ModBlocks.SHISHI_ODOSHI_PIPE.getId(), provider -> provider
+                .shaped(RecipeCategory.DECORATIONS, ModBlocks.SHISHI_ODOSHI_PIPE.get())
+                .define('B', Items.BAMBOO)
+                .pattern("B")
+                .pattern("B")
+                .unlockedBy("has_bamboo", provider.hasItem(Items.BAMBOO))
+                .save(provider.output()));
         ModBlocks.VANITY_FAMILIES.forEach(family -> recipes.add(family.vanity().getId(), provider -> provider
                 .shaped(RecipeCategory.DECORATIONS, family.vanity().get())
                 .define('S', family.slab().get())

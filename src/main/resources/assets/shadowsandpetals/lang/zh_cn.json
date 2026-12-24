@@ -275,6 +275,8 @@
   "block.shadowsandpetals.sakura_window_pane": "樱木窗格",
   "block.shadowsandpetals.sakura_wood": "樱木木块",
   "block.shadowsandpetals.sakura_wood_post": "樱花木柱",
+  "block.shadowsandpetals.shishi_odoshi": "添水",
+  "block.shadowsandpetals.shishi_odoshi_pipe": "添水竹管",
   "block.shadowsandpetals.spruce_casement_window": "云杉木平开窗",
   "block.shadowsandpetals.spruce_vanity": "云杉木梳妆台",
   "block.shadowsandpetals.spruce_window_pane": "云杉木窗格",
@@ -365,5 +367,6 @@
   "shadowsandpetals.creative_tab.furnishing": "家具",
   "shadowsandpetals.creative_tab.nature": "自然",
   "shadowsandpetals.creative_tab.other": "其他",
-  "shadowsandpetals.creative_tab.tradition": "传统"
+  "shadowsandpetals.creative_tab.tradition": "传统",
+  "subtitles.shadowsandpetals.shishi_odoshi": "添水：敲击"
 }

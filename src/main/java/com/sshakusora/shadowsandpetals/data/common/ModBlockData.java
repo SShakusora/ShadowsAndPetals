@@ -148,6 +148,14 @@ public final class ModBlockData {
         datagen.blockStates().add(ModBlocks.BONSAI, BonsaiModels::generate);
         datagen.blockLoot().dropSelf(ModBlocks.BONSAI);
         datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, ModBlocks.BONSAI);
+        datagen.blockStates().add(ModBlocks.SHISHI_ODOSHI, provider ->
+                ShishiOdoshiModels.generate(provider, ModBlocks.SHISHI_ODOSHI.get()));
+        datagen.blockStates().add(ModBlocks.SHISHI_ODOSHI_PIPE, provider ->
+                ShishiOdoshiModels.generatePipe(provider, ModBlocks.SHISHI_ODOSHI_PIPE.get()));
+        for (var block : List.of(ModBlocks.SHISHI_ODOSHI, ModBlocks.SHISHI_ODOSHI_PIPE)) {
+            datagen.blockLoot().dropSelf(block);
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, block);
+        }
         datagen.blockLoot().dropSelf(ModBlocks.HEDGE);
         datagen.blockLoot().add(ModBlocks.TALL_HEDGE, provider -> provider.addTable(ModBlocks.TALL_HEDGE.get(),
                 LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))

@@ -11,12 +11,15 @@ import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientExtensi
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeModels;
 import com.sshakusora.shadowsandpetals.client.model.rawconcrete.RawConcreteModels;
 import com.sshakusora.shadowsandpetals.client.model.recessedlamp.RecessedLampModels;
+import com.sshakusora.shadowsandpetals.client.model.shishiodoshi.ShishiOdoshiModels;
 import com.sshakusora.shadowsandpetals.client.model.sofa.SofaModels;
 import com.sshakusora.shadowsandpetals.client.model.vanity.VanityModels;
 import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
 import com.sshakusora.shadowsandpetals.client.particle.FallingLeafParticle;
 import com.sshakusora.shadowsandpetals.client.renderer.BonsaiBlockTintSources;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
+import com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi.ShishiOdoshiBlockEntityRenderer;
+import com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi.ShishiOdoshiPipeBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.vanity.VanityBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampCompositeBlock;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
@@ -60,6 +63,7 @@ public final class ModClientEvents {
         HedgeModels.registerAdditional(event);
         BonsaiModels.registerAdditional(event);
         RecessedLampModels.registerAdditional(event);
+        ShishiOdoshiModels.registerAdditional(event);
     }
 
     @SubscribeEvent
@@ -88,6 +92,8 @@ public final class ModClientEvents {
     public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.CASEMENT_WINDOW.get(), CasementWindowBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.VANITY.get(), VanityBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SHISHI_ODOSHI.get(), ShishiOdoshiBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SHISHI_ODOSHI_PIPE.get(), ShishiOdoshiPipeBlockEntityRenderer::new);
         event.registerEntityRenderer(ModEntities.SEAT.get(), NoopRenderer::new);
     }
 

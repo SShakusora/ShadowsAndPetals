@@ -12,6 +12,8 @@ import com.sshakusora.shadowsandpetals.common.block.lamp.*;
 import com.sshakusora.shadowsandpetals.common.block.seat.BenchBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.CafeChairBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.sofa.SofaBlock;
+import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiBlock;
+import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiPipeBlock;
 import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
 import com.sshakusora.shadowsandpetals.common.item.HedgeItem;
 import com.sshakusora.shadowsandpetals.common.item.RecessedLampBlockItem;
@@ -314,6 +316,24 @@ public final class ModBlocks {
                             .mapColor(MapColor.STONE)
                             .noOcclusion()
                             .pushReaction(PushReaction.DESTROY))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<ShishiOdoshiBlock> SHISHI_ODOSHI =
+            REGISTRIES.block("shishi_odoshi", ShishiOdoshiBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.of()
+                            .strength(2.0F, 3.0F)
+                            .sound(SoundType.BAMBOO)
+                            .mapColor(MapColor.STONE)
+                            .noOcclusion())
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<ShishiOdoshiPipeBlock> SHISHI_ODOSHI_PIPE =
+            REGISTRIES.block("shishi_odoshi_pipe", ShishiOdoshiPipeBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.of()
+                            .strength(1.0F, 1.5F)
+                            .sound(SoundType.BAMBOO)
+                            .mapColor(MapColor.PLANT)
+                            .noOcclusion())
                     .withItem()
                     .register();
     public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SAKURA_LOG =

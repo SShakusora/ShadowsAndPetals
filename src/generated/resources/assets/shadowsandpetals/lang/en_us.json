@@ -275,6 +275,8 @@
   "block.shadowsandpetals.sakura_window_pane": "Sakura Window Pane",
   "block.shadowsandpetals.sakura_wood": "Sakura Wood",
   "block.shadowsandpetals.sakura_wood_post": "Sakura Wood Post",
+  "block.shadowsandpetals.shishi_odoshi": "Shishi Odoshi",
+  "block.shadowsandpetals.shishi_odoshi_pipe": "Shishi Odoshi Pipe",
   "block.shadowsandpetals.spruce_casement_window": "Spruce Casement Window",
   "block.shadowsandpetals.spruce_vanity": "Spruce Vanity",
   "block.shadowsandpetals.spruce_window_pane": "Spruce Window Pane",
@@ -364,5 +366,6 @@
   "shadowsandpetals.creative_tab.furnishing": "Furnishing",
   "shadowsandpetals.creative_tab.nature": "Nature",
   "shadowsandpetals.creative_tab.other": "Other",
-  "shadowsandpetals.creative_tab.tradition": "Tradition"
+  "shadowsandpetals.creative_tab.tradition": "Tradition",
+  "subtitles.shadowsandpetals.shishi_odoshi": "Shishi-odoshi clacks"
 }
