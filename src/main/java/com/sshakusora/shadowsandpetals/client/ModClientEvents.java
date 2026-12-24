@@ -3,6 +3,7 @@ package com.sshakusora.shadowsandpetals.client;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.api.client.BlockHighlightRenderable;
 import com.sshakusora.shadowsandpetals.client.creativetab.CreativeTabSections;
+import com.sshakusora.shadowsandpetals.client.item.HammerClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.bonsai.BonsaiModels;
 import com.sshakusora.shadowsandpetals.client.model.bonsai.BonsaiTreeGeometryCache;
 import com.sshakusora.shadowsandpetals.client.model.casementwindow.CasementWindowModels;
@@ -11,6 +12,7 @@ import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientExtensi
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeModels;
 import com.sshakusora.shadowsandpetals.client.model.rawconcrete.RawConcreteModels;
 import com.sshakusora.shadowsandpetals.client.model.recessedlamp.RecessedLampModels;
+import com.sshakusora.shadowsandpetals.client.model.rockery.RockeryModels;
 import com.sshakusora.shadowsandpetals.client.model.shishiodoshi.ShishiOdoshiModels;
 import com.sshakusora.shadowsandpetals.client.model.sofa.SofaModels;
 import com.sshakusora.shadowsandpetals.client.model.vanity.VanityModels;
@@ -21,11 +23,10 @@ import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntity
 import com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi.ShishiOdoshiBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi.ShishiOdoshiPipeBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.vanity.VanityBlockEntityRenderer;
+import com.sshakusora.shadowsandpetals.client.tooltip.ClientRockeryTooltip;
 import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampCompositeBlock;
-import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
-import com.sshakusora.shadowsandpetals.init.ModBlocks;
-import com.sshakusora.shadowsandpetals.init.ModEntities;
-import com.sshakusora.shadowsandpetals.init.ModParticles;
+import com.sshakusora.shadowsandpetals.common.item.RockeryBlockItem;
+import com.sshakusora.shadowsandpetals.init.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.entity.NoopRenderer;
@@ -53,7 +54,18 @@ public final class ModClientEvents {
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerItem(new HedgeItemClientExtensions(), ModBlocks.HEDGE.get().asItem(), ModBlocks.TALL_HEDGE.get().asItem());
+        event.registerItem(new HammerClientExtensions(), ModItems.HAMMER.get(), ModItems.CHISEL.get());
         event.registerBlock(new HedgeBlockClientExtensions(), ModBlocks.TALL_HEDGE.get());
+    }
+
+    @SubscribeEvent
+    public static void registerTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
+        event.register(RockeryBlockItem.Preview.class, ClientRockeryTooltip::new);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void beforeTooltip(RenderTooltipEvent.Pre event) {
+        ClientRockeryTooltip.updateWidth(event);
     }
 
     @SubscribeEvent
@@ -61,6 +73,7 @@ public final class ModClientEvents {
         WoodPostModels.registerAdditional(event);
         VanityModels.registerAdditional(event);
         HedgeModels.registerAdditional(event);
+        RockeryModels.registerAdditional(event);
         BonsaiModels.registerAdditional(event);
         RecessedLampModels.registerAdditional(event);
         ShishiOdoshiModels.registerAdditional(event);
@@ -75,6 +88,7 @@ public final class ModClientEvents {
         BonsaiModels.modifyBakingResult(event);
         RecessedLampModels.modifyBakingResult(event);
         SofaModels.modifyBakingResult(event);
+        RockeryModels.modifyBakingResult(event);
     }
 
     @SubscribeEvent

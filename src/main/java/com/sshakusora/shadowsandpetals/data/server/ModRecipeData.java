@@ -67,6 +67,22 @@ public final class ModRecipeData {
                 .pattern("B")
                 .unlockedBy("has_bamboo", provider.hasItem(Items.BAMBOO))
                 .save(provider.output()));
+        recipes.add(ModItems.HAMMER.getId(), provider -> provider
+                .shaped(RecipeCategory.TOOLS, ModItems.HAMMER.get())
+                .define('A', ModItems.ALUMINUM_INGOT.get())
+                .define('S', Items.STICK)
+                .pattern("AAA")
+                .pattern("ASA")
+                .pattern(" S ")
+                .unlockedBy("has_aluminum_ingot", provider.hasItem(ModItems.ALUMINUM_INGOT.get()))
+                .save(provider.output()));
+        recipes.add(ModItems.CHISEL.getId(), provider -> provider
+                .shaped(RecipeCategory.TOOLS, ModItems.CHISEL.get())
+                .define('A', ModItems.ALUMINUM_INGOT.get())
+                .pattern("A")
+                .pattern("A")
+                .unlockedBy("has_aluminum_ingot", provider.hasItem(ModItems.ALUMINUM_INGOT.get()))
+                .save(provider.output()));
         ModBlocks.VANITY_FAMILIES.forEach(family -> recipes.add(family.vanity().getId(), provider -> provider
                 .shaped(RecipeCategory.DECORATIONS, family.vanity().get())
                 .define('S', family.slab().get())

@@ -156,6 +156,11 @@ public final class ModBlockData {
             datagen.blockLoot().dropSelf(block);
             datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, block);
         }
+        datagen.blockStates().add(ModBlocks.ROCKERY,
+                provider -> RockeryModels.generate(provider, ModBlocks.ROCKERY.get()));
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, ModBlocks.ROCKERY);
+        datagen.blockLoot().add(ModBlocks.ROCKERY,
+                provider -> provider.dropOther(ModBlocks.ROCKERY.get(), Blocks.STONE));
         datagen.blockLoot().dropSelf(ModBlocks.HEDGE);
         datagen.blockLoot().add(ModBlocks.TALL_HEDGE, provider -> provider.addTable(ModBlocks.TALL_HEDGE.get(),
                 LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))

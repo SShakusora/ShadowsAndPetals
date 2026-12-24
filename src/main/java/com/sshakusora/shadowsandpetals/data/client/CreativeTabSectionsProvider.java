@@ -135,6 +135,9 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .secondaryColor(0xFFFFE2B8)
                 .background(0xCC4A2E1D)
                 .items(
+                        ModItems.HAMMER.get(),
+                        ModItems.CHISEL.get(),
+                        ModBlocks.ROCKERY.get(),
                         ModBlocks.BONSAI.get(),
                         ModBlocks.SHISHI_ODOSHI.get(),
                         ModBlocks.SHISHI_ODOSHI_PIPE.get())

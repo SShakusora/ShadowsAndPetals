@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "SHADOWSANDPETALS_HAMMER",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/sshakusora/shadowsandpetals/client/item/HammerArmPose",
+        "field": "HAMMER"
+      }
+    }
+  ]
+}

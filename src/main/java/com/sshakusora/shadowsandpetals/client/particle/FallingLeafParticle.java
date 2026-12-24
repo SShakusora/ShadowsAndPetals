@@ -7,8 +7,6 @@ import net.minecraft.core.particles.SimpleParticleType;
 public class FallingLeafParticle extends TextureSheetParticle {
     private static final float ACCELERATION_SCALE = 0.0025F;
     private static final int LIFETIME = 300;
-
-    private float rotationSpeed;
     private final float spinAcceleration;
     private final float sideAcceleration;
     private final boolean swirl;
@@ -16,6 +14,7 @@ public class FallingLeafParticle extends TextureSheetParticle {
     private final double flowX;
     private final double flowZ;
     private final double swirlPeriod;
+    private float rotationSpeed;
 
     private FallingLeafParticle(ClientLevel level, double x, double y, double z, SpriteSet sprites,
                                 float fallAcceleration, float sideAcceleration, boolean swirl,
@@ -39,6 +38,13 @@ public class FallingLeafParticle extends TextureSheetParticle {
         this.flowX = Math.cos(Math.toRadians(particleRandom * 60.0F)) * this.sideAcceleration;
         this.flowZ = Math.sin(Math.toRadians(particleRandom * 60.0F)) * this.sideAcceleration;
         this.swirlPeriod = Math.toRadians(1000.0F + particleRandom * 3000.0F);
+    }
+
+    private static Particle create(SpriteSet sprites, ClientLevel level, double x, double y, double z,
+                                   float fallAcceleration, float sideAcceleration, boolean swirl,
+                                   boolean flowAway, float scale, float startVelocity) {
+        return new FallingLeafParticle(level, x, y, z, sprites, fallAcceleration, sideAcceleration,
+                swirl, flowAway, scale, startVelocity);
     }
 
     @Override
@@ -84,13 +90,6 @@ public class FallingLeafParticle extends TextureSheetParticle {
     @Override
     public ParticleRenderType getRenderType() {
         return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
-    }
-
-    private static Particle create(SpriteSet sprites, ClientLevel level, double x, double y, double z,
-                                   float fallAcceleration, float sideAcceleration, boolean swirl,
-                                   boolean flowAway, float scale, float startVelocity) {
-        return new FallingLeafParticle(level, x, y, z, sprites, fallAcceleration, sideAcceleration,
-                swirl, flowAway, scale, startVelocity);
     }
 
     public static class GinkgoProvider implements ParticleProvider<SimpleParticleType> {

@@ -50,38 +50,6 @@ public class ShishiOdoshiPipeBlock extends BaseEntityBlock implements SimpleWate
                 .setValue(WATERLOGGED, false));
     }
 
-    @Override
-    protected MapCodec<ShishiOdoshiPipeBlock> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        Direction facing = state.getValue(FACING);
-        BlockPos sourcePos = pos.relative(facing.getOpposite());
-        BlockState sourceState = level.getBlockState(sourcePos);
-        if (sourceState.isFaceSturdy(level, sourcePos, facing, SupportType.FULL)) {
-            return true;
-        }
-        return sourceState.getBlock() instanceof AbstractCauldronBlock;
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, LENGTH, WATERLOGGED);
-    }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction pipeFacing = context.getHorizontalDirection().getOpposite();
-        PipeLength length = computePipeLength(context.getLevel(), context.getClickedPos(), pipeFacing);
-
-        return defaultBlockState()
-                .setValue(FACING, pipeFacing)
-                .setValue(LENGTH, length)
-                .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
-    }
-
     private static PipeLength computePipeLength(LevelReader level, BlockPos pos, Direction pipeFacing) {
         BlockPos shishiOdoshiPos = findShishiOdoshiBelow(level, pos);
         if (shishiOdoshiPos != null) {
@@ -131,6 +99,73 @@ public class ShishiOdoshiPipeBlock extends BaseEntityBlock implements SimpleWate
             return PipeLength.NORMAL_LEFT;
         }
         return PipeLength.NORMAL;
+    }
+
+    private static Map<PipeLength, Map<Direction, VoxelShape>> buildShapes() {
+        Map<PipeLength, Map<Direction, VoxelShape>> shapes = new EnumMap<>(PipeLength.class);
+        shapes.put(PipeLength.SHORT, VoxelShapeUtils.rotateHorizontal(Shapes.or(
+                Block.box(6.5D, 0.0D, 11.0D, 9.5D, 1.0D, 16.0D),
+                Block.box(6.5D, 2.0D, 13.0D, 9.5D, 3.0D, 16.0D),
+                Block.box(6.5D, 1.0D, 12.0D, 7.5D, 2.0D, 16.0D),
+                Block.box(8.5D, 1.0D, 12.0D, 9.5D, 2.0D, 16.0D)
+        )));
+        shapes.put(PipeLength.NORMAL, VoxelShapeUtils.rotateHorizontal(Shapes.or(
+                Block.box(6.5D, 0.0D, 8.0D, 9.5D, 1.0D, 16.0D),
+                Block.box(6.5D, 2.0D, 10.0D, 9.5D, 3.0D, 16.0D),
+                Block.box(6.5D, 1.0D, 9.0D, 7.5D, 2.0D, 16.0D),
+                Block.box(8.5D, 1.0D, 9.0D, 9.5D, 2.0D, 16.0D)
+        )));
+        shapes.put(PipeLength.NORMAL_LEFT, VoxelShapeUtils.rotateHorizontal(Shapes.or(
+                Block.box(3.0D, 0.0D, 8.0D, 6.0D, 1.0D, 16.0D),
+                Block.box(3.0D, 2.0D, 10.0D, 6.0D, 3.0D, 16.0D),
+                Block.box(3.0D, 1.0D, 9.0D, 4.0D, 2.0D, 16.0D),
+                Block.box(5.0D, 1.0D, 9.0D, 6.0D, 2.0D, 16.0D)
+        )));
+        shapes.put(PipeLength.NORMAL_RIGHT, VoxelShapeUtils.rotateHorizontal(Shapes.or(
+                Block.box(10.0D, 0.0D, 8.0D, 13.0D, 1.0D, 16.0D),
+                Block.box(10.0D, 2.0D, 10.0D, 13.0D, 3.0D, 16.0D),
+                Block.box(10.0D, 1.0D, 9.0D, 11.0D, 2.0D, 16.0D),
+                Block.box(12.0D, 1.0D, 9.0D, 13.0D, 2.0D, 16.0D)
+        )));
+        shapes.put(PipeLength.LONG, VoxelShapeUtils.rotateHorizontal(Shapes.or(
+                Block.box(6.5D, 0.0D, 4.0D, 9.5D, 1.0D, 16.0D),
+                Block.box(6.5D, 2.0D, 6.0D, 9.5D, 3.0D, 16.0D),
+                Block.box(6.5D, 1.0D, 5.0D, 7.5D, 2.0D, 16.0D),
+                Block.box(8.5D, 1.0D, 5.0D, 9.5D, 2.0D, 16.0D)
+        )));
+        return shapes;
+    }
+
+    @Override
+    protected MapCodec<ShishiOdoshiPipeBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        Direction facing = state.getValue(FACING);
+        BlockPos sourcePos = pos.relative(facing.getOpposite());
+        BlockState sourceState = level.getBlockState(sourcePos);
+        if (sourceState.isFaceSturdy(level, sourcePos, facing, SupportType.FULL)) {
+            return true;
+        }
+        return sourceState.getBlock() instanceof AbstractCauldronBlock;
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING, LENGTH, WATERLOGGED);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        Direction pipeFacing = context.getHorizontalDirection().getOpposite();
+        PipeLength length = computePipeLength(context.getLevel(), context.getClickedPos(), pipeFacing);
+
+        return defaultBlockState()
+                .setValue(FACING, pipeFacing)
+                .setValue(LENGTH, length)
+                .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
     }
 
     @Override
@@ -194,41 +229,6 @@ public class ShishiOdoshiPipeBlock extends BaseEntityBlock implements SimpleWate
             return createTickerHelper(type, ModBlockEntities.SHISHI_ODOSHI_PIPE.get(), ShishiOdoshiPipeBlockEntity::clientTick);
         }
         return createTickerHelper(type, ModBlockEntities.SHISHI_ODOSHI_PIPE.get(), ShishiOdoshiPipeBlockEntity::serverTick);
-    }
-
-    private static Map<PipeLength, Map<Direction, VoxelShape>> buildShapes() {
-        Map<PipeLength, Map<Direction, VoxelShape>> shapes = new EnumMap<>(PipeLength.class);
-        shapes.put(PipeLength.SHORT, VoxelShapeUtils.rotateHorizontal(Shapes.or(
-                Block.box(6.5D, 0.0D, 11.0D, 9.5D, 1.0D, 16.0D),
-                Block.box(6.5D, 2.0D, 13.0D, 9.5D, 3.0D, 16.0D),
-                Block.box(6.5D, 1.0D, 12.0D, 7.5D, 2.0D, 16.0D),
-                Block.box(8.5D, 1.0D, 12.0D, 9.5D, 2.0D, 16.0D)
-        )));
-        shapes.put(PipeLength.NORMAL, VoxelShapeUtils.rotateHorizontal(Shapes.or(
-                Block.box(6.5D, 0.0D, 8.0D, 9.5D, 1.0D, 16.0D),
-                Block.box(6.5D, 2.0D, 10.0D, 9.5D, 3.0D, 16.0D),
-                Block.box(6.5D, 1.0D, 9.0D, 7.5D, 2.0D, 16.0D),
-                Block.box(8.5D, 1.0D, 9.0D, 9.5D, 2.0D, 16.0D)
-        )));
-        shapes.put(PipeLength.NORMAL_LEFT, VoxelShapeUtils.rotateHorizontal(Shapes.or(
-                Block.box(3.0D, 0.0D, 8.0D, 6.0D, 1.0D, 16.0D),
-                Block.box(3.0D, 2.0D, 10.0D, 6.0D, 3.0D, 16.0D),
-                Block.box(3.0D, 1.0D, 9.0D, 4.0D, 2.0D, 16.0D),
-                Block.box(5.0D, 1.0D, 9.0D, 6.0D, 2.0D, 16.0D)
-        )));
-        shapes.put(PipeLength.NORMAL_RIGHT, VoxelShapeUtils.rotateHorizontal(Shapes.or(
-                Block.box(10.0D, 0.0D, 8.0D, 13.0D, 1.0D, 16.0D),
-                Block.box(10.0D, 2.0D, 10.0D, 13.0D, 3.0D, 16.0D),
-                Block.box(10.0D, 1.0D, 9.0D, 11.0D, 2.0D, 16.0D),
-                Block.box(12.0D, 1.0D, 9.0D, 13.0D, 2.0D, 16.0D)
-        )));
-        shapes.put(PipeLength.LONG, VoxelShapeUtils.rotateHorizontal(Shapes.or(
-                Block.box(6.5D, 0.0D, 4.0D, 9.5D, 1.0D, 16.0D),
-                Block.box(6.5D, 2.0D, 6.0D, 9.5D, 3.0D, 16.0D),
-                Block.box(6.5D, 1.0D, 5.0D, 7.5D, 2.0D, 16.0D),
-                Block.box(8.5D, 1.0D, 5.0D, 9.5D, 2.0D, 16.0D)
-        )));
-        return shapes;
     }
 
     public enum PipeLength implements StringRepresentable {

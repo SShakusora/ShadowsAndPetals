@@ -17,6 +17,7 @@ public class ShadowsAndPetals {
     public ShadowsAndPetals(IEventBus modBus) {
         REGISTRIES.attach(modBus);
         ModFeatures.init(modBus);
+        ModItemUseAnimations.init(modBus);
         ModRecipeSerializers.init();
         ModSounds.init();
         ModItems.init();

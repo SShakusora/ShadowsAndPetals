@@ -7,6 +7,9 @@
   },
   "frame_time": 3,
   "items": [
+    "shadowsandpetals:hammer",
+    "shadowsandpetals:chisel",
+    "shadowsandpetals:rockery",
     "shadowsandpetals:bonsai",
     "shadowsandpetals:shishi_odoshi",
     "shadowsandpetals:shishi_odoshi_pipe"

@@ -2,13 +2,15 @@ package com.sshakusora.shadowsandpetals.compat.jei;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
+import com.sshakusora.shadowsandpetals.common.block.rockery.RockeryDimensions;
+import com.sshakusora.shadowsandpetals.common.item.RockeryBlockItem;
 import com.sshakusora.shadowsandpetals.common.recipe.HedgeRecipe;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
+import com.sshakusora.shadowsandpetals.init.ModItems;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
-import mezz.jei.api.registration.ISubtypeRegistration;
-import mezz.jei.api.registration.IVanillaCategoryExtensionRegistration;
+import mezz.jei.api.registration.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
@@ -28,6 +30,23 @@ public final class ShadowsAndPetalsJeiPlugin implements IModPlugin {
         };
         registration.registerSubtypeInterpreter(ModBlocks.HEDGE.get().asItem(), subtype);
         registration.registerSubtypeInterpreter(ModBlocks.TALL_HEDGE.get().asItem(), subtype);
+        registration.registerSubtypeInterpreter(ModBlocks.ROCKERY.get().asItem(),
+                (stack, context) -> RockeryBlockItem.getSize(stack).suffix());
+    }
+
+    @Override
+    public void registerCategories(IRecipeCategoryRegistration registration) {
+        registration.addRecipeCategories(new RockeryCarvingCategory(registration.getJeiHelpers().getGuiHelper()));
+    }
+
+    @Override
+    public void registerRecipes(IRecipeRegistration registration) {
+        registration.addRecipes(RockeryCarvingCategory.TYPE, RockeryDimensions.ALL);
+    }
+
+    @Override
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalysts(RockeryCarvingCategory.TYPE, ModItems.HAMMER.get(), ModItems.CHISEL.get());
     }
 
     @Override

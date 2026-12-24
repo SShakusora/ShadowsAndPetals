@@ -4,6 +4,7 @@ import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.WoodPostBlock;
 import com.sshakusora.shadowsandpetals.common.block.bonsai.BonsaiTreeResolver;
 import com.sshakusora.shadowsandpetals.common.entity.SeatEntity;
+import com.sshakusora.shadowsandpetals.common.item.hammer.RockeryCarving;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Blocks;
@@ -14,6 +15,8 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 @EventBusSubscriber(modid = ShadowsAndPetals.MOD_ID)
 public final class ModCommonEvents {
@@ -66,6 +69,16 @@ public final class ModCommonEvents {
     @SubscribeEvent
     public static void addReloadListeners(AddReloadListenerEvent event) {
         BonsaiTreeResolver.addReloadListener(event);
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(ServerTickEvent.Post event) {
+        RockeryCarving.removeEndedSessions();
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        RockeryCarving.clearSessions();
     }
 
     @SubscribeEvent

@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "resource": "shadowsandpetals:hammer_fp",
+  "clips": {
+    "start": "animation.hammer.fp.start",
+    "loop": "animation.hammer.fp.loop",
+    "end": "animation.hammer.fp.end"
+  },
+  "blend_in_ticks": 0,
+  "blend_out_ticks": 0,
+  "bones": [
+    "right_item",
+    "left_item"
+  ]
+}

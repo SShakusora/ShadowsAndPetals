@@ -9,6 +9,7 @@ import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.lamp.*;
+import com.sshakusora.shadowsandpetals.common.block.rockery.RockeryBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.BenchBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.CafeChairBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.sofa.SofaBlock;
@@ -17,6 +18,7 @@ import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiPip
 import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
 import com.sshakusora.shadowsandpetals.common.item.HedgeItem;
 import com.sshakusora.shadowsandpetals.common.item.RecessedLampBlockItem;
+import com.sshakusora.shadowsandpetals.common.item.RockeryBlockItem;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.DoubleHighBlockItem;
@@ -335,6 +337,18 @@ public final class ModBlocks {
                             .mapColor(MapColor.PLANT)
                             .noOcclusion())
                     .withItem()
+                    .register();
+    public static final DeferredBlock<RockeryBlock> ROCKERY =
+            REGISTRIES.block("rockery", RockeryBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.of()
+                            .strength(1.5F, 6.0F)
+                            .sound(SoundType.STONE)
+                            .mapColor(MapColor.STONE)
+                            .noOcclusion()
+                            .dynamicShape()
+                            .requiresCorrectToolForDrops()
+                            .pushReaction(PushReaction.BLOCK))
+                    .withCustomItem(block -> new RockeryBlockItem(block, new Item.Properties()))
                     .register();
     public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SAKURA_LOG =
             REGISTRIES.block("stripped_sakura_log", RotatedPillarBlock::new)

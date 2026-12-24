@@ -28,13 +28,6 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.Nullable;
 
 public class ShishiOdoshiBlockEntity extends BlockEntity {
-    private static final String FLUID_AMOUNT_KEY = "WaterAmount";
-    private static final String FLUID_KEY = "Fluid";
-    private static final String ANIMATION_PHASE_KEY = "AnimationPhase";
-    private static final String ANIMATION_TICK_KEY = "AnimationTickMilli";
-    private static final String LEGACY_ANIMATION_TICK_KEY = "AnimationTick";
-    private static final String POUR_TICK_KEY = "PourTickMilli";
-
     public static final int WATER_CAPACITY = 100;
     public static final int TIPPING_DURATION = 24;
     public static final int RETURNING_DURATION = 8;
@@ -44,7 +37,12 @@ public class ShishiOdoshiBlockEntity extends BlockEntity {
     public static final int POUR_IMPACT_TICK = 5;
     public static final float MAX_TIP_ANGLE = -34.5F;
     public static final float MAX_BOUNCE_ANGLE = -6.0F;
-
+    private static final String FLUID_AMOUNT_KEY = "WaterAmount";
+    private static final String FLUID_KEY = "Fluid";
+    private static final String ANIMATION_PHASE_KEY = "AnimationPhase";
+    private static final String ANIMATION_TICK_KEY = "AnimationTickMilli";
+    private static final String LEGACY_ANIMATION_TICK_KEY = "AnimationTick";
+    private static final String POUR_TICK_KEY = "PourTickMilli";
     private int fluidAmount;
     private Fluid fluid = Fluids.WATER;
     private AnimationPhase animationPhase = AnimationPhase.FILLING;
@@ -56,17 +54,6 @@ public class ShishiOdoshiBlockEntity extends BlockEntity {
 
     public ShishiOdoshiBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlockEntities.SHISHI_ODOSHI.get(), pos, blockState);
-    }
-
-    /**
-     * Exposes the current water amount (0–{@link #WATER_CAPACITY}) for capability providers.
-     */
-    public int getWaterAmount() {
-        return fluidAmount;
-    }
-
-    public Fluid getFluid() {
-        return fluid;
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, ShishiOdoshiBlockEntity blockEntity) {
@@ -110,6 +97,44 @@ public class ShishiOdoshiBlockEntity extends BlockEntity {
             float pitch = 0.9F + random.nextFloat() * 0.2F;
             level.playSound(null, pos, ModSounds.SHISHI_ODOSHI.get(), SoundSource.BLOCKS, volume, pitch);
         }
+    }
+
+    private static @Nullable BlockPos findPipeAbove(Level level, BlockPos shishiOdoshiPos) {
+        for (int distance = 1; distance <= ShishiOdoshiPipeBlock.MAX_VERTICAL_CONNECTION_DISTANCE; distance++) {
+            BlockPos candidatePos = shishiOdoshiPos.above(distance);
+            if (level.isOutsideBuildHeight(candidatePos)) {
+                return null;
+            }
+
+            BlockState candidateState = level.getBlockState(candidatePos);
+            if (candidateState.getBlock() instanceof ShishiOdoshiPipeBlock) {
+                return candidatePos;
+            }
+            if (!candidateState.getCollisionShape(level, candidatePos).isEmpty()) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private static int getPhaseDuration(AnimationPhase phase) {
+        return switch (phase) {
+            case FILLING -> 1;
+            case TIPPING -> TIPPING_DURATION;
+            case RETURNING -> RETURNING_DURATION;
+            case BOUNCING -> BOUNCING_DURATION;
+        };
+    }
+
+    /**
+     * Exposes the current water amount (0–{@link #WATER_CAPACITY}) for capability providers.
+     */
+    public int getWaterAmount() {
+        return fluidAmount;
+    }
+
+    public Fluid getFluid() {
+        return fluid;
     }
 
     private void tickAnimation(boolean syncTransitions) {
@@ -170,24 +195,6 @@ public class ShishiOdoshiBlockEntity extends BlockEntity {
 
         BlockPos sourcePos = pipePos.relative(pipeState.getValue(ShishiOdoshiPipeBlock.FACING).getOpposite());
         return ShishiOdoshiFluids.findSource(level, sourcePos);
-    }
-
-    private static @Nullable BlockPos findPipeAbove(Level level, BlockPos shishiOdoshiPos) {
-        for (int distance = 1; distance <= ShishiOdoshiPipeBlock.MAX_VERTICAL_CONNECTION_DISTANCE; distance++) {
-            BlockPos candidatePos = shishiOdoshiPos.above(distance);
-            if (level.isOutsideBuildHeight(candidatePos)) {
-                return null;
-            }
-
-            BlockState candidateState = level.getBlockState(candidatePos);
-            if (candidateState.getBlock() instanceof ShishiOdoshiPipeBlock) {
-                return candidatePos;
-            }
-            if (!candidateState.getCollisionShape(level, candidatePos).isEmpty()) {
-                return null;
-            }
-        }
-        return null;
     }
 
     public float getTipAngle(float partialTick) {
@@ -305,15 +312,6 @@ public class ShishiOdoshiBlockEntity extends BlockEntity {
         pourTick = input.contains(POUR_TICK_KEY)
                 ? input.getInt(POUR_TICK_KEY) / 1000.0F
                 : getLegacyPourTick();
-    }
-
-    private static int getPhaseDuration(AnimationPhase phase) {
-        return switch (phase) {
-            case FILLING -> 1;
-            case TIPPING -> TIPPING_DURATION;
-            case RETURNING -> RETURNING_DURATION;
-            case BOUNCING -> BOUNCING_DURATION;
-        };
     }
 
     private float getAnimationSpeed() {

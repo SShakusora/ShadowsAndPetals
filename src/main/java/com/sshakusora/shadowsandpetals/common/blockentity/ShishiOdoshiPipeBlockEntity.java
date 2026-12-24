@@ -38,6 +38,59 @@ public class ShishiOdoshiPipeBlockEntity extends BlockEntity {
         super(ModBlockEntities.SHISHI_ODOSHI_PIPE.get(), pos, blockState);
     }
 
+    public static void serverTick(
+            Level level, BlockPos pos, BlockState state, ShishiOdoshiPipeBlockEntity blockEntity
+    ) {
+        blockEntity.updateSourceFluid(level, pos, state);
+
+        long gameTime = level.getGameTime();
+        if (gameTime < blockEntity.nextLengthCheckTick) {
+            return;
+        }
+
+        blockEntity.nextLengthCheckTick = gameTime + ShishiOdoshiPipeBlock.CONNECTION_RECHECK_INTERVAL_TICKS;
+        BlockState updatedState = ShishiOdoshiPipeBlock.updatePipeLength(level, pos, state);
+        if (updatedState != state) {
+            level.setBlock(pos, updatedState, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    public static void clientTick(
+            Level level, BlockPos pos, BlockState state, ShishiOdoshiPipeBlockEntity blockEntity
+    ) {
+        blockEntity.updateSourceFluid(level, pos, state);
+
+        long gameTime = level.getGameTime();
+        if (blockEntity.sourceFluid != Fluids.WATER
+                || (blockEntity.lastSplashTick != Long.MIN_VALUE
+                && gameTime - blockEntity.lastSplashTick < SPLASH_INTERVAL_TICKS)
+                || blockEntity.getConnectedShishiOdoshi() != null) {
+            return;
+        }
+        Vec3 impactPosition = blockEntity.getImpactPosition();
+        if (impactPosition == null) {
+            return;
+        }
+
+        blockEntity.lastSplashTick = gameTime;
+        spawnWaterSplash(level, impactPosition);
+    }
+
+    private static void spawnWaterSplash(Level level, Vec3 impactPosition) {
+        var random = level.getRandom();
+        for (int i = 0; i < 7; i++) {
+            level.addParticle(
+                    ParticleTypes.SPLASH,
+                    impactPosition.x + (random.nextDouble() - 0.5D) * 2.0D / 16.0D,
+                    impactPosition.y + 0.01D,
+                    impactPosition.z + (random.nextDouble() - 0.5D) * 2.0D / 16.0D,
+                    (random.nextDouble() - 0.5D) * 0.08D,
+                    0.06D + random.nextDouble() * 0.06D,
+                    (random.nextDouble() - 0.5D) * 0.08D
+            );
+        }
+    }
+
     public @Nullable ShishiOdoshiBlockEntity getConnectedShishiOdoshi() {
         Level level = getLevel();
         if (level == null) {
@@ -86,44 +139,6 @@ public class ShishiOdoshiPipeBlockEntity extends BlockEntity {
         return cachedImpactPosition;
     }
 
-    public static void serverTick(
-            Level level, BlockPos pos, BlockState state, ShishiOdoshiPipeBlockEntity blockEntity
-    ) {
-        blockEntity.updateSourceFluid(level, pos, state);
-
-        long gameTime = level.getGameTime();
-        if (gameTime < blockEntity.nextLengthCheckTick) {
-            return;
-        }
-
-        blockEntity.nextLengthCheckTick = gameTime + ShishiOdoshiPipeBlock.CONNECTION_RECHECK_INTERVAL_TICKS;
-        BlockState updatedState = ShishiOdoshiPipeBlock.updatePipeLength(level, pos, state);
-        if (updatedState != state) {
-            level.setBlock(pos, updatedState, Block.UPDATE_CLIENTS);
-        }
-    }
-
-    public static void clientTick(
-            Level level, BlockPos pos, BlockState state, ShishiOdoshiPipeBlockEntity blockEntity
-    ) {
-        blockEntity.updateSourceFluid(level, pos, state);
-
-        long gameTime = level.getGameTime();
-        if (blockEntity.sourceFluid != Fluids.WATER
-                || (blockEntity.lastSplashTick != Long.MIN_VALUE
-                && gameTime - blockEntity.lastSplashTick < SPLASH_INTERVAL_TICKS)
-                || blockEntity.getConnectedShishiOdoshi() != null) {
-            return;
-        }
-        Vec3 impactPosition = blockEntity.getImpactPosition();
-        if (impactPosition == null) {
-            return;
-        }
-
-        blockEntity.lastSplashTick = gameTime;
-        spawnWaterSplash(level, impactPosition);
-    }
-
     private void updateSourceFluid(Level level, BlockPos pos, BlockState state) {
         long gameTime = level.getGameTime();
         if (gameTime < nextSourceCheckTick) {
@@ -166,20 +181,5 @@ public class ShishiOdoshiPipeBlockEntity extends BlockEntity {
                 CollisionContext.empty()
         ));
         return hit.getType() == HitResult.Type.BLOCK ? hit.getLocation() : null;
-    }
-
-    private static void spawnWaterSplash(Level level, Vec3 impactPosition) {
-        var random = level.getRandom();
-        for (int i = 0; i < 7; i++) {
-            level.addParticle(
-                    ParticleTypes.SPLASH,
-                    impactPosition.x + (random.nextDouble() - 0.5D) * 2.0D / 16.0D,
-                    impactPosition.y + 0.01D,
-                    impactPosition.z + (random.nextDouble() - 0.5D) * 2.0D / 16.0D,
-                    (random.nextDouble() - 0.5D) * 0.08D,
-                    0.06D + random.nextDouble() * 0.06D,
-                    (random.nextDouble() - 0.5D) * 0.08D
-            );
-        }
     }
 }

@@ -42,6 +42,12 @@ public final class ModBlockEntities {
                     .validBlocks(ModBlocks.SHISHI_ODOSHI_PIPE)
                     .register();
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RockeryBlockEntity>> ROCKERY =
+            REGISTRIES.<RockeryBlockEntity>blockEntity("rockery")
+                    .factory(RockeryBlockEntity::new)
+                    .validBlocks(ModBlocks.ROCKERY)
+                    .register();
+
     private ModBlockEntities() {
     }
 

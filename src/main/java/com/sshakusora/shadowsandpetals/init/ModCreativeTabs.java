@@ -3,6 +3,8 @@ package com.sshakusora.shadowsandpetals.init;
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
+import com.sshakusora.shadowsandpetals.common.block.rockery.RockeryDimensions;
+import com.sshakusora.shadowsandpetals.common.item.RockeryBlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -37,6 +39,9 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.BONSAI.get());
                         output.accept(ModBlocks.SHISHI_ODOSHI.get());
                         output.accept(ModBlocks.SHISHI_ODOSHI_PIPE.get());
+                        output.accept(ModItems.HAMMER.get());
+                        output.accept(ModItems.CHISEL.get());
+                        RockeryDimensions.ALL.forEach(size -> output.accept(RockeryBlockItem.create(size)));
                         output.accept(ModBlocks.BENCH.get());
                         ModBlocks.METAL_BLOCKS.forEach(block -> output.accept(block.get()));
                         ModBlocks.TREE_FAMILIES.forEach(family ->
