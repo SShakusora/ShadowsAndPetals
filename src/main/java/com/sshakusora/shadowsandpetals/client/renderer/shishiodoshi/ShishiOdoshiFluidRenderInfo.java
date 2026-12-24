@@ -1,6 +1,6 @@
 package com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi;
 
-import com.sshakusora.shadowsandpetals.api.shishiodoshi.ShishiOdoshiFluidRegistry;
+import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiFluids;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -22,16 +22,12 @@ record ShishiOdoshiFluidRenderInfo(TextureAtlasSprite sprite, int color, int lig
     static ShishiOdoshiFluidRenderInfo of(Fluid fluid, BlockAndTintGetter level, BlockPos pos) {
         var state = fluid.defaultFluidState();
         var extension = IClientFluidTypeExtensions.of(fluid);
-        var properties = ShishiOdoshiFluidRegistry.getRegisteredRenderProperties(fluid);
-        ResourceLocation texture = properties != null
-                ? properties.flowingTexture()
-                : extension.getFlowingTexture(state, level, pos);
-        int tint;
-        if (fluid == Fluids.WATER) {
-            tint = BiomeColors.getAverageWaterColor(level, pos);
-        } else {
-            tint = properties != null ? properties.tintColor() : extension.getTintColor(state, level, pos);
-        }
+        var properties = ShishiOdoshiFluids.properties(fluid);
+        ResourceLocation texture = properties.flowingTexture()
+                .orElseGet(() -> extension.getFlowingTexture(state, level, pos));
+        int tint = properties.tint().orElseGet(() -> fluid == Fluids.WATER
+                ? BiomeColors.getAverageWaterColor(level, pos)
+                : extension.getTintColor(state, level, pos));
         return new ShishiOdoshiFluidRenderInfo(
                 Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
                         // Fluid types without client extensions have no texture.

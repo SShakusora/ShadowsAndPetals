@@ -25,6 +25,7 @@ public class ShadowsAndPetals {
         ModEntities.init();
         ModCreativeTabs.init();
         modBus.addListener(ModCapabilities::register);
+        modBus.addListener(ModDataMaps::register);
     }
 
     public static RegistryHub getRegistries() {

@@ -1,6 +1,6 @@
 package com.sshakusora.shadowsandpetals.common.blockentity;
 
-import com.sshakusora.shadowsandpetals.api.shishiodoshi.ShishiOdoshiFluidRegistry;
+import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiFluids;
 import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiPipeBlock;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -133,7 +133,7 @@ public class ShishiOdoshiPipeBlockEntity extends BlockEntity {
         nextSourceCheckTick = gameTime + ShishiOdoshiPipeBlock.CONNECTION_RECHECK_INTERVAL_TICKS;
         Direction facing = state.getValue(ShishiOdoshiPipeBlock.FACING);
         BlockPos sourcePos = pos.relative(facing.getOpposite());
-        sourceFluid = ShishiOdoshiFluidRegistry.findSourceFluid(level, sourcePos);
+        sourceFluid = ShishiOdoshiFluids.findSource(level, sourcePos);
         int lightEmission = sourceFluid != null ? sourceFluid.getFluidType().getLightLevel() : 0;
         AuxiliaryLightManager lightManager = level.getAuxLightManager(pos);
         if (lightManager != null) {

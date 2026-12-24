@@ -1,20 +1,14 @@
 package com.sshakusora.shadowsandpetals.common;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.api.shishiodoshi.RegisterShishiOdoshiFluidsEvent;
 import com.sshakusora.shadowsandpetals.common.block.WoodPostBlock;
 import com.sshakusora.shadowsandpetals.common.block.bonsai.BonsaiTreeResolver;
 import com.sshakusora.shadowsandpetals.common.entity.SeatEntity;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.material.Fluids;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModLoader;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -53,16 +47,7 @@ public final class ModCommonEvents {
                 fire.setFlammable(family.fence().get(), 5, 20);
                 fire.setFlammable(family.fenceGate().get(), 5, 20);
             });
-            ModLoader.postEvent(new RegisterShishiOdoshiFluidsEvent());
         });
-    }
-
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void registerShishiOdoshiFluids(RegisterShishiOdoshiFluidsEvent event) {
-        event.registerSource(state -> state.getOptionalValue(BlockStateProperties.WATERLOGGED).orElse(false), Fluids.WATER);
-        event.registerRenderProperties(Fluids.WATER, ResourceLocation.withDefaultNamespace("block/water_flow"), 0xFFFFFF);
-        event.registerSource(Blocks.MAGMA_BLOCK, Fluids.LAVA);
-        event.registerFluid(Fluids.LAVA, 0.25F, ResourceLocation.withDefaultNamespace("block/lava_flow"), 0xFFFFFF);
     }
 
     @SubscribeEvent

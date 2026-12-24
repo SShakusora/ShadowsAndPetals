@@ -1,7 +1,7 @@
 package com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.sshakusora.shadowsandpetals.api.shishiodoshi.ShishiOdoshiFluidRegistry;
+import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiFluids;
 import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiPipeBlock;
 import com.sshakusora.shadowsandpetals.common.blockentity.ShishiOdoshiPipeBlockEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -77,7 +77,7 @@ public final class ShishiOdoshiPipeBlockEntityRenderer implements BlockEntityRen
         float bottomY = bottomY(pipe, partialTick);
         float mouthZ = length.outletZ() - MOUTH_OFFSET;
         double scroll = (level.getGameTime() + (double) partialTick)
-                * ShishiOdoshiFluidRegistry.getAnimationSpeed(fluid) * V_PER_TICK;
+                * ShishiOdoshiFluids.properties(fluid).animationSpeed() * V_PER_TICK;
         float startV = (float) (Math.floor(scroll) - scroll);
 
         poses.pushPose();

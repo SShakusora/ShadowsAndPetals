@@ -1,7 +1,7 @@
 package com.sshakusora.shadowsandpetals.common.blockentity;
 
-import com.sshakusora.shadowsandpetals.api.shishiodoshi.ShishiOdoshiFluidRegistry;
 import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiBlock;
+import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiFluids;
 import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiPipeBlock;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import com.sshakusora.shadowsandpetals.init.ModSounds;
@@ -169,7 +169,7 @@ public class ShishiOdoshiBlockEntity extends BlockEntity {
         }
 
         BlockPos sourcePos = pipePos.relative(pipeState.getValue(ShishiOdoshiPipeBlock.FACING).getOpposite());
-        return ShishiOdoshiFluidRegistry.findSourceFluid(level, sourcePos);
+        return ShishiOdoshiFluids.findSource(level, sourcePos);
     }
 
     private static @Nullable BlockPos findPipeAbove(Level level, BlockPos shishiOdoshiPos) {
@@ -216,13 +216,13 @@ public class ShishiOdoshiBlockEntity extends BlockEntity {
         }
         float elapsed = pourTick;
         if (elapsed < POUR_DURATION) {
-            elapsed += partialTick * ShishiOdoshiFluidRegistry.getAnimationSpeed(fluid);
+            elapsed += partialTick * ShishiOdoshiFluids.properties(fluid).animationSpeed();
         }
         return Mth.clamp(elapsed / POUR_DURATION, 0.0F, 1.0F);
     }
 
     private void tickPouringStream(float previousAnimationTick) {
-        float flowSpeed = ShishiOdoshiFluidRegistry.getAnimationSpeed(fluid);
+        float flowSpeed = ShishiOdoshiFluids.properties(fluid).animationSpeed();
         if (animationPhase == AnimationPhase.TIPPING
                 && previousAnimationTick < POUR_START_TICK
                 && animationTick >= POUR_START_TICK) {
@@ -318,7 +318,7 @@ public class ShishiOdoshiBlockEntity extends BlockEntity {
 
     private float getAnimationSpeed() {
         return animationPhase == AnimationPhase.TIPPING
-                ? ShishiOdoshiFluidRegistry.getAnimationSpeed(fluid)
+                ? ShishiOdoshiFluids.properties(fluid).animationSpeed()
                 : 1.0F;
     }
 
