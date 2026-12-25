@@ -35,9 +35,10 @@ public final class RockeryBlockItem extends BlockItem {
         return stack;
     }
 
+    @SuppressWarnings("deprecation")
     public static RockeryDimensions getSize(ItemStack stack) {
         CustomData data = stack.getOrDefault(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY);
-        return RockeryDimensions.bySuffix(data.copyTag().getString(RockeryBlockEntity.SIZE_KEY));
+        return RockeryDimensions.bySuffix(data.getUnsafe().getString(RockeryBlockEntity.SIZE_KEY));
     }
 
     /**

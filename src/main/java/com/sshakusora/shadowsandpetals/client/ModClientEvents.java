@@ -4,6 +4,7 @@ import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.api.client.BlockHighlightRenderable;
 import com.sshakusora.shadowsandpetals.client.creativetab.CreativeTabSections;
 import com.sshakusora.shadowsandpetals.client.extension.HammerClientExtensions;
+import com.sshakusora.shadowsandpetals.client.item.decorator.RockerySizeItemDecorator;
 import com.sshakusora.shadowsandpetals.client.model.bonsai.BonsaiModels;
 import com.sshakusora.shadowsandpetals.client.model.bonsai.BonsaiTreeGeometryCache;
 import com.sshakusora.shadowsandpetals.client.model.casementwindow.CasementWindowModels;
@@ -60,6 +61,11 @@ public final class ModClientEvents {
         event.registerItem(new WindChimeItemClientExtensions(), ModBlocks.WIND_CHIME.get().asItem());
         event.registerItem(new HammerClientExtensions(), ModItems.HAMMER.get(), ModItems.CHISEL.get());
         event.registerBlock(new HedgeBlockClientExtensions(), ModBlocks.TALL_HEDGE.get());
+    }
+
+    @SubscribeEvent
+    public static void registerItemDecorations(RegisterItemDecorationsEvent event) {
+        event.register(ModBlocks.ROCKERY.get(), new RockerySizeItemDecorator());
     }
 
     @SubscribeEvent
