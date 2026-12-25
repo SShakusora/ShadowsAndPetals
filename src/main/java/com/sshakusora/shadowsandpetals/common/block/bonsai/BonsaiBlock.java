@@ -269,7 +269,7 @@ public final class BonsaiBlock extends BaseEntityBlock implements BlockHighlight
                         wouldSucceed = true;
                     } else {
                         Block block = Block.byItem(stack.getItem());
-                        if (block instanceof SaplingBlock) {
+                        if (BonsaiTreeResolver.isSupported(block)) {
                             wouldSucceed = true;
                         }
                     }
@@ -330,10 +330,10 @@ public final class BonsaiBlock extends BaseEntityBlock implements BlockHighlight
             return InteractionResult.SUCCESS;
         }
 
-        // Sapling → plant with resolved trunk/leaves
+        // Sapling or data map entry → plant with resolved trunk/leaves
         Item item = stack.getItem();
         Block block = Block.byItem(item);
-        if (block instanceof SaplingBlock) {
+        if (BonsaiTreeResolver.isSupported(block)) {
             BonsaiTreeResolver.Result resolved = level instanceof ServerLevel serverLevel
                     ? BonsaiTreeResolver.resolve(serverLevel, pos, block)
                     : BonsaiTreeResolver.resolve(block);

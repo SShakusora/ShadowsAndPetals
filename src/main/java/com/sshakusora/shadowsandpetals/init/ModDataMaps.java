@@ -1,6 +1,7 @@
 package com.sshakusora.shadowsandpetals.init;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
+import com.sshakusora.shadowsandpetals.common.datamap.BonsaiTree;
 import com.sshakusora.shadowsandpetals.common.datamap.ShishiOdoshiFluidProperties;
 import com.sshakusora.shadowsandpetals.common.datamap.ShishiOdoshiSource;
 import net.minecraft.core.registries.Registries;
@@ -18,6 +19,9 @@ public final class ModDataMaps {
             .builder(ShadowsAndPetals.asResource("shishi_odoshi_fluids"), Registries.FLUID, ShishiOdoshiFluidProperties.CODEC)
             .synced(ShishiOdoshiFluidProperties.CODEC, true)
             .build();
+    public static final DataMapType<Block, BonsaiTree> BONSAI_TREES = DataMapType
+            .builder(ShadowsAndPetals.asResource("bonsai_trees"), Registries.BLOCK, BonsaiTree.CODEC)
+            .build();
 
     private ModDataMaps() {
     }
@@ -25,5 +29,6 @@ public final class ModDataMaps {
     public static void register(RegisterDataMapTypesEvent event) {
         event.register(SHISHI_ODOSHI_SOURCES);
         event.register(SHISHI_ODOSHI_FLUIDS);
+        event.register(BONSAI_TREES);
     }
 }

@@ -1,0 +1,52 @@
+{
+  "values": {
+    "minecraft:acacia_sapling": {
+      "leaves": "minecraft:acacia_leaves",
+      "trunk": "minecraft:acacia_log"
+    },
+    "minecraft:birch_sapling": {
+      "leaves": "minecraft:birch_leaves",
+      "trunk": "minecraft:birch_log"
+    },
+    "minecraft:cherry_sapling": {
+      "leaves": "minecraft:cherry_leaves",
+      "trunk": "minecraft:cherry_log"
+    },
+    "minecraft:dark_oak_sapling": {
+      "leaves": "minecraft:dark_oak_leaves",
+      "trunk": "minecraft:dark_oak_log"
+    },
+    "minecraft:jungle_sapling": {
+      "leaves": "minecraft:jungle_leaves",
+      "trunk": "minecraft:jungle_log"
+    },
+    "minecraft:mangrove_propagule": {
+      "leaves": "minecraft:mangrove_leaves",
+      "trunk": "minecraft:mangrove_log"
+    },
+    "minecraft:oak_sapling": {
+      "leaves": "minecraft:oak_leaves",
+      "trunk": "minecraft:oak_log"
+    },
+    "minecraft:spruce_sapling": {
+      "leaves": "minecraft:spruce_leaves",
+      "trunk": "minecraft:spruce_log"
+    },
+    "shadowsandpetals:autumn_oak_sapling": {
+      "leaves": "shadowsandpetals:autumn_oak_leaves",
+      "trunk": "minecraft:oak_log"
+    },
+    "shadowsandpetals:ginkgo_sapling": {
+      "leaves": "shadowsandpetals:ginkgo_leaves",
+      "trunk": "shadowsandpetals:ginkgo_log"
+    },
+    "shadowsandpetals:maple_sapling": {
+      "leaves": "shadowsandpetals:maple_leaves",
+      "trunk": "shadowsandpetals:maple_log"
+    },
+    "shadowsandpetals:sakura_sapling": {
+      "leaves": "shadowsandpetals:sakura_leaves",
+      "trunk": "shadowsandpetals:sakura_log"
+    }
+  }
+}

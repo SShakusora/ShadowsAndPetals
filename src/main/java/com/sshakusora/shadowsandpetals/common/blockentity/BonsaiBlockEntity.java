@@ -18,7 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
@@ -45,7 +44,7 @@ public final class BonsaiBlockEntity extends BlockEntity {
     }
 
     private static boolean isSupportedPlant(ItemStack stack) {
-        return stack.is(Items.DEAD_BUSH) || Block.byItem(stack.getItem()) instanceof SaplingBlock;
+        return stack.is(Items.DEAD_BUSH) || BonsaiTreeResolver.isSupported(Block.byItem(stack.getItem()));
     }
 
     private static @Nullable BlockState getStoredBlockState(@Nullable ResourceLocation id) {
@@ -153,7 +152,7 @@ public final class BonsaiBlockEntity extends BlockEntity {
         this.leavesBlockId = leaves != null && isRegisteredBlock(leaves) ? leaves : null;
         this.plantStorage.setStoredStack(input.contains(PLANT_SLOT_KEY, 10) ? ItemStack.parse(registries, input.getCompound(PLANT_SLOT_KEY)).orElse(ItemStack.EMPTY).copyWithCount(1) : ItemStack.EMPTY);
 
-        if (isPlanted() && (trunkBlockId == null || leavesBlockId == null || !isSupportedPlant(plantStorage.getStoredStack()))) {
+        if (isPlanted() && (trunkBlockId == null || leavesBlockId == null)) {
             dead = false;
             trunkBlockId = null;
             leavesBlockId = null;
@@ -216,7 +215,7 @@ public final class BonsaiBlockEntity extends BlockEntity {
             return new BonsaiTreeResolver.Result(Blocks.OAK_LOG, Blocks.OAK_LEAVES);
         }
         Block block = Block.byItem(stack.getItem());
-        if (!(block instanceof SaplingBlock)) {
+        if (!BonsaiTreeResolver.isSupported(block)) {
             return null;
         }
         return level instanceof ServerLevel serverLevel ? BonsaiTreeResolver.resolve(serverLevel, worldPosition, block) : BonsaiTreeResolver.resolve(block);

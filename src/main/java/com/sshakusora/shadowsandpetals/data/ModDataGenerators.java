@@ -30,8 +30,6 @@ public final class ModDataGenerators {
         event.getGenerator().addProvider(event.includeServer(),
                 new ModDataMapProvider(event.getGenerator().getPackOutput(), event.getLookupProvider()));
         event.getGenerator().addProvider(event.includeServer(),
-                new ModBonsaiTreeProvider(event.getGenerator().getPackOutput()));
-        event.getGenerator().addProvider(event.includeServer(),
                 new RockeryShapeProvider(event.getGenerator().getPackOutput(), event.getExistingFileHelper()));
 
         ModBlockData.register(datagen);

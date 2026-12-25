@@ -12,11 +12,11 @@ import net.minecraft.world.level.block.FireBlock;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.registries.datamaps.DataMapsUpdatedEvent;
 
 @EventBusSubscriber(modid = ShadowsAndPetals.MOD_ID)
 public final class ModCommonEvents {
@@ -69,8 +69,8 @@ public final class ModCommonEvents {
     }
 
     @SubscribeEvent
-    public static void addReloadListeners(AddReloadListenerEvent event) {
-        BonsaiTreeResolver.addReloadListener(event);
+    public static void onDataMapsUpdated(DataMapsUpdatedEvent event) {
+        BonsaiTreeResolver.onDataMapsUpdated(event);
     }
 
     @SubscribeEvent
