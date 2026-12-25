@@ -123,6 +123,7 @@ public class WindChimeBlock extends BaseEntityBlock {
     }
 
     @Override
+    @Nullable
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return ModBlockEntities.WIND_CHIME.get().create(pos, state);
     }
