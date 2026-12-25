@@ -1,6 +1,6 @@
 package com.sshakusora.shadowsandpetals.common.block.shishiodoshi;
 
-import com.sshakusora.shadowsandpetals.api.shishiodoshi.ShishiOdoshiFluidProperties;
+import com.sshakusora.shadowsandpetals.common.datamap.ShishiOdoshiFluidProperties;
 import com.sshakusora.shadowsandpetals.init.ModDataMaps;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;

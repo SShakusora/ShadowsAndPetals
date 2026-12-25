@@ -2,11 +2,11 @@ package com.sshakusora.shadowsandpetals.data.common;
 
 import com.sshakusora.registration.datagen.DatagenRegistries;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.block.PlasterLoopholeBlock;
 import com.sshakusora.shadowsandpetals.common.block.VerticalSlabBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
+import com.sshakusora.shadowsandpetals.common.block.plaster.PlasterLoopholeBlock;
 import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
 import com.sshakusora.shadowsandpetals.data.client.model.*;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;

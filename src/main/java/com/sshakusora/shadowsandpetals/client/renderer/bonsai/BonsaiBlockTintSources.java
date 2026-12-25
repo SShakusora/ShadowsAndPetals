@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.renderer;
+package com.sshakusora.shadowsandpetals.client.renderer.bonsai;
 
 import com.sshakusora.shadowsandpetals.client.model.bonsai.BonsaiModelData;
 import com.sshakusora.shadowsandpetals.client.model.bonsai.BonsaiTreeGeometryCache;

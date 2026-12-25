@@ -1,9 +1,9 @@
 package com.sshakusora.shadowsandpetals.data.client.model;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.block.PlasterLoopholeBlock;
-import com.sshakusora.shadowsandpetals.common.block.PlasterWallBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
+import com.sshakusora.shadowsandpetals.common.block.plaster.PlasterLoopholeBlock;
+import com.sshakusora.shadowsandpetals.common.block.plaster.PlasterWallBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;

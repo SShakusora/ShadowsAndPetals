@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.renderer;
+package com.sshakusora.shadowsandpetals.client.renderer.bonsai;
 
 import com.sshakusora.shadowsandpetals.common.blockentity.BonsaiBlockEntity;
 import net.minecraft.resources.ResourceLocation;

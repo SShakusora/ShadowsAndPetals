@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.common.block;
+package com.sshakusora.shadowsandpetals.common.block.bale;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;

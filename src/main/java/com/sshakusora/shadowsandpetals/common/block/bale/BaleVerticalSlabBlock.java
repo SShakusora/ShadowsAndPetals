@@ -1,6 +1,7 @@
-package com.sshakusora.shadowsandpetals.common.block;
+package com.sshakusora.shadowsandpetals.common.block.bale;
 
 import com.mojang.serialization.MapCodec;
+import com.sshakusora.shadowsandpetals.common.block.VerticalSlabBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;

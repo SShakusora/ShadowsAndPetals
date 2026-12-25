@@ -1,7 +1,7 @@
 package com.sshakusora.shadowsandpetals.data.server;
 
-import com.sshakusora.shadowsandpetals.api.shishiodoshi.ShishiOdoshiFluidProperties;
-import com.sshakusora.shadowsandpetals.api.shishiodoshi.ShishiOdoshiSource;
+import com.sshakusora.shadowsandpetals.common.datamap.ShishiOdoshiFluidProperties;
+import com.sshakusora.shadowsandpetals.common.datamap.ShishiOdoshiSource;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModDataMaps;
 import net.minecraft.core.HolderLookup;

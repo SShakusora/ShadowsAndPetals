@@ -1,8 +1,8 @@
 package com.sshakusora.shadowsandpetals.common.block.family;
 
-import com.sshakusora.shadowsandpetals.common.block.RoofTileBlock;
-import com.sshakusora.shadowsandpetals.common.block.RoofTileSlabBlock;
-import com.sshakusora.shadowsandpetals.common.block.RoofTileVerticalSlabBlock;
+import com.sshakusora.shadowsandpetals.common.block.rooftile.RoofTileBlock;
+import com.sshakusora.shadowsandpetals.common.block.rooftile.RoofTileSlabBlock;
+import com.sshakusora.shadowsandpetals.common.block.rooftile.RoofTileVerticalSlabBlock;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.StairBlock;

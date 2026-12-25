@@ -1,8 +1,8 @@
 package com.sshakusora.shadowsandpetals.init;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.api.shishiodoshi.ShishiOdoshiFluidProperties;
-import com.sshakusora.shadowsandpetals.api.shishiodoshi.ShishiOdoshiSource;
+import com.sshakusora.shadowsandpetals.common.datamap.ShishiOdoshiFluidProperties;
+import com.sshakusora.shadowsandpetals.common.datamap.ShishiOdoshiSource;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;

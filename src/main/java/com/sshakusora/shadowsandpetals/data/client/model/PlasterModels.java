@@ -1,10 +1,10 @@
 package com.sshakusora.shadowsandpetals.data.client.model;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.block.PlasterBlock;
-import com.sshakusora.shadowsandpetals.common.block.PlasterSlabBlock;
-import com.sshakusora.shadowsandpetals.common.block.PlasterStairBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.PlasterFamily;
+import com.sshakusora.shadowsandpetals.common.block.plaster.PlasterBlock;
+import com.sshakusora.shadowsandpetals.common.block.plaster.PlasterSlabBlock;
+import com.sshakusora.shadowsandpetals.common.block.plaster.PlasterStairBlock;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;

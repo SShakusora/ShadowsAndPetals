@@ -2,7 +2,7 @@ package com.sshakusora.shadowsandpetals.client.model.bonsai;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.client.model.ModelBakeUtil;
-import com.sshakusora.shadowsandpetals.client.renderer.BonsaiPartCacheKey;
+import com.sshakusora.shadowsandpetals.client.renderer.bonsai.BonsaiPartCacheKey;
 import com.sshakusora.shadowsandpetals.common.block.bonsai.BonsaiModelTransform;
 import com.sshakusora.shadowsandpetals.common.blockentity.BonsaiBlockEntity;
 import net.minecraft.client.Minecraft;

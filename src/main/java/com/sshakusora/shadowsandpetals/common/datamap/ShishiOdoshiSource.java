@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.api.shishiodoshi;
+package com.sshakusora.shadowsandpetals.common.datamap;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

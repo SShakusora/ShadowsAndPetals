@@ -1,7 +1,7 @@
-@FieldsAreNonnullByDefault
-@MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
-package com.sshakusora.shadowsandpetals.api.shishiodoshi;
+@MethodsReturnNonnullByDefault
+@FieldsAreNonnullByDefault
+package com.sshakusora.shadowsandpetals.client.outline;
 
 import net.minecraft.FieldsAreNonnullByDefault;
 import net.minecraft.MethodsReturnNonnullByDefault;

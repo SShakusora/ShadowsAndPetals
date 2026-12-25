@@ -3,7 +3,7 @@ package com.sshakusora.shadowsandpetals.client;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.api.client.BlockHighlightRenderable;
 import com.sshakusora.shadowsandpetals.client.creativetab.CreativeTabSections;
-import com.sshakusora.shadowsandpetals.client.item.HammerClientExtensions;
+import com.sshakusora.shadowsandpetals.client.extension.HammerClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.bonsai.BonsaiModels;
 import com.sshakusora.shadowsandpetals.client.model.bonsai.BonsaiTreeGeometryCache;
 import com.sshakusora.shadowsandpetals.client.model.casementwindow.CasementWindowModels;
@@ -20,8 +20,8 @@ import com.sshakusora.shadowsandpetals.client.model.windchime.WindChimeItemClien
 import com.sshakusora.shadowsandpetals.client.model.windchime.WindChimeModels;
 import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
 import com.sshakusora.shadowsandpetals.client.particle.FallingLeafParticle;
-import com.sshakusora.shadowsandpetals.client.renderer.BonsaiBlockTintSources;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
+import com.sshakusora.shadowsandpetals.client.renderer.bonsai.BonsaiBlockTintSources;
 import com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi.ShishiOdoshiBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi.ShishiOdoshiPipeBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.vanity.VanityBlockEntityRenderer;
