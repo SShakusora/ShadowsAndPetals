@@ -76,6 +76,10 @@ public final class ModBlocks {
             .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB))
             .withItem()
             .register();
+    public static final BaleFamily GRASS_BALE = registerBaleFamily("grass_bale", MapColor.GRASS);
+    public static final BaleFamily STRAW_BALE = registerBaleFamily("straw_bale", MapColor.COLOR_YELLOW);
+    public static final BaleFamily THATCH_BALE = registerBaleFamily("thatch_bale", MapColor.SAND);
+    public static final List<BaleFamily> BALE_FAMILIES = List.of(GRASS_BALE, STRAW_BALE, THATCH_BALE);
     public static final DeferredBlock<RecessedLampCompositeBlock> RECESSED_LAMP_COMPOSITE = REGISTRIES
             .block("recessed_lamp_composite", RecessedLampCompositeBlock::new)
             .properties(p -> lampProperties().dynamicShape()
@@ -849,6 +853,32 @@ public final class ModBlocks {
                     .withItem().register();
             return new RoofTileFamily(color, block, stairs, slab, verticalSlab);
         }).toList();
+    }
+
+    private static BaleFamily registerBaleFamily(String name, MapColor mapColor) {
+        DeferredBlock<HayBlock> block = REGISTRIES.block(name, HayBlock::new)
+                .properties(p -> baleProperties(mapColor))
+                .withItem()
+                .register();
+        DeferredBlock<BaleStairBlock> stairs = REGISTRIES.block(name + "_stairs",
+                        p -> new BaleStairBlock(block.get().defaultBlockState(), p))
+                .properties(p -> baleProperties(mapColor))
+                .withItem()
+                .register();
+        DeferredBlock<BaleSlabBlock> slab = REGISTRIES.block(name + "_slab", BaleSlabBlock::new)
+                .properties(p -> baleProperties(mapColor))
+                .withItem()
+                .register();
+        DeferredBlock<BaleVerticalSlabBlock> verticalSlab = REGISTRIES
+                .block(name + "_vertical_slab", BaleVerticalSlabBlock::new)
+                .properties(p -> baleProperties(mapColor))
+                .withItem()
+                .register();
+        return new BaleFamily(name, block, stairs, slab, verticalSlab);
+    }
+
+    private static BlockBehaviour.Properties baleProperties(MapColor mapColor) {
+        return BlockBehaviour.Properties.ofFullCopy(Blocks.HAY_BLOCK).mapColor(mapColor);
     }
 
     private static BlockBehaviour.Properties roofTileProperties(Block base, DyeColor color) {

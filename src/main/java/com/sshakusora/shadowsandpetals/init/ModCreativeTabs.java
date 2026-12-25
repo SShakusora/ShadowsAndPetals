@@ -58,12 +58,14 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.RED_LACQUERED_WOOD_PILLAR.get());
                         output.accept(ModBlocks.RAW_CONCRETE.get());
                         output.accept(ModBlocks.ISOLATED_RAW_CONCRETE.get());
+                        output.accept(ModBlocks.TATAMI.get());
+                        output.accept(ModBlocks.SUN_DRIED_TATAMI.get());
+                        ModBlocks.BALE_FAMILIES.forEach(family ->
+                                family.getBlocks().forEach(block -> output.accept(block.get())));
                         ModBlocks.PLASTER_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
                         ModBlocks.ROOF_TILE_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
-                        output.accept(ModBlocks.TATAMI.get());
-                        output.accept(ModBlocks.SUN_DRIED_TATAMI.get());
                         ModBlocks.CAFE_CHAIRS.values().forEach(block -> output.accept(block.get()));
                         ModBlocks.VANITY_FAMILIES.forEach(family -> output.accept(family.vanity().get()));
                         ModBlocks.SOFAS.values().forEach(block -> output.accept(block.get()));

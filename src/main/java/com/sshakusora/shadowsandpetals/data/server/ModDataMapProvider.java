@@ -26,6 +26,12 @@ public final class ModDataMapProvider extends DataMapProvider {
             compostables.add(family.sapling().get().asItem().builtInRegistryHolder(), new Compostable(0.3F), false);
             compostables.add(family.leaves().get().asItem().builtInRegistryHolder(), new Compostable(0.3F), false);
         });
+        ModBlocks.BALE_FAMILIES.forEach(family -> {
+            compostables.add(family.block().get().asItem().builtInRegistryHolder(), new Compostable(0.85F), false);
+            compostables.add(family.stairs().get().asItem().builtInRegistryHolder(), new Compostable(0.65F), false);
+            compostables.add(family.slab().get().asItem().builtInRegistryHolder(), new Compostable(0.5F), false);
+            compostables.add(family.verticalSlab().get().asItem().builtInRegistryHolder(), new Compostable(0.5F), false);
+        });
 
         builder(ModDataMaps.SHISHI_ODOSHI_SOURCES)
                 .add(Blocks.MAGMA_BLOCK.builtInRegistryHolder(), new ShishiOdoshiSource(Fluids.LAVA), false);

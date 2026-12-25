@@ -88,6 +88,8 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .flatMap(family -> family.getBlocks().stream()));
         addBlockIds(architectureItems, ModBlocks.ROOF_TILE_FAMILIES.stream()
                 .flatMap(family -> family.getBlocks().stream()));
+        addBlockIds(architectureItems, ModBlocks.BALE_FAMILIES.stream()
+                .flatMap(family -> family.getBlocks().stream()));
         addBlockIds(architectureItems, List.of(
                 ModBlocks.TATAMI,
                 ModBlocks.SUN_DRIED_TATAMI).stream());

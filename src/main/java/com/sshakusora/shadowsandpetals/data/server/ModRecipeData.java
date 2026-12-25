@@ -3,12 +3,14 @@ package com.sshakusora.shadowsandpetals.data.server;
 import com.sshakusora.registration.datagen.DatagenRecipeRegistry;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.IngotPileBlock;
+import com.sshakusora.shadowsandpetals.common.block.family.BaleFamily;
 import com.sshakusora.shadowsandpetals.common.recipe.HedgeRecipe;
 import com.sshakusora.shadowsandpetals.common.recipe.WindChimeDyeRecipe;
 import com.sshakusora.shadowsandpetals.common.util.WoolUtils;
 import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModItems;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
@@ -46,6 +48,9 @@ public final class ModRecipeData {
                                 RecipeCategory.BUILDING_BLOCKS, ModBlocks.SUN_DRIED_TATAMI.get(), 0.1F, 200)
                         .unlockedBy("has_tatami", provider.hasItem(ModBlocks.TATAMI.get()))
                         .save(provider.output()));
+        baleRecipes(recipes, ModBlocks.GRASS_BALE, () -> Items.SHORT_GRASS);
+        baleRecipes(recipes, ModBlocks.STRAW_BALE, ModItems.STRAW);
+        baleRecipes(recipes, ModBlocks.THATCH_BALE, () -> Items.SUGAR_CANE);
         recipes.add(ModBlocks.BENCH.getId(), provider -> provider
                 .shaped(RecipeCategory.DECORATIONS, ModBlocks.BENCH.get(), 4)
                 .define('S', ItemTags.WOODEN_SLABS)
@@ -516,5 +521,52 @@ public final class ModRecipeData {
         recipes.add(id, provider -> SingleItemRecipeBuilder
                 .stonecutting(Ingredient.of(material.get()), RecipeCategory.BUILDING_BLOCKS, result.get(), count)
                 .unlockedBy("has_plaster", provider.hasItem(material.get())).save(provider.output(), id));
+    }
+
+    private static void baleRecipes(DatagenRecipeRegistry recipes, BaleFamily family,
+                                    Supplier<? extends ItemLike> material) {
+        recipes.add(family.block().getId(), provider -> {
+            ItemLike item = material.get();
+            provider.shaped(RecipeCategory.BUILDING_BLOCKS, family.block().get())
+                    .define('#', item)
+                    .pattern("###")
+                    .pattern("# #")
+                    .pattern("###")
+                    .unlockedBy(provider.hasName(item), provider.hasItem(item))
+                    .save(provider.output());
+            String materialName = BuiltInRegistries.ITEM.getKey(item.asItem()).getPath();
+            provider.shapeless(RecipeCategory.MISC, item, 8)
+                    .requires(family.block().get())
+                    .unlockedBy("has_" + family.name(), provider.hasItem(family.block().get()))
+                    .save(provider.output(), ShadowsAndPetals.asResource(materialName + "_from_" + family.name()));
+        });
+        recipes.add(family.slab().getId(), provider -> provider
+                .shaped(RecipeCategory.BUILDING_BLOCKS, family.slab().get(), 6)
+                .define('#', family.block().get())
+                .pattern("###")
+                .unlockedBy("has_" + family.name(), provider.hasItem(family.block().get()))
+                .save(provider.output()));
+        recipes.add(family.stairs().getId(), provider -> provider
+                .shaped(RecipeCategory.BUILDING_BLOCKS, family.stairs().get(), 4)
+                .define('#', family.block().get())
+                .pattern("#  ")
+                .pattern("## ")
+                .pattern("###")
+                .unlockedBy("has_" + family.name(), provider.hasItem(family.block().get()))
+                .save(provider.output()));
+        recipes.add(family.verticalSlab().getId(), provider -> {
+            provider.shaped(RecipeCategory.BUILDING_BLOCKS, family.verticalSlab().get(), 3)
+                    .define('S', family.slab().get())
+                    .pattern("S")
+                    .pattern("S")
+                    .pattern("S")
+                    .unlockedBy("has_" + family.slab().getId().getPath(), provider.hasItem(family.slab().get()))
+                    .save(provider.output());
+            provider.shapeless(RecipeCategory.BUILDING_BLOCKS, family.slab().get())
+                    .requires(family.verticalSlab().get())
+                    .unlockedBy("has_" + family.verticalSlab().getId().getPath(),
+                            provider.hasItem(family.verticalSlab().get()))
+                    .save(provider.output(), family.verticalSlab().getId().withSuffix("_revert"));
+        });
     }
 }

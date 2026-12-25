@@ -25,6 +25,18 @@
     "shadowsandpetals:autumn_oak_leaves_stairs",
     "shadowsandpetals:autumn_oak_leaf_wall",
     "shadowsandpetals:hedge",
-    "shadowsandpetals:tall_hedge"
+    "shadowsandpetals:tall_hedge",
+    "shadowsandpetals:grass_bale",
+    "shadowsandpetals:grass_bale_stairs",
+    "shadowsandpetals:grass_bale_slab",
+    "shadowsandpetals:grass_bale_vertical_slab",
+    "shadowsandpetals:straw_bale",
+    "shadowsandpetals:straw_bale_stairs",
+    "shadowsandpetals:straw_bale_slab",
+    "shadowsandpetals:straw_bale_vertical_slab",
+    "shadowsandpetals:thatch_bale",
+    "shadowsandpetals:thatch_bale_stairs",
+    "shadowsandpetals:thatch_bale_slab",
+    "shadowsandpetals:thatch_bale_vertical_slab"
   ]
 }

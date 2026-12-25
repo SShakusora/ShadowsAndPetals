@@ -12,6 +12,18 @@
     "shadowsandpetals:ginkgo_sapling": {
       "chance": 0.3
     },
+    "shadowsandpetals:grass_bale": {
+      "chance": 0.85
+    },
+    "shadowsandpetals:grass_bale_slab": {
+      "chance": 0.5
+    },
+    "shadowsandpetals:grass_bale_stairs": {
+      "chance": 0.65
+    },
+    "shadowsandpetals:grass_bale_vertical_slab": {
+      "chance": 0.5
+    },
     "shadowsandpetals:maple_leaves": {
       "chance": 0.3
     },
@@ -23,6 +35,30 @@
     },
     "shadowsandpetals:sakura_sapling": {
       "chance": 0.3
+    },
+    "shadowsandpetals:straw_bale": {
+      "chance": 0.85
+    },
+    "shadowsandpetals:straw_bale_slab": {
+      "chance": 0.5
+    },
+    "shadowsandpetals:straw_bale_stairs": {
+      "chance": 0.65
+    },
+    "shadowsandpetals:straw_bale_vertical_slab": {
+      "chance": 0.5
+    },
+    "shadowsandpetals:thatch_bale": {
+      "chance": 0.85
+    },
+    "shadowsandpetals:thatch_bale_slab": {
+      "chance": 0.5
+    },
+    "shadowsandpetals:thatch_bale_stairs": {
+      "chance": 0.65
+    },
+    "shadowsandpetals:thatch_bale_vertical_slab": {
+      "chance": 0.5
     }
   }
 }

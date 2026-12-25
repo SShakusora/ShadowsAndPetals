@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "shadowsandpetals:block/bale/straw_bale_top",
+    "side": "shadowsandpetals:block/bale/straw_bale_side",
+    "top": "shadowsandpetals:block/bale/straw_bale_top"
+  }
+}

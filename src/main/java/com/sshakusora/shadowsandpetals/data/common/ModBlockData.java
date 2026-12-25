@@ -233,6 +233,21 @@ public final class ModBlockData {
             datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, block);
             addTags(datagen, block, BlockTags.SLABS, ItemTags.SLABS);
         }
+        ModBlocks.BALE_FAMILIES.forEach(family -> {
+            datagen.blockStates().add(family.block(), provider -> BaleModels.generate(provider, family));
+            family.getBlocks().forEach(block -> {
+                if (block == family.slab()) {
+                    datagen.blockLoot().add(block, provider -> provider.dropSlab(block.get()));
+                } else if (block == family.verticalSlab()) {
+                    datagen.blockLoot().add(block, provider -> provider.addTable(block.get(), verticalSlabLoot(block.get())));
+                } else {
+                    datagen.blockLoot().dropSelf(block);
+                }
+                datagen.blockTags().add(BlockTags.MINEABLE_WITH_HOE, block);
+            });
+            addTags(datagen, family.slab(), BlockTags.SLABS, ItemTags.SLABS);
+            addTags(datagen, family.stairs(), BlockTags.STAIRS, ItemTags.STAIRS);
+        });
         ModBlocks.PLASTER_FAMILIES.forEach(family -> {
             datagen.blockStates().add(family.block(), provider -> PlasterModels.generate(provider, family));
             family.getBlocks().forEach(block -> {

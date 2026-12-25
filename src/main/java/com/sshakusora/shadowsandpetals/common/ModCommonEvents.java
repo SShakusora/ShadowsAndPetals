@@ -50,6 +50,8 @@ public final class ModCommonEvents {
                 fire.setFlammable(family.fence().get(), 5, 20);
                 fire.setFlammable(family.fenceGate().get(), 5, 20);
             });
+            ModBlocks.BALE_FAMILIES.forEach(family ->
+                    family.getBlocks().forEach(block -> fire.setFlammable(block.get(), 60, 20)));
         });
     }
 
