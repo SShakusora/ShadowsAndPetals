@@ -32,8 +32,8 @@
       "leaves": "minecraft:spruce_leaves",
       "trunk": "minecraft:spruce_log"
     },
-    "shadowsandpetals:autumn_oak_sapling": {
-      "leaves": "shadowsandpetals:autumn_oak_leaves",
+    "shadowsandpetals:chestnut_sapling": {
+      "leaves": "shadowsandpetals:chestnut_leaves",
       "trunk": "minecraft:oak_log"
     },
     "shadowsandpetals:ginkgo_sapling": {

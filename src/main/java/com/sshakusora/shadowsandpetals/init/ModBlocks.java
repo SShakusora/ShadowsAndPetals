@@ -264,39 +264,39 @@ public final class ModBlocks {
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_YELLOW))
                     .withItem()
                     .register();
-    public static final DeferredBlock<SaplingBlock> AUTUMN_OAK_SAPLING =
-            REGISTRIES.block("autumn_oak_sapling", p -> new SaplingBlock(ModTreeGrowers.AUTUMN_OAK, p))
+    public static final DeferredBlock<SaplingBlock> CHESTNUT_SAPLING =
+            REGISTRIES.block("chestnut_sapling", p -> new SaplingBlock(ModTreeGrowers.CHESTNUT, p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING))
                     .withItem()
                     .register();
-    public static final DeferredBlock<LeavesBlock> AUTUMN_OAK_LEAVES =
-            REGISTRIES.block("autumn_oak_leaves", LeavesBlock::new)
+    public static final DeferredBlock<LeavesBlock> CHESTNUT_LEAVES =
+            REGISTRIES.block("chestnut_leaves", LeavesBlock::new)
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
                             .mapColor(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
-    public static final DeferredBlock<CarpetBlock> AUTUMN_OAK_LEAVES_CARPET =
-            REGISTRIES.block("autumn_oak_leaves_carpet", CarpetBlock::new)
+    public static final DeferredBlock<CarpetBlock> CHESTNUT_LEAVES_CARPET =
+            REGISTRIES.block("chestnut_leaves_carpet", CarpetBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE).strength(0.1F))
                     .withItem()
                     .register();
-    public static final DeferredBlock<SlabBlock> AUTUMN_OAK_LEAVES_SLAB =
-            REGISTRIES.block("autumn_oak_leaves_slab", SlabBlock::new)
+    public static final DeferredBlock<SlabBlock> CHESTNUT_LEAVES_SLAB =
+            REGISTRIES.block("chestnut_leaves_slab", SlabBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
-    public static final DeferredBlock<VerticalSlabBlock> AUTUMN_OAK_LEAVES_VERTICAL_SLAB =
-            REGISTRIES.block("autumn_oak_leaves_vertical_slab", VerticalSlabBlock::new)
+    public static final DeferredBlock<VerticalSlabBlock> CHESTNUT_LEAVES_VERTICAL_SLAB =
+            REGISTRIES.block("chestnut_leaves_vertical_slab", VerticalSlabBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
-    public static final DeferredBlock<StairBlock> AUTUMN_OAK_LEAVES_STAIRS =
-            REGISTRIES.block("autumn_oak_leaves_stairs", p -> new StairBlock(AUTUMN_OAK_LEAVES.get().defaultBlockState(), p))
+    public static final DeferredBlock<StairBlock> CHESTNUT_LEAVES_STAIRS =
+            REGISTRIES.block("chestnut_leaves_stairs", p -> new StairBlock(CHESTNUT_LEAVES.get().defaultBlockState(), p))
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
-    public static final DeferredBlock<LeafWallBlock> AUTUMN_OAK_LEAF_WALL =
-            REGISTRIES.block("autumn_oak_leaf_wall", LeafWallBlock::new)
+    public static final DeferredBlock<LeafWallBlock> CHESTNUT_LEAF_WALL =
+            REGISTRIES.block("chestnut_leaf_wall", LeafWallBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
@@ -310,9 +310,9 @@ public final class ModBlocks {
             new TreeFamily("ginkgo", GINKGO_SAPLING, GINKGO_LEAVES,
                     GINKGO_LEAVES_CARPET, GINKGO_LEAVES_SLAB, GINKGO_LEAVES_VERTICAL_SLAB,
                     GINKGO_LEAVES_STAIRS, GINKGO_LEAF_WALL),
-            new TreeFamily("autumn_oak", AUTUMN_OAK_SAPLING, AUTUMN_OAK_LEAVES,
-                    AUTUMN_OAK_LEAVES_CARPET, AUTUMN_OAK_LEAVES_SLAB, AUTUMN_OAK_LEAVES_VERTICAL_SLAB,
-                    AUTUMN_OAK_LEAVES_STAIRS, AUTUMN_OAK_LEAF_WALL));
+            new TreeFamily("chestnut", CHESTNUT_SAPLING, CHESTNUT_LEAVES,
+                    CHESTNUT_LEAVES_CARPET, CHESTNUT_LEAVES_SLAB, CHESTNUT_LEAVES_VERTICAL_SLAB,
+                    CHESTNUT_LEAVES_STAIRS, CHESTNUT_LEAF_WALL));
     public static final DeferredBlock<HedgeBlock> HEDGE =
             REGISTRIES.block("hedge", HedgeBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_GREEN))

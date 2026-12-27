@@ -29,7 +29,7 @@ public final class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAPLE_LARGE = key("maple_large");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GINKGO = key("ginkgo");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GINKGO_LARGE = key("ginkgo_large");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> AUTUMN_OAK = key("autumn_oak");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CHESTNUT = key("chestnut");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_BAUXITE = key("ore_bauxite");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_BAUXITE_SMALL = key("ore_bauxite_small");
@@ -78,9 +78,9 @@ public final class ModConfiguredFeatures {
                         "ginkgo/large_1", "ginkgo/large_2")
         ));
 
-        context.register(AUTUMN_OAK, new ConfiguredFeature<>(
+        context.register(CHESTNUT, new ConfiguredFeature<>(
                 Feature.TREE,
-                autumnOakTree().ignoreVines().build()
+                chestnutTree().ignoreVines().build()
         ));
 
         List<OreConfiguration.TargetBlockState> bauxiteOres = List.of(
@@ -112,11 +112,11 @@ public final class ModConfiguredFeatures {
         );
     }
 
-    private static TreeConfiguration.TreeConfigurationBuilder autumnOakTree() {
+    private static TreeConfiguration.TreeConfigurationBuilder chestnutTree() {
         return new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.OAK_LOG),
                 new StraightTrunkPlacer(4, 2, 0),
-                BlockStateProvider.simple(ModBlocks.AUTUMN_OAK_LEAVES.get()),
+                BlockStateProvider.simple(ModBlocks.CHESTNUT_LEAVES.get()),
                 new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
                 new TwoLayersFeatureSize(1, 0, 1)
         );
