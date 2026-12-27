@@ -73,11 +73,6 @@ public final class ModClientEvents {
         event.register(RockeryBlockItem.Preview.class, ClientRockeryTooltip::new);
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void beforeTooltip(RenderTooltipEvent.Pre event) {
-        ClientRockeryTooltip.updateWidth(event);
-    }
-
     @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         WoodPostModels.registerAdditional(event);

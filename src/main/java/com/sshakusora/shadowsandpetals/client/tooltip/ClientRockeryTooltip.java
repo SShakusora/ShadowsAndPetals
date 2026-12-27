@@ -9,7 +9,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 
 /**
  * Shows the size, followed by a turning preview of the whole rockery while Shift is held.
@@ -23,22 +22,9 @@ public final class ClientRockeryTooltip implements ClientTooltipComponent {
     private static final float DEGREES_PER_MILLISECOND = 0.058F;
 
     private final RockeryDimensions dimensions;
-    private int tooltipWidth;
 
     public ClientRockeryTooltip(RockeryBlockItem.Preview preview) {
         dimensions = preview.dimensions();
-    }
-
-    /**
-     * Tells the preview how wide the whole tooltip is, since components are only given their left edge.
-     */
-    public static void updateWidth(RenderTooltipEvent.Pre event) {
-        for (ClientTooltipComponent component : event.getComponents()) {
-            if (component instanceof ClientRockeryTooltip rockery) {
-                rockery.tooltipWidth = event.getComponents().stream()
-                        .mapToInt(line -> line.getWidth(event.getFont())).max().orElse(0);
-            }
-        }
     }
 
     private static Component hint() {
@@ -65,8 +51,7 @@ public final class ClientRockeryTooltip implements ClientTooltipComponent {
         graphics.drawString(font, size(), x, y, 0xFFFFFFFF);
         if (Screen.hasShiftDown()) {
             float yaw = Util.getMillis() % Math.round(360.0F / DEGREES_PER_MILLISECOND) * DEGREES_PER_MILLISECOND;
-            int left = x + (Math.max(tooltipWidth, getWidth(font)) - PREVIEW_SIZE) / 2;
-            RockeryPreviewRenderer.renderRockery(graphics, dimensions, left, y + LINE_HEIGHT, PREVIEW_SIZE, yaw);
+            RockeryPreviewRenderer.renderRockery(graphics, dimensions, x, y + LINE_HEIGHT, PREVIEW_SIZE, yaw);
         } else {
             graphics.drawString(font, hint(), x, y + LINE_HEIGHT, 0xFFFFFFFF);
         }
