@@ -160,6 +160,8 @@ public class ShishiOdoshiPipeBlock extends BaseEntityBlock implements SimpleWate
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction pipeFacing = context.getHorizontalDirection().getOpposite();
+        if(context.getClickedFace().getAxis().isHorizontal())
+            pipeFacing = context.getClickedFace();
         PipeLength length = computePipeLength(context.getLevel(), context.getClickedPos(), pipeFacing);
 
         return defaultBlockState()
@@ -219,6 +221,7 @@ public class ShishiOdoshiPipeBlock extends BaseEntityBlock implements SimpleWate
     }
 
     @Override
+    @Nullable
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return ModBlockEntities.SHISHI_ODOSHI_PIPE.get().create(pos, state);
     }
