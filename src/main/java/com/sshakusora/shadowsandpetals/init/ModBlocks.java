@@ -22,6 +22,7 @@ import com.sshakusora.shadowsandpetals.common.block.seat.CafeChairBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.sofa.SofaBlock;
 import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiBlock;
 import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiPipeBlock;
+import com.sshakusora.shadowsandpetals.common.block.teapot.CopperTeapotBlock;
 import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
 import com.sshakusora.shadowsandpetals.common.block.windchime.WindChimeBlock;
 import com.sshakusora.shadowsandpetals.common.item.HedgeItem;
@@ -141,6 +142,16 @@ public final class ModBlocks {
             ingotPile("netherite", Blocks.NETHERITE_BLOCK, 50.0F, 1200.0F);
     public static final List<DeferredBlock<IngotPileBlock>> INGOT_PILES = List.of(
             ALUMINUM_INGOT_PILE, IRON_INGOT_PILE, COPPER_INGOT_PILE, GOLD_INGOT_PILE, NETHERITE_INGOT_PILE);
+
+    public static final DeferredBlock<CopperTeapotBlock> COPPER_TEAPOT = REGISTRIES
+            .block("copper_teapot", CopperTeapotBlock::new)
+            .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.COPPER)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .withItem()
+            .register();
 
     public static final DeferredBlock<OrangeTreeBlock> ORANGE_TREE = REGISTRIES
             .block("orange_tree", OrangeTreeBlock::new)

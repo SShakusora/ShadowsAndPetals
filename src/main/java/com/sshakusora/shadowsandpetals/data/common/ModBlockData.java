@@ -156,6 +156,10 @@ public final class ModBlockData {
             datagen.blockLoot().dropSelf(block);
             datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, block);
         }
+        datagen.blockStates().add(ModBlocks.COPPER_TEAPOT, provider ->
+                CopperTeapotModels.generate(provider, ModBlocks.COPPER_TEAPOT.get()));
+        datagen.blockLoot().dropSelf(ModBlocks.COPPER_TEAPOT);
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, ModBlocks.COPPER_TEAPOT);
         datagen.blockStates().add(ModBlocks.WIND_CHIME,
                 provider -> WindChimeModels.generate(provider, ModBlocks.WIND_CHIME.get()));
         datagen.blockLoot().dropSelf(ModBlocks.WIND_CHIME);

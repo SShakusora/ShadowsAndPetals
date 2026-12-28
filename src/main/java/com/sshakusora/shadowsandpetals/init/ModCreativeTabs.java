@@ -17,6 +17,7 @@ public final class ModCreativeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.RAW_BAUXITE.get());
                         output.accept(ModItems.ALUMINUM_INGOT.get());
+                        output.accept(ModBlocks.COPPER_TEAPOT.get());
                         output.accept(ModItems.ORANGE_SEED.get());
                         output.accept(ModItems.ORANGE.get());
                         output.accept(ModItems.BEAN_POD.get());

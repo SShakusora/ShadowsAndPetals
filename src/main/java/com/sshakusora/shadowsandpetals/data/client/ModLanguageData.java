@@ -25,6 +25,8 @@ public final class ModLanguageData {
         languages.add("item.shadowsandpetals.hedge.variant", "%s Hedge");
         languages.add("item.shadowsandpetals.tall_hedge.variant", "%s Tall Hedge");
         languages.add("container.shadowsandpetals.vanity", "Vanity");
+        languages.add("container.shadowsandpetals.copper_teapot", "Copper Teapot");
+        languages.add("fluid_type.shadowsandpetals.tea", "Tea");
         languages.add("tooltip.shadowsandpetals.rockery.size", "Size: %s×%s×%s");
         languages.add("tooltip.shadowsandpetals.rockery.preview", "Hold [%s] for Preview");
         languages.add("tooltip.shadowsandpetals.wind_chime.ribbon_color", "Ribbon: %s");

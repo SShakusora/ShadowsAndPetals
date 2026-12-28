@@ -20,6 +20,8 @@ public class ShadowsAndPetals {
         ModItemUseAnimations.init(modBus);
         ModRecipeSerializers.init();
         ModSounds.init();
+        ModFluids.init();
+        ModMenus.init();
         ModItems.init();
         ModBlocks.init();
         ModBlockEntities.init();

@@ -156,6 +156,7 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .secondaryColor(0xFFFFF3D6)
                 .background(0xCC4A2419)
                 .items(
+                        ModBlocks.COPPER_TEAPOT.get(),
                         ModItems.ORANGE_SEED.get(),
                         ModItems.ORANGE.get(),
                         ModItems.BEAN_POD.get(),

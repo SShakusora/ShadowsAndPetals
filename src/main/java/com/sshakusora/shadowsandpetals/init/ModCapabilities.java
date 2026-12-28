@@ -19,5 +19,10 @@ public final class ModCapabilities {
                 ModBlockEntities.SHISHI_ODOSHI.get(),
                 (shishiOdoshi, direction) -> new ShishiOdoshiBlockEntity.FluidHandler(shishiOdoshi)
         );
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ModBlockEntities.COPPER_TEAPOT.get(),
+                (teapot, direction) -> teapot.getFluidTank()
+        );
     }
 }

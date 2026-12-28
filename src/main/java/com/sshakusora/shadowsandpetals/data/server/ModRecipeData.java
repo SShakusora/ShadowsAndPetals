@@ -6,14 +6,17 @@ import com.sshakusora.shadowsandpetals.common.block.IngotPileBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.BaleFamily;
 import com.sshakusora.shadowsandpetals.common.recipe.HedgeRecipe;
 import com.sshakusora.shadowsandpetals.common.recipe.WindChimeDyeRecipe;
+import com.sshakusora.shadowsandpetals.common.recipe.teapot.TeapotRecipe;
 import com.sshakusora.shadowsandpetals.common.util.WoolUtils;
 import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
+import com.sshakusora.shadowsandpetals.init.ModFluids;
 import com.sshakusora.shadowsandpetals.init.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -22,6 +25,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 
@@ -74,6 +78,25 @@ public final class ModRecipeData {
                 .pattern("B")
                 .unlockedBy("has_bamboo", provider.hasItem(Items.BAMBOO))
                 .save(provider.output()));
+        recipes.add(ModBlocks.COPPER_TEAPOT.getId(), provider -> provider
+                .shaped(RecipeCategory.DECORATIONS, ModBlocks.COPPER_TEAPOT.get())
+                .define('C', Items.COPPER_INGOT)
+                .pattern("C C")
+                .pattern("C C")
+                .pattern(" C ")
+                .unlockedBy("has_copper_ingot", provider.hasItem(Items.COPPER_INGOT))
+                .save(provider.output()));
+        var teaRecipeId = ShadowsAndPetals.asResource("tea");
+        recipes.add(teaRecipeId, provider -> provider.output().accept(
+                teaRecipeId,
+                new TeapotRecipe(
+                        provider.fluidIngredient(ResourceLocation.withDefaultNamespace("water"), FluidType.BUCKET_VOLUME),
+                        provider.ingredient(ItemTags.LEAVES),
+                        provider.fluidResult(ModFluids.TEA.getId(), FluidType.BUCKET_VOLUME),
+                        200
+                ),
+                null
+        ));
         recipes.add(ModBlocks.WIND_CHIME.getId(), provider -> provider
                 .shaped(RecipeCategory.DECORATIONS, ModBlocks.WIND_CHIME.get())
                 .define('S', Items.STRING)

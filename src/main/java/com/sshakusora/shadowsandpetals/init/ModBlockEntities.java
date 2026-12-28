@@ -54,6 +54,12 @@ public final class ModBlockEntities {
                     .validBlocks(ModBlocks.WIND_CHIME)
                     .register();
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopperTeapotBlockEntity>> COPPER_TEAPOT =
+            REGISTRIES.<CopperTeapotBlockEntity>blockEntity("copper_teapot")
+                    .factory(CopperTeapotBlockEntity::new)
+                    .validBlocks(ModBlocks.COPPER_TEAPOT)
+                    .register();
+
     private ModBlockEntities() {
     }
 
