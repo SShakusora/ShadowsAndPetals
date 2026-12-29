@@ -20,6 +20,7 @@ public class ShadowsAndPetals {
         ModRecipeSerializers.init();
         ModItems.init();
         ModBlocks.init();
+        ModSeeds.init();
         ModBlockEntities.init();
         ModEntities.init();
         ModCreativeTabs.init();

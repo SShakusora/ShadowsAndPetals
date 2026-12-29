@@ -5,11 +5,13 @@ import com.sshakusora.shadowsandpetals.common.creativetab.CreativeTabSection;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModCreativeTabs;
 import com.sshakusora.shadowsandpetals.init.ModItems;
+import com.sshakusora.shadowsandpetals.init.ModSeeds;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -101,6 +103,18 @@ public class CreativeTabSectionsProvider implements DataProvider {
                                 Stream.concat(ModBlocks.LAMPS.stream(), ModBlocks.INGOT_PILES.stream())
                                         .map(block -> block.getId()))
                         .toArray(ResourceLocation[]::new))
+                .build());
+
+        output.accept(CreativeTabSection.builder()
+                .id(ShadowsAndPetals.asResource("cuisine"))
+                .tab(ModCreativeTabs.MAIN.getId())
+                .priority(3)
+                .title(Component.translatable("shadowsandpetals.creative_tab.cuisine"))
+                .solidFill(0xFFDCC8A8)
+                .color(0xFFFFFFFF)
+                .secondaryColor(0xFFFFFFFF)
+                .background(0xCC594738)
+                .itemIds(ModSeeds.ALL_SEEDS.stream().map(DeferredHolder::getId).toArray(ResourceLocation[]::new))
                 .build());
     }
 

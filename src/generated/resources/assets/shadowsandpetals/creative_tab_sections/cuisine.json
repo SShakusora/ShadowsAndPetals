@@ -1,0 +1,31 @@
+{
+  "background": "#CC594738",
+  "color": "#FFFFFFFF",
+  "fill": {
+    "type": "solid",
+    "color": "#FFDCC8A8"
+  },
+  "frame_time": 3,
+  "items": [
+    "shadowsandpetals:cabbage_seed",
+    "shadowsandpetals:chinese_cabbage_seed",
+    "shadowsandpetals:corn_seed",
+    "shadowsandpetals:scallion_seed",
+    "shadowsandpetals:onion_seed",
+    "shadowsandpetals:rice_seed",
+    "shadowsandpetals:soybean_seed",
+    "shadowsandpetals:spinach_seed",
+    "shadowsandpetals:tomato_seed",
+    "shadowsandpetals:cherry_seed",
+    "shadowsandpetals:cumin_seed",
+    "shadowsandpetals:ginger_seed",
+    "shadowsandpetals:chili_seed"
+  ],
+  "only_animate_on_hover": false,
+  "priority": 3,
+  "secondary_color": "#FFFFFFFF",
+  "tab": "shadowsandpetals:main",
+  "title": {
+    "translate": "shadowsandpetals.creative_tab.cuisine"
+  }
+}
