@@ -11,6 +11,7 @@ import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
 import com.sshakusora.shadowsandpetals.data.client.model.*;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModItems;
+import com.sshakusora.shadowsandpetals.init.ModSeeds;
 import com.sshakusora.shadowsandpetals.init.ModTags;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
@@ -328,7 +329,7 @@ public final class ModBlockData {
                 ModBlocks.ORANGE_TREE.get(),
                 LootTable.lootTable().withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1.0F))
-                        .add(LootItem.lootTableItem(ModItems.ORANGE_SEED.get())))));
+                        .add(LootItem.lootTableItem(ModSeeds.ORANGE_SEED.get())))));
     }
 
     private static void customBlockTag(DatagenRegistries datagen, TagKey<Block> tag, TagKey<Block> parent,

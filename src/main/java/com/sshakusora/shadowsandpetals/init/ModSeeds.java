@@ -5,6 +5,7 @@ import com.sshakusora.registration.datagen.DatagenRegistries;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.seed.SeedBuilder;
 import com.sshakusora.shadowsandpetals.common.seed.SeedItem;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.registries.DeferredItem;
 
@@ -27,9 +28,10 @@ public final class ModSeeds {
     public static final DeferredItem<SeedItem> CUMIN_SEED = seedBuilder("cumin_seed").crop(Blocks.CARROTS).soil(Blocks.FARMLAND).register();
     public static final DeferredItem<SeedItem> GINGER_SEED = seedBuilder("ginger_seed").crop(Blocks.CARROTS).soil(Blocks.FARMLAND).register();
     public static final DeferredItem<SeedItem> CHILI_SEED = seedBuilder("chili_seed").crop(Blocks.CARROTS).soil(Blocks.FARMLAND).register();
+    public static final DeferredItem<SeedItem> ORANGE_SEED = seedBuilder("orange_seed").crop(ModBlocks.ORANGE_TREE).soil(BlockTags.DIRT).register();
 
     public static final List<DeferredItem<SeedItem>> ALL_SEEDS = List.of(
-            CABBAGE_SEED, CHINESE_CABBAGE_SEED, CORN_SEED, SCALLION_SEED, ONION_SEED, RICE_SEED, SOYBEAN_SEED, SPINACH_SEED, TOMATO_SEED, CHERRY_SEED, CUMIN_SEED, GINGER_SEED, CHILI_SEED);
+            CABBAGE_SEED, CHINESE_CABBAGE_SEED, CORN_SEED, SCALLION_SEED, ONION_SEED, RICE_SEED, SOYBEAN_SEED, SPINACH_SEED, TOMATO_SEED, CHERRY_SEED, CUMIN_SEED, GINGER_SEED, CHILI_SEED, ORANGE_SEED);
 
     private ModSeeds() {
     }

@@ -8,6 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.Nullable;
@@ -40,6 +41,11 @@ public record PlantingContext(
         BlockPos targetPos = placeContext.getClickedPos();
         BlockPos supportPos = targetPos.below();
         Level level = context.getLevel();
+        Block cropBlock = seed.crop().get();
+        BlockState cropState = cropBlock.getStateForPlacement(placeContext);
+        if (cropState == null) {
+            cropState = cropBlock.defaultBlockState();
+        }
         return new PlantingContext(
                 seed,
                 context,
@@ -50,7 +56,7 @@ public record PlantingContext(
                 level.getFluidState(targetPos),
                 level.getBlockState(supportPos),
                 level.getFluidState(supportPos),
-                seed.crop().get().defaultBlockState()
+                cropState
         );
     }
 

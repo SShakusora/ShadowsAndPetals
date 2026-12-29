@@ -2,7 +2,6 @@ package com.sshakusora.shadowsandpetals.init;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.item.OrangeSeedItem;
 import com.sshakusora.shadowsandpetals.common.item.hammer.HammerItem;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
@@ -15,9 +14,6 @@ public final class ModItems {
     public static final DeferredItem<Item> ALUMINUM_INGOT = REGISTRIES.item("aluminum_ingot").register();
     public static final DeferredItem<HammerItem> HAMMER = REGISTRIES.item("hammer", HammerItem::new).register();
     public static final DeferredItem<Item> CHISEL = REGISTRIES.item("chisel").register();
-    public static final DeferredItem<OrangeSeedItem> ORANGE_SEED = REGISTRIES
-            .item("orange_seed", properties -> new OrangeSeedItem(ModBlocks.ORANGE_TREE.get(), properties))
-            .register();
 
     public static final DeferredItem<Item> ORANGE = REGISTRIES.item("orange")
             .properties(properties -> properties.food(food(4, 0.3F))).register();

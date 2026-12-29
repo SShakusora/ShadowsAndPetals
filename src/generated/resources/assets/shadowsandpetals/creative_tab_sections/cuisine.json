@@ -8,7 +8,6 @@
   "frame_time": 3,
   "items": [
     "shadowsandpetals:copper_teapot",
-    "shadowsandpetals:orange_seed",
     "shadowsandpetals:orange",
     "shadowsandpetals:bean_pod",
     "shadowsandpetals:cabbage",
@@ -39,7 +38,8 @@
     "shadowsandpetals:cherry_seed",
     "shadowsandpetals:cumin_seed",
     "shadowsandpetals:ginger_seed",
-    "shadowsandpetals:chili_seed"
+    "shadowsandpetals:chili_seed",
+    "shadowsandpetals:orange_seed"
   ],
   "only_animate_on_hover": false,
   "priority": 4,

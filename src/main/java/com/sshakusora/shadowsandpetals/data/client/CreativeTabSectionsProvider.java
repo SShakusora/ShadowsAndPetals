@@ -162,7 +162,6 @@ public class CreativeTabSectionsProvider implements DataProvider {
         );
         addItemIds(
                 cuisineItems, List.of(
-                        ModItems.ORANGE_SEED,
                         ModItems.ORANGE,
                         ModItems.BEAN_POD,
                         ModItems.CABBAGE,

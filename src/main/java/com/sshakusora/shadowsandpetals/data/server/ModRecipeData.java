@@ -12,6 +12,7 @@ import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModFluids;
 import com.sshakusora.shadowsandpetals.init.ModItems;
+import com.sshakusora.shadowsandpetals.init.ModSeeds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
@@ -453,8 +454,8 @@ public final class ModRecipeData {
                         .unlockedBy("has_aluminum_ingot", provider.hasItem(ModItems.ALUMINUM_INGOT.get()))
                         .save(provider.output(), ShadowsAndPetals.asResource("recessed_lamp_from_aluminum")));
 
-        recipes.add(ModItems.ORANGE_SEED.getId(), provider ->
-                provider.shapeless(RecipeCategory.FOOD, ModItems.ORANGE_SEED.get())
+        recipes.add(ModSeeds.ORANGE_SEED.getId(), provider ->
+                provider.shapeless(RecipeCategory.FOOD, ModSeeds.ORANGE_SEED.get())
                         .requires(Ingredient.of(ModItems.ORANGE.get()))
                         .unlockedBy("has_orange", provider.hasItem(ModItems.ORANGE.get()))
                         .save(provider.output()));

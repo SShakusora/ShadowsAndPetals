@@ -18,7 +18,6 @@ public final class ModItemData {
 
     public static void register(DatagenRegistries datagen) {
         List<DeferredItem<? extends Item>> cuisineItems = List.of(
-                ModItems.ORANGE_SEED,
                 ModItems.ORANGE,
                 ModItems.BEAN_POD,
                 ModItems.CABBAGE,
