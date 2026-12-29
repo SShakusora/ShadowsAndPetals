@@ -3,16 +3,32 @@ package com.sshakusora.shadowsandpetals.init;
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.*;
+import com.sshakusora.shadowsandpetals.common.block.bale.BaleSlabBlock;
+import com.sshakusora.shadowsandpetals.common.block.bale.BaleStairBlock;
+import com.sshakusora.shadowsandpetals.common.block.bale.BaleVerticalSlabBlock;
+import com.sshakusora.shadowsandpetals.common.block.bonsai.BonsaiBlock;
 import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.lamp.*;
+import com.sshakusora.shadowsandpetals.common.block.plaster.*;
+import com.sshakusora.shadowsandpetals.common.block.rockery.RockeryBlock;
+import com.sshakusora.shadowsandpetals.common.block.rooftile.RoofTileBlock;
+import com.sshakusora.shadowsandpetals.common.block.rooftile.RoofTileSlabBlock;
+import com.sshakusora.shadowsandpetals.common.block.rooftile.RoofTileVerticalSlabBlock;
+import com.sshakusora.shadowsandpetals.common.block.seat.BenchBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.CafeChairBlock;
 import com.sshakusora.shadowsandpetals.common.block.seat.sofa.SofaBlock;
+import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiBlock;
+import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiPipeBlock;
+import com.sshakusora.shadowsandpetals.common.block.teapot.CopperTeapotBlock;
 import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
+import com.sshakusora.shadowsandpetals.common.block.windchime.WindChimeBlock;
 import com.sshakusora.shadowsandpetals.common.item.HedgeItem;
 import com.sshakusora.shadowsandpetals.common.item.RecessedLampBlockItem;
+import com.sshakusora.shadowsandpetals.common.item.RockeryBlockItem;
+import com.sshakusora.shadowsandpetals.common.item.WindChimeItem;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.DoubleHighBlockItem;
@@ -58,6 +74,20 @@ public final class ModBlocks {
             .register();
     public static final List<DeferredBlock<? extends Block>> LAMPS = List.of(
             BEDROOM_LAMP, DESK_LAMP, WALL_LAMP, EMERGENCY_LAMP, RECESSED_LAMP);
+    public static final DeferredBlock<TatamiSlabBlock> TATAMI = REGISTRIES
+            .block("tatami", TatamiSlabBlock::new)
+            .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB))
+            .withItem()
+            .register();
+    public static final DeferredBlock<TatamiSlabBlock> SUN_DRIED_TATAMI = REGISTRIES
+            .block("sun_dried_tatami", TatamiSlabBlock::new)
+            .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB))
+            .withItem()
+            .register();
+    public static final BaleFamily GRASS_BALE = registerBaleFamily("grass_bale", MapColor.GRASS);
+    public static final BaleFamily STRAW_BALE = registerBaleFamily("straw_bale", MapColor.COLOR_YELLOW);
+    public static final BaleFamily THATCH_BALE = registerBaleFamily("thatch_bale", MapColor.SAND);
+    public static final List<BaleFamily> BALE_FAMILIES = List.of(GRASS_BALE, STRAW_BALE, THATCH_BALE);
     public static final DeferredBlock<RecessedLampCompositeBlock> RECESSED_LAMP_COMPOSITE = REGISTRIES
             .block("recessed_lamp_composite", RecessedLampCompositeBlock::new)
             .properties(p -> lampProperties().dynamicShape()
@@ -112,6 +142,27 @@ public final class ModBlocks {
             ingotPile("netherite", Blocks.NETHERITE_BLOCK, 50.0F, 1200.0F);
     public static final List<DeferredBlock<IngotPileBlock>> INGOT_PILES = List.of(
             ALUMINUM_INGOT_PILE, IRON_INGOT_PILE, COPPER_INGOT_PILE, GOLD_INGOT_PILE, NETHERITE_INGOT_PILE);
+
+    public static final DeferredBlock<CopperTeapotBlock> COPPER_TEAPOT = REGISTRIES
+            .block("copper_teapot", CopperTeapotBlock::new)
+            .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.COPPER)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .withItem()
+            .register();
+
+    public static final DeferredBlock<OrangeTreeBlock> ORANGE_TREE = REGISTRIES
+            .block("orange_tree", OrangeTreeBlock::new)
+            .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .noOcclusion()
+                    .offsetType(BlockBehaviour.OffsetType.XZ)
+                    .pushReaction(PushReaction.DESTROY))
+            .register();
 
     public static final DeferredBlock<SaplingBlock> SAKURA_SAPLING =
             REGISTRIES.block("sakura_sapling", p -> new SaplingBlock(ModTreeGrowers.SAKURA, p))
@@ -224,39 +275,39 @@ public final class ModBlocks {
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_YELLOW))
                     .withItem()
                     .register();
-    public static final DeferredBlock<SaplingBlock> AUTUMN_OAK_SAPLING =
-            REGISTRIES.block("autumn_oak_sapling", p -> new SaplingBlock(ModTreeGrowers.AUTUMN_OAK, p))
+    public static final DeferredBlock<SaplingBlock> CHESTNUT_SAPLING =
+            REGISTRIES.block("chestnut_sapling", p -> new SaplingBlock(ModTreeGrowers.CHESTNUT, p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING))
                     .withItem()
                     .register();
-    public static final DeferredBlock<LeavesBlock> AUTUMN_OAK_LEAVES =
-            REGISTRIES.block("autumn_oak_leaves", LeavesBlock::new)
+    public static final DeferredBlock<LeavesBlock> CHESTNUT_LEAVES =
+            REGISTRIES.block("chestnut_leaves", LeavesBlock::new)
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
                             .mapColor(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
-    public static final DeferredBlock<CarpetBlock> AUTUMN_OAK_LEAVES_CARPET =
-            REGISTRIES.block("autumn_oak_leaves_carpet", CarpetBlock::new)
+    public static final DeferredBlock<CarpetBlock> CHESTNUT_LEAVES_CARPET =
+            REGISTRIES.block("chestnut_leaves_carpet", CarpetBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE).strength(0.1F))
                     .withItem()
                     .register();
-    public static final DeferredBlock<SlabBlock> AUTUMN_OAK_LEAVES_SLAB =
-            REGISTRIES.block("autumn_oak_leaves_slab", SlabBlock::new)
+    public static final DeferredBlock<SlabBlock> CHESTNUT_LEAVES_SLAB =
+            REGISTRIES.block("chestnut_leaves_slab", SlabBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
-    public static final DeferredBlock<VerticalSlabBlock> AUTUMN_OAK_LEAVES_VERTICAL_SLAB =
-            REGISTRIES.block("autumn_oak_leaves_vertical_slab", VerticalSlabBlock::new)
+    public static final DeferredBlock<VerticalSlabBlock> CHESTNUT_LEAVES_VERTICAL_SLAB =
+            REGISTRIES.block("chestnut_leaves_vertical_slab", VerticalSlabBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
-    public static final DeferredBlock<StairBlock> AUTUMN_OAK_LEAVES_STAIRS =
-            REGISTRIES.block("autumn_oak_leaves_stairs", p -> new StairBlock(AUTUMN_OAK_LEAVES.get().defaultBlockState(), p))
+    public static final DeferredBlock<StairBlock> CHESTNUT_LEAVES_STAIRS =
+            REGISTRIES.block("chestnut_leaves_stairs", p -> new StairBlock(CHESTNUT_LEAVES.get().defaultBlockState(), p))
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
-    public static final DeferredBlock<LeafWallBlock> AUTUMN_OAK_LEAF_WALL =
-            REGISTRIES.block("autumn_oak_leaf_wall", LeafWallBlock::new)
+    public static final DeferredBlock<LeafWallBlock> CHESTNUT_LEAF_WALL =
+            REGISTRIES.block("chestnut_leaf_wall", LeafWallBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_ORANGE))
                     .withItem()
                     .register();
@@ -270,9 +321,9 @@ public final class ModBlocks {
             new TreeFamily("ginkgo", GINKGO_SAPLING, GINKGO_LEAVES,
                     GINKGO_LEAVES_CARPET, GINKGO_LEAVES_SLAB, GINKGO_LEAVES_VERTICAL_SLAB,
                     GINKGO_LEAVES_STAIRS, GINKGO_LEAF_WALL),
-            new TreeFamily("autumn_oak", AUTUMN_OAK_SAPLING, AUTUMN_OAK_LEAVES,
-                    AUTUMN_OAK_LEAVES_CARPET, AUTUMN_OAK_LEAVES_SLAB, AUTUMN_OAK_LEAVES_VERTICAL_SLAB,
-                    AUTUMN_OAK_LEAVES_STAIRS, AUTUMN_OAK_LEAF_WALL));
+            new TreeFamily("chestnut", CHESTNUT_SAPLING, CHESTNUT_LEAVES,
+                    CHESTNUT_LEAVES_CARPET, CHESTNUT_LEAVES_SLAB, CHESTNUT_LEAVES_VERTICAL_SLAB,
+                    CHESTNUT_LEAVES_STAIRS, CHESTNUT_LEAF_WALL));
     public static final DeferredBlock<HedgeBlock> HEDGE =
             REGISTRIES.block("hedge", HedgeBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_GREEN))
@@ -282,6 +333,55 @@ public final class ModBlocks {
             REGISTRIES.block("tall_hedge", TallHedgeBlock::new)
                     .properties(p -> leafDecorationProperties(MapColor.COLOR_GREEN))
                     .withCustomItem(block -> new HedgeItem(block, new Item.Properties()))
+                    .register();
+    public static final DeferredBlock<BonsaiBlock> BONSAI =
+            REGISTRIES.block("bonsai", BonsaiBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.of()
+                            .strength(0.5F)
+                            .sound(SoundType.STONE)
+                            .mapColor(MapColor.STONE)
+                            .noOcclusion()
+                            .pushReaction(PushReaction.DESTROY))
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<ShishiOdoshiBlock> SHISHI_ODOSHI =
+            REGISTRIES.block("shishi_odoshi", ShishiOdoshiBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.of()
+                            .strength(2.0F, 3.0F)
+                            .sound(SoundType.BAMBOO)
+                            .mapColor(MapColor.STONE)
+                            .noOcclusion())
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<ShishiOdoshiPipeBlock> SHISHI_ODOSHI_PIPE =
+            REGISTRIES.block("shishi_odoshi_pipe", ShishiOdoshiPipeBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.of()
+                            .strength(1.0F, 1.5F)
+                            .sound(SoundType.BAMBOO)
+                            .mapColor(MapColor.PLANT)
+                            .noOcclusion())
+                    .withItem()
+                    .register();
+    public static final DeferredBlock<WindChimeBlock> WIND_CHIME =
+            REGISTRIES.block("wind_chime", WindChimeBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.of()
+                            .strength(1.0F)
+                            .sound(SoundType.GLASS)
+                            .mapColor(MapColor.NONE)
+                            .noOcclusion())
+                    .withCustomItem(block -> new WindChimeItem(block, new Item.Properties()))
+                    .register();
+    public static final DeferredBlock<RockeryBlock> ROCKERY =
+            REGISTRIES.block("rockery", RockeryBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.of()
+                            .strength(1.5F, 6.0F)
+                            .sound(SoundType.STONE)
+                            .mapColor(MapColor.STONE)
+                            .noOcclusion()
+                            .dynamicShape()
+                            .requiresCorrectToolForDrops()
+                            .pushReaction(PushReaction.BLOCK))
+                    .withCustomItem(block -> new RockeryBlockItem(block, new Item.Properties()))
                     .register();
     public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SAKURA_LOG =
             REGISTRIES.block("stripped_sakura_log", RotatedPillarBlock::new)
@@ -586,6 +686,12 @@ public final class ModBlocks {
             REGISTRIES.block("red_lacquered_window_pane", WindowPaneBlock::new)
                     .properties(p -> windowPaneProperties(Blocks.OAK_PLANKS).mapColor(MapColor.COLOR_RED))
                     .withItem().register();
+    public static final DeferredBlock<BenchBlock> BENCH =
+            REGISTRIES.block("bench", BenchBlock::new)
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                            .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion())
+                    .withItem()
+                    .register();
     public static final Map<DyeColor, DeferredBlock<CafeChairBlock>> CAFE_CHAIRS = registerCafeChairs();
     public static final Map<DyeColor, DeferredBlock<SofaBlock>> SOFAS = registerSofas();
     public static final Map<DyeColor, DeferredBlock<PlasterBlock>> PLASTER_BLOCKS = registerPlasterBlocks();
@@ -765,6 +871,32 @@ public final class ModBlocks {
                     .withItem().register();
             return new RoofTileFamily(color, block, stairs, slab, verticalSlab);
         }).toList();
+    }
+
+    private static BaleFamily registerBaleFamily(String name, MapColor mapColor) {
+        DeferredBlock<HayBlock> block = REGISTRIES.block(name, HayBlock::new)
+                .properties(p -> baleProperties(mapColor))
+                .withItem()
+                .register();
+        DeferredBlock<BaleStairBlock> stairs = REGISTRIES.block(name + "_stairs",
+                        p -> new BaleStairBlock(block.get().defaultBlockState(), p))
+                .properties(p -> baleProperties(mapColor))
+                .withItem()
+                .register();
+        DeferredBlock<BaleSlabBlock> slab = REGISTRIES.block(name + "_slab", BaleSlabBlock::new)
+                .properties(p -> baleProperties(mapColor))
+                .withItem()
+                .register();
+        DeferredBlock<BaleVerticalSlabBlock> verticalSlab = REGISTRIES
+                .block(name + "_vertical_slab", BaleVerticalSlabBlock::new)
+                .properties(p -> baleProperties(mapColor))
+                .withItem()
+                .register();
+        return new BaleFamily(name, block, stairs, slab, verticalSlab);
+    }
+
+    private static BlockBehaviour.Properties baleProperties(MapColor mapColor) {
+        return BlockBehaviour.Properties.ofFullCopy(Blocks.HAY_BLOCK).mapColor(mapColor);
     }
 
     private static BlockBehaviour.Properties roofTileProperties(Block base, DyeColor color) {

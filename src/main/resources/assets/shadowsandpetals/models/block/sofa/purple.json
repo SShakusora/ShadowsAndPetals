@@ -7,6 +7,7 @@
     48
   ],
   "textures": {
+    "particle": "minecraft:block/purple_wool",
     "sofa": "shadowsandpetals:block/sofa/purple"
   },
   "display": {

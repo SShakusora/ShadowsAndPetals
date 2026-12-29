@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "rig": "petalflow:humanoid_v1",
+  "views": {
+    "first_person": {
+      "profile": "shadowsandpetals:hammer_fp",
+      "adapter": "petalflow:held_item_fp_v1"
+    },
+    "third_person": {
+      "profile": "shadowsandpetals:hammer_tp",
+      "adapter": "petalflow:humanoid_tp_v1"
+    }
+  },
+  "hand_policy": "two_handed",
+  "third_person_blend": "replace",
+  "exit_transition_ticks": 1.6
+}

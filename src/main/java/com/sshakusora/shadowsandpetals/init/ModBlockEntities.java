@@ -2,10 +2,7 @@ package com.sshakusora.shadowsandpetals.init;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.blockentity.CasementWindowBlockEntity;
-import com.sshakusora.shadowsandpetals.common.blockentity.HedgeBlockEntity;
-import com.sshakusora.shadowsandpetals.common.blockentity.RecessedLampBlockEntity;
-import com.sshakusora.shadowsandpetals.common.blockentity.VanityBlockEntity;
+import com.sshakusora.shadowsandpetals.common.blockentity.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -26,6 +23,42 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RecessedLampBlockEntity>> RECESSED_LAMP =
             REGISTRIES.<RecessedLampBlockEntity>blockEntity("recessed_lamp")
                     .factory(RecessedLampBlockEntity::new).validBlocks(ModBlocks.RECESSED_LAMP_COMPOSITE).register();
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BonsaiBlockEntity>> BONSAI =
+            REGISTRIES.<BonsaiBlockEntity>blockEntity("bonsai")
+                    .factory(BonsaiBlockEntity::new)
+                    .validBlocks(ModBlocks.BONSAI)
+                    .register();
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShishiOdoshiBlockEntity>> SHISHI_ODOSHI =
+            REGISTRIES.<ShishiOdoshiBlockEntity>blockEntity("shishi_odoshi")
+                    .factory(ShishiOdoshiBlockEntity::new)
+                    .validBlocks(ModBlocks.SHISHI_ODOSHI)
+                    .register();
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShishiOdoshiPipeBlockEntity>> SHISHI_ODOSHI_PIPE =
+            REGISTRIES.<ShishiOdoshiPipeBlockEntity>blockEntity("shishi_odoshi_pipe")
+                    .factory(ShishiOdoshiPipeBlockEntity::new)
+                    .validBlocks(ModBlocks.SHISHI_ODOSHI_PIPE)
+                    .register();
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RockeryBlockEntity>> ROCKERY =
+            REGISTRIES.<RockeryBlockEntity>blockEntity("rockery")
+                    .factory(RockeryBlockEntity::new)
+                    .validBlocks(ModBlocks.ROCKERY)
+                    .register();
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindChimeBlockEntity>> WIND_CHIME =
+            REGISTRIES.<WindChimeBlockEntity>blockEntity("wind_chime")
+                    .factory(WindChimeBlockEntity::new)
+                    .validBlocks(ModBlocks.WIND_CHIME)
+                    .register();
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopperTeapotBlockEntity>> COPPER_TEAPOT =
+            REGISTRIES.<CopperTeapotBlockEntity>blockEntity("copper_teapot")
+                    .factory(CopperTeapotBlockEntity::new)
+                    .validBlocks(ModBlocks.COPPER_TEAPOT)
+                    .register();
 
     private ModBlockEntities() {
     }

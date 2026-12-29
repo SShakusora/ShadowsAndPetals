@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "resource": "shadowsandpetals:hammer_tp",
+  "clips": {
+    "start": "animation.hammer.tp.start",
+    "loop": "animation.hammer.tp.loop",
+    "end": "animation.hammer.tp.end"
+  },
+  "blend_in_ticks": 0,
+  "blend_out_ticks": 0,
+  "bones": [
+    "right_arm",
+    "left_arm"
+  ]
+}

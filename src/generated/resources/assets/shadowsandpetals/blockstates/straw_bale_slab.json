@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "shadowsandpetals:block/straw_bale_slab"
+    },
+    "type=double": {
+      "model": "shadowsandpetals:block/straw_bale"
+    },
+    "type=top": {
+      "model": "shadowsandpetals:block/straw_bale_slab_top"
+    }
+  }
+}

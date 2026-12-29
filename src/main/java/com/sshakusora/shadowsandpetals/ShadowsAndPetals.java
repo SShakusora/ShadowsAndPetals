@@ -17,13 +17,19 @@ public class ShadowsAndPetals {
     public ShadowsAndPetals(IEventBus modBus) {
         REGISTRIES.attach(modBus);
         ModFeatures.init(modBus);
+        ModItemUseAnimations.init(modBus);
         ModRecipeSerializers.init();
+        ModSounds.init();
+        ModFluids.init();
+        ModMenus.init();
         ModItems.init();
         ModBlocks.init();
         ModSeeds.init();
         ModBlockEntities.init();
         ModEntities.init();
         ModCreativeTabs.init();
+        modBus.addListener(ModCapabilities::register);
+        modBus.addListener(ModDataMaps::register);
     }
 
     public static RegistryHub getRegistries() {

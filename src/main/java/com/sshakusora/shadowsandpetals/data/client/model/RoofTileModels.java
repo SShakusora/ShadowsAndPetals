@@ -1,10 +1,10 @@
 package com.sshakusora.shadowsandpetals.data.client.model;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.common.block.RoofTileSlabBlock;
-import com.sshakusora.shadowsandpetals.common.block.RoofTileVerticalSlabBlock;
 import com.sshakusora.shadowsandpetals.common.block.VerticalSlabBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.RoofTileFamily;
+import com.sshakusora.shadowsandpetals.common.block.rooftile.RoofTileSlabBlock;
+import com.sshakusora.shadowsandpetals.common.block.rooftile.RoofTileVerticalSlabBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;

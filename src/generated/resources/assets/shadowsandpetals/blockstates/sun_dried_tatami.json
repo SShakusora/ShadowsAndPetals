@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "axis=x,type=bottom": {
+      "model": "shadowsandpetals:block/tatami/sun_dried_tatami_bottom",
+      "y": 90
+    },
+    "axis=x,type=double": {
+      "model": "shadowsandpetals:block/tatami/sun_dried_tatami_double",
+      "y": 90
+    },
+    "axis=x,type=top": {
+      "model": "shadowsandpetals:block/tatami/sun_dried_tatami_top",
+      "y": 90
+    },
+    "axis=z,type=bottom": {
+      "model": "shadowsandpetals:block/tatami/sun_dried_tatami_bottom"
+    },
+    "axis=z,type=double": {
+      "model": "shadowsandpetals:block/tatami/sun_dried_tatami_double"
+    },
+    "axis=z,type=top": {
+      "model": "shadowsandpetals:block/tatami/sun_dried_tatami_top"
+    }
+  }
+}

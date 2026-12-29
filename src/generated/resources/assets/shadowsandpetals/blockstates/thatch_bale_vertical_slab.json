@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "shadowsandpetals:block/thatch_bale"
+    },
+    "type=east": {
+      "model": "shadowsandpetals:block/thatch_bale_vertical_slab",
+      "uvlock": true,
+      "y": 90
+    },
+    "type=north": {
+      "model": "shadowsandpetals:block/thatch_bale_vertical_slab",
+      "uvlock": true
+    },
+    "type=south": {
+      "model": "shadowsandpetals:block/thatch_bale_vertical_slab",
+      "uvlock": true,
+      "y": 180
+    },
+    "type=west": {
+      "model": "shadowsandpetals:block/thatch_bale_vertical_slab",
+      "uvlock": true,
+      "y": 270
+    }
+  }
+}

@@ -1,12 +1,32 @@
 {
-  "background": "#CC594738",
+  "background": "#CC4A2419",
   "color": "#FFFFFFFF",
   "fill": {
     "type": "solid",
-    "color": "#FFDCC8A8"
+    "color": "#FFE3A15F"
   },
   "frame_time": 3,
   "items": [
+    "shadowsandpetals:copper_teapot",
+    "shadowsandpetals:orange_seed",
+    "shadowsandpetals:orange",
+    "shadowsandpetals:bean_pod",
+    "shadowsandpetals:cabbage",
+    "shadowsandpetals:cherry",
+    "shadowsandpetals:chestnut",
+    "shadowsandpetals:chili_pepper",
+    "shadowsandpetals:chinese_cabbage",
+    "shadowsandpetals:corn",
+    "shadowsandpetals:dried_rice",
+    "shadowsandpetals:grape",
+    "shadowsandpetals:onion",
+    "shadowsandpetals:rice",
+    "shadowsandpetals:spinach",
+    "shadowsandpetals:straw",
+    "shadowsandpetals:tomato",
+    "shadowsandpetals:pickled_chinese_cabbage",
+    "shadowsandpetals:rice_ball",
+    "shadowsandpetals:clam"
     "shadowsandpetals:cabbage_seed",
     "shadowsandpetals:chinese_cabbage_seed",
     "shadowsandpetals:corn_seed",
@@ -22,8 +42,8 @@
     "shadowsandpetals:chili_seed"
   ],
   "only_animate_on_hover": false,
-  "priority": 3,
-  "secondary_color": "#FFFFFFFF",
+  "priority": 4,
+  "secondary_color": "#FFFFF3D6",
   "tab": "shadowsandpetals:main",
   "title": {
     "translate": "shadowsandpetals.creative_tab.cuisine"

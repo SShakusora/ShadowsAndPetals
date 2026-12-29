@@ -11,11 +11,11 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
@@ -24,6 +24,11 @@ public class CreativeTabSectionsProvider implements DataProvider {
 
     public CreativeTabSectionsProvider(PackOutput output) {
         paths = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "creative_tab_sections");
+    }
+
+    private static void addBlockIds(List<ResourceLocation> target,
+                                    Stream<? extends DeferredBlock<? extends Block>> blocks) {
+        blocks.map(DeferredBlock::getId).forEach(target::add);
     }
 
     @Override
@@ -43,6 +48,16 @@ public class CreativeTabSectionsProvider implements DataProvider {
     }
 
     protected void registerSections(SectionOutput output) {
+        List<ResourceLocation> natureItems = new ArrayList<>();
+        addBlockIds(natureItems, ModBlocks.METAL_BLOCKS.stream());
+        natureItems.add(ModItems.RAW_BAUXITE.getId());
+        natureItems.add(ModItems.ALUMINUM_INGOT.getId());
+        addBlockIds(natureItems, ModBlocks.TREE_FAMILIES.stream()
+                .flatMap(family -> family.getBlocks().stream()));
+        addBlockIds(natureItems, ModBlocks.WOOD_FAMILIES.stream()
+                .flatMap(family -> family.getBlocks().stream()
+                        .filter(block -> !family.getPosts().contains(block))));
+
         output.accept(CreativeTabSection.builder()
                 .id(ShadowsAndPetals.asResource("nature"))
                 .tab(ModCreativeTabs.MAIN.getId())
@@ -53,17 +68,33 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .secondaryColor(0xFF374A54)
                 .background(0x00000000)
                 .shadowColor(0xFF859593)
-                .itemIds(Stream.concat(
-                                Stream.concat(ModBlocks.METAL_BLOCKS.stream().map(block -> block.getId()),
-                                        Stream.of(ModItems.RAW_BAUXITE.getId(), ModItems.ALUMINUM_INGOT.getId())),
-                                Stream.concat(
-                                                ModBlocks.TREE_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()),
-                                                ModBlocks.WOOD_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()
-                                                        .filter(block -> !family.getPosts().contains(block))))
-                                        .map(block -> block.getId()))
-                        .toArray(ResourceLocation[]::new))
+                .itemIds(natureItems.toArray(ResourceLocation[]::new))
                 .items(ModBlocks.HEDGE.get(), ModBlocks.TALL_HEDGE.get())
                 .build());
+
+        List<ResourceLocation> architectureItems = new ArrayList<>();
+        addBlockIds(architectureItems, ModBlocks.WOOD_FAMILIES.stream()
+                .flatMap(family -> family.getPosts().stream()));
+        addBlockIds(architectureItems, ModBlocks.CASEMENT_WINDOW_FAMILIES.stream()
+                .map(family -> family.window()));
+        addBlockIds(architectureItems, ModBlocks.WINDOW_PANE_FAMILIES.stream()
+                .map(family -> family.pane()));
+        addBlockIds(architectureItems, ModBlocks.WOOD_PILLAR_FAMILIES.stream()
+                .map(family -> family.pillar()));
+        addBlockIds(architectureItems, List.of(
+                ModBlocks.RED_LACQUERED_WOOD_PILLAR,
+                ModBlocks.RED_LACQUERED_WINDOW_PANE,
+                ModBlocks.RAW_CONCRETE,
+                ModBlocks.ISOLATED_RAW_CONCRETE).stream());
+        addBlockIds(architectureItems, ModBlocks.PLASTER_FAMILIES.stream()
+                .flatMap(family -> family.getBlocks().stream()));
+        addBlockIds(architectureItems, ModBlocks.ROOF_TILE_FAMILIES.stream()
+                .flatMap(family -> family.getBlocks().stream()));
+        addBlockIds(architectureItems, ModBlocks.BALE_FAMILIES.stream()
+                .flatMap(family -> family.getBlocks().stream()));
+        addBlockIds(architectureItems, List.of(
+                ModBlocks.TATAMI,
+                ModBlocks.SUN_DRIED_TATAMI).stream());
 
         output.accept(CreativeTabSection.builder()
                 .id(ShadowsAndPetals.asResource("architecture"))
@@ -74,19 +105,16 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .color(0xFFFFFFFF)
                 .secondaryColor(0xFFFFFFFF)
                 .background(0xCC594728)
-                .itemIds(Stream.concat(
-                                Stream.concat(Stream.concat(ModBlocks.WOOD_FAMILIES.stream().flatMap(family -> family.getPosts().stream()),
-                                                Stream.concat(ModBlocks.CASEMENT_WINDOW_FAMILIES.stream().map(family -> family.window()),
-                                                        ModBlocks.WINDOW_PANE_FAMILIES.stream().map(family -> family.pane()))),
-                                        Stream.concat(ModBlocks.WOOD_PILLAR_FAMILIES.stream().map(family -> family.pillar()),
-                                                Stream.of(ModBlocks.RED_LACQUERED_WOOD_PILLAR,
-                                                        ModBlocks.RED_LACQUERED_WINDOW_PANE,
-                                                        ModBlocks.RAW_CONCRETE, ModBlocks.ISOLATED_RAW_CONCRETE))),
-                                Stream.concat(
-                                        ModBlocks.PLASTER_FAMILIES.stream().flatMap(family -> family.getBlocks().stream()),
-                                        ModBlocks.ROOF_TILE_FAMILIES.stream().flatMap(family -> family.getBlocks().stream())))
-                        .map(block -> block.getId()).toArray(ResourceLocation[]::new))
+                .itemIds(architectureItems.toArray(ResourceLocation[]::new))
                 .build());
+
+        List<ResourceLocation> furnishingItems = new ArrayList<>();
+        addBlockIds(furnishingItems, ModBlocks.VANITY_FAMILIES.stream()
+                .map(family -> family.vanity()));
+        addBlockIds(furnishingItems, ModBlocks.CAFE_CHAIRS.values().stream());
+        addBlockIds(furnishingItems, ModBlocks.SOFAS.values().stream());
+        addBlockIds(furnishingItems, ModBlocks.LAMPS.stream());
+        addBlockIds(furnishingItems, ModBlocks.INGOT_PILES.stream());
 
         output.accept(CreativeTabSection.builder()
                 .id(ShadowsAndPetals.asResource("furnishing"))
@@ -97,12 +125,59 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .color(0xFFFFFFFF)
                 .secondaryColor(0xFFFFFFFF)
                 .background(0xCC594738)
-                .itemIds(Stream.concat(Stream.concat(ModBlocks.VANITY_FAMILIES.stream().map(family -> family.vanity().getId()),
-                                        Stream.concat(ModBlocks.CAFE_CHAIRS.values().stream().map(block -> block.getId()),
-                                                ModBlocks.SOFAS.values().stream().map(block -> block.getId()))),
-                                Stream.concat(ModBlocks.LAMPS.stream(), ModBlocks.INGOT_PILES.stream())
-                                        .map(block -> block.getId()))
-                        .toArray(ResourceLocation[]::new))
+                .itemIds(furnishingItems.toArray(ResourceLocation[]::new))
+                .items(ModBlocks.BENCH.get())
+                .build());
+
+        output.accept(CreativeTabSection.builder()
+                .id(ShadowsAndPetals.asResource("tradition"))
+                .tab(ModCreativeTabs.MAIN.getId())
+                .priority(3)
+                .title(Component.translatable("shadowsandpetals.creative_tab.tradition"))
+                .solidFill(0xFF8C6B4F)
+                .color(0xFFFFFFFF)
+                .secondaryColor(0xFFFFE2B8)
+                .background(0xCC4A2E1D)
+                .items(
+                        ModItems.HAMMER.get(),
+                        ModItems.CHISEL.get(),
+                        ModBlocks.ROCKERY.get(),
+                        ModBlocks.BONSAI.get(),
+                        ModBlocks.SHISHI_ODOSHI.get(),
+                        ModBlocks.SHISHI_ODOSHI_PIPE.get(),
+                        ModBlocks.WIND_CHIME.get())
+                .build());
+
+        output.accept(CreativeTabSection.builder()
+                .id(ShadowsAndPetals.asResource("cuisine"))
+                .tab(ModCreativeTabs.MAIN.getId())
+                .priority(4)
+                .title(Component.translatable("shadowsandpetals.creative_tab.cuisine"))
+                .solidFill(0xFFE3A15F)
+                .color(0xFFFFFFFF)
+                .secondaryColor(0xFFFFF3D6)
+                .background(0xCC4A2419)
+                .items(
+                        ModBlocks.COPPER_TEAPOT.get(),
+                        ModItems.ORANGE_SEED.get(),
+                        ModItems.ORANGE.get(),
+                        ModItems.BEAN_POD.get(),
+                        ModItems.CABBAGE.get(),
+                        ModItems.CHERRY.get(),
+                        ModItems.CHESTNUT.get(),
+                        ModItems.CHILI_PEPPER.get(),
+                        ModItems.CHINESE_CABBAGE.get(),
+                        ModItems.CORN.get(),
+                        ModItems.DRIED_RICE.get(),
+                        ModItems.GRAPE.get(),
+                        ModItems.ONION.get(),
+                        ModItems.RICE.get(),
+                        ModItems.SPINACH.get(),
+                        ModItems.STRAW.get(),
+                        ModItems.TOMATO.get(),
+                        ModItems.PICKLED_CHINESE_CABBAGE.get(),
+                        ModItems.RICE_BALL.get(),
+                        ModItems.CLAM.get())
                 .build());
 
         output.accept(CreativeTabSection.builder()

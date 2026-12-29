@@ -2,7 +2,6 @@ package com.sshakusora.shadowsandpetals.data.client;
 
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.registration.datagen.DatagenLangRegistry;
-import net.minecraft.world.item.BlockItem;
 
 public final class ModLanguageData {
     private ModLanguageData() {
@@ -11,12 +10,8 @@ public final class ModLanguageData {
     public static void register(RegistryHub registries, DatagenLangRegistry languages) {
         registries.blocks().getEntries().forEach(block ->
                 languages.addFallback(block.get().getDescriptionId(), block.getId().getPath()));
-        registries.items().getEntries().forEach(item -> {
-            // Block items share their block's translation key.
-            if (!(item.get() instanceof BlockItem)) {
-                languages.addFallback(item.get().getDescriptionId(), item.getId().getPath());
-            }
-        });
+        registries.items().getEntries().forEach(item ->
+                languages.addFallback(item.get().getDescriptionId(), item.getId().getPath()));
         registries.entities().getEntries().forEach(entity ->
                 languages.addFallback(entity.get().getDescriptionId(), entity.getId().getPath()));
 
@@ -24,12 +19,22 @@ public final class ModLanguageData {
         languages.add("shadowsandpetals.creative_tab.nature", "Nature");
         languages.add("shadowsandpetals.creative_tab.architecture", "Architecture");
         languages.add("shadowsandpetals.creative_tab.furnishing", "Furnishing");
+        languages.add("shadowsandpetals.creative_tab.tradition", "Tradition");
         languages.add("shadowsandpetals.creative_tab.cuisine", "Cuisine");
         languages.add("shadowsandpetals.creative_tab.other", "Other");
         languages.add("item.shadowsandpetals.hedge.variant", "%s Hedge");
         languages.add("item.shadowsandpetals.tall_hedge.variant", "%s Tall Hedge");
         languages.add("container.shadowsandpetals.vanity", "Vanity");
+        languages.add("container.shadowsandpetals.copper_teapot", "Copper Teapot");
+        languages.add("fluid_type.shadowsandpetals.tea", "Tea");
+        languages.add("tooltip.shadowsandpetals.rockery.size", "Size: %s×%s×%s");
+        languages.add("tooltip.shadowsandpetals.rockery.preview", "Hold [%s] for Preview");
+        languages.add("tooltip.shadowsandpetals.wind_chime.ribbon_color", "Ribbon: %s");
+        languages.add("tooltip.shadowsandpetals.wind_chime.vane_color", "Vane: %s");
+        languages.add("jei.shadowsandpetals.rockery_carving", "Rockery Carving");
+        languages.add("jei.shadowsandpetals.rockery_carving.time", "Time: %s s");
         languages.add("block.shadowsandpetals.recessed_lamp_composite", "Recessed Lamp");
+        languages.add("block.shadowsandpetals.sun_dried_tatami", "Sun-Dried Tatami");
         languages.add("config.jade.plugin_shadowsandpetals.jade.recessed_lamp_harvest", "Show recessed lamp harvest tool");
     }
 }

@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:block/block",
+  "automatic_culling": false,
+  "flip_v": true,
+  "loader": "neoforge:obj",
+  "model": "shadowsandpetals:models/block/rockery/1_2_2.obj",
+  "shade_quads": true,
+  "textures": {
+    "particle": "minecraft:block/stone",
+    "texture": "shadowsandpetals:block/rockery/1_2_2"
+  },
+  "transform": {
+    "origin": "corner",
+    "translation": [
+      0.5,
+      0.0,
+      0.5
+    ]
+  }
+}

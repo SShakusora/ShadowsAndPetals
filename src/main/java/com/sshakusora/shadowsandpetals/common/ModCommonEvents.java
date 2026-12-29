@@ -2,7 +2,9 @@ package com.sshakusora.shadowsandpetals.common;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.WoodPostBlock;
+import com.sshakusora.shadowsandpetals.common.block.bonsai.BonsaiTreeResolver;
 import com.sshakusora.shadowsandpetals.common.entity.SeatEntity;
+import com.sshakusora.shadowsandpetals.common.item.hammer.RockeryCarving;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Blocks;
@@ -12,6 +14,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.registries.datamaps.DataMapsUpdatedEvent;
 
 @EventBusSubscriber(modid = ShadowsAndPetals.MOD_ID)
 public final class ModCommonEvents {
@@ -45,6 +50,8 @@ public final class ModCommonEvents {
                 fire.setFlammable(family.fence().get(), 5, 20);
                 fire.setFlammable(family.fenceGate().get(), 5, 20);
             });
+            ModBlocks.BALE_FAMILIES.forEach(family ->
+                    family.getBlocks().forEach(block -> fire.setFlammable(block.get(), 60, 20)));
         });
     }
 
@@ -59,6 +66,21 @@ public final class ModCommonEvents {
         if (event.getItemStack().getItem() instanceof BlockItem item && item.getBlock() instanceof WoodPostBlock) {
             event.setBurnTime(100);
         }
+    }
+
+    @SubscribeEvent
+    public static void onDataMapsUpdated(DataMapsUpdatedEvent event) {
+        BonsaiTreeResolver.onDataMapsUpdated(event);
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(ServerTickEvent.Post event) {
+        RockeryCarving.removeEndedSessions();
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        RockeryCarving.clearSessions();
     }
 
     @SubscribeEvent

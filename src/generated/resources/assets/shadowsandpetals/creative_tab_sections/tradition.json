@@ -1,0 +1,25 @@
+{
+  "background": "#CC4A2E1D",
+  "color": "#FFFFFFFF",
+  "fill": {
+    "type": "solid",
+    "color": "#FF8C6B4F"
+  },
+  "frame_time": 3,
+  "items": [
+    "shadowsandpetals:hammer",
+    "shadowsandpetals:chisel",
+    "shadowsandpetals:rockery",
+    "shadowsandpetals:bonsai",
+    "shadowsandpetals:shishi_odoshi",
+    "shadowsandpetals:shishi_odoshi_pipe",
+    "shadowsandpetals:wind_chime"
+  ],
+  "only_animate_on_hover": false,
+  "priority": 3,
+  "secondary_color": "#FFFFE2B8",
+  "tab": "shadowsandpetals:main",
+  "title": {
+    "translate": "shadowsandpetals.creative_tab.tradition"
+  }
+}

@@ -14,7 +14,7 @@ public final class ModTreeGrowers {
             create("maple", 0.05F, ModConfiguredFeatures.MAPLE, ModConfiguredFeatures.MAPLE_LARGE);
     public static final TreeGrower GINKGO =
             create("ginkgo", 0.10F, ModConfiguredFeatures.GINKGO, ModConfiguredFeatures.GINKGO_LARGE);
-    public static final TreeGrower AUTUMN_OAK = create("autumn_oak", ModConfiguredFeatures.AUTUMN_OAK);
+    public static final TreeGrower CHESTNUT = create("chestnut", ModConfiguredFeatures.CHESTNUT);
 
     private ModTreeGrowers() {
     }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "shadowsandpetals:thatch_bale"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "minecraft:sugar_cane"
+  }
+}

@@ -3,6 +3,8 @@ package com.sshakusora.shadowsandpetals.init;
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
+import com.sshakusora.shadowsandpetals.common.block.rockery.RockeryDimensions;
+import com.sshakusora.shadowsandpetals.common.item.RockeryBlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -15,6 +17,34 @@ public final class ModCreativeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.RAW_BAUXITE.get());
                         output.accept(ModItems.ALUMINUM_INGOT.get());
+                        output.accept(ModBlocks.COPPER_TEAPOT.get());
+                        output.accept(ModItems.ORANGE_SEED.get());
+                        output.accept(ModItems.ORANGE.get());
+                        output.accept(ModItems.BEAN_POD.get());
+                        output.accept(ModItems.CABBAGE.get());
+                        output.accept(ModItems.CHERRY.get());
+                        output.accept(ModItems.CHESTNUT.get());
+                        output.accept(ModItems.CHILI_PEPPER.get());
+                        output.accept(ModItems.CHINESE_CABBAGE.get());
+                        output.accept(ModItems.CORN.get());
+                        output.accept(ModItems.DRIED_RICE.get());
+                        output.accept(ModItems.GRAPE.get());
+                        output.accept(ModItems.ONION.get());
+                        output.accept(ModItems.RICE.get());
+                        output.accept(ModItems.SPINACH.get());
+                        output.accept(ModItems.STRAW.get());
+                        output.accept(ModItems.TOMATO.get());
+                        output.accept(ModItems.PICKLED_CHINESE_CABBAGE.get());
+                        output.accept(ModItems.RICE_BALL.get());
+                        output.accept(ModItems.CLAM.get());
+                        output.accept(ModBlocks.BONSAI.get());
+                        output.accept(ModBlocks.SHISHI_ODOSHI.get());
+                        output.accept(ModBlocks.SHISHI_ODOSHI_PIPE.get());
+                        output.accept(ModBlocks.WIND_CHIME.get());
+                        output.accept(ModItems.HAMMER.get());
+                        output.accept(ModItems.CHISEL.get());
+                        RockeryDimensions.ALL.forEach(size -> output.accept(RockeryBlockItem.create(size)));
+                        output.accept(ModBlocks.BENCH.get());
                         ModSeeds.ALL_SEEDS.forEach(seed -> output.accept(seed.get()));
                         ModBlocks.METAL_BLOCKS.forEach(block -> output.accept(block.get()));
                         ModBlocks.TREE_FAMILIES.forEach(family ->
@@ -30,6 +60,10 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.RED_LACQUERED_WOOD_PILLAR.get());
                         output.accept(ModBlocks.RAW_CONCRETE.get());
                         output.accept(ModBlocks.ISOLATED_RAW_CONCRETE.get());
+                        output.accept(ModBlocks.TATAMI.get());
+                        output.accept(ModBlocks.SUN_DRIED_TATAMI.get());
+                        ModBlocks.BALE_FAMILIES.forEach(family ->
+                                family.getBlocks().forEach(block -> output.accept(block.get())));
                         ModBlocks.PLASTER_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));
                         ModBlocks.ROOF_TILE_FAMILIES.forEach(family ->

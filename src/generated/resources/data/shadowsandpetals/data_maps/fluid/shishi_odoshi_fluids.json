@@ -1,0 +1,7 @@
+{
+  "values": {
+    "minecraft:lava": {
+      "animation_speed": 0.25
+    }
+  }
+}

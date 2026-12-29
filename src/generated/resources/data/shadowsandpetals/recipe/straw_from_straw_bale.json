@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "shadowsandpetals:straw_bale"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "shadowsandpetals:straw"
+  }
+}

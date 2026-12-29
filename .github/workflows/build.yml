@@ -1,9 +1,6 @@
 name: Build
 
 on:
-  push:
-    branches:
-      - "1.21.1-NeoForge"
   pull_request:
     branches:
       - "1.21.1-NeoForge"

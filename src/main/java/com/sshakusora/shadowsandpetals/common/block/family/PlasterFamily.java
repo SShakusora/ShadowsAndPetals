@@ -1,6 +1,6 @@
 package com.sshakusora.shadowsandpetals.common.block.family;
 
-import com.sshakusora.shadowsandpetals.common.block.*;
+import com.sshakusora.shadowsandpetals.common.block.plaster.*;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredBlock;

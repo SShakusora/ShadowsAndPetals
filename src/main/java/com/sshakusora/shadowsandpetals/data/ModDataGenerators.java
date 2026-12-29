@@ -6,10 +6,11 @@ import com.sshakusora.shadowsandpetals.data.client.CreativeTabSectionsProvider;
 import com.sshakusora.shadowsandpetals.data.client.ModLanguageData;
 import com.sshakusora.shadowsandpetals.data.client.RawConcreteTextureProvider;
 import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
-import com.sshakusora.shadowsandpetals.data.common.ModMetalData;
+import com.sshakusora.shadowsandpetals.data.common.ModItemData;
 import com.sshakusora.shadowsandpetals.data.server.ModDataMapProvider;
 import com.sshakusora.shadowsandpetals.data.server.ModRecipeData;
 import com.sshakusora.shadowsandpetals.data.server.ModWorldgenData;
+import com.sshakusora.shadowsandpetals.data.server.RockeryShapeProvider;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
@@ -31,9 +32,11 @@ public final class ModDataGenerators {
                 new ModWorldgenData(event.getGenerator().getPackOutput(), event.getLookupProvider()));
         event.getGenerator().addProvider(event.includeServer(),
                 new ModDataMapProvider(event.getGenerator().getPackOutput(), event.getLookupProvider()));
+        event.getGenerator().addProvider(event.includeServer(),
+                new RockeryShapeProvider(event.getGenerator().getPackOutput(), event.getExistingFileHelper()));
 
         ModBlockData.register(datagen);
-        ModMetalData.register(datagen);
+        ModItemData.register(datagen);
         ModLanguageData.register(registries, datagen.languages());
         ModRecipeData.register(datagen.recipes());
 
