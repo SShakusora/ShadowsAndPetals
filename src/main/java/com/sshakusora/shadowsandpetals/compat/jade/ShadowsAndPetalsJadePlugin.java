@@ -1,5 +1,6 @@
 package com.sshakusora.shadowsandpetals.compat.jade;
 
+import com.sshakusora.shadowsandpetals.common.block.irori.IroriBlock;
 import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampCompositeBlock;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.world.level.block.Block;
@@ -14,6 +15,7 @@ public final class ShadowsAndPetalsJadePlugin implements IWailaPlugin {
     public void register(IWailaCommonRegistration registration) {
         registration.registerBlockDataProvider(RockeryCarvingProgress.INSTANCE, Block.class);
         registration.registerBlockDataProvider(SandExcavationCooldownServerDataProvider.INSTANCE, Block.class);
+        registration.registerBlockDataProvider(IroriBurnTimeServerDataProvider.INSTANCE, IroriBlock.class);
     }
 
     @Override
@@ -24,6 +26,7 @@ public final class ShadowsAndPetalsJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(new RecessedLampHarvestComponentProvider(registration),
                 RecessedLampCompositeBlock.class);
         registration.registerBlockComponent(SandExcavationCooldownComponentProvider.INSTANCE, Block.class);
+        registration.registerBlockComponent(IroriBurnTimeComponentProvider.INSTANCE, IroriBlock.class);
         registration.addTooltipCollectedCallback(RockeryCarvingProgress::onTooltipCollected);
     }
 }

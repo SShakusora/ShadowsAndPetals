@@ -1,6 +1,11 @@
 package com.sshakusora.shadowsandpetals.common.blockentity;
 
 import com.sshakusora.shadowsandpetals.client.model.teapot.CopperTeapotModelData;
+import com.sshakusora.shadowsandpetals.common.block.irori.IroriBlock;
+import com.sshakusora.shadowsandpetals.common.block.irori.IroriGrillBlock;
+import com.sshakusora.shadowsandpetals.common.block.irori.IroriGrillCopperTeapotBlock;
+import com.sshakusora.shadowsandpetals.common.block.irori.IroriGrillPartHolder;
+import com.sshakusora.shadowsandpetals.common.blockentity.irori.IroriBlockEntity;
 import com.sshakusora.shadowsandpetals.common.menu.TeapotMenu;
 import com.sshakusora.shadowsandpetals.common.recipe.teapot.TeapotRecipe;
 import com.sshakusora.shadowsandpetals.common.recipe.teapot.TeapotRecipeInput;
@@ -52,8 +57,6 @@ public class CopperTeapotBlockEntity extends RandomizableContainerBlockEntity {
     private static final String OPEN_COUNT_KEY = "OpenCount";
     private static final Component DEFAULT_NAME =
             Component.translatable("container.shadowsandpetals.copper_teapot");
-
-    private NonNullList<ItemStack> items = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
     private final TeapotFluidTank fluidTank = new TeapotFluidTank();
     private final ContainerData dataAccess = new ContainerData() {
         @Override
@@ -97,7 +100,7 @@ public class CopperTeapotBlockEntity extends RandomizableContainerBlockEntity {
             return false;
         }
     };
-
+    private NonNullList<ItemStack> items = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
     private int openCount;
     private int brewProgress;
     private @Nullable ResourceLocation activeRecipeId;
@@ -123,6 +126,55 @@ public class CopperTeapotBlockEntity extends RandomizableContainerBlockEntity {
             blockEntity.lidProgress = Math.max(0.0F, blockEntity.lidProgress - LID_SPEED);
         }
         blockEntity.updateClientModel();
+    }
+
+    public static boolean isFluidContainer(ItemStack stack) {
+        return !stack.isEmpty()
+                && stack.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM) != null;
+    }
+
+    private static boolean hasFluid(IFluidHandler handler) {
+        for (int index = 0; index < handler.getTanks(); index++) {
+            if (!handler.getFluidInTank(index).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public void setRemoved() {
+        cleanupInstalledGrillAfterRemoval();
+        super.setRemoved();
+    }
+
+    private void cleanupInstalledGrillAfterRemoval() {
+        Level level = getLevel();
+        BlockState previousState = getBlockState();
+        if (level == null
+                || level.isClientSide()
+                || !(previousState.getBlock() instanceof IroriGrillCopperTeapotBlock)) {
+            return;
+        }
+
+        BlockState replacement = level.getBlockState(getBlockPos());
+        if (replacement.getBlock() == previousState.getBlock()) {
+            // The chunk is unloading, or the state changed without removing the entity.
+            return;
+        }
+
+        boolean preservesGrillPart = IroriGrillPartHolder.isGrillPart(replacement)
+                && IroriGrillPartHolder.masterPosition(getBlockPos(), previousState)
+                .equals(IroriGrillPartHolder.masterPosition(getBlockPos(), replacement));
+        if (!preservesGrillPart
+                && IroriGrillBlock.isValidLower(level.getBlockState(getBlockPos().below()))) {
+            IroriBlockEntity.removeInstalledGrill(
+                    level,
+                    getBlockPos().below(),
+                    getBlockPos(),
+                    true
+            );
+        }
     }
 
     public boolean shouldRenderDynamicLid() {
@@ -163,11 +215,6 @@ public class CopperTeapotBlockEntity extends RandomizableContainerBlockEntity {
 
     public FluidTank getFluidTank() {
         return fluidTank;
-    }
-
-    public static boolean isFluidContainer(ItemStack stack) {
-        return !stack.isEmpty()
-                && stack.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM) != null;
     }
 
     public ContainerData getDataAccess() {
@@ -294,15 +341,6 @@ public class CopperTeapotBlockEntity extends RandomizableContainerBlockEntity {
         setChanged();
     }
 
-    private static boolean hasFluid(IFluidHandler handler) {
-        for (int index = 0; index < handler.getTanks(); index++) {
-            if (!handler.getFluidInTank(index).isEmpty()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     private void tryBrew(ServerLevel level) {
         ItemStack ingredientStack = getItem(TEA_SLOT);
         FluidStack fluid = fluidTank.getFluid();
@@ -342,7 +380,12 @@ public class CopperTeapotBlockEntity extends RandomizableContainerBlockEntity {
     protected boolean hasHeatSource(ServerLevel level) {
         BlockPos belowPos = worldPosition.below();
         BlockState belowState = level.getBlockState(belowPos);
-        return belowState.hasProperty(BlockStateProperties.LIT) && belowState.getValue(BlockStateProperties.LIT);
+        if (belowState.hasProperty(BlockStateProperties.LIT) && belowState.getValue(BlockStateProperties.LIT)) {
+            return true;
+        }
+        return IroriBlock.hasGrill(belowState)
+                && level.getBlockEntity(belowPos) instanceof IroriBlockEntity irori
+                && irori.getBurnTime() > 0;
     }
 
     private void resetBrewProgress() {

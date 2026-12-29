@@ -47,6 +47,7 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.SAMON.get());
                         RockeryDimensions.ALL.forEach(size -> output.accept(RockeryBlockItem.create(size)));
                         output.accept(ModBlocks.BENCH.get());
+                        output.accept(ModBlocks.IRORI.get());
                         ModBlocks.METAL_BLOCKS.forEach(block -> output.accept(block.get()));
                         ModBlocks.TREE_FAMILIES.forEach(family ->
                                 family.getBlocks().forEach(block -> output.accept(block.get())));

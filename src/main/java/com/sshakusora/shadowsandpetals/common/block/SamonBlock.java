@@ -24,6 +24,10 @@ public class SamonBlock extends Block {
         registerDefaultState(getStateDefinition().any().setValue(SHAPE, Shape.STRAIGHT_X));
     }
 
+    private static boolean isSamon(BlockGetter level, BlockPos pos) {
+        return level.getBlockState(pos).getBlock() instanceof SamonBlock;
+    }
+
     @Override
     protected MapCodec<SamonBlock> codec() {
         return CODEC;
@@ -85,10 +89,6 @@ public class SamonBlock extends Block {
         return defaultBlockState();
     }
 
-    private static boolean isSamon(BlockGetter level, BlockPos pos) {
-        return level.getBlockState(pos).getBlock() instanceof SamonBlock;
-    }
-
     public enum Shape implements StringRepresentable {
         STRAIGHT_X("straight_x", 0, false, Direction.Axis.X, null),
         STRAIGHT_Z("straight_z", 90, false, Direction.Axis.Z, null),
@@ -117,6 +117,19 @@ public class SamonBlock extends Block {
             this.cornerDirection = cornerDirection;
         }
 
+        public static Shape fromAxis(Direction.Axis axis) {
+            return axis == Direction.Axis.Z ? STRAIGHT_Z : STRAIGHT_X;
+        }
+
+        private static Shape fromCornerDirection(Direction direction) {
+            return switch (direction) {
+                case EAST -> CORNER_EAST;
+                case SOUTH -> CORNER_SOUTH;
+                case WEST -> CORNER_WEST;
+                default -> CORNER_NORTH;
+            };
+        }
+
         @Override
         public String getSerializedName() {
             return serializedName;
@@ -132,10 +145,6 @@ public class SamonBlock extends Block {
 
         public int rotationY() {
             return rotationY;
-        }
-
-        public static Shape fromAxis(Direction.Axis axis) {
-            return axis == Direction.Axis.Z ? STRAIGHT_Z : STRAIGHT_X;
         }
 
         public Shape rotate(Rotation rotation) {
@@ -168,15 +177,6 @@ public class SamonBlock extends Block {
                     default -> this;
                 };
                 case NONE -> this;
-            };
-        }
-
-        private static Shape fromCornerDirection(Direction direction) {
-            return switch (direction) {
-                case EAST -> CORNER_EAST;
-                case SOUTH -> CORNER_SOUTH;
-                case WEST -> CORNER_WEST;
-                default -> CORNER_NORTH;
             };
         }
     }

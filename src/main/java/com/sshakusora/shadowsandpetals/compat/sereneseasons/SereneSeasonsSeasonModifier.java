@@ -29,17 +29,6 @@ public final class SereneSeasonsSeasonModifier implements SandExcavationSeasonMo
         }
     }
 
-    @Override
-    public float modifySeafoodChance(ServerLevel level, float currentChance) {
-        try {
-            Object state = getSeasonState.invoke(null, level);
-            Object season = getSeason.invoke(state);
-            return modifySeafoodChance(currentChance, String.valueOf(season));
-        } catch (IllegalAccessException | InvocationTargetException exception) {
-            throw new IllegalStateException("Unable to read Serene Seasons season", exception);
-        }
-    }
-
     static float getMultiplier(String seasonName) {
         return switch (seasonName.toUpperCase(Locale.ROOT)) {
             case "SPRING" -> SPRING_MULTIPLIER;
@@ -56,5 +45,16 @@ public final class SereneSeasonsSeasonModifier implements SandExcavationSeasonMo
                 SandExcavationChanceRules.MINIMUM_SEAFOOD_CHANCE,
                 1.0F - SandExcavationChanceRules.TRASH_CHANCE
         );
+    }
+
+    @Override
+    public float modifySeafoodChance(ServerLevel level, float currentChance) {
+        try {
+            Object state = getSeasonState.invoke(null, level);
+            Object season = getSeason.invoke(state);
+            return modifySeafoodChance(currentChance, String.valueOf(season));
+        } catch (IllegalAccessException | InvocationTargetException exception) {
+            throw new IllegalStateException("Unable to read Serene Seasons season", exception);
+        }
     }
 }

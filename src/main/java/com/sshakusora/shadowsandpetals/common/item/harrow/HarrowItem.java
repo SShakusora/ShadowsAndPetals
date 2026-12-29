@@ -49,6 +49,90 @@ public class HarrowItem extends Item {
         super(properties);
     }
 
+    private static HitResult calculateHitResult(Player player) {
+        return ProjectileUtil.getHitResultOnViewVector(
+                player,
+                EntitySelector.CAN_BE_COLLIDED_WITH,
+                player.blockInteractionRange()
+        );
+    }
+
+    private static boolean isDiggingEnvironment(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (isNotDiggableSand(state)) {
+            return false;
+        }
+        if (!level.getBlockState(pos.above()).canBeReplaced()) {
+            return false;
+        }
+        return level.getBiome(pos).is(BiomeTags.IS_BEACH) && hasNearbyWater(level, pos);
+    }
+
+    private static boolean hasNearbyWater(Level level, BlockPos pos) {
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                if ((x != 0 || z != 0) && isWater(level, pos.offset(x, 0, z))) {
+                    return true;
+                }
+            }
+        }
+
+        return isWater(level, pos.above())
+                || isWater(level, pos.north(2))
+                || isWater(level, pos.south(2))
+                || isWater(level, pos.west(2))
+                || isWater(level, pos.east(2));
+    }
+
+    private static boolean isNotDiggableSand(BlockState state) {
+        return !state.is(Blocks.SAND) && !(state.getBlock() instanceof SandExcavationBlock);
+    }
+
+    private static InteractionResult failDigging(Level level, Player player, Component message) {
+        if (!level.isClientSide()) {
+            player.displayClientMessage(message, true);
+        }
+        return InteractionResult.FAIL;
+    }
+
+    private static boolean isWater(Level level, BlockPos pos) {
+        return level.getFluidState(pos).is(FluidTags.WATER);
+    }
+
+    private static void spawnDustParticles(
+            Level level,
+            BlockHitResult hitResult,
+            BlockState state,
+            Vec3 viewVector,
+            int timeElapsed
+    ) {
+        if (!isInwardEffectTick(timeElapsed)) {
+            return;
+        }
+
+        Vec3 hit = hitResult.getLocation();
+        Vec3 inwardDirection = new Vec3(-viewVector.x, 0.0, -viewVector.z).normalize();
+        BlockParticleOption particle = new BlockParticleOption(ParticleTypes.BLOCK, state);
+        int count = level.getRandom().nextInt(7, 12);
+
+        for (int i = 0; i < count; i++) {
+            double speed = DUST_PARTICLE_SPEED * level.getRandom().nextDouble();
+            level.addParticle(
+                    particle,
+                    hit.x,
+                    hit.y,
+                    hit.z,
+                    inwardDirection.x * speed,
+                    0.0,
+                    inwardDirection.z * speed
+            );
+        }
+    }
+
+    private static boolean isInwardEffectTick(int timeElapsed) {
+        return timeElapsed % DIGGING_ANIMATION_LOOP_TICKS == INWARD_EFFECT_TICK;
+    }
+
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
@@ -169,89 +253,5 @@ public class HarrowItem extends Item {
                     : EquipmentSlot.MAINHAND;
             stack.hurtAndBreak(1, player, slot);
         }
-    }
-
-    private static HitResult calculateHitResult(Player player) {
-        return ProjectileUtil.getHitResultOnViewVector(
-                player,
-                EntitySelector.CAN_BE_COLLIDED_WITH,
-                player.blockInteractionRange()
-        );
-    }
-
-    private static boolean isDiggingEnvironment(Level level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
-        if (isNotDiggableSand(state)) {
-            return false;
-        }
-        if (!level.getBlockState(pos.above()).canBeReplaced()) {
-            return false;
-        }
-        return level.getBiome(pos).is(BiomeTags.IS_BEACH) && hasNearbyWater(level, pos);
-    }
-
-    private static boolean hasNearbyWater(Level level, BlockPos pos) {
-        for (int x = -1; x <= 1; x++) {
-            for (int z = -1; z <= 1; z++) {
-                if ((x != 0 || z != 0) && isWater(level, pos.offset(x, 0, z))) {
-                    return true;
-                }
-            }
-        }
-
-        return isWater(level, pos.above())
-                || isWater(level, pos.north(2))
-                || isWater(level, pos.south(2))
-                || isWater(level, pos.west(2))
-                || isWater(level, pos.east(2));
-    }
-
-    private static boolean isNotDiggableSand(BlockState state) {
-        return !state.is(Blocks.SAND) && !(state.getBlock() instanceof SandExcavationBlock);
-    }
-
-    private static InteractionResult failDigging(Level level, Player player, Component message) {
-        if (!level.isClientSide()) {
-            player.displayClientMessage(message, true);
-        }
-        return InteractionResult.FAIL;
-    }
-
-    private static boolean isWater(Level level, BlockPos pos) {
-        return level.getFluidState(pos).is(FluidTags.WATER);
-    }
-
-    private static void spawnDustParticles(
-            Level level,
-            BlockHitResult hitResult,
-            BlockState state,
-            Vec3 viewVector,
-            int timeElapsed
-    ) {
-        if (!isInwardEffectTick(timeElapsed)) {
-            return;
-        }
-
-        Vec3 hit = hitResult.getLocation();
-        Vec3 inwardDirection = new Vec3(-viewVector.x, 0.0, -viewVector.z).normalize();
-        BlockParticleOption particle = new BlockParticleOption(ParticleTypes.BLOCK, state);
-        int count = level.getRandom().nextInt(7, 12);
-
-        for (int i = 0; i < count; i++) {
-            double speed = DUST_PARTICLE_SPEED * level.getRandom().nextDouble();
-            level.addParticle(
-                    particle,
-                    hit.x,
-                    hit.y,
-                    hit.z,
-                    inwardDirection.x * speed,
-                    0.0,
-                    inwardDirection.z * speed
-            );
-        }
-    }
-
-    private static boolean isInwardEffectTick(int timeElapsed) {
-        return timeElapsed % DIGGING_ANIMATION_LOOP_TICKS == INWARD_EFFECT_TICK;
     }
 }

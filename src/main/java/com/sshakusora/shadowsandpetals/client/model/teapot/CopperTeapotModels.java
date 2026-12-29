@@ -45,6 +45,22 @@ public final class CopperTeapotModels {
             });
             event.getModels().put(id, wrapped);
         }
+
+        Map<Direction, BakedModel> grillTeapotCache = new EnumMap<>(Direction.class);
+        for (BlockState state : ModBlocks.IRORI_GRILL_COPPER_TEAPOT.get().getStateDefinition().getPossibleStates()) {
+            ModelResourceLocation id = BlockModelShaper.stateToModelLocation(state);
+            Direction facing = state.getValue(CopperTeapotBlock.FACING);
+            BakedModel teapotModel = grillTeapotCache.computeIfAbsent(facing, key -> {
+                BakedModel original = originals.get(id);
+                if (original == null) {
+                    throw new IllegalStateException("Missing irori grill copper teapot model: " + id);
+                }
+                return new CopperTeapotBakedModel(
+                        original, lidModel, state, (float) CopperTeapotBlock.IRORI_RENDER_OFFSET);
+            });
+            event.getModels().put(id, new IroriGrillCopperTeapotBakedModel(
+                    ModBlocks.IRORI_GRILL_COPPER_TEAPOT.get(), teapotModel));
+        }
     }
 
     public static BakedModel lid() {

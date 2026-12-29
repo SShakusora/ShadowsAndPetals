@@ -14,13 +14,13 @@ import snownee.jade.api.ui.BoxStyle;
 import snownee.jade.api.ui.IElementHelper;
 
 public final class SandExcavationCooldownComponentProvider implements IBlockComponentProvider {
+    public static final SandExcavationCooldownComponentProvider INSTANCE = new SandExcavationCooldownComponentProvider();
     private static final int BAR_WIDTH = 100;
     private static final int BAR_HEIGHT = 6;
     private static final String COOLDOWN_TOOLTIP_KEY = "jade.shadowsandpetals.sand_excavation.cooldown";
     private static final ResourceLocation UID = ShadowsAndPetals.asResource("jade.sand_excavation_cooldown");
     private static final ResourceLocation PROGRESS_UID =
             ShadowsAndPetals.asResource("jade.sand_excavation_cooldown.progress");
-    public static final SandExcavationCooldownComponentProvider INSTANCE = new SandExcavationCooldownComponentProvider();
 
     private SandExcavationCooldownComponentProvider() {
     }

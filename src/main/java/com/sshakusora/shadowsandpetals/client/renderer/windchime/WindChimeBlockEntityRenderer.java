@@ -31,6 +31,16 @@ public final class WindChimeBlockEntityRenderer implements BlockEntityRenderer<W
         this.blockRenderer = context.getBlockRenderDispatcher();
     }
 
+    /**
+     * Tilts a part around the current origin and places its model with the top center at that origin.
+     */
+    private static void hang(PoseStack poseStack, float x, float z, float twist) {
+        poseStack.mulPose(Axis.XP.rotationDegrees(x));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(z));
+        poseStack.mulPose(Axis.YP.rotationDegrees(twist));
+        poseStack.translate(-0.5F, -1.0F, -0.5F);
+    }
+
     @Override
     public AABB getRenderBoundingBox(WindChimeBlockEntity blockEntity) {
         // The vane hangs half a block below and can swing past the sides.
@@ -70,16 +80,6 @@ public final class WindChimeBlockEntityRenderer implements BlockEntityRenderer<W
         int vaneLight = LevelRenderer.getLightColor(blockEntity.getLevel(), blockEntity.getBlockPos().below());
         renderPart(WindChimeModels.vane(colors.vane()), state, poseStack, buffer, vaneLight, packedOverlay);
         poseStack.popPose();
-    }
-
-    /**
-     * Tilts a part around the current origin and places its model with the top center at that origin.
-     */
-    private static void hang(PoseStack poseStack, float x, float z, float twist) {
-        poseStack.mulPose(Axis.XP.rotationDegrees(x));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(z));
-        poseStack.mulPose(Axis.YP.rotationDegrees(twist));
-        poseStack.translate(-0.5F, -1.0F, -0.5F);
     }
 
     private void renderPart(BakedModel model, BlockState state, PoseStack poseStack,

@@ -164,6 +164,21 @@ public final class ModBlockData {
                 CopperTeapotModels.generate(provider, ModBlocks.COPPER_TEAPOT.get()));
         datagen.blockLoot().dropSelf(ModBlocks.COPPER_TEAPOT);
         datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, ModBlocks.COPPER_TEAPOT);
+        datagen.blockStates().add(ModBlocks.IRORI, provider ->
+                IroriModels.generateIrori(provider, ModBlocks.IRORI.get()));
+        datagen.blockLoot().dropSelf(ModBlocks.IRORI);
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, ModBlocks.IRORI);
+        datagen.blockStates().add(ModBlocks.IRORI_GRILL, provider ->
+                IroriModels.generateIroriGrill(provider, ModBlocks.IRORI_GRILL.get()));
+        datagen.blockLoot().add(ModBlocks.IRORI_GRILL, provider ->
+                provider.addTable(ModBlocks.IRORI_GRILL.get(), provider.noDropTable()));
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, ModBlocks.IRORI_GRILL);
+        datagen.blockStates().add(ModBlocks.IRORI_GRILL_COPPER_TEAPOT, provider ->
+                CopperTeapotModels.generateOnGrill(provider, ModBlocks.IRORI_GRILL_COPPER_TEAPOT.get()));
+        datagen.blockLoot().add(ModBlocks.IRORI_GRILL_COPPER_TEAPOT, provider ->
+                provider.dropOther(ModBlocks.IRORI_GRILL_COPPER_TEAPOT.get(), ModBlocks.COPPER_TEAPOT.get()));
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, ModBlocks.IRORI_GRILL_COPPER_TEAPOT);
+        datagen.blockTags().add(ModTags.Blocks.OCCUPIES_IRORI_GRILL_SURFACE, ModBlocks.IRORI_GRILL_COPPER_TEAPOT);
         datagen.blockStates().add(ModBlocks.WIND_CHIME,
                 provider -> WindChimeModels.generate(provider, ModBlocks.WIND_CHIME.get()));
         datagen.blockLoot().dropSelf(ModBlocks.WIND_CHIME);

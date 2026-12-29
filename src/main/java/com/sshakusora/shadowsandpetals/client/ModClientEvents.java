@@ -12,6 +12,7 @@ import com.sshakusora.shadowsandpetals.client.model.casementwindow.CasementWindo
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeBlockClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeModels;
+import com.sshakusora.shadowsandpetals.client.model.irori.IroriModels;
 import com.sshakusora.shadowsandpetals.client.model.rawconcrete.RawConcreteModels;
 import com.sshakusora.shadowsandpetals.client.model.recessedlamp.RecessedLampModels;
 import com.sshakusora.shadowsandpetals.client.model.rockery.RockeryModels;
@@ -26,11 +27,13 @@ import com.sshakusora.shadowsandpetals.client.particle.FallingLeafParticle;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.bonsai.BonsaiBlockTintSources;
 import com.sshakusora.shadowsandpetals.client.renderer.excavation.SandExcavationBlockEntityRenderer;
+import com.sshakusora.shadowsandpetals.client.renderer.irori.IroriBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi.ShishiOdoshiBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi.ShishiOdoshiPipeBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.teapot.CopperTeapotBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.vanity.VanityBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.windchime.WindChimeBlockEntityRenderer;
+import com.sshakusora.shadowsandpetals.client.screen.IroriScreen;
 import com.sshakusora.shadowsandpetals.client.screen.TeapotScreen;
 import com.sshakusora.shadowsandpetals.client.tooltip.ClientRockeryTooltip;
 import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampCompositeBlock;
@@ -65,6 +68,7 @@ public final class ModClientEvents {
     @SubscribeEvent
     public static void registerMenuScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.TEAPOT.get(), TeapotScreen::new);
+        event.register(ModMenus.IRORI.get(), IroriScreen::new);
     }
 
     @SubscribeEvent
@@ -118,6 +122,7 @@ public final class ModClientEvents {
         ShishiOdoshiModels.registerAdditional(event);
         WindChimeModels.registerAdditional(event);
         CopperTeapotModels.registerAdditional(event);
+        IroriModels.registerAdditional(event);
     }
 
     @SubscribeEvent
@@ -131,6 +136,7 @@ public final class ModClientEvents {
         SofaModels.modifyBakingResult(event);
         RockeryModels.modifyBakingResult(event);
         CopperTeapotModels.modifyBakingResult(event);
+        IroriModels.modifyBakingResult(event);
     }
 
     @SubscribeEvent
@@ -152,6 +158,7 @@ public final class ModClientEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.SHISHI_ODOSHI_PIPE.get(), ShishiOdoshiPipeBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.WIND_CHIME.get(), WindChimeBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.COPPER_TEAPOT.get(), CopperTeapotBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.IRORI.get(), IroriBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SAND_EXCAVATION.get(), SandExcavationBlockEntityRenderer::new);
         event.registerEntityRenderer(ModEntities.SEAT.get(), NoopRenderer::new);
     }

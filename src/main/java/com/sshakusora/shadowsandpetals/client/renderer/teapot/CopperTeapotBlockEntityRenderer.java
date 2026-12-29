@@ -3,6 +3,7 @@ package com.sshakusora.shadowsandpetals.client.renderer.teapot;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.sshakusora.shadowsandpetals.client.model.teapot.CopperTeapotModels;
+import com.sshakusora.shadowsandpetals.common.block.irori.IroriGrillCopperTeapotBlock;
 import com.sshakusora.shadowsandpetals.common.block.teapot.CopperTeapotBlock;
 import com.sshakusora.shadowsandpetals.common.blockentity.CopperTeapotBlockEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -21,6 +22,11 @@ public class CopperTeapotBlockEntityRenderer implements BlockEntityRenderer<Copp
 
     public CopperTeapotBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         this.dispatcher = context.getBlockRenderDispatcher();
+    }
+
+    private static float easeOutCubic(float progress) {
+        float inverse = 1.0F - progress;
+        return 1.0F - inverse * inverse * inverse;
     }
 
     @Override
@@ -64,11 +70,8 @@ public class CopperTeapotBlockEntityRenderer implements BlockEntityRenderer<Copp
     }
 
     protected double getBaseLidOffset(BlockState state) {
-        return 0.0D;
-    }
-
-    private static float easeOutCubic(float progress) {
-        float inverse = 1.0F - progress;
-        return 1.0F - inverse * inverse * inverse;
+        return state.getBlock() instanceof IroriGrillCopperTeapotBlock
+                ? CopperTeapotBlock.IRORI_RENDER_OFFSET
+                : 0.0D;
     }
 }

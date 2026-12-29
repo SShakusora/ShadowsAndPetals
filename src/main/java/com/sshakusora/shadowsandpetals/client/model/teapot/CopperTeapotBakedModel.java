@@ -27,15 +27,19 @@ public final class CopperTeapotBakedModel extends BakedModelWrapper<BakedModel> 
     private final Map<RenderType, List<BakedQuad>> openLidQuads;
 
     public CopperTeapotBakedModel(BakedModel bodyModel, BakedModel lidModel, BlockState state) {
+        this(bodyModel, lidModel, state, 0.0F);
+    }
+
+    public CopperTeapotBakedModel(BakedModel bodyModel, BakedModel lidModel, BlockState state, float baseOffsetY) {
         super(bodyModel);
         int clockwiseSteps = clockwiseSteps(state.getValue(CopperTeapotBlock.FACING));
         this.combinedRenderTypes = ChunkRenderTypeSet.union(
                 bodyModel.getRenderTypes(state, RandomSource.create(42L), ModelData.EMPTY),
                 lidModel.getRenderTypes(state, RandomSource.create(42L), ModelData.EMPTY)
         );
-        this.closedLidQuads = bakeLidQuads(lidModel, state, clockwiseSteps, 0.0F, combinedRenderTypes);
+        this.closedLidQuads = bakeLidQuads(lidModel, state, clockwiseSteps, baseOffsetY, combinedRenderTypes);
         this.openLidQuads = bakeLidQuads(
-                lidModel, state, clockwiseSteps, CopperTeapotBlockEntity.MAX_LID_LIFT, combinedRenderTypes);
+                lidModel, state, clockwiseSteps, baseOffsetY + CopperTeapotBlockEntity.MAX_LID_LIFT, combinedRenderTypes);
     }
 
     private static int clockwiseSteps(Direction facing) {

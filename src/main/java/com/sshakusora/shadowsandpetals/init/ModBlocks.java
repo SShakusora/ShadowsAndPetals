@@ -12,6 +12,9 @@ import com.sshakusora.shadowsandpetals.common.block.excavation.SandExcavationBlo
 import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
+import com.sshakusora.shadowsandpetals.common.block.irori.IroriBlock;
+import com.sshakusora.shadowsandpetals.common.block.irori.IroriGrillBlock;
+import com.sshakusora.shadowsandpetals.common.block.irori.IroriGrillCopperTeapotBlock;
 import com.sshakusora.shadowsandpetals.common.block.lamp.*;
 import com.sshakusora.shadowsandpetals.common.block.plaster.*;
 import com.sshakusora.shadowsandpetals.common.block.rockery.RockeryBlock;
@@ -26,10 +29,7 @@ import com.sshakusora.shadowsandpetals.common.block.shishiodoshi.ShishiOdoshiPip
 import com.sshakusora.shadowsandpetals.common.block.teapot.CopperTeapotBlock;
 import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
 import com.sshakusora.shadowsandpetals.common.block.windchime.WindChimeBlock;
-import com.sshakusora.shadowsandpetals.common.item.HedgeItem;
-import com.sshakusora.shadowsandpetals.common.item.RecessedLampBlockItem;
-import com.sshakusora.shadowsandpetals.common.item.RockeryBlockItem;
-import com.sshakusora.shadowsandpetals.common.item.WindChimeItem;
+import com.sshakusora.shadowsandpetals.common.item.*;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.DoubleHighBlockItem;
@@ -151,7 +151,34 @@ public final class ModBlocks {
                     .sound(SoundType.COPPER)
                     .noOcclusion()
                     .requiresCorrectToolForDrops())
+            .withCustomItem(CopperTeapotBlockItem::new)
+            .register();
+
+    public static final DeferredBlock<IroriBlock> IRORI = REGISTRIES
+            .block("irori", IroriBlock::new)
+            .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
+                    .strength(2.0F, 6.0F)
+                    .sound(SoundType.STONE)
+                    .noOcclusion())
             .withItem()
+            .register();
+
+    public static final DeferredBlock<IroriGrillBlock> IRORI_GRILL = REGISTRIES
+            .block("irori_grill", IroriGrillBlock::new)
+            .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
+                    .strength(2.0F, 6.0F)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.BLOCK))
+            .register();
+
+    public static final DeferredBlock<IroriGrillCopperTeapotBlock> IRORI_GRILL_COPPER_TEAPOT = REGISTRIES
+            .block("irori_grill_copper_teapot", IroriGrillCopperTeapotBlock::new)
+            .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.COPPER)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
             .register();
 
     public static final DeferredBlock<OrangeTreeBlock> ORANGE_TREE = REGISTRIES

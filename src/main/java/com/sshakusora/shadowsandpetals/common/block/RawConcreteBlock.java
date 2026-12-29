@@ -27,6 +27,15 @@ public class RawConcreteBlock extends Block {
         registerDefaultState(defaultBlockState().setValue(TEXTURE, TextureVariant.BLANK));
     }
 
+    private static void cycleTexture(Level level, BlockPos pos, BlockState state, Player player) {
+        BlockState cycled = state.cycle(TEXTURE);
+        if (level.setBlock(pos, cycled, Block.UPDATE_CLIENTS)) {
+            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, cycled));
+            level.playSound(null, pos, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.7F,
+                    0.75F + cycled.getValue(TEXTURE).ordinal() * 0.1F);
+        }
+    }
+
     @Override
     protected MapCodec<RawConcreteBlock> codec() {
         return CODEC;
@@ -54,15 +63,6 @@ public class RawConcreteBlock extends Block {
             cycleTexture(level, pos, state, player);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    private static void cycleTexture(Level level, BlockPos pos, BlockState state, Player player) {
-        BlockState cycled = state.cycle(TEXTURE);
-        if (level.setBlock(pos, cycled, Block.UPDATE_CLIENTS)) {
-            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, cycled));
-            level.playSound(null, pos, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.7F,
-                    0.75F + cycled.getValue(TEXTURE).ordinal() * 0.1F);
-        }
     }
 
     public enum TextureVariant implements StringRepresentable {

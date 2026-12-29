@@ -1,0 +1,33 @@
+{
+  "variants": {
+    "grill_part=quad_north_east": {
+      "model": "shadowsandpetals:block/grill/part/quad_north_east"
+    },
+    "grill_part=quad_north_west": {
+      "model": "shadowsandpetals:block/grill/part/quad_north_west"
+    },
+    "grill_part=quad_south_east": {
+      "model": "shadowsandpetals:block/grill/part/quad_south_east"
+    },
+    "grill_part=quad_south_west": {
+      "model": "shadowsandpetals:block/grill/part/quad_south_west"
+    },
+    "grill_part=single": {
+      "model": "shadowsandpetals:block/grill/part/single"
+    },
+    "grill_part=strip_east": {
+      "model": "shadowsandpetals:block/grill/part/strip_east",
+      "y": 90
+    },
+    "grill_part=strip_north": {
+      "model": "shadowsandpetals:block/grill/part/strip_north"
+    },
+    "grill_part=strip_south": {
+      "model": "shadowsandpetals:block/grill/part/strip_south"
+    },
+    "grill_part=strip_west": {
+      "model": "shadowsandpetals:block/grill/part/strip_west",
+      "y": 90
+    }
+  }
+}

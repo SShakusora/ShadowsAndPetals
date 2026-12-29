@@ -86,6 +86,16 @@ public final class ModRecipeData {
                 .pattern(" C ")
                 .unlockedBy("has_copper_ingot", provider.hasItem(Items.COPPER_INGOT))
                 .save(provider.output()));
+        recipes.add(ModBlocks.IRORI.getId(), provider -> provider
+                .shaped(RecipeCategory.DECORATIONS, ModBlocks.IRORI.get())
+                .define('L', ItemTags.LOGS)
+                .define('B', Items.STONE_BRICKS)
+                .define('G', Items.GRAVEL)
+                .pattern("LLL")
+                .pattern("BGB")
+                .pattern("BBB")
+                .unlockedBy("has_stone_bricks", provider.hasItem(Items.STONE_BRICKS))
+                .save(provider.output()));
         var teaRecipeId = ShadowsAndPetals.asResource("tea");
         recipes.add(teaRecipeId, provider -> provider.output().accept(
                 teaRecipeId,

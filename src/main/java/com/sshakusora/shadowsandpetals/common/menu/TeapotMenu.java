@@ -79,6 +79,14 @@ public class TeapotMenu extends AbstractContainerMenu {
         this.addDataSlots(data);
     }
 
+    private static Handles clientHandles(Inventory playerInventory, BlockPos pos) {
+        BlockEntity blockEntity = playerInventory.player.level().getBlockEntity(pos);
+        Container container = blockEntity instanceof CopperTeapotBlockEntity teapot
+                ? teapot
+                : new SimpleContainer(CopperTeapotBlockEntity.CONTAINER_SIZE);
+        return new Handles(container, new SimpleContainerData(2));
+    }
+
     private void addPlayerInventorySlots(Inventory inventory, int x, int y) {
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
@@ -88,14 +96,6 @@ public class TeapotMenu extends AbstractContainerMenu {
         for (int column = 0; column < 9; column++) {
             this.addSlot(new Slot(inventory, column, x + column * 18, y + 58));
         }
-    }
-
-    private static Handles clientHandles(Inventory playerInventory, BlockPos pos) {
-        BlockEntity blockEntity = playerInventory.player.level().getBlockEntity(pos);
-        Container container = blockEntity instanceof CopperTeapotBlockEntity teapot
-                ? teapot
-                : new SimpleContainer(CopperTeapotBlockEntity.CONTAINER_SIZE);
-        return new Handles(container, new SimpleContainerData(2));
     }
 
     public Container getContainer() {

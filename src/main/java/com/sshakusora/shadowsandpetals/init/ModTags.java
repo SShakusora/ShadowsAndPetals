@@ -17,6 +17,8 @@ public final class ModTags {
                 ShadowsAndPetals.asResource("leaf_decorations"));
         public static final TagKey<Block> WOOD_POST_HANGING_CONNECTIONS = BlockTags.create(
                 ShadowsAndPetals.asResource("wood_post_hanging_connections"));
+        public static final TagKey<Block> OCCUPIES_IRORI_GRILL_SURFACE = BlockTags.create(
+                ShadowsAndPetals.asResource("occupies_irori_grill_surface"));
 
         public static final TagKey<Block> ORES_BAUXITE = tag("ores/bauxite");
         public static final TagKey<Block> STORAGE_BLOCKS_RAW_BAUXITE = tag("storage_blocks/raw_bauxite");

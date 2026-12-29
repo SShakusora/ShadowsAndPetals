@@ -124,7 +124,7 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .secondaryColor(0xFFFFFFFF)
                 .background(0xCC594738)
                 .itemIds(furnishingItems.toArray(ResourceLocation[]::new))
-                .items(ModBlocks.BENCH.get())
+                .items(ModBlocks.BENCH.get(), ModBlocks.IRORI.get())
                 .build());
 
         output.accept(CreativeTabSection.builder()

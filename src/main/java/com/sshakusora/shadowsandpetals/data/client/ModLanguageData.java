@@ -26,6 +26,7 @@ public final class ModLanguageData {
         languages.add("item.shadowsandpetals.tall_hedge.variant", "%s Tall Hedge");
         languages.add("container.shadowsandpetals.vanity", "Vanity");
         languages.add("container.shadowsandpetals.copper_teapot", "Copper Teapot");
+        languages.add("container.shadowsandpetals.irori", "Irori");
         languages.add("fluid_type.shadowsandpetals.tea", "Tea");
         languages.add("tooltip.shadowsandpetals.rockery.size", "Size: %s×%s×%s");
         languages.add("tooltip.shadowsandpetals.rockery.preview", "Hold [%s] for Preview");
@@ -34,10 +35,14 @@ public final class ModLanguageData {
         languages.add("jei.shadowsandpetals.rockery_carving", "Rockery Carving");
         languages.add("jei.shadowsandpetals.rockery_carving.time", "Time: %s s");
         languages.add("block.shadowsandpetals.recessed_lamp_composite", "Recessed Lamp");
+        languages.add("block.shadowsandpetals.irori_grill_copper_teapot", "Copper Teapot");
         languages.add("block.shadowsandpetals.sun_dried_tatami", "Sun-Dried Tatami");
         languages.add("config.jade.plugin_shadowsandpetals.jade.recessed_lamp_harvest", "Show recessed lamp harvest tool");
         languages.add("config.jade.plugin_shadowsandpetals.jade.sand_excavation_cooldown", "Show sand excavation cooldown");
+        languages.add("config.jade.plugin_shadowsandpetals.jade.irori_burn_time", "Show irori burn time");
         languages.add("jade.shadowsandpetals.sand_excavation.cooldown", "Sand recovering");
+        languages.add("jade.shadowsandpetals.irori.burning", "Burning");
+        languages.add("jade.shadowsandpetals.irori.burned_out", "Burned out");
         languages.add("message.shadowsandpetals.harrow.sand_excavation.cooldown", "This sand has already been dug. %s s until recovery");
         languages.add("message.shadowsandpetals.harrow.sand_excavation.environment_required", "Only beach sand near water can be excavated");
     }

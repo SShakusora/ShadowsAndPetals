@@ -10,9 +10,9 @@ import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IServerDataProvider;
 
 public final class SandExcavationCooldownServerDataProvider implements IServerDataProvider<BlockAccessor> {
+    public static final SandExcavationCooldownServerDataProvider INSTANCE = new SandExcavationCooldownServerDataProvider();
     static final String COOLDOWN_END_TICK_KEY = "SandExcavationCooldownEndTick";
     static final String COOLDOWN_DURATION_KEY = "SandExcavationCooldownDuration";
-    public static final SandExcavationCooldownServerDataProvider INSTANCE = new SandExcavationCooldownServerDataProvider();
 
     private SandExcavationCooldownServerDataProvider() {
     }

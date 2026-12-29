@@ -3,6 +3,7 @@ package com.sshakusora.shadowsandpetals.init;
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.blockentity.*;
+import com.sshakusora.shadowsandpetals.common.blockentity.irori.IroriBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -57,7 +58,13 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopperTeapotBlockEntity>> COPPER_TEAPOT =
             REGISTRIES.<CopperTeapotBlockEntity>blockEntity("copper_teapot")
                     .factory(CopperTeapotBlockEntity::new)
-                    .validBlocks(ModBlocks.COPPER_TEAPOT)
+                    .validBlocks(ModBlocks.COPPER_TEAPOT, ModBlocks.IRORI_GRILL_COPPER_TEAPOT)
+                    .register();
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IroriBlockEntity>> IRORI =
+            REGISTRIES.<IroriBlockEntity>blockEntity("irori")
+                    .factory(IroriBlockEntity::new)
+                    .validBlocks(ModBlocks.IRORI)
                     .register();
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SandExcavationBlockEntity>> SAND_EXCAVATION =

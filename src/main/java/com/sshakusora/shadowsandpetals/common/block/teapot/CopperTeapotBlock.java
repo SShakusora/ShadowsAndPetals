@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals.common.block.teapot;
 
 import com.mojang.serialization.MapCodec;
 import com.sshakusora.shadowsandpetals.common.blockentity.CopperTeapotBlockEntity;
+import com.sshakusora.shadowsandpetals.common.blockentity.irori.IroriBlockEntity;
 import com.sshakusora.shadowsandpetals.common.util.VoxelShapeUtils;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -42,6 +43,7 @@ public class CopperTeapotBlock extends BaseEntityBlock implements SimpleWaterlog
     public static final MapCodec<CopperTeapotBlock> CODEC = simpleCodec(CopperTeapotBlock::new);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+    public static final double IRORI_RENDER_OFFSET = 5.0D / 16.0D;
 
     private static final VoxelShape NORTH_SHAPE = Shapes.or(
             Block.box(5.0D, 0.0D, 5.0D, 6.0D, 1.0D, 11.0D),
@@ -59,9 +61,11 @@ public class CopperTeapotBlock extends BaseEntityBlock implements SimpleWaterlog
             Block.box(5.5D, 1.0D, 5.5D, 10.5D, 2.0D, 10.5D)
     );
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
+    private static final Map<Direction, VoxelShape> IRORI_SHAPES = new EnumMap<>(Direction.class);
 
     static {
         SHAPES.putAll(VoxelShapeUtils.rotateHorizontal(NORTH_SHAPE));
+        IRORI_SHAPES.putAll(VoxelShapeUtils.rotateHorizontal(NORTH_SHAPE.move(0.0D, IRORI_RENDER_OFFSET, 0.0D)));
     }
 
     public CopperTeapotBlock(BlockBehaviour.Properties properties) {
@@ -69,6 +73,10 @@ public class CopperTeapotBlock extends BaseEntityBlock implements SimpleWaterlog
         registerDefaultState(defaultBlockState()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(WATERLOGGED, false));
+    }
+
+    protected static VoxelShape getIroriShape(Direction facing) {
+        return IRORI_SHAPES.get(facing);
     }
 
     @Override
@@ -96,6 +104,11 @@ public class CopperTeapotBlock extends BaseEntityBlock implements SimpleWaterlog
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockPos placementPos = context.getClickedPos();
+        BlockPos belowPos = placementPos.below();
+        if (context.getLevel().getBlockEntity(belowPos) instanceof IroriBlockEntity irori
+                && irori.hasCookingItem(belowPos)) {
+            return null;
+        }
         return defaultBlockState()
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
                 .setValue(WATERLOGGED, context.getLevel().getFluidState(placementPos).getType() == Fluids.WATER);
