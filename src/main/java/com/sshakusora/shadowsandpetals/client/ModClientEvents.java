@@ -4,6 +4,7 @@ import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.api.client.BlockHighlightRenderable;
 import com.sshakusora.shadowsandpetals.client.creativetab.CreativeTabSections;
 import com.sshakusora.shadowsandpetals.client.extension.HammerClientExtensions;
+import com.sshakusora.shadowsandpetals.client.extension.HarrowClientExtensions;
 import com.sshakusora.shadowsandpetals.client.item.decorator.RockerySizeItemDecorator;
 import com.sshakusora.shadowsandpetals.client.model.bonsai.BonsaiModels;
 import com.sshakusora.shadowsandpetals.client.model.bonsai.BonsaiTreeGeometryCache;
@@ -24,6 +25,7 @@ import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
 import com.sshakusora.shadowsandpetals.client.particle.FallingLeafParticle;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.bonsai.BonsaiBlockTintSources;
+import com.sshakusora.shadowsandpetals.client.renderer.excavation.SandExcavationBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi.ShishiOdoshiBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi.ShishiOdoshiPipeBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.teapot.CopperTeapotBlockEntityRenderer;
@@ -70,6 +72,7 @@ public final class ModClientEvents {
         event.registerItem(new HedgeItemClientExtensions(), ModBlocks.HEDGE.get().asItem(), ModBlocks.TALL_HEDGE.get().asItem());
         event.registerItem(new WindChimeItemClientExtensions(), ModBlocks.WIND_CHIME.get().asItem());
         event.registerItem(new HammerClientExtensions(), ModItems.HAMMER.get(), ModItems.CHISEL.get());
+        event.registerItem(new HarrowClientExtensions(), ModItems.HARROW.get());
         event.registerBlock(new HedgeBlockClientExtensions(), ModBlocks.TALL_HEDGE.get());
         event.registerFluidType(new IClientFluidTypeExtensions() {
             @Override
@@ -149,6 +152,7 @@ public final class ModClientEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.SHISHI_ODOSHI_PIPE.get(), ShishiOdoshiPipeBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.WIND_CHIME.get(), WindChimeBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.COPPER_TEAPOT.get(), CopperTeapotBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SAND_EXCAVATION.get(), SandExcavationBlockEntityRenderer::new);
         event.registerEntityRenderer(ModEntities.SEAT.get(), NoopRenderer::new);
     }
 

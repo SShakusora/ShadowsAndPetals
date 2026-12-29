@@ -8,6 +8,7 @@ import com.sshakusora.shadowsandpetals.common.block.bale.BaleStairBlock;
 import com.sshakusora.shadowsandpetals.common.block.bale.BaleVerticalSlabBlock;
 import com.sshakusora.shadowsandpetals.common.block.bonsai.BonsaiBlock;
 import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowBlock;
+import com.sshakusora.shadowsandpetals.common.block.excavation.SandExcavationBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
@@ -383,6 +384,20 @@ public final class ModBlocks {
                             .pushReaction(PushReaction.BLOCK))
                     .withCustomItem(block -> new RockeryBlockItem(block, new Item.Properties()))
                     .register();
+    public static final DeferredBlock<SamonBlock> SAMON = REGISTRIES
+            .block("samon", SamonBlock::new)
+            .properties(p -> BlockBehaviour.Properties.of()
+                    .strength(0.7F)
+                    .sound(SoundType.STONE)
+                    .mapColor(MapColor.SAND))
+            .withItem()
+            .register();
+    public static final DeferredBlock<SandExcavationBlock> SAND_EXCAVATION = REGISTRIES
+            .block("sand_excavation", SandExcavationBlock::new)
+            .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.SAND)
+                    .strength(0.5F)
+                    .sound(SoundType.SAND))
+            .register();
     public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SAKURA_LOG =
             REGISTRIES.block("stripped_sakura_log", RotatedPillarBlock::new)
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_CHERRY_LOG)

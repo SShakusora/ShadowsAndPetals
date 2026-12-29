@@ -8,6 +8,15 @@
         "class": "com/sshakusora/shadowsandpetals/client/extension/HammerClientExtensions$HammerArmPose",
         "field": "HAMMER"
       }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "SHADOWSANDPETALS_HARROW",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/sshakusora/shadowsandpetals/client/extension/HarrowClientExtensions$HarrowArmPose",
+        "field": "HARROW"
+      }
     }
   ]
 }

@@ -1,13 +1,13 @@
 package com.sshakusora.shadowsandpetals.data.server;
 
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
-import com.sshakusora.shadowsandpetals.common.datamap.BonsaiTree;
-import com.sshakusora.shadowsandpetals.common.datamap.ShishiOdoshiFluidProperties;
-import com.sshakusora.shadowsandpetals.common.datamap.ShishiOdoshiSource;
+import com.sshakusora.shadowsandpetals.common.datamap.*;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModDataMaps;
+import com.sshakusora.shadowsandpetals.init.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
@@ -60,5 +60,15 @@ public final class ModDataMapProvider extends DataMapProvider {
             bonsaiTrees.add(family.sapling().get().builtInRegistryHolder(),
                     new BonsaiTree(trunk, family.leaves().get()), false);
         }
+
+        builder(ModDataMaps.SAND_EXCAVATION_DROPS)
+                .add(Items.FLINT.builtInRegistryHolder(),
+                        new SandExcavationDropData(SandExcavationDropCategory.TRASH, 2, 1, 1), false)
+                .add(Items.GRAVEL.builtInRegistryHolder(),
+                        new SandExcavationDropData(SandExcavationDropCategory.TRASH, 1, 1, 1), false)
+                .add(Items.STICK.builtInRegistryHolder(),
+                        new SandExcavationDropData(SandExcavationDropCategory.TRASH, 3, 1, 1), false)
+                .add(ModItems.CLAM.get().builtInRegistryHolder(),
+                        new SandExcavationDropData(SandExcavationDropCategory.SEAFOOD, 10, 1, 1), false);
     }
 }

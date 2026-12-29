@@ -45,6 +45,17 @@ repositories {
     exclusiveContent {
         forRepository {
             maven {
+                name = 'Forge'
+                url = 'https://maven.minecraftforge.net/'
+            }
+        }
+        filter {
+            includeGroup 'com.github.glitchfiend'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
                 name = 'Shakusora'
                 url = 'https://maven.sshakusora.com/repository/maven-public/'
             }
@@ -141,6 +152,8 @@ dependencies {
     runtimeOnly "maven.modrinth:jade:${jade_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    compileOnly "com.github.glitchfiend:SereneSeasons-neoforge:${sereneseasons_version}"
+    runtimeOnly "com.github.glitchfiend:SereneSeasons-neoforge:${sereneseasons_version}"
 
     runtimeOnly "maven.modrinth:modern-ui:${modernui_version}"
     // optional mod integrations

@@ -4,6 +4,7 @@ import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.WoodPostBlock;
 import com.sshakusora.shadowsandpetals.common.block.bonsai.BonsaiTreeResolver;
 import com.sshakusora.shadowsandpetals.common.entity.SeatEntity;
+import com.sshakusora.shadowsandpetals.common.gameplay.excavation.SandExcavationLootPool;
 import com.sshakusora.shadowsandpetals.common.item.hammer.RockeryCarving;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.world.item.BlockItem;
@@ -71,6 +72,7 @@ public final class ModCommonEvents {
     @SubscribeEvent
     public static void onDataMapsUpdated(DataMapsUpdatedEvent event) {
         BonsaiTreeResolver.onDataMapsUpdated(event);
+        SandExcavationLootPool.onDataMapsUpdated(event);
     }
 
     @SubscribeEvent

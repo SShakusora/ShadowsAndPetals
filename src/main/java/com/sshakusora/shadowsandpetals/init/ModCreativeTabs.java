@@ -43,6 +43,8 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.WIND_CHIME.get());
                         output.accept(ModItems.HAMMER.get());
                         output.accept(ModItems.CHISEL.get());
+                        output.accept(ModItems.HARROW.get());
+                        output.accept(ModBlocks.SAMON.get());
                         RockeryDimensions.ALL.forEach(size -> output.accept(RockeryBlockItem.create(size)));
                         output.accept(ModBlocks.BENCH.get());
                         ModBlocks.METAL_BLOCKS.forEach(block -> output.accept(block.get()));

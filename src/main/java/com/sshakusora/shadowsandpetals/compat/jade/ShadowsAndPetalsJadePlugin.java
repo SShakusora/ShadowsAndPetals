@@ -13,6 +13,7 @@ public final class ShadowsAndPetalsJadePlugin implements IWailaPlugin {
     @Override
     public void register(IWailaCommonRegistration registration) {
         registration.registerBlockDataProvider(RockeryCarvingProgress.INSTANCE, Block.class);
+        registration.registerBlockDataProvider(SandExcavationCooldownServerDataProvider.INSTANCE, Block.class);
     }
 
     @Override
@@ -22,6 +23,7 @@ public final class ShadowsAndPetalsJadePlugin implements IWailaPlugin {
         registration.usePickedResult(ModBlocks.ROCKERY.get());
         registration.registerBlockComponent(new RecessedLampHarvestComponentProvider(registration),
                 RecessedLampCompositeBlock.class);
+        registration.registerBlockComponent(SandExcavationCooldownComponentProvider.INSTANCE, Block.class);
         registration.addTooltipCollectedCallback(RockeryCarvingProgress::onTooltipCollected);
     }
 }

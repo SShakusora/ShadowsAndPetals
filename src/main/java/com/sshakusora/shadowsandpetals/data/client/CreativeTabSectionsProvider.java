@@ -139,6 +139,8 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .items(
                         ModItems.HAMMER.get(),
                         ModItems.CHISEL.get(),
+                        ModItems.HARROW.get(),
+                        ModBlocks.SAMON.get(),
                         ModBlocks.ROCKERY.get(),
                         ModBlocks.BONSAI.get(),
                         ModBlocks.SHISHI_ODOSHI.get(),

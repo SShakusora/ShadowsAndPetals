@@ -13,6 +13,8 @@ public final class ModItemUseAnimations {
 
     public static final DeferredHolder<ItemUseAnimationDefinition, ItemUseAnimationDefinition> HAMMER =
             ANIMATIONS.register("hammer", id -> ItemUseAnimationDefinition.bundle(id));
+    public static final DeferredHolder<ItemUseAnimationDefinition, ItemUseAnimationDefinition> HARROW =
+            ANIMATIONS.register("harrow", id -> ItemUseAnimationDefinition.bundle(id));
 
     private ModItemUseAnimations() {
     }

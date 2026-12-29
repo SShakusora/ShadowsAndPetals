@@ -130,6 +130,14 @@ public final class ModRecipeData {
                 .pattern("A")
                 .unlockedBy("has_aluminum_ingot", provider.hasItem(ModItems.ALUMINUM_INGOT.get()))
                 .save(provider.output()));
+        recipes.add(ModItems.HARROW.getId(), provider -> provider
+                .shaped(RecipeCategory.TOOLS, ModItems.HARROW.get())
+                .define('B', Items.BAMBOO)
+                .pattern("BBB")
+                .pattern(" B ")
+                .pattern(" B ")
+                .unlockedBy("has_bamboo", provider.hasItem(Items.BAMBOO))
+                .save(provider.output()));
         ModBlocks.VANITY_FAMILIES.forEach(family -> recipes.add(family.vanity().getId(), provider -> provider
                 .shaped(RecipeCategory.DECORATIONS, family.vanity().get())
                 .define('S', family.slab().get())

@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "shape=corner_east": {
+      "model": "shadowsandpetals:block/samon/corner",
+      "y": 90
+    },
+    "shape=corner_north": {
+      "model": "shadowsandpetals:block/samon/corner"
+    },
+    "shape=corner_south": {
+      "model": "shadowsandpetals:block/samon/corner",
+      "y": 180
+    },
+    "shape=corner_west": {
+      "model": "shadowsandpetals:block/samon/corner",
+      "y": 270
+    },
+    "shape=straight_x": {
+      "model": "shadowsandpetals:block/samon/straight"
+    },
+    "shape=straight_z": {
+      "model": "shadowsandpetals:block/samon/straight",
+      "y": 90
+    }
+  }
+}

@@ -22,6 +22,7 @@ public class ShadowsAndPetals {
         ModSounds.init();
         ModFluids.init();
         ModMenus.init();
+        ModAttachments.init();
         ModItems.init();
         ModBlocks.init();
         ModBlockEntities.init();

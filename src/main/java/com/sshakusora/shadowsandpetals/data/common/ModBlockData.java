@@ -3,6 +3,7 @@ package com.sshakusora.shadowsandpetals.data.common;
 import com.sshakusora.registration.datagen.DatagenRegistries;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.VerticalSlabBlock;
+import com.sshakusora.shadowsandpetals.common.block.excavation.SandExcavationBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;
@@ -14,6 +15,7 @@ import com.sshakusora.shadowsandpetals.init.ModItems;
 import com.sshakusora.shadowsandpetals.init.ModTags;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -29,6 +31,8 @@ import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
@@ -170,6 +174,21 @@ public final class ModBlockData {
         datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, ModBlocks.ROCKERY);
         datagen.blockLoot().add(ModBlocks.ROCKERY,
                 provider -> provider.dropOther(ModBlocks.ROCKERY.get(), Blocks.STONE));
+        datagen.blockStates().add(ModBlocks.SAMON,
+                provider -> SamonModels.generate(provider, ModBlocks.SAMON.get()));
+        datagen.blockLoot().dropSelf(ModBlocks.SAMON);
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, ModBlocks.SAMON);
+        datagen.blockStates().add(ModBlocks.SAND_EXCAVATION, provider ->
+                provider.getVariantBuilder(ModBlocks.SAND_EXCAVATION.get()).forAllStates(state -> {
+                    int dusted = state.getValue(SandExcavationBlock.DUSTED);
+                    return ConfiguredModel.builder()
+                            .modelFile(new ModelFile.UncheckedModelFile(
+                                    ResourceLocation.withDefaultNamespace("block/suspicious_sand_" + dusted)))
+                            .build();
+                }));
+        datagen.blockLoot().add(ModBlocks.SAND_EXCAVATION,
+                provider -> provider.dropOther(ModBlocks.SAND_EXCAVATION.get(), Blocks.SAND));
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_SHOVEL, ModBlocks.SAND_EXCAVATION);
         datagen.blockLoot().dropSelf(ModBlocks.HEDGE);
         datagen.blockLoot().add(ModBlocks.TALL_HEDGE, provider -> provider.addTable(ModBlocks.TALL_HEDGE.get(),
                 LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))

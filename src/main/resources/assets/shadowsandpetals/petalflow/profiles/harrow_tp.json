@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "resource": "shadowsandpetals:harrow_tp",
+  "clips": {
+    "start": "animation.harrow.tp.start",
+    "loop": "animation.harrow.tp.loop",
+    "end": "animation.harrow.tp.end"
+  },
+  "blend_in_ticks": 0,
+  "blend_out_ticks": 0,
+  "bones": [
+    "right_arm",
+    "left_arm"
+  ]
+}

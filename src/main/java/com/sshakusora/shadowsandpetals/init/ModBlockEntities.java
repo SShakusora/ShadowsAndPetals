@@ -60,6 +60,12 @@ public final class ModBlockEntities {
                     .validBlocks(ModBlocks.COPPER_TEAPOT)
                     .register();
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SandExcavationBlockEntity>> SAND_EXCAVATION =
+            REGISTRIES.<SandExcavationBlockEntity>blockEntity("sand_excavation")
+                    .factory(SandExcavationBlockEntity::new)
+                    .validBlocks(ModBlocks.SAND_EXCAVATION)
+                    .register();
+
     private ModBlockEntities() {
     }
 
