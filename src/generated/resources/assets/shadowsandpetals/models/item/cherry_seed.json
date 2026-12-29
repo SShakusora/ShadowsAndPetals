@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "shadowsandpetals:seed/cherry"
+    "layer0": "shadowsandpetals:item/seeds/cherry"
   }
 }

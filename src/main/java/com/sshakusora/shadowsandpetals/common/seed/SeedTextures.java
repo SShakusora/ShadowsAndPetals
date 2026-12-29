@@ -8,8 +8,8 @@ import java.util.Objects;
  * Derives seed texture locations from item registry names.
  *
  * <p>{@code <namespace>:carrot_seed} resolves to the texture
- * {@code <namespace>:seed/carrot}, i.e.
- * {@code assets/<namespace>/textures/seed/carrot.png}.</p>
+ * {@code <namespace>:item/seeds/carrot}, i.e.
+ * {@code assets/<namespace>/textures/item/seeds/carrot.png}.</p>
  */
 public final class SeedTextures {
     private static final String SEED_SUFFIX = "_seed";
@@ -26,6 +26,6 @@ public final class SeedTextures {
         if (name.isEmpty()) {
             throw new IllegalArgumentException("Seed path cannot consist only of the '_seed' suffix: " + seedId);
         }
-        return ResourceLocation.fromNamespaceAndPath(seedId.getNamespace(), "seed/" + name);
+        return ResourceLocation.fromNamespaceAndPath(seedId.getNamespace(), "item/seeds/" + name);
     }
 }

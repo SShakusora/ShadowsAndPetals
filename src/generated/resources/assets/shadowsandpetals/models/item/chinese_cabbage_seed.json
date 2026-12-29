@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "shadowsandpetals:seed/chinese_cabbage"
+    "layer0": "shadowsandpetals:item/seeds/chinese_cabbage"
   }
 }
