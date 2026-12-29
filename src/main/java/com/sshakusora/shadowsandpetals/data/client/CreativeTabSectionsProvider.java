@@ -111,6 +111,9 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .map(family -> family.vanity()));
         addBlockIds(furnishingItems, ModBlocks.CAFE_CHAIRS.values().stream());
         addBlockIds(furnishingItems, ModBlocks.SOFAS.values().stream());
+        addBlockIds(furnishingItems, ModBlocks.CURTAINS.values().stream());
+        addBlockIds(furnishingItems, ModBlocks.LONG_CURTAINS.values().stream());
+        addBlockIds(furnishingItems, ModBlocks.LARGE_CURTAINS.values().stream());
         addBlockIds(furnishingItems, ModBlocks.LAMPS.stream());
         addBlockIds(furnishingItems, ModBlocks.INGOT_PILES.stream());
 

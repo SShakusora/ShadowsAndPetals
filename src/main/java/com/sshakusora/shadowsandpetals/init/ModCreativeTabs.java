@@ -73,6 +73,9 @@ public final class ModCreativeTabs {
                         ModBlocks.CAFE_CHAIRS.values().forEach(block -> output.accept(block.get()));
                         ModBlocks.VANITY_FAMILIES.forEach(family -> output.accept(family.vanity().get()));
                         ModBlocks.SOFAS.values().forEach(block -> output.accept(block.get()));
+                        ModBlocks.CURTAINS.values().forEach(block -> output.accept(block.get()));
+                        ModBlocks.LONG_CURTAINS.values().forEach(block -> output.accept(block.get()));
+                        ModBlocks.LARGE_CURTAINS.values().forEach(block -> output.accept(block.get()));
                         ModBlocks.LAMPS.forEach(block -> output.accept(block.get()));
                         ModBlocks.INGOT_PILES.forEach(block -> output.accept(block.get()));
                     })

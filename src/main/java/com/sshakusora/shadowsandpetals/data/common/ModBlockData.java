@@ -3,6 +3,9 @@ package com.sshakusora.shadowsandpetals.data.common;
 import com.sshakusora.registration.datagen.DatagenRegistries;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.VerticalSlabBlock;
+import com.sshakusora.shadowsandpetals.common.block.curtain.AbstractCurtainBlock;
+import com.sshakusora.shadowsandpetals.common.block.curtain.LargeCurtainBlock;
+import com.sshakusora.shadowsandpetals.common.block.curtain.LongCurtainBlock;
 import com.sshakusora.shadowsandpetals.common.block.excavation.SandExcavationBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.TreeFamily;
 import com.sshakusora.shadowsandpetals.common.block.family.WoodFamily;
@@ -19,6 +22,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -35,8 +39,10 @@ import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Map;
 
 public final class ModBlockData {
     public static final TagKey<Item> STRIPPED_WOOD_PILLARS = TagKey.create(Registries.ITEM,
@@ -66,6 +72,12 @@ public final class ModBlockData {
             datagen.blockLoot().dropSelf(sofa);
             datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, sofa);
         });
+        registerCurtainData(datagen, ModBlocks.CURTAINS, null);
+        registerCurtainData(datagen, ModBlocks.LONG_CURTAINS, StatePropertiesPredicate.Builder.properties()
+                .hasProperty(LongCurtainBlock.HALF, DoubleBlockHalf.LOWER));
+        registerCurtainData(datagen, ModBlocks.LARGE_CURTAINS, StatePropertiesPredicate.Builder.properties()
+                .hasProperty(LargeCurtainBlock.HALF, DoubleBlockHalf.LOWER)
+                .hasProperty(LargeCurtainBlock.COLUMN, LargeCurtainBlock.Column.OUTER));
         datagen.blockStates().add(ModBlocks.BENCH, provider -> BenchModels.generate(provider, ModBlocks.BENCH.get()));
         datagen.blockLoot().dropSelf(ModBlocks.BENCH);
         datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, ModBlocks.BENCH);
@@ -398,6 +410,31 @@ public final class ModBlockData {
                                         .setProperties(StatePropertiesPredicate.Builder.properties()
                                                 .hasProperty(VerticalSlabBlock.TYPE, VerticalSlabBlock.VerticalSlabType.DOUBLE))))
                         .apply(ApplyExplosionDecay.explosionDecay())));
+    }
+
+    private static <T extends AbstractCurtainBlock> void registerCurtainData(
+            DatagenRegistries datagen,
+            Map<DyeColor, DeferredBlock<T>> curtains,
+            @Nullable StatePropertiesPredicate.Builder lootCondition
+    ) {
+        curtains.forEach((color, curtain) -> {
+            datagen.blockStates().add(curtain, provider -> CurtainModels.generate(provider, curtain.get()));
+            if (lootCondition == null) {
+                datagen.blockLoot().dropSelf(curtain);
+            } else {
+                datagen.blockLoot().add(curtain, provider -> provider.addTable(curtain.get(),
+                        LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                                .add(LootItem.lootTableItem(curtain.get())
+                                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(curtain.get())
+                                                .setProperties(lootCondition))
+                                        .apply(ApplyExplosionDecay.explosionDecay())))));
+            }
+            datagen.blockTags().add(BlockTags.WOOL, curtain);
+            datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, curtain);
+            TagKey<Item> dyedColor = color.getDyedTag();
+            addTags(datagen, curtain, TagKey.create(Registries.BLOCK, dyedColor.location()), dyedColor);
+            addTags(datagen, curtain, Tags.Blocks.DYED, Tags.Items.DYED);
+        });
     }
 
     private static void addTags(DatagenRegistries datagen, DeferredBlock<? extends Block> block,

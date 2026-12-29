@@ -9,6 +9,7 @@ import com.sshakusora.shadowsandpetals.client.item.decorator.RockerySizeItemDeco
 import com.sshakusora.shadowsandpetals.client.model.bonsai.BonsaiModels;
 import com.sshakusora.shadowsandpetals.client.model.bonsai.BonsaiTreeGeometryCache;
 import com.sshakusora.shadowsandpetals.client.model.casementwindow.CasementWindowModels;
+import com.sshakusora.shadowsandpetals.client.model.curtain.CurtainGeometryLoader;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeBlockClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeItemClientExtensions;
 import com.sshakusora.shadowsandpetals.client.model.hedge.HedgeModels;
@@ -26,6 +27,7 @@ import com.sshakusora.shadowsandpetals.client.model.woodpost.WoodPostModels;
 import com.sshakusora.shadowsandpetals.client.particle.FallingLeafParticle;
 import com.sshakusora.shadowsandpetals.client.renderer.CasementWindowBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.bonsai.BonsaiBlockTintSources;
+import com.sshakusora.shadowsandpetals.client.renderer.curtain.CurtainBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.excavation.SandExcavationBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.irori.IroriBlockEntityRenderer;
 import com.sshakusora.shadowsandpetals.client.renderer.shishiodoshi.ShishiOdoshiBlockEntityRenderer;
@@ -112,6 +114,11 @@ public final class ModClientEvents {
     }
 
     @SubscribeEvent
+    public static void registerGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
+        event.register(CurtainGeometryLoader.ID, CurtainGeometryLoader.INSTANCE);
+    }
+
+    @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         WoodPostModels.registerAdditional(event);
         VanityModels.registerAdditional(event);
@@ -160,6 +167,7 @@ public final class ModClientEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.COPPER_TEAPOT.get(), CopperTeapotBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.IRORI.get(), IroriBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SAND_EXCAVATION.get(), SandExcavationBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.CURTAIN.get(), CurtainBlockEntityRenderer::new);
         event.registerEntityRenderer(ModEntities.SEAT.get(), NoopRenderer::new);
     }
 

@@ -3,6 +3,7 @@ package com.sshakusora.shadowsandpetals.init;
 import com.sshakusora.registration.RegistryHub;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.blockentity.*;
+import com.sshakusora.shadowsandpetals.common.blockentity.curtain.CurtainBlockEntity;
 import com.sshakusora.shadowsandpetals.common.blockentity.irori.IroriBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -73,6 +74,9 @@ public final class ModBlockEntities {
                     .validBlocks(ModBlocks.SAND_EXCAVATION)
                     .register();
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CurtainBlockEntity>> CURTAIN =
+            registerCurtain();
+
     private ModBlockEntities() {
     }
 
@@ -86,6 +90,14 @@ public final class ModBlockEntities {
     private static DeferredHolder<BlockEntityType<?>, BlockEntityType<VanityBlockEntity>> registerVanity() {
         var builder = REGISTRIES.<VanityBlockEntity>blockEntity("vanity").factory(VanityBlockEntity::new);
         ModBlocks.VANITY_FAMILIES.forEach(family -> builder.validBlocks(family.vanity()));
+        return builder.register();
+    }
+
+    private static DeferredHolder<BlockEntityType<?>, BlockEntityType<CurtainBlockEntity>> registerCurtain() {
+        var builder = REGISTRIES.<CurtainBlockEntity>blockEntity("curtain").factory(CurtainBlockEntity::new);
+        ModBlocks.CURTAINS.values().forEach(builder::validBlocks);
+        ModBlocks.LONG_CURTAINS.values().forEach(builder::validBlocks);
+        ModBlocks.LARGE_CURTAINS.values().forEach(builder::validBlocks);
         return builder.register();
     }
 

@@ -43,7 +43,7 @@ public class CasementWindowBlock extends BaseEntityBlock implements SimpleWaterl
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     public static final BooleanProperty ANIMATING = BooleanProperty.create("animating");
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-    public static final int ANIMATION_TICKS = CasementWindowAnimation.DURATION;
+    public static final int ANIMATION_TICKS = 12;
 
     private final BlockSetType type;
 

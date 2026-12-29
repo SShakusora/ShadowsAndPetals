@@ -110,6 +110,7 @@ public class IroriBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
     private static final Map<Direction, VoxelShape> END_SHAPES = createEndShapes();
     private static final VoxelShape[] SHAPES_BY_CONNECTIONS = createShapes();
     private static final Map<IroriGrillPart, VoxelShape[]> SHAPES_WITH_GRILL_BY_PART = createGrillShapes();
+
     public IroriBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(getStateDefinition().any()

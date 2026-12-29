@@ -1,8 +1,8 @@
 package com.sshakusora.shadowsandpetals.common.blockentity;
 
 import com.sshakusora.shadowsandpetals.client.model.casementwindow.CasementWindowModelData;
-import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowAnimation;
 import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowBlock;
+import com.sshakusora.shadowsandpetals.common.util.ToggleTransitionAnimation;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -17,7 +17,7 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 public final class CasementWindowBlockEntity extends BlockEntity {
     private static final String OPEN_KEY = "Open";
     private static final String TRANSITION_TICK_KEY = "TransitionTick";
-    private final CasementWindowAnimation clientAnimation;
+    private final ToggleTransitionAnimation clientAnimation;
     private boolean targetOpen;
     private long transitionStartTick = Long.MIN_VALUE;
     private boolean closingSoundPending;
@@ -28,7 +28,7 @@ public final class CasementWindowBlockEntity extends BlockEntity {
     public CasementWindowBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CASEMENT_WINDOW.get(), pos, state);
         targetOpen = state.getValue(CasementWindowBlock.OPEN);
-        clientAnimation = new CasementWindowAnimation(targetOpen);
+        clientAnimation = new ToggleTransitionAnimation(CasementWindowBlock.ANIMATION_TICKS, targetOpen);
         renderAnimation = state.getValue(CasementWindowBlock.ANIMATING);
     }
 

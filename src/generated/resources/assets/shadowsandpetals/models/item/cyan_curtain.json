@@ -1,0 +1,7 @@
+{
+  "parent": "shadowsandpetals:block/curtain/item_display",
+  "color": "cyan",
+  "item": true,
+  "loader": "shadowsandpetals:curtain",
+  "size": "curtain"
+}

@@ -8,6 +8,9 @@ import com.sshakusora.shadowsandpetals.common.block.bale.BaleStairBlock;
 import com.sshakusora.shadowsandpetals.common.block.bale.BaleVerticalSlabBlock;
 import com.sshakusora.shadowsandpetals.common.block.bonsai.BonsaiBlock;
 import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindowBlock;
+import com.sshakusora.shadowsandpetals.common.block.curtain.CurtainBlock;
+import com.sshakusora.shadowsandpetals.common.block.curtain.LargeCurtainBlock;
+import com.sshakusora.shadowsandpetals.common.block.curtain.LongCurtainBlock;
 import com.sshakusora.shadowsandpetals.common.block.excavation.SandExcavationBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
@@ -44,6 +47,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.*;
+import java.util.function.BiFunction;
 import java.util.function.Supplier;
 
 public final class ModBlocks {
@@ -736,6 +740,9 @@ public final class ModBlocks {
                     .register();
     public static final Map<DyeColor, DeferredBlock<CafeChairBlock>> CAFE_CHAIRS = registerCafeChairs();
     public static final Map<DyeColor, DeferredBlock<SofaBlock>> SOFAS = registerSofas();
+    public static final Map<DyeColor, DeferredBlock<CurtainBlock>> CURTAINS = registerCurtains();
+    public static final Map<DyeColor, DeferredBlock<LongCurtainBlock>> LONG_CURTAINS = registerLongCurtains();
+    public static final Map<DyeColor, DeferredBlock<LargeCurtainBlock>> LARGE_CURTAINS = registerLargeCurtains();
     public static final Map<DyeColor, DeferredBlock<PlasterBlock>> PLASTER_BLOCKS = registerPlasterBlocks();
     public static final List<PlasterFamily> PLASTER_FAMILIES = registerPlasterFamilies();
     public static final Map<DyeColor, DeferredBlock<RoofTileBlock>> ROOF_TILES = registerRoofTiles();
@@ -877,6 +884,32 @@ public final class ModBlocks {
         Map<DyeColor, DeferredBlock<SofaBlock>> blocks = new EnumMap<>(DyeColor.class);
         for (DyeColor color : DyeColor.values()) {
             blocks.put(color, REGISTRIES.block(color.getName() + "_sofa", p -> new SofaBlock(color, p))
+                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL)
+                            .strength(1.0F).sound(SoundType.WOOL)
+                            .mapColor(color.getMapColor()).noOcclusion())
+                    .withItem().register());
+        }
+        return Collections.unmodifiableMap(blocks);
+    }
+
+    private static Map<DyeColor, DeferredBlock<CurtainBlock>> registerCurtains() {
+        return registerCurtainFamily("curtain", CurtainBlock::new);
+    }
+
+    private static Map<DyeColor, DeferredBlock<LongCurtainBlock>> registerLongCurtains() {
+        return registerCurtainFamily("long_curtain", LongCurtainBlock::new);
+    }
+
+    private static Map<DyeColor, DeferredBlock<LargeCurtainBlock>> registerLargeCurtains() {
+        return registerCurtainFamily("large_curtain", LargeCurtainBlock::new);
+    }
+
+    private static <T extends Block> Map<DyeColor, DeferredBlock<T>> registerCurtainFamily(
+            String suffix, BiFunction<DyeColor, BlockBehaviour.Properties, T> factory
+    ) {
+        Map<DyeColor, DeferredBlock<T>> blocks = new EnumMap<>(DyeColor.class);
+        for (DyeColor color : DyeColor.values()) {
+            blocks.put(color, REGISTRIES.block(color.getName() + "_" + suffix, p -> factory.apply(color, p))
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL)
                             .strength(1.0F).sound(SoundType.WOOL)
                             .mapColor(color.getMapColor()).noOcclusion())
