@@ -24,6 +24,7 @@ public class ShadowsAndPetals {
         ModMenus.init();
         ModItems.init();
         ModBlocks.init();
+        ModSeeds.init();
         ModBlockEntities.init();
         ModEntities.init();
         ModCreativeTabs.init();
