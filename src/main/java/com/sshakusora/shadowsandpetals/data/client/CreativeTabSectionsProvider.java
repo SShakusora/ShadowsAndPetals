@@ -11,9 +11,10 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -29,6 +30,11 @@ public class CreativeTabSectionsProvider implements DataProvider {
     private static void addBlockIds(List<ResourceLocation> target,
                                     Stream<? extends DeferredBlock<? extends Block>> blocks) {
         blocks.map(DeferredBlock::getId).forEach(target::add);
+    }
+
+    private static void addItemIds(List<ResourceLocation> target,
+                                    Stream<? extends DeferredItem<? extends Item>> items) {
+        items.map(DeferredItem::getId).forEach(target::add);
     }
 
     @Override
@@ -148,6 +154,36 @@ public class CreativeTabSectionsProvider implements DataProvider {
                         ModBlocks.WIND_CHIME.get())
                 .build());
 
+        List<ResourceLocation> cuisineItems = new ArrayList<>();
+        addBlockIds(
+                cuisineItems, List.of(
+                        ModBlocks.COPPER_TEAPOT
+                ).stream()
+        );
+        addItemIds(
+                cuisineItems, List.of(
+                        ModItems.ORANGE_SEED,
+                        ModItems.ORANGE,
+                        ModItems.BEAN_POD,
+                        ModItems.CABBAGE,
+                        ModItems.CHERRY,
+                        ModItems.CHESTNUT,
+                        ModItems.CHILI_PEPPER,
+                        ModItems.CHINESE_CABBAGE,
+                        ModItems.CORN,
+                        ModItems.DRIED_RICE,
+                        ModItems.GRAPE,
+                        ModItems.ONION,
+                        ModItems.RICE,
+                        ModItems.SPINACH,
+                        ModItems.STRAW,
+                        ModItems.TOMATO,
+                        ModItems.PICKLED_CHINESE_CABBAGE,
+                        ModItems.RICE_BALL,
+                        ModItems.CLAM
+                ).stream()
+        );
+        addItemIds(cuisineItems, ModSeeds.ALL_SEEDS.stream());
         output.accept(CreativeTabSection.builder()
                 .id(ShadowsAndPetals.asResource("cuisine"))
                 .tab(ModCreativeTabs.MAIN.getId())
@@ -157,39 +193,7 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .color(0xFFFFFFFF)
                 .secondaryColor(0xFFFFF3D6)
                 .background(0xCC4A2419)
-                .items(
-                        ModBlocks.COPPER_TEAPOT.get(),
-                        ModItems.ORANGE_SEED.get(),
-                        ModItems.ORANGE.get(),
-                        ModItems.BEAN_POD.get(),
-                        ModItems.CABBAGE.get(),
-                        ModItems.CHERRY.get(),
-                        ModItems.CHESTNUT.get(),
-                        ModItems.CHILI_PEPPER.get(),
-                        ModItems.CHINESE_CABBAGE.get(),
-                        ModItems.CORN.get(),
-                        ModItems.DRIED_RICE.get(),
-                        ModItems.GRAPE.get(),
-                        ModItems.ONION.get(),
-                        ModItems.RICE.get(),
-                        ModItems.SPINACH.get(),
-                        ModItems.STRAW.get(),
-                        ModItems.TOMATO.get(),
-                        ModItems.PICKLED_CHINESE_CABBAGE.get(),
-                        ModItems.RICE_BALL.get(),
-                        ModItems.CLAM.get())
-                .build());
-
-        output.accept(CreativeTabSection.builder()
-                .id(ShadowsAndPetals.asResource("cuisine"))
-                .tab(ModCreativeTabs.MAIN.getId())
-                .priority(3)
-                .title(Component.translatable("shadowsandpetals.creative_tab.cuisine"))
-                .solidFill(0xFFDCC8A8)
-                .color(0xFFFFFFFF)
-                .secondaryColor(0xFFFFFFFF)
-                .background(0xCC594738)
-                .itemIds(ModSeeds.ALL_SEEDS.stream().map(DeferredHolder::getId).toArray(ResourceLocation[]::new))
+                .itemIds(cuisineItems.toArray(ResourceLocation[]::new))
                 .build());
     }
 
