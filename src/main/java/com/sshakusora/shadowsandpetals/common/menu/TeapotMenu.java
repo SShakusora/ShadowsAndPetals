@@ -25,7 +25,7 @@ public class TeapotMenu extends AbstractContainerMenu {
     public static final int TEA_SLOT_X = 107;
     public static final int TEA_SLOT_Y = 28;
     public static final int PLAYER_INVENTORY_X = 18;
-    public static final int PLAYER_INVENTORY_Y = 96;
+    public static final int PLAYER_INVENTORY_Y = 95;
 
     private static final int CONTAINER_SLOT_COUNT = 2;
     private static final int PLAYER_INVENTORY_FIRST = CONTAINER_SLOT_COUNT;
