@@ -2,7 +2,6 @@ package com.sshakusora.shadowsandpetals.common.block;
 
 import com.mojang.serialization.MapCodec;
 import com.sshakusora.shadowsandpetals.init.ModItems;
-import com.sshakusora.shadowsandpetals.init.ModSeeds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -206,7 +205,7 @@ public class OrangeTreeBlock extends DoublePlantBlock implements BonemealableBlo
     @Override
     public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos,
                                        Player player) {
-        return new ItemStack(ModSeeds.ORANGE_SEED.get());
+        return new ItemStack(ModItems.ORANGE_SEED.get());
     }
 
     @Override

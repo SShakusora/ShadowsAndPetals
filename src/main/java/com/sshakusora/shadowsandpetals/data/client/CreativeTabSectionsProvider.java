@@ -5,7 +5,6 @@ import com.sshakusora.shadowsandpetals.common.creativetab.CreativeTabSection;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModCreativeTabs;
 import com.sshakusora.shadowsandpetals.init.ModItems;
-import com.sshakusora.shadowsandpetals.init.ModSeeds;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -182,7 +181,7 @@ public class CreativeTabSectionsProvider implements DataProvider {
                         ModItems.CLAM
                 ).stream()
         );
-        addItemIds(cuisineItems, ModSeeds.ALL_SEEDS.stream());
+        addItemIds(cuisineItems, ModItems.ALL_SEEDS.stream());
         output.accept(CreativeTabSection.builder()
                 .id(ShadowsAndPetals.asResource("cuisine"))
                 .tab(ModCreativeTabs.MAIN.getId())

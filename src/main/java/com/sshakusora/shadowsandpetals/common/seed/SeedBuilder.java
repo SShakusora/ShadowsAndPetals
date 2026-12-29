@@ -25,7 +25,7 @@ import java.util.function.UnaryOperator;
  * and planting interceptor chain from the components attached here. Example:</p>
  *
  * <pre>{@code
- * ModSeeds.seedBuilder("carrot_seed")
+ * ModItems.seedBuilder("carrot_seed")
  *         .crop(Blocks.CARROTS)
  *         .soil(Blocks.FARMLAND)
  *         .register();
