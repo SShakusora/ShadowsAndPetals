@@ -41,7 +41,7 @@ public abstract class AbstractCurtainBlock extends BaseEntityBlock implements Bl
     public static final EnumProperty<CurtainSide> SIDE = EnumProperty.create("side", CurtainSide.class);
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
-    public static final int ANIMATION_TICKS = 6;
+    public static final int ANIMATION_TICKS = 12;
 
     private final DyeColor color;
 
