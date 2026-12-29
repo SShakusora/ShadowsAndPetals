@@ -28,7 +28,7 @@ public final class ModCapabilities {
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ModBlockEntities.IRORI.get(),
-                (irori, direction) -> new InvWrapper(irori)
+                (irori, direction) -> new InvWrapper(irori.getMaster())
         );
     }
 }

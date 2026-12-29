@@ -380,12 +380,10 @@ public class CopperTeapotBlockEntity extends RandomizableContainerBlockEntity {
     protected boolean hasHeatSource(ServerLevel level) {
         BlockPos belowPos = worldPosition.below();
         BlockState belowState = level.getBlockState(belowPos);
-        if (belowState.hasProperty(BlockStateProperties.LIT) && belowState.getValue(BlockStateProperties.LIT)) {
-            return true;
+        if (belowState.getBlock() instanceof IroriBlock) {
+            return IroriBlock.hasGrill(belowState) && belowState.getValue(IroriBlock.LIT);
         }
-        return IroriBlock.hasGrill(belowState)
-                && level.getBlockEntity(belowPos) instanceof IroriBlockEntity irori
-                && irori.getBurnTime() > 0;
+        return belowState.hasProperty(BlockStateProperties.LIT) && belowState.getValue(BlockStateProperties.LIT);
     }
 
     private void resetBrewProgress() {

@@ -19,7 +19,6 @@ public final class IroriBurnTimeComponentProvider implements IBlockComponentProv
     public static final IroriBurnTimeComponentProvider INSTANCE = new IroriBurnTimeComponentProvider();
     static final String BURN_TIME_KEY = "IroriBurnTime";
     static final String BURN_TIME_TOTAL_KEY = "IroriBurnTimeTotal";
-    static final String BURN_CYCLE_KEY = "IroriBurnCycle";
     private static final int BAR_WIDTH = 100;
     private static final int BAR_HEIGHT = 6;
     private static final String BURNING_KEY = "jade.shadowsandpetals.irori.burning";

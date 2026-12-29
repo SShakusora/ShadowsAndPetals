@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.AABB;
 
 import java.util.ArrayDeque;
 import java.util.HashSet;
@@ -95,6 +96,23 @@ public final class IroriComponentTopology {
         return visited;
     }
 
+    public static ComponentSnapshot snapshot(BlockGetter level, BlockPos masterPos) {
+        Set<BlockPos> positions = Set.copyOf(collectConnectedComponent(level, masterPos));
+        Bounds bounds = bounds(positions);
+        Layout layout = layout(bounds.width(), bounds.depth());
+        Set<BlockPos> centers = centerPositions(positions, bounds, masterPos);
+        int y = masterPos.getY();
+        AABB renderBoundingBox = new AABB(
+                bounds.minX(),
+                y,
+                bounds.minZ(),
+                bounds.maxX() + 1.0D,
+                y + 2.0D,
+                bounds.maxZ() + 1.0D
+        );
+        return new ComponentSnapshot(positions, centers, bounds, layout, renderBoundingBox);
+    }
+
     public static BlockPos electMaster(Set<BlockPos> positions) {
         if (positions.isEmpty()) {
             throw new IllegalArgumentException("Empty positions");
@@ -110,10 +128,6 @@ public final class IroriComponentTopology {
                 y,
                 Math.floorDiv(bounds.minZ() + bounds.maxZ(), 2)
         );
-    }
-
-    public static Bounds bounds(BlockGetter level, BlockPos origin) {
-        return bounds(collectConnectedComponent(level, origin));
     }
 
     public static Bounds bounds(Set<BlockPos> component) {
@@ -136,28 +150,6 @@ public final class IroriComponentTopology {
         return new Bounds(minX, maxX, minZ, maxZ);
     }
 
-    public static Set<BlockPos> centerPositions(Set<BlockPos> component, BlockPos fallback) {
-        if (component.isEmpty()) {
-            return Set.of();
-        }
-
-        Bounds bounds = bounds(component);
-        int y = component.iterator().next().getY();
-        Set<BlockPos> centerPositions = new HashSet<>();
-        for (int x = bounds.centerMinX(); x <= bounds.centerMaxX(); x++) {
-            for (int z = bounds.centerMinZ(); z <= bounds.centerMaxZ(); z++) {
-                BlockPos centerPos = new BlockPos(x, y, z);
-                if (component.contains(centerPos)) {
-                    centerPositions.add(centerPos);
-                }
-            }
-        }
-        if (centerPositions.isEmpty() && component.contains(fallback)) {
-            centerPositions.add(fallback.immutable());
-        }
-        return Set.copyOf(centerPositions);
-    }
-
     public static Layout layout(int width, int depth) {
         if (width <= 0 || depth <= 0) {
             throw new IllegalArgumentException("Component dimensions must be positive");
@@ -176,13 +168,25 @@ public final class IroriComponentTopology {
         );
     }
 
-    static boolean hasWaterloggedState(Iterable<Boolean> waterloggedStates) {
-        for (Boolean waterlogged : waterloggedStates) {
-            if (waterlogged) {
-                return true;
+    private static Set<BlockPos> centerPositions(Set<BlockPos> component, Bounds bounds, BlockPos fallback) {
+        if (component.isEmpty()) {
+            return Set.of();
+        }
+
+        int y = component.iterator().next().getY();
+        Set<BlockPos> centerPositions = new HashSet<>();
+        for (int x = bounds.centerMinX(); x <= bounds.centerMaxX(); x++) {
+            for (int z = bounds.centerMinZ(); z <= bounds.centerMaxZ(); z++) {
+                BlockPos centerPos = new BlockPos(x, y, z);
+                if (component.contains(centerPos)) {
+                    centerPositions.add(centerPos);
+                }
             }
         }
-        return false;
+        if (centerPositions.isEmpty() && component.contains(fallback)) {
+            centerPositions.add(fallback.immutable());
+        }
+        return Set.copyOf(centerPositions);
     }
 
     private static ComponentTraversal traverseCandidate(
@@ -267,6 +271,25 @@ public final class IroriComponentTopology {
         };
     }
 
+    public record ComponentSnapshot(
+            Set<BlockPos> positions,
+            Set<BlockPos> centerPositions,
+            Bounds bounds,
+            Layout layout,
+            AABB renderBoundingBox
+    ) {
+        public boolean hasWaterlogged(BlockGetter level) {
+            for (BlockPos pos : positions) {
+                BlockState state = level.getBlockState(pos);
+                if (state.hasProperty(BlockStateProperties.WATERLOGGED)
+                        && state.getValue(BlockStateProperties.WATERLOGGED)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
     public record ConnectionSelection(int connectionMask, Set<BlockPos> positions) {
         public ConnectionSelection {
             positions = Set.copyOf(positions);
@@ -323,6 +346,9 @@ public final class IroriComponentTopology {
             int centerWidth,
             int centerDepth
     ) {
+        public boolean isSingleCenter() {
+            return centerWidth == 1 && centerDepth == 1;
+        }
     }
 
     private static final class MutableBounds {

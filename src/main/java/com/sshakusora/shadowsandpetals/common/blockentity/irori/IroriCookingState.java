@@ -4,14 +4,18 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
 /**
- * Master-owned items and progress for the physical center cells of an Irori component.
+ * Master-owned items and cooking progress for the physical center cells of an Irori component.
  */
-final class IroriCookingState {
+public final class IroriCookingState {
     private static final String SLOTS_KEY = "CookingSlots";
     private static final String POSITION_KEY = "Offset";
     private static final String ITEM_KEY = "Item";
@@ -25,6 +29,23 @@ final class IroriCookingState {
             .thenComparingInt(BlockPos::getY);
 
     private final Map<BlockPos, Slot> slots = new LinkedHashMap<>();
+    private final RecipeManager.CachedCheck<SingleRecipeInput, CampfireCookingRecipe> campfireCheck =
+            RecipeManager.createCheck(RecipeType.CAMPFIRE_COOKING);
+    private final RecipeManager.CachedCheck<SingleRecipeInput, SmokingRecipe> smokingCheck =
+            RecipeManager.createCheck(RecipeType.SMOKING);
+
+    private @Nullable BlockPos cachedRenderOrigin;
+    private List<IroriBlockEntity.CookingRenderItem> cachedRenderItems = List.of();
+    private boolean renderCacheDirty = true;
+
+    public static boolean hasCookingRecipe(Level level, ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        SingleRecipeInput input = new SingleRecipeInput(stack);
+        return level.getRecipeManager().getRecipeFor(RecipeType.CAMPFIRE_COOKING, input, level).isPresent()
+                || level.getRecipeManager().getRecipeFor(RecipeType.SMOKING, input, level).isPresent();
+    }
 
     boolean isEmpty() {
         return slots.isEmpty();
@@ -34,25 +55,47 @@ final class IroriCookingState {
         return slots.containsKey(cookingPos);
     }
 
-    boolean place(BlockPos cookingPos, ItemStack input, CookingProcess process) {
+    boolean placeIfCookable(ServerLevel level, BlockPos cookingPos, ItemStack input) {
         if (input.isEmpty() || slots.containsKey(cookingPos)) {
             return false;
         }
+
+        SingleRecipeInput recipeInput = new SingleRecipeInput(input);
+        Optional<? extends AbstractCookingRecipe> recipe = campfireCheck.getRecipeFor(recipeInput, level)
+                .map(RecipeHolder::value)
+                .map(r -> (AbstractCookingRecipe) r)
+                .or(() -> smokingCheck.getRecipeFor(recipeInput, level).map(RecipeHolder::value));
+        if (recipe.isEmpty()) {
+            return false;
+        }
+
+        AbstractCookingRecipe cookingRecipe = recipe.get();
+        ItemStack result = cookingRecipe.assemble(recipeInput, level.registryAccess());
+        int cookingTime = cookingRecipe.getCookingTime();
+        if (result.isEmpty() || cookingTime <= 0 || !result.isItemEnabled(level.enabledFeatures())) {
+            return false;
+        }
+
         slots.put(
                 cookingPos.immutable(),
-                new Slot(input.copyWithCount(1), process.result(), 0, process.cookingTime(), false)
+                new Slot(input.copyWithCount(1), result.copy(), 0, cookingTime, false)
         );
+        invalidateRenderCache();
         return true;
     }
 
     ItemStack take(BlockPos cookingPos) {
         Slot removed = slots.remove(cookingPos);
-        return removed == null ? ItemStack.EMPTY : removed.item.copy();
+        if (removed == null) {
+            return ItemStack.EMPTY;
+        }
+        invalidateRenderCache();
+        return removed.item.copy();
     }
 
     TickResult tick() {
         boolean changed = false;
-        List<BlockPos> completedPositions = new ArrayList<>();
+        List<BlockPos> completedPositions = List.of();
         for (Map.Entry<BlockPos, Slot> entry : slots.entrySet()) {
             Slot slot = entry.getValue();
             if (slot.completed) {
@@ -69,20 +112,42 @@ final class IroriCookingState {
             slot.result = ItemStack.EMPTY;
             slot.progress = slot.totalTime;
             slot.completed = true;
+            if (completedPositions.isEmpty()) {
+                completedPositions = new ArrayList<>();
+            }
             completedPositions.add(entry.getKey());
         }
-        return new TickResult(changed, List.copyOf(completedPositions));
+        if (!completedPositions.isEmpty()) {
+            invalidateRenderCache();
+        }
+        return new TickResult(changed, completedPositions);
     }
 
-    List<PlacedItem> placedItems() {
-        return slots.entrySet().stream()
+    List<IroriBlockEntity.CookingRenderItem> renderItems(BlockPos masterPos) {
+        if (slots.isEmpty()) {
+            return List.of();
+        }
+        if (!renderCacheDirty && masterPos.equals(cachedRenderOrigin)) {
+            return cachedRenderItems;
+        }
+
+        cachedRenderOrigin = masterPos.immutable();
+        cachedRenderItems = slots.entrySet().stream()
                 .sorted(Map.Entry.comparingByKey(POSITION_ORDER))
-                .map(entry -> new PlacedItem(
-                        entry.getKey(),
-                        entry.getValue().item,
-                        entry.getValue().completed
-                ))
+                .map(entry -> {
+                    BlockPos pos = entry.getKey();
+                    Slot slot = entry.getValue();
+                    return new IroriBlockEntity.CookingRenderItem(
+                            slot.item,
+                            pos.getX() - masterPos.getX(),
+                            pos.getZ() - masterPos.getZ(),
+                            pos.asLong(),
+                            !slot.completed
+                    );
+                })
                 .toList();
+        renderCacheDirty = false;
+        return cachedRenderItems;
     }
 
     ItemStack itemAt(BlockPos cookingPos) {
@@ -91,44 +156,38 @@ final class IroriCookingState {
     }
 
     List<PlacedItem> removeOutside(Set<BlockPos> validPositions) {
+        if (slots.isEmpty()) {
+            return List.of();
+        }
         List<PlacedItem> removed = new ArrayList<>();
         slots.entrySet().removeIf(entry -> {
             if (validPositions.contains(entry.getKey())) {
                 return false;
             }
-            removed.add(new PlacedItem(
-                    entry.getKey(),
-                    entry.getValue().item,
-                    entry.getValue().completed
-            ));
+            removed.add(new PlacedItem(entry.getKey(), entry.getValue().item.copy()));
             return true;
         });
-        return List.copyOf(removed);
+        if (!removed.isEmpty()) {
+            invalidateRenderCache();
+        }
+        return removed;
     }
 
     List<PlacedItem> takeAll() {
-        List<PlacedItem> removed = placedItems();
-        slots.clear();
+        if (slots.isEmpty()) {
+            return List.of();
+        }
+        List<PlacedItem> removed = slots.entrySet().stream()
+                .sorted(Map.Entry.comparingByKey(POSITION_ORDER))
+                .map(entry -> new PlacedItem(entry.getKey(), entry.getValue().item.copy()))
+                .toList();
+        reset();
         return removed;
     }
 
     void reset() {
         slots.clear();
-    }
-
-    Snapshot snapshot() {
-        List<SlotSnapshot> copiedSlots = slots.entrySet().stream()
-                .sorted(Map.Entry.comparingByKey(POSITION_ORDER))
-                .map(entry -> entry.getValue().snapshot(entry.getKey()))
-                .toList();
-        return new Snapshot(copiedSlots);
-    }
-
-    void restore(Snapshot snapshot) {
-        slots.clear();
-        for (SlotSnapshot slot : snapshot.slots()) {
-            slots.putIfAbsent(slot.position(), Slot.fromSnapshot(slot));
-        }
+        invalidateRenderCache();
     }
 
     void save(CompoundTag output, BlockPos masterPos, HolderLookup.Provider registries) {
@@ -168,8 +227,7 @@ final class IroriCookingState {
                 continue;
             }
 
-            long encodedPosition = slotInput.getLong(POSITION_KEY);
-            BlockPos relativePos = BlockPos.of(encodedPosition);
+            BlockPos relativePos = BlockPos.of(slotInput.getLong(POSITION_KEY));
             BlockPos position = masterPos.offset(relativePos.getX(), relativePos.getY(), relativePos.getZ());
             ItemStack result = slotInput.contains(RESULT_KEY, 10)
                     ? ItemStack.parse(registries, slotInput.getCompound(RESULT_KEY)).orElse(ItemStack.EMPTY)
@@ -182,58 +240,19 @@ final class IroriCookingState {
                     new Slot(item.copy(), result.copy(), progress, totalTime, completed)
             );
         }
+        invalidateRenderCache();
     }
 
-    record PlacedItem(BlockPos position, ItemStack stack, boolean completed) {
-        PlacedItem {
-            position = position.immutable();
-            stack = stack.copy();
-        }
+    private void invalidateRenderCache() {
+        renderCacheDirty = true;
+        cachedRenderItems = List.of();
+        cachedRenderOrigin = null;
+    }
 
-        @Override
-        public ItemStack stack() {
-            return stack.copy();
-        }
+    record PlacedItem(BlockPos position, ItemStack stack) {
     }
 
     record TickResult(boolean changed, List<BlockPos> completedPositions) {
-    }
-
-    record Snapshot(List<SlotSnapshot> slots) {
-        static final Snapshot EMPTY = new Snapshot(List.of());
-
-        Snapshot {
-            slots = List.copyOf(slots);
-        }
-
-        boolean isEmpty() {
-            return slots.isEmpty();
-        }
-    }
-
-    record SlotSnapshot(
-            BlockPos position,
-            ItemStack item,
-            ItemStack result,
-            int progress,
-            int totalTime,
-            boolean completed
-    ) {
-        SlotSnapshot {
-            position = position.immutable();
-            item = item.copy();
-            result = result.copy();
-        }
-
-        @Override
-        public ItemStack item() {
-            return item.copy();
-        }
-
-        @Override
-        public ItemStack result() {
-            return result.copy();
-        }
     }
 
     private static final class Slot {
@@ -249,20 +268,6 @@ final class IroriCookingState {
             this.progress = progress;
             this.totalTime = totalTime;
             this.completed = completed;
-        }
-
-        private static Slot fromSnapshot(SlotSnapshot snapshot) {
-            return new Slot(
-                    snapshot.item(),
-                    snapshot.result(),
-                    snapshot.progress(),
-                    snapshot.totalTime(),
-                    snapshot.completed()
-            );
-        }
-
-        private SlotSnapshot snapshot(BlockPos position) {
-            return new SlotSnapshot(position, item, result, progress, totalTime, completed);
         }
     }
 }

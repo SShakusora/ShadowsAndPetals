@@ -120,8 +120,11 @@ public final class IroriPhantomRepellent {
                 Math.max(phantom.getY(), center.y + ESCAPE_ANCHOR_HEIGHT),
                 center.z + z / horizontalDistance * ESCAPE_ANCHOR_DISTANCE
         );
+        phantom.anchorPoint = escapeAnchor;
+        Vec3 target = Vec3.atCenterOf(escapeAnchor);
+        phantom.moveTargetPoint = target;
 
-        Vec3 direction = Vec3.atCenterOf(escapeAnchor).subtract(phantom.position()).normalize();
+        Vec3 direction = target.subtract(phantom.position()).normalize();
         phantom.setDeltaMovement(direction.scale(0.5D).add(0.0D, 0.2D, 0.0D));
     }
 }

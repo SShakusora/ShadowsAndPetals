@@ -5,10 +5,8 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.ContainerHelper;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
@@ -20,7 +18,6 @@ public final class IroriFuelState {
     private static final String FUEL_STACK_KEY = "FuelStack";
     private static final String BURN_TIME_KEY = "BurnTime";
     private static final String BURN_TIME_TOTAL_KEY = "BurnTimeTotal";
-    private static final String BURN_CYCLE_KEY = "BurnCycle";
     private static final String ASH_STATE_KEY = "AshState";
     private static final int SMALL_MODEL_THRESHOLD = 32;
 
@@ -28,22 +25,10 @@ public final class IroriFuelState {
     private @Nullable FirewoodModel firewoodModel;
     private int burnTime;
     private int burnTimeTotal;
-    private int burnCycle;
     private boolean ashState;
 
-    private static int getFuelBurnTime(ItemStack stack, Level level) {
+    private static int getFuelBurnTime(ItemStack stack) {
         return stack.getBurnTime(RecipeType.SMELTING);
-    }
-
-    private static @Nullable FirewoodModel selectModelForFuel(
-            RandomSource random,
-            int fuelCount,
-            boolean lit,
-            boolean ashState,
-            @Nullable FirewoodModel currentModel
-    ) {
-        FirewoodModelStage stage = selectModelStage(fuelCount, lit, ashState);
-        return stage == null ? null : FirewoodModel.select(random, stage, currentModel);
     }
 
     private static @Nullable FirewoodModelStage selectModelStage(int fuelCount, boolean lit, boolean ashState) {
@@ -96,10 +81,6 @@ public final class IroriFuelState {
         this.burnTimeTotal = burnTimeTotal;
     }
 
-    public int getBurnCycle() {
-        return burnCycle;
-    }
-
     boolean isBurning() {
         return burnTime > 0;
     }
@@ -108,23 +89,25 @@ public final class IroriFuelState {
         return getFuelStack().isEmpty();
     }
 
+    boolean isEmptyState() {
+        return isFuelEmpty() && !isBurning() && burnTimeTotal <= 0 && firewoodModel == null && !ashState;
+    }
+
     boolean isAsh() {
         return firewoodModel != null && firewoodModel.isAsh();
     }
 
-    boolean canIgnite(@Nullable Level level) {
+    boolean canIgnite() {
         ItemStack fuelStack = getFuelStack();
-        return burnTime <= 0
-                && !fuelStack.isEmpty()
-                && (level == null || getFuelBurnTime(fuelStack, level) > 0);
+        return burnTime <= 0 && !fuelStack.isEmpty() && getFuelBurnTime(fuelStack) > 0;
     }
 
-    boolean canAcceptFuel(ItemStack stack, Level level) {
-        return !stack.isEmpty() && getFuelBurnTime(stack, level) > 0;
+    boolean canAcceptFuel(ItemStack stack) {
+        return !stack.isEmpty() && getFuelBurnTime(stack) > 0;
     }
 
-    int insertFuel(ItemStack incoming, int maxStackSize, Level level) {
-        if (!canAcceptFuel(incoming, level)) {
+    int insertFuel(ItemStack incoming, int maxStackSize) {
+        if (!canAcceptFuel(incoming)) {
             return 0;
         }
         int limit = Math.min(maxStackSize, incoming.getMaxStackSize());
@@ -152,28 +135,12 @@ public final class IroriFuelState {
         return inserted;
     }
 
-    boolean setFuelStack(ItemStack stack) {
-        return setFuelStack(stack, Integer.MAX_VALUE);
-    }
-
-    boolean replaceFuel(ItemStack stack, RandomSource random, @Nullable Level level) {
-        if (!setFuelStack(stack)) {
-            return false;
-        }
-        if (stack.isEmpty() && !isBurning()) {
-            ashState = false;
-        }
-        onFuelChanged(random, level);
-        return true;
-    }
-
     boolean setFuelStack(ItemStack stack, int maxStackSize) {
         ItemStack normalized = stack.isEmpty() ? ItemStack.EMPTY : stack.copy();
         if (!normalized.isEmpty() && normalized.getCount() > maxStackSize) {
             normalized.setCount(maxStackSize);
         }
-        ItemStack current = getFuelStack();
-        if (ItemStack.matches(current, normalized)) {
+        if (ItemStack.matches(getFuelStack(), normalized)) {
             return false;
         }
 
@@ -197,30 +164,29 @@ public final class IroriFuelState {
         return true;
     }
 
-    void onFuelChanged(RandomSource random, @Nullable Level level) {
+    void onFuelChanged(RandomSource random) {
         if (!isFuelEmpty()) {
             ashState = false;
         }
-        updateFirewoodModel(random, level);
+        updateFirewoodModel(random);
     }
 
-    boolean startBurning(Level level, RandomSource random) {
+    boolean startBurning(RandomSource random) {
         ItemStack fuelStack = getFuelStack();
         if (fuelStack.isEmpty()) {
             return false;
         }
 
-        int nextBurnTime = getFuelBurnTime(fuelStack, level);
+        int nextBurnTime = getFuelBurnTime(fuelStack);
         if (nextBurnTime <= 0) {
             return false;
         }
 
         burnTime = nextBurnTime;
         burnTimeTotal = nextBurnTime;
-        burnCycle = burnCycle == Integer.MAX_VALUE ? 1 : burnCycle + 1;
         ashState = false;
         consumeFuel();
-        updateFirewoodModel(random, level);
+        updateFirewoodModel(random);
         return true;
     }
 
@@ -232,26 +198,25 @@ public final class IroriFuelState {
         return burnTime == 0;
     }
 
-    void extinguish(RandomSource random, Level level) {
+    void extinguish(RandomSource random) {
         burnTime = 0;
         burnTimeTotal = 0;
         ashState = false;
-        updateFirewoodModel(random, level);
+        updateFirewoodModel(random);
     }
 
-    void burnOut(RandomSource random, Level level) {
+    void burnOut(RandomSource random) {
         ashState = true;
         burnTimeTotal = 0;
-        updateFirewoodModel(random, level);
+        updateFirewoodModel(random);
     }
 
-    boolean clearAsh() {
+    void clearAsh() {
         if (!isAsh()) {
-            return false;
+            return;
         }
         ashState = false;
         firewoodModel = null;
-        return true;
     }
 
     void reset() {
@@ -259,29 +224,7 @@ public final class IroriFuelState {
         firewoodModel = null;
         burnTime = 0;
         burnTimeTotal = 0;
-        burnCycle = 0;
         ashState = false;
-    }
-
-    Snapshot snapshot() {
-        return new Snapshot(
-                getFuelStack().copy(),
-                firewoodModel,
-                burnTime,
-                burnTimeTotal,
-                burnCycle,
-                ashState
-        );
-    }
-
-    void restore(Snapshot snapshot) {
-        items = emptyItems();
-        items.set(0, snapshot.fuelStack().copy());
-        firewoodModel = snapshot.firewoodModel();
-        burnTime = snapshot.burnTime();
-        burnTimeTotal = snapshot.burnTimeTotal();
-        burnCycle = snapshot.burnCycle();
-        ashState = snapshot.ashState();
     }
 
     void save(CompoundTag output, HolderLookup.Provider registries) {
@@ -294,9 +237,6 @@ public final class IroriFuelState {
         if (burnTimeTotal > 0) {
             output.putInt(BURN_TIME_TOTAL_KEY, burnTimeTotal);
         }
-        if (burnCycle > 0) {
-            output.putInt(BURN_CYCLE_KEY, burnCycle);
-        }
         if (ashState) {
             output.putBoolean(ASH_STATE_KEY, true);
         }
@@ -307,14 +247,11 @@ public final class IroriFuelState {
         firewoodModel = parseFirewoodModel(input.getString(FIREWOOD_MODEL_KEY)).orElse(null);
         burnTime = input.getInt(BURN_TIME_KEY);
         burnTimeTotal = input.contains(BURN_TIME_TOTAL_KEY) ? input.getInt(BURN_TIME_TOTAL_KEY) : burnTime;
-        burnCycle = input.getInt(BURN_CYCLE_KEY);
         ashState = input.getBoolean(ASH_STATE_KEY);
         items = emptyItems();
         ContainerHelper.loadAllItems(input, items, registries);
-        if (items.getFirst().isEmpty()) {
-            if (input.contains(FUEL_STACK_KEY, 10)) {
-                ItemStack.parse(registries, input.getCompound(FUEL_STACK_KEY)).ifPresent(stack -> items.set(0, stack));
-            }
+        if (items.getFirst().isEmpty() && input.contains(FUEL_STACK_KEY, 10)) {
+            ItemStack.parse(registries, input.getCompound(FUEL_STACK_KEY)).ifPresent(stack -> items.set(0, stack));
         }
     }
 
@@ -324,35 +261,24 @@ public final class IroriFuelState {
             return;
         }
 
-        Item fuelItem = fuelStack.getItem();
+        ItemStack remainder = fuelStack.hasCraftingRemainingItem()
+                ? fuelStack.getCraftingRemainingItem()
+                : ItemStack.EMPTY;
         fuelStack.shrink(1);
         if (fuelStack.isEmpty()) {
-            items.set(0, fuelItem.hasCraftingRemainingItem()
-                    ? new ItemStack(fuelItem.getCraftingRemainingItem())
-                    : ItemStack.EMPTY);
+            items.set(0, remainder);
         }
     }
 
-    private void updateFirewoodModel(RandomSource random, @Nullable Level level) {
-        FirewoodModel nextModel = selectModelForFuel(
-                random,
-                getRenderableFuelCount(level),
-                burnTime > 0,
-                ashState,
-                firewoodModel
-        );
-        if (firewoodModel != nextModel) {
-            firewoodModel = nextModel;
-        }
+    private void updateFirewoodModel(RandomSource random) {
+        FirewoodModelStage stage = selectModelStage(getRenderableFuelCount(), burnTime > 0, ashState);
+        firewoodModel = stage == null ? null : FirewoodModel.select(random, stage, firewoodModel);
     }
 
-    private int getRenderableFuelCount(@Nullable Level level) {
+    private int getRenderableFuelCount() {
         int fuelCount = burnTime > 0 ? 1 : 0;
         ItemStack fuelStack = getFuelStack();
-        if (fuelStack.isEmpty()) {
-            return fuelCount;
-        }
-        if (level == null || getFuelBurnTime(fuelStack, level) > 0) {
+        if (!fuelStack.isEmpty() && getFuelBurnTime(fuelStack) > 0) {
             fuelCount += fuelStack.getCount();
         }
         return fuelCount;
@@ -428,21 +354,6 @@ public final class IroriFuelState {
 
         public FirewoodModelStage stage() {
             return stage;
-        }
-    }
-
-    record Snapshot(
-            ItemStack fuelStack,
-            @Nullable FirewoodModel firewoodModel,
-            int burnTime,
-            int burnTimeTotal,
-            int burnCycle,
-            boolean ashState
-    ) {
-        static final Snapshot EMPTY = new Snapshot(ItemStack.EMPTY, null, 0, 0, 0, false);
-
-        boolean isEmpty() {
-            return fuelStack.isEmpty() && firewoodModel == null && burnTime <= 0 && !ashState;
         }
     }
 }

@@ -86,15 +86,7 @@ public enum IroriGrillPart implements StringRepresentable {
         return offsetZ;
     }
 
-    public BlockPos upperPosition(BlockPos masterPos) {
-        return masterPos.offset(offsetX, 1, offsetZ);
-    }
-
     public BlockPos masterPosition(BlockPos upperPos) {
         return upperPos.offset(-offsetX, -1, -offsetZ);
-    }
-
-    public boolean isAnchor() {
-        return offsetX == 0 && offsetZ == 0;
     }
 }

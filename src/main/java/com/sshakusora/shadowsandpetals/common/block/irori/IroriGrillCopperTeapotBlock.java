@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.sshakusora.shadowsandpetals.common.block.teapot.CopperTeapotBlock;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -15,18 +16,43 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.function.Function;
 
 public final class IroriGrillCopperTeapotBlock extends CopperTeapotBlock implements IroriGrillPartHolder {
     public static final MapCodec<IroriGrillCopperTeapotBlock> CODEC =
             simpleCodec(IroriGrillCopperTeapotBlock::new);
 
+    private static final Map<Direction, Map<IroriGrillPart, VoxelShape>> SHAPES =
+            buildCombinedShapes(IroriGrillVoxelShapes::upper);
+    private static final Map<Direction, Map<IroriGrillPart, VoxelShape>> COLLISION_SHAPES =
+            buildCombinedShapes(IroriGrillVoxelShapes::upperSurface);
+
     public IroriGrillCopperTeapotBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState()
                 .setValue(IroriGrillBlock.GRILL_PART, IroriGrillPart.SINGLE));
+    }
+
+    private static Map<Direction, Map<IroriGrillPart, VoxelShape>> buildCombinedShapes(
+            Function<IroriGrillPart, VoxelShape> grillShapeProvider
+    ) {
+        Map<Direction, Map<IroriGrillPart, VoxelShape>> byFacing = new EnumMap<>(Direction.class);
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            VoxelShape teapotShape = getIroriShape(facing);
+            Map<IroriGrillPart, VoxelShape> byPart = new EnumMap<>(IroriGrillPart.class);
+            for (IroriGrillPart part : IroriGrillPart.values()) {
+                byPart.put(part, Shapes.or(teapotShape, grillShapeProvider.apply(part)).optimize());
+            }
+            byFacing.put(facing, Map.copyOf(byPart));
+        }
+        return Map.copyOf(byFacing);
     }
 
     @Override
@@ -42,10 +68,7 @@ public final class IroriGrillCopperTeapotBlock extends CopperTeapotBlock impleme
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return Shapes.or(
-                getIroriShape(state.getValue(FACING)),
-                IroriGrillVoxelShapes.upper(state.getValue(IroriGrillBlock.GRILL_PART))
-        ).optimize();
+        return SHAPES.get(state.getValue(FACING)).get(state.getValue(IroriGrillBlock.GRILL_PART));
     }
 
     @Override
@@ -55,12 +78,7 @@ public final class IroriGrillCopperTeapotBlock extends CopperTeapotBlock impleme
             BlockPos pos,
             CollisionContext context
     ) {
-        return Shapes.or(
-                getIroriShape(state.getValue(FACING)),
-                IroriGrillVoxelShapes.upperSurface(
-                        state.getValue(IroriGrillBlock.GRILL_PART)
-                )
-        ).optimize();
+        return COLLISION_SHAPES.get(state.getValue(FACING)).get(state.getValue(IroriGrillBlock.GRILL_PART));
     }
 
     @Override
@@ -88,7 +106,9 @@ public final class IroriGrillCopperTeapotBlock extends CopperTeapotBlock impleme
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(
+            BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player
+    ) {
         return new ItemStack(ModBlocks.COPPER_TEAPOT.get());
     }
 }

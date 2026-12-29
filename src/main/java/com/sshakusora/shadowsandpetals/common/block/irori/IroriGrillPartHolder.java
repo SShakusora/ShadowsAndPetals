@@ -24,10 +24,6 @@ public interface IroriGrillPartHolder {
         return state.getValue(IroriGrillBlock.GRILL_PART);
     }
 
-    static IroriGrillPart getPart(BlockState state) {
-        return getGrillPart(state);
-    }
-
     static BlockPos masterPosition(BlockPos upperPos, BlockState upperState) {
         return getGrillPart(upperState).masterPosition(upperPos);
     }

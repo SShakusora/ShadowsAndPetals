@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals.common.block.irori;
 
 import com.mojang.serialization.MapCodec;
 import com.sshakusora.shadowsandpetals.common.blockentity.irori.IroriBlockEntity;
+import com.sshakusora.shadowsandpetals.common.blockentity.irori.IroriCookingState;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,8 +13,6 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -31,6 +30,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
@@ -48,10 +48,11 @@ public final class IroriGrillBlock extends Block implements SimpleWaterloggedBlo
                 .setValue(WATERLOGGED, false));
     }
 
-    /**
-     * Places one item on the lower Irori cell represented by this upper grill block.
-     */
-    private static InteractionResult tryPlaceCookingItem(
+    public static boolean isValidLower(BlockState state) {
+        return state.getBlock() instanceof IroriBlock && IroriBlock.hasGrill(state);
+    }
+
+    private static ItemInteractionResult tryPlaceCookingItem(
             ItemStack stack,
             BlockState grillState,
             Level level,
@@ -60,34 +61,18 @@ public final class IroriGrillBlock extends Block implements SimpleWaterloggedBlo
             BlockHitResult hitResult
     ) {
         if (hitResult.getDirection() != Direction.UP || grillState.getValue(WATERLOGGED)) {
-            return InteractionResult.PASS;
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         }
-
-        SingleRecipeInput recipeInput = new SingleRecipeInput(stack);
-        boolean builtInCookingInput = level.getRecipeManager()
-                .getRecipeFor(RecipeType.CAMPFIRE_COOKING, recipeInput, level)
-                .isPresent()
-                || level.getRecipeManager()
-                .getRecipeFor(RecipeType.SMOKING, recipeInput, level)
-                .isPresent();
 
         if (level instanceof ServerLevel serverLevel
                 && level.getBlockEntity(cookingPos) instanceof IroriBlockEntity irori
                 && irori.tryPlaceCookingItem(serverLevel, cookingPos, player, stack)) {
-            return InteractionResult.SUCCESS;
+            return ItemInteractionResult.CONSUME;
         }
 
-        return builtInCookingInput
-                ? level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME
-                : InteractionResult.PASS;
-    }
-
-    public static boolean isValidLower(BlockState state) {
-        return state.getBlock() instanceof IroriBlock && IroriBlock.hasGrill(state);
-    }
-
-    public static BlockPos masterPosition(BlockPos upperPos, BlockState upperState) {
-        return IroriGrillPartHolder.masterPosition(upperPos, upperState);
+        return IroriCookingState.hasCookingRecipe(level, stack)
+                ? ItemInteractionResult.sidedSuccess(level.isClientSide())
+                : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
@@ -107,8 +92,7 @@ public final class IroriGrillBlock extends Block implements SimpleWaterloggedBlo
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        // This block has no item. All placements are performed transactionally
-        // by IroriBlockEntity.installGrill().
+        // Placed transactionally by IroriBlockEntity.installGrill().
         return null;
     }
 
@@ -154,12 +138,7 @@ public final class IroriGrillBlock extends Block implements SimpleWaterloggedBlo
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide()) {
-            IroriBlockEntity.removeInstalledGrill(
-                    level,
-                    pos.below(),
-                    pos,
-                    !player.isCreative()
-            );
+            IroriBlockEntity.removeInstalledGrill(level, pos.below(), pos, !player.isCreative());
         }
         return super.playerWillDestroy(level, pos, state, player);
     }
@@ -174,34 +153,28 @@ public final class IroriGrillBlock extends Block implements SimpleWaterloggedBlo
             InteractionHand hand,
             BlockHitResult hitResult
     ) {
-        BlockPos lowerPos = pos.below();
-        BlockState lowerState = level.getBlockState(lowerPos);
-        if (!isValidLower(lowerState)) {
-            return IroriBlock.toItemResult(InteractionResult.PASS);
-        }
         if (stack.isEmpty()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
+        BlockPos lowerPos = pos.below();
+        BlockState lowerState = level.getBlockState(lowerPos);
+        if (!isValidLower(lowerState)) {
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
         if (player.isSecondaryUseActive()) {
-            return IroriBlock.toItemResult(IroriBlock.openMasterMenu(level, lowerPos, player));
+            return IroriBlock.openMasterMenu(level, lowerPos, player).consumesAction()
+                    ? ItemInteractionResult.sidedSuccess(level.isClientSide())
+                    : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         }
-
         if (lowerState.getValue(IroriBlock.WATERLOGGED)) {
-            return IroriBlock.toItemResult(InteractionResult.PASS);
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         }
 
-        InteractionResult baseResult = IroriBlock.interactWithBaseItem(
-                stack,
-                level,
-                lowerPos,
-                player,
-                hand
-        );
-        if (baseResult != InteractionResult.PASS) {
-            return IroriBlock.toItemResult(baseResult);
+        ItemInteractionResult baseResult = IroriBlock.interactWithBaseItem(stack, level, lowerPos, player, hand);
+        if (baseResult.consumesAction()) {
+            return baseResult;
         }
-
-        return IroriBlock.toItemResult(tryPlaceCookingItem(stack, state, level, lowerPos, player, hitResult));
+        return tryPlaceCookingItem(stack, state, level, lowerPos, player, hitResult);
     }
 
     @Override
@@ -220,7 +193,6 @@ public final class IroriGrillBlock extends Block implements SimpleWaterloggedBlo
         if (player.isSecondaryUseActive()) {
             return IroriBlock.openMasterMenu(level, lowerPos, player);
         }
-
         if (lowerState.getValue(IroriBlock.WATERLOGGED)) {
             return InteractionResult.PASS;
         }
@@ -231,14 +203,16 @@ public final class IroriGrillBlock extends Block implements SimpleWaterloggedBlo
             if (!level.isClientSide()) {
                 irori.takeCookingItem(lowerPos, player);
             }
-            return InteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
 
-        return IroriBlock.interactWithBaseEmptyHand(level, lowerPos, player);
+        return IroriBlock.interactWithBaseEmptyHand(level, lowerPos);
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(
+            BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player
+    ) {
         return ModBlocks.IRORI.toStack();
     }
 }

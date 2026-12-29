@@ -15,6 +15,7 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.common.util.TriState;
 
 import java.util.EnumMap;
+import java.util.IdentityHashMap;
 import java.util.Map;
 
 public final class IroriModels {
@@ -29,13 +30,14 @@ public final class IroriModels {
     }
 
     public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
+        Map<BakedModel, BakedModel> wrappedCache = new IdentityHashMap<>();
         for (BlockState state : ModBlocks.IRORI.get().getStateDefinition().getPossibleStates()) {
             ModelResourceLocation id = BlockModelShaper.stateToModelLocation(state);
             BakedModel original = event.getModels().get(id);
             if (original == null) {
                 throw new IllegalStateException("Missing irori model: " + id);
             }
-            event.getModels().put(id, new SmoothLitIroriBakedModel(original));
+            event.getModels().put(id, wrappedCache.computeIfAbsent(original, SmoothLitIroriBakedModel::new));
         }
     }
 

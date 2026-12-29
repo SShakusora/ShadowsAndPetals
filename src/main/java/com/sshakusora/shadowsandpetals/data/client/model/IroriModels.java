@@ -29,7 +29,7 @@ public final class IroriModels {
     }
 
     public static void generateIrori(BlockStateProvider provider, IroriBlock block) {
-        provider.getVariantBuilder(block).forAllStates(state -> {
+        provider.getVariantBuilder(block).forAllStatesExcept(state -> {
             boolean north = state.getValue(IroriBlock.NORTH);
             boolean east = state.getValue(IroriBlock.EAST);
             boolean south = state.getValue(IroriBlock.SOUTH);
@@ -38,7 +38,7 @@ public final class IroriModels {
             String modelName = switch (edges) {
                 case 0 -> "center";
                 case 1 -> "single_edge";
-                case 2 -> north == south || east == west ? "double_edge" : "corner";
+                case 2 -> north == south ? "double_edge" : "corner";
                 case 3 -> "end";
                 case 4 -> "block";
                 default -> throw new IllegalStateException("Unexpected irori edge count: " + edges);
@@ -49,7 +49,7 @@ public final class IroriModels {
                     .modelFile(model)
                     .rotationY(iroriRotation(!north, !east, !south, !west, edges))
                     .build();
-        });
+        }, IroriBlock.WATERLOGGED, IroriBlock.HAS_GRILL, IroriBlock.LIT);
         provider.itemModels().withExistingParent(
                 BuiltInRegistries.BLOCK.getKey(block).getPath(),
                 ShadowsAndPetals.asResource("block/irori/block")
@@ -182,7 +182,6 @@ public final class IroriModels {
                 double[] uv = clippedUv(
                         face.getAsJsonArray("uv"),
                         originalFace,
-                        false,
                         from,
                         to,
                         x0,
@@ -328,7 +327,6 @@ public final class IroriModels {
     private static double[] clippedUv(
             JsonArray sourceUv,
             String originalFace,
-            boolean rotate,
             double[] sourceFrom,
             double[] sourceTo,
             double x0,
@@ -352,39 +350,20 @@ public final class IroriModels {
         double vClipMax;
 
         if ("up".equals(originalFace) || "down".equals(originalFace)) {
-            if (rotate) {
-                uAxisMin = z0;
-                uAxisMax = z1;
-                uClipMin = clippedZ0;
-                uClipMax = clippedZ1;
-                vAxisMin = x0;
-                vAxisMax = x1;
-                vClipMin = clippedX0;
-                vClipMax = clippedX1;
-            } else {
-                uAxisMin = x0;
-                uAxisMax = x1;
-                uClipMin = clippedX0;
-                uClipMax = clippedX1;
-                vAxisMin = z0;
-                vAxisMax = z1;
-                vClipMin = clippedZ0;
-                vClipMax = clippedZ1;
-            }
-        } else if ("north".equals(originalFace) || "south".equals(originalFace)) {
-            uAxisMin = rotate ? z0 : x0;
-            uAxisMax = rotate ? z1 : x1;
-            uClipMin = rotate ? clippedZ0 : clippedX0;
-            uClipMax = rotate ? clippedZ1 : clippedX1;
-            vAxisMin = sourceFrom[1];
-            vAxisMax = sourceTo[1];
-            vClipMin = clippedY0;
-            vClipMax = clippedY1;
+            uAxisMin = x0;
+            uAxisMax = x1;
+            uClipMin = clippedX0;
+            uClipMax = clippedX1;
+            vAxisMin = z0;
+            vAxisMax = z1;
+            vClipMin = clippedZ0;
+            vClipMax = clippedZ1;
         } else {
-            uAxisMin = rotate ? x0 : z0;
-            uAxisMax = rotate ? x1 : z1;
-            uClipMin = rotate ? clippedX0 : clippedZ0;
-            uClipMax = rotate ? clippedX1 : clippedZ1;
+            boolean northSouth = "north".equals(originalFace) || "south".equals(originalFace);
+            uAxisMin = northSouth ? x0 : z0;
+            uAxisMax = northSouth ? x1 : z1;
+            uClipMin = northSouth ? clippedX0 : clippedZ0;
+            uClipMax = northSouth ? clippedX1 : clippedZ1;
             vAxisMin = sourceFrom[1];
             vAxisMax = sourceTo[1];
             vClipMin = clippedY0;
@@ -412,7 +391,7 @@ public final class IroriModels {
         if (Math.abs(max - min) < EPSILON) {
             return 0.0D;
         }
-        return Math.max(0.0D, Math.min(1.0D, (value - min) / (max - min)));
+        return Math.clamp((value - min) / (max - min), 0.0D, 1.0D);
     }
 
     private static boolean usesTwoWideLayout(IroriGrillPart part) {

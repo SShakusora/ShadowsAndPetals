@@ -2,7 +2,6 @@ package com.sshakusora.shadowsandpetals.common.block.teapot;
 
 import com.mojang.serialization.MapCodec;
 import com.sshakusora.shadowsandpetals.common.blockentity.CopperTeapotBlockEntity;
-import com.sshakusora.shadowsandpetals.common.blockentity.irori.IroriBlockEntity;
 import com.sshakusora.shadowsandpetals.common.util.VoxelShapeUtils;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -104,11 +103,6 @@ public class CopperTeapotBlock extends BaseEntityBlock implements SimpleWaterlog
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockPos placementPos = context.getClickedPos();
-        BlockPos belowPos = placementPos.below();
-        if (context.getLevel().getBlockEntity(belowPos) instanceof IroriBlockEntity irori
-                && irori.hasCookingItem(belowPos)) {
-            return null;
-        }
         return defaultBlockState()
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
                 .setValue(WATERLOGGED, context.getLevel().getFluidState(placementPos).getType() == Fluids.WATER);

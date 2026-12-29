@@ -163,7 +163,9 @@ public final class ModBlocks {
             .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
                     .strength(2.0F, 6.0F)
                     .sound(SoundType.STONE)
-                    .noOcclusion())
+                    .noOcclusion()
+                    .dynamicShape()
+                    .lightLevel(state -> state.getValue(IroriBlock.LIT) && !state.getValue(IroriBlock.WATERLOGGED) ? 13 : 0))
             .withItem()
             .register();
 

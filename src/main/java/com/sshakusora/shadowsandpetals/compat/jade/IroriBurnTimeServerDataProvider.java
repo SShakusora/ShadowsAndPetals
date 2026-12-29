@@ -25,7 +25,6 @@ public final class IroriBurnTimeServerDataProvider implements IServerDataProvide
 
         data.putInt(IroriBurnTimeComponentProvider.BURN_TIME_KEY, irori.getBurnTime());
         data.putInt(IroriBurnTimeComponentProvider.BURN_TIME_TOTAL_KEY, irori.getBurnTimeTotal());
-        data.putInt(IroriBurnTimeComponentProvider.BURN_CYCLE_KEY, irori.getBurnCycle());
     }
 
     @Override

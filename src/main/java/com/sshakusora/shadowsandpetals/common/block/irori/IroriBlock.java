@@ -5,7 +5,6 @@ import com.sshakusora.shadowsandpetals.common.blockentity.irori.IroriBlockEntity
 import com.sshakusora.shadowsandpetals.common.blockentity.irori.IroriComponentTopology;
 import com.sshakusora.shadowsandpetals.common.util.VoxelShapeUtils;
 import com.sshakusora.shadowsandpetals.init.ModBlockEntities;
-import com.sshakusora.shadowsandpetals.init.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -19,7 +18,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -47,7 +45,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
@@ -61,10 +58,13 @@ public class IroriBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
     public static final BooleanProperty WEST = BlockStateProperties.WEST;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty HAS_GRILL = BooleanProperty.create("has_grill");
+    public static final BooleanProperty LIT = BlockStateProperties.LIT;
+
     private static final double STANDALONE_BASIN_MIN = 3.0D / 16.0D;
     private static final double STANDALONE_BASIN_MAX = 13.0D / 16.0D;
     private static final double CONNECTED_BASIN_INSET = 4.0D / 16.0D;
     private static final double FUEL_ABSORB_MAX_Y = 12.5D / 16.0D;
+
     private static final VoxelShape BASE_SHAPE = box(0.0D, 0.0D, 0.0D, 16.0D, 10.0D, 16.0D);
     private static final VoxelShape STANDALONE_SHAPE = Shapes.or(
             BASE_SHAPE,
@@ -119,7 +119,8 @@ public class IroriBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
                 .setValue(SOUTH, false)
                 .setValue(WEST, false)
                 .setValue(WATERLOGGED, false)
-                .setValue(HAS_GRILL, false));
+                .setValue(HAS_GRILL, false)
+                .setValue(LIT, false));
     }
 
     /**
@@ -131,177 +132,44 @@ public class IroriBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
                 && state.getValue(HAS_GRILL);
     }
 
-    static ItemInteractionResult toItemResult(InteractionResult result) {
-        return switch (result) {
-            case SUCCESS -> ItemInteractionResult.SUCCESS;
-            case CONSUME -> ItemInteractionResult.CONSUME;
-            case CONSUME_PARTIAL -> ItemInteractionResult.CONSUME_PARTIAL;
-            case FAIL -> ItemInteractionResult.FAIL;
-            default -> ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        };
-    }
-
-    static InteractionResult interactWithItem(
-            ItemStack stack,
-            BlockState state,
-            Level level,
-            BlockPos pos,
-            Player player,
-            InteractionHand hand,
-            BlockHitResult hitResult
-    ) {
-        if (stack.isEmpty()) {
-            return InteractionResult.PASS;
+    public static int connectionMask(BlockState state) {
+        if (!state.hasProperty(NORTH)) {
+            return 0;
         }
-
-        if (stack.is(Items.IRON_INGOT)) {
-            return interactWithBaseItem(stack, level, pos, player, hand);
-        }
-
-        if (player.isSecondaryUseActive()) {
-            return openMasterMenu(level, pos, player);
-        }
-        if (state.getValue(WATERLOGGED) || !isBasinHit(state, pos, hitResult)) {
-            return InteractionResult.PASS;
-        }
-
-        BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (!(blockEntity instanceof IroriBlockEntity irori)) {
-            return InteractionResult.PASS;
-        }
-
-        IroriBlockEntity master = irori.resolveMaster();
-        if (!isCenterPosition(pos, master, level)) {
-            return InteractionResult.PASS;
-        }
-
-        InteractionResult baseResult = interactWithBaseItem(stack, level, pos, player, hand);
-        if (baseResult != InteractionResult.PASS) {
-            return baseResult;
-        }
-
-        if (stack.getItem() instanceof BlockItem blockItem
-                && blockItem.getBlock().defaultBlockState().is(ModTags.Blocks.OCCUPIES_IRORI_GRILL_SURFACE)
-                && master.isSurfacePositionOccupied(pos)) {
-            return InteractionResult.FAIL;
-        }
-
-        return InteractionResult.PASS;
-    }
-
-    static InteractionResult interactWithoutItem(
-            BlockState state,
-            Level level,
-            BlockPos pos,
-            Player player,
-            BlockHitResult hitResult
-    ) {
-        if (player.isSecondaryUseActive()) {
-            return openMasterMenu(level, pos, player);
-        }
-        if (state.getValue(WATERLOGGED) || !isBasinHit(state, pos, hitResult)) {
-            return InteractionResult.PASS;
-        }
-
-        BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (!(blockEntity instanceof IroriBlockEntity irori)) {
-            return InteractionResult.PASS;
-        }
-
-        IroriBlockEntity master = irori.resolveMaster();
-        if (!isCenterPosition(pos, master, level)) {
-            return InteractionResult.PASS;
-        }
-
-        return interactWithBaseEmptyHand(level, pos, player);
+        return (state.getValue(NORTH) ? 1 : 0)
+                | (state.getValue(EAST) ? 2 : 0)
+                | (state.getValue(SOUTH) ? 4 : 0)
+                | (state.getValue(WEST) ? 8 : 0);
     }
 
     /**
      * Handles item actions owned by the lower Irori block, excluding cooking.
      */
-    static InteractionResult interactWithBaseItem(
+    static ItemInteractionResult interactWithBaseItem(
             ItemStack stack,
             Level level,
             BlockPos pos,
             Player player,
             InteractionHand hand
     ) {
-        BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (!(blockEntity instanceof IroriBlockEntity irori)) {
-            return InteractionResult.PASS;
+        if (!(level.getBlockEntity(pos) instanceof IroriBlockEntity irori)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-
         IroriBlockEntity master = irori.resolveMaster();
         if (stack.is(Items.IRON_INGOT)) {
-            if (master.hasInstalledGrill()) {
-                return InteractionResult.PASS;
-            }
-            if (level.isClientSide()) {
-                return InteractionResult.SUCCESS;
-            }
-            if (!master.installGrill()) {
-                return InteractionResult.PASS;
-            }
-
-            if (!player.isCreative()) {
-                stack.shrink(1);
-            }
-            level.playSound(
-                    null,
-                    master.getBlockPos(),
-                    SoundEvents.METAL_PLACE,
-                    SoundSource.BLOCKS,
-                    0.9F,
-                    0.95F + level.getRandom().nextFloat() * 0.1F
-            );
-            level.gameEvent(player, GameEvent.BLOCK_CHANGE, master.getBlockPos());
-            master.setChanged();
-            master.syncToClient();
-            return InteractionResult.SUCCESS;
+            return tryInstallGrill(master, stack, level, player);
         }
-
-        if (master.hasAsh()) {
-            if (!level.isClientSide()) {
-                master.clearAshAndDropResults();
-            }
-            return InteractionResult.SUCCESS;
-        }
-
-        if (!isIgnitionItem(stack)) {
-            return InteractionResult.PASS;
-        }
-        if (!master.canIgnite()) {
-            return InteractionResult.PASS;
-        }
-        if (level.isClientSide()) {
-            return InteractionResult.SUCCESS;
-        }
-        if (!master.tryIgnite(level, level.getRandom())) {
-            return InteractionResult.PASS;
-        }
-
-        igniteWithItem(level, pos, player, hand, stack);
-        return InteractionResult.SUCCESS;
+        return interactWithMasterBasinItem(master, stack, level, pos, player, hand);
     }
 
     /**
      * Handles empty-hand actions owned by the lower Irori block, excluding cooking retrieval.
      */
-    static InteractionResult interactWithBaseEmptyHand(Level level, BlockPos pos, Player player) {
-        BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (!(blockEntity instanceof IroriBlockEntity irori)) {
+    static InteractionResult interactWithBaseEmptyHand(Level level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof IroriBlockEntity irori)) {
             return InteractionResult.PASS;
         }
-
-        IroriBlockEntity master = irori.resolveMaster();
-        if (!master.hasAsh()) {
-            return InteractionResult.PASS;
-        }
-
-        if (!level.isClientSide()) {
-            master.clearAshAndDropResults();
-        }
-        return InteractionResult.SUCCESS;
+        return clearAshIfPresent(irori.resolveMaster(), level);
     }
 
     static InteractionResult openMasterMenu(Level level, BlockPos pos, Player player) {
@@ -316,8 +184,91 @@ public class IroriBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
         return InteractionResult.PASS;
     }
 
-    private static boolean isCenterPosition(BlockPos pos, IroriBlockEntity master, Level level) {
-        return IroriComponentTopology.bounds(level, master.getBlockPos()).containsCenter(pos);
+    private static @Nullable IroriBlockEntity resolveBasinMaster(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            BlockHitResult hitResult
+    ) {
+        if (state.getValue(WATERLOGGED)
+                || hitResult.getDirection() != Direction.UP
+                || !isBasinPosition(state, pos, hitResult.getLocation())) {
+            return null;
+        }
+        if (!(level.getBlockEntity(pos) instanceof IroriBlockEntity irori)) {
+            return null;
+        }
+        IroriBlockEntity master = irori.resolveMaster();
+        return master.getTopology().bounds().containsCenter(pos) ? master : null;
+    }
+
+    private static ItemInteractionResult tryInstallGrill(
+            IroriBlockEntity master,
+            ItemStack stack,
+            Level level,
+            Player player
+    ) {
+        if (master.hasInstalledGrill()) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide()) {
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (!master.installGrill()) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+
+        if (!player.isCreative()) {
+            stack.shrink(1);
+        }
+        level.playSound(
+                null,
+                master.getBlockPos(),
+                SoundEvents.METAL_PLACE,
+                SoundSource.BLOCKS,
+                0.9F,
+                0.95F + level.getRandom().nextFloat() * 0.1F
+        );
+        level.gameEvent(player, GameEvent.BLOCK_CHANGE, master.getBlockPos());
+        return ItemInteractionResult.CONSUME;
+    }
+
+    private static ItemInteractionResult interactWithMasterBasinItem(
+            IroriBlockEntity master,
+            ItemStack stack,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand
+    ) {
+        if (master.hasAsh()) {
+            if (!level.isClientSide()) {
+                master.clearAshAndDropResults();
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
+        if (!isIgnitionItem(stack) || !master.canIgnite()) {
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide()) {
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (!master.tryIgnite(level, level.getRandom())) {
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
+
+        igniteWithItem(level, pos, player, hand, stack);
+        return ItemInteractionResult.CONSUME;
+    }
+
+    private static InteractionResult clearAshIfPresent(IroriBlockEntity master, Level level) {
+        if (!master.hasAsh()) {
+            return InteractionResult.PASS;
+        }
+        if (!level.isClientSide()) {
+            master.clearAshAndDropResults();
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     private static boolean isIgnitionItem(ItemStack stack) {
@@ -348,14 +299,6 @@ public class IroriBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
         } else if (!player.isCreative()) {
             stack.shrink(1);
         }
-    }
-
-    private static boolean isBasinHit(BlockState state, BlockPos pos, BlockHitResult hitResult) {
-        if (hitResult.getDirection() != Direction.UP) {
-            return false;
-        }
-
-        return isBasinPosition(state, pos, hitResult.getLocation());
     }
 
     private static boolean isBasinPosition(BlockState state, BlockPos pos, Vec3 location) {
@@ -467,13 +410,6 @@ public class IroriBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
         return shapes;
     }
 
-    private static int getConnectionMask(BlockState state) {
-        return (state.getValue(NORTH) ? 1 : 0)
-                | (state.getValue(EAST) ? 2 : 0)
-                | (state.getValue(SOUTH) ? 4 : 0)
-                | (state.getValue(WEST) ? 8 : 0);
-    }
-
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = defaultBlockState()
@@ -483,7 +419,7 @@ public class IroriBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(NORTH, EAST, SOUTH, WEST, WATERLOGGED, HAS_GRILL);
+        builder.add(NORTH, EAST, SOUTH, WEST, WATERLOGGED, HAS_GRILL, LIT);
     }
 
     @Override
@@ -499,7 +435,10 @@ public class IroriBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
-        if (direction == Direction.UP && level instanceof Level blockLevel && !blockLevel.isClientSide()) {
+        if (direction == Direction.UP
+                && state.getValue(HAS_GRILL)
+                && !IroriGrillPartHolder.isGrillPart(neighborState)
+                && level instanceof ServerLevel) {
             level.scheduleTick(pos, this, 1);
         }
 
@@ -515,26 +454,11 @@ public class IroriBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
     }
 
     @Override
-    public boolean hasDynamicLightEmission(BlockState state) {
-        return true;
-    }
-
-    @Override
-    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
-        if (state.getValue(WATERLOGGED)) {
-            return 0;
-        }
-
-        AuxiliaryLightManager lightManager = level.getAuxLightManager(pos);
-        return lightManager != null ? lightManager.getLightAt(pos) : 0;
-    }
-
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        int connectionMask = getConnectionMask(state);
+        int mask = connectionMask(state);
         return state.getValue(HAS_GRILL)
-                ? SHAPES_WITH_GRILL_BY_PART.get(resolveGrillPart(level, pos))[connectionMask]
-                : SHAPES_BY_CONNECTIONS[connectionMask];
+                ? SHAPES_WITH_GRILL_BY_PART.get(resolveGrillPart(level, pos))[mask]
+                : SHAPES_BY_CONNECTIONS[mask];
     }
 
     @Override
@@ -554,19 +478,29 @@ public class IroriBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return ModBlockEntities.IRORI.get().create(pos, state);
+        return new IroriBlockEntity(pos, state);
     }
 
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return createTickerHelper(type, ModBlockEntities.IRORI.get(), IroriBlockEntity::tick);
+        return createTickerHelper(
+                type,
+                ModBlockEntities.IRORI.get(),
+                level.isClientSide() ? IroriBlockEntity::clientTick : IroriBlockEntity::serverTick
+        );
     }
 
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
-        if (!level.isClientSide() && !oldState.is(this)) {
-            IroriBlockEntity.markTopologyPlacementPending(level, pos);
+        if (!level.isClientSide() && !oldState.is(this) && connectionMask(state) != 0) {
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                BlockPos neighborPos = pos.relative(direction);
+                if (level.getBlockState(neighborPos).is(this)
+                        && level.getBlockEntity(neighborPos) instanceof IroriBlockEntity neighbor) {
+                    neighbor.markTopologyChanged();
+                }
+            }
             level.scheduleTick(pos, this, 1);
         }
     }
@@ -604,7 +538,7 @@ public class IroriBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
         }
 
         IroriBlockEntity master = irori.resolveMaster();
-        if (!isCenterPosition(pos, master, level)) {
+        if (!master.getTopology().bounds().containsCenter(pos)) {
             return;
         }
 
@@ -644,12 +578,35 @@ public class IroriBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
             InteractionHand hand,
             BlockHitResult hitResult
     ) {
-        return toItemResult(interactWithItem(stack, state, level, pos, player, hand, hitResult));
+        if (stack.isEmpty()) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (stack.is(Items.IRON_INGOT) && level.getBlockEntity(pos) instanceof IroriBlockEntity irori) {
+            ItemInteractionResult installResult = tryInstallGrill(irori.resolveMaster(), stack, level, player);
+            if (installResult.consumesAction()) {
+                return installResult;
+            }
+        }
+        if (player.isSecondaryUseActive()) {
+            return openMasterMenu(level, pos, player).consumesAction()
+                    ? ItemInteractionResult.sidedSuccess(level.isClientSide())
+                    : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
+
+        IroriBlockEntity master = resolveBasinMaster(state, level, pos, hitResult);
+        if (master == null) {
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
+        return interactWithMasterBasinItem(master, stack, level, pos, player, hand);
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        return interactWithoutItem(state, level, pos, player, hitResult);
+        if (player.isSecondaryUseActive()) {
+            return openMasterMenu(level, pos, player);
+        }
+        IroriBlockEntity master = resolveBasinMaster(state, level, pos, hitResult);
+        return master == null ? InteractionResult.PASS : clearAshIfPresent(master, level);
     }
 
     private BlockState updateConnections(BlockState state, BlockGetter level, BlockPos pos) {
@@ -657,11 +614,14 @@ public class IroriBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
                 IroriComponentTopology.selectConnections(level, pos, state);
         BlockState newState = selection.applyTo(state);
         if (level instanceof ServerLevel serverLevel && newState != state) {
-            for (BlockPos componentPos : selection.positions()) {
-                serverLevel.scheduleTick(componentPos, this, 1);
+            int oldMask = connectionMask(state);
+            int newMask = selection.connectionMask();
+            if ((newMask & ~oldMask) != 0
+                    && serverLevel.getBlockEntity(pos) instanceof IroriBlockEntity irori) {
+                irori.markTopologyChanged();
             }
+            serverLevel.scheduleTick(pos, this, 1);
         }
-
         return newState;
     }
 }

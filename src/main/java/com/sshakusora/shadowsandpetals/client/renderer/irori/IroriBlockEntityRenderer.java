@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
-import com.sshakusora.shadowsandpetals.client.effect.IroriClientEffects;
 import com.sshakusora.shadowsandpetals.client.model.irori.IroriModels;
 import com.sshakusora.shadowsandpetals.common.block.irori.IroriBlock;
 import com.sshakusora.shadowsandpetals.common.blockentity.irori.IroriBlockEntity;
@@ -21,8 +20,8 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -37,6 +36,7 @@ public class IroriBlockEntityRenderer implements BlockEntityRenderer<IroriBlockE
     private static final double FIREWOOD_APPEAR_FALL_DISTANCE = 5.0D / 16.0D;
     private static final double BURNING_OVERLAY_Y = 10.01D / 16.0D;
     private static final double ITEM_Y = 21.2D / 16.0D;
+
     private final BlockRenderDispatcher blockRenderer;
     private final ItemRenderer itemRenderer;
 
@@ -46,12 +46,9 @@ public class IroriBlockEntityRenderer implements BlockEntityRenderer<IroriBlockE
     }
 
     private static float getFirewoodRotation(IroriBlockEntity blockEntity) {
-        var layout = blockEntity.getGrillLayoutInfo();
+        IroriComponentTopology.Layout layout = blockEntity.getComponentLayout();
         Random random = new Random(blockEntity.getBlockPos().asLong() ^ FIREWOOD_RENDER_SEED);
-        if (layout == null) {
-            return 0.0F;
-        }
-        if (layout.model() == IroriBlockEntity.GrillModel.ONE_BY_ONE) {
+        if (layout.isSingleCenter()) {
             return 45.0F + random.nextInt(4) * 90.0F;
         }
         float rotation = random.nextInt(16) * 22.5F;
@@ -64,14 +61,15 @@ public class IroriBlockEntityRenderer implements BlockEntityRenderer<IroriBlockE
             PoseStack poseStack,
             MultiBufferSource buffer
     ) {
-        if (blockEntity.getBurnTime() <= 0
-                || blockEntity.getLevel() == null
-                || blockEntity.getBlockState().getValue(IroriBlock.WATERLOGGED)) {
+        BlockState state = blockEntity.getBlockState();
+        if (blockEntity.getLevel() == null
+                || !state.getValue(IroriBlock.LIT)
+                || state.getValue(IroriBlock.WATERLOGGED)) {
             return;
         }
 
         TextureAtlas atlas = (TextureAtlas) Minecraft.getInstance().getTextureManager()
-                .getTexture(TextureAtlas.LOCATION_BLOCKS);
+                .getTexture(InventoryMenu.BLOCK_ATLAS);
         TextureAtlasSprite sprite = atlas.getSprite(
                 ShadowsAndPetals.asResource("block/irori/firewood/burning")
         );
@@ -79,14 +77,16 @@ public class IroriBlockEntityRenderer implements BlockEntityRenderer<IroriBlockE
         float phase = (Math.floorMod(gameTime, 60L) + partialTick) / 60.0F;
         float breath = (float) ((Math.sin(phase * Math.PI * 2.0D) + 1.0D) * 0.5D);
         int light = LightTexture.pack((int) (5.0F + 8.0F * breath), 0);
-        var offset = blockEntity.getFirewoodRenderOffset();
+        IroriBlockEntity.FirewoodRenderOffset offset = blockEntity.getFirewoodRenderOffset();
+
         poseStack.pushPose();
         poseStack.translate(offset.x(), BURNING_OVERLAY_Y, offset.z());
         VertexConsumer consumer = buffer.getBuffer(RenderType.translucent());
-        addBurningVertex(consumer, poseStack.last(), sprite, 0.0F, 0.0F, 0.0F, 0.0F, light);
-        addBurningVertex(consumer, poseStack.last(), sprite, 0.0F, 0.0F, 1.0F, 0.0F, light);
-        addBurningVertex(consumer, poseStack.last(), sprite, 1.0F, 0.0F, 1.0F, 1.0F, light);
-        addBurningVertex(consumer, poseStack.last(), sprite, 1.0F, 0.0F, 0.0F, 1.0F, light);
+        PoseStack.Pose pose = poseStack.last();
+        addBurningVertex(consumer, pose, sprite, 0.0F, 0.0F, 0.0F, light);
+        addBurningVertex(consumer, pose, sprite, 0.0F, 1.0F, 0.0F, light);
+        addBurningVertex(consumer, pose, sprite, 1.0F, 1.0F, 1.0F, light);
+        addBurningVertex(consumer, pose, sprite, 1.0F, 0.0F, 1.0F, light);
         poseStack.popPose();
     }
 
@@ -95,12 +95,11 @@ public class IroriBlockEntityRenderer implements BlockEntityRenderer<IroriBlockE
             PoseStack.Pose pose,
             TextureAtlasSprite sprite,
             float x,
-            float y,
             float z,
             float u,
             int light
     ) {
-        consumer.addVertex(pose, x, y, z)
+        consumer.addVertex(pose, x, 0.0F, z)
                 .setColor(0xFFFFFFFF)
                 .setUv(sprite.getU(u), sprite.getV(z))
                 .setOverlay(OverlayTexture.NO_OVERLAY)
@@ -113,26 +112,13 @@ public class IroriBlockEntityRenderer implements BlockEntityRenderer<IroriBlockE
         if (blockEntity.getLevel() == null || blockEntity.getMaster() != blockEntity) {
             return new AABB(blockEntity.getBlockPos());
         }
-
-        IroriComponentTopology.Bounds component = IroriComponentTopology.bounds(
-                blockEntity.getLevel(),
-                blockEntity.getBlockPos()
-        );
-        BlockPos pos = blockEntity.getBlockPos();
-        return new AABB(
-                component.minX(),
-                pos.getY(),
-                component.minZ(),
-                component.maxX() + 1.0D,
-                pos.getY() + 2.0D,
-                component.maxZ() + 1.0D
-        );
+        return blockEntity.getTopology().renderBoundingBox();
     }
 
     @Override
     public void render(IroriBlockEntity blockEntity, float partialTick, PoseStack poseStack,
                        MultiBufferSource buffer, int packedLight, int packedOverlay) {
-        if (blockEntity.shouldRenderFirewood() && blockEntity.getFirewoodModel() != null) {
+        if (blockEntity.shouldRenderFirewood()) {
             renderFirewood(blockEntity, partialTick, poseStack, buffer, packedLight, packedOverlay);
             renderBurningOverlay(blockEntity, partialTick, poseStack, buffer);
         }
@@ -177,9 +163,10 @@ public class IroriBlockEntityRenderer implements BlockEntityRenderer<IroriBlockE
         }
         BakedModel model = IroriModels.firewood(firewood);
         BlockState state = blockEntity.getBlockState();
-        var offset = blockEntity.getFirewoodRenderOffset();
-        float appearProgress = IroriClientEffects.getFirewoodAppearProgress(blockEntity, partialTick);
+        IroriBlockEntity.FirewoodRenderOffset offset = blockEntity.getFirewoodRenderOffset();
+        float appearProgress = blockEntity.getFirewoodAppearProgress(partialTick);
         float rotation = getFirewoodRotation(blockEntity);
+
         poseStack.pushPose();
         poseStack.translate(
                 offset.x(),

@@ -64,7 +64,7 @@ public class IroriMenu extends AbstractContainerMenu {
                 }
             }
         });
-        addPlayerInventorySlots(playerInv, 8, 84);
+        addPlayerInventorySlots(playerInv);
         this.addDataSlots(data);
     }
 
@@ -76,14 +76,14 @@ public class IroriMenu extends AbstractContainerMenu {
         return new Handles(new SimpleContainer(CONTAINER_SLOT_COUNT), new SimpleContainerData(2));
     }
 
-    private void addPlayerInventorySlots(Inventory inventory, int x, int y) {
+    private void addPlayerInventorySlots(Inventory inventory) {
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                this.addSlot(new Slot(inventory, column + row * 9 + 9, x + column * 18, y + row * 18));
+                this.addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
             }
         }
         for (int column = 0; column < 9; column++) {
-            this.addSlot(new Slot(inventory, column, x + column * 18, y + 58));
+            this.addSlot(new Slot(inventory, column, 8 + column * 18, 142));
         }
     }
 
@@ -108,7 +108,7 @@ public class IroriMenu extends AbstractContainerMenu {
     public ItemStack quickMoveStack(Player player, int slotIndex) {
         ItemStack result = ItemStack.EMPTY;
         Slot slot = this.slots.get(slotIndex);
-        if (slot != null && slot.hasItem()) {
+        if (slot.hasItem()) {
             ItemStack stack = slot.getItem();
             result = stack.copy();
             if (slotIndex == FUEL_SLOT) {

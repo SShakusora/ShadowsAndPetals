@@ -23,4 +23,18 @@ public final class VoxelShapeUtils {
         }
         return Map.copyOf(shapes);
     }
+
+    public static VoxelShape mirrorX(VoxelShape shape) {
+        VoxelShape[] mirrored = {Shapes.empty()};
+        shape.forAllBoxes((minX, minY, minZ, maxX, maxY, maxZ) -> mirrored[0] = Shapes.or(
+                mirrored[0], Shapes.box(1.0D - maxX, minY, minZ, 1.0D - minX, maxY, maxZ)));
+        return mirrored[0].optimize();
+    }
+
+    public static VoxelShape mirrorZ(VoxelShape shape) {
+        VoxelShape[] mirrored = {Shapes.empty()};
+        shape.forAllBoxes((minX, minY, minZ, maxX, maxY, maxZ) -> mirrored[0] = Shapes.or(
+                mirrored[0], Shapes.box(minX, minY, 1.0D - maxZ, maxX, maxY, 1.0D - minZ)));
+        return mirrored[0].optimize();
+    }
 }

@@ -1,7 +1,6 @@
 package com.sshakusora.shadowsandpetals.client.model.curtain;
 
 import com.sshakusora.shadowsandpetals.common.block.curtain.*;
-import com.sshakusora.shadowsandpetals.common.blockentity.curtain.CurtainBlockEntity;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
