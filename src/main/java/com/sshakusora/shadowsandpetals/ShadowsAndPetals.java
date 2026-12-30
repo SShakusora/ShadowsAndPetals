@@ -7,6 +7,7 @@ import com.sshakusora.shadowsandpetals.worldgen.ModFeatures;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForgeMod;
 
 @Mod(ShadowsAndPetals.MOD_ID)
 public class ShadowsAndPetals {
@@ -15,6 +16,7 @@ public class ShadowsAndPetals {
     private static final DatagenRegistries DATAGEN = new DatagenRegistries(REGISTRIES.context());
 
     public ShadowsAndPetals(IEventBus modBus) {
+        NeoForgeMod.enableMilkFluid();
         REGISTRIES.attach(modBus);
         ModFeatures.init(modBus);
         ModItemUseAnimations.init(modBus);

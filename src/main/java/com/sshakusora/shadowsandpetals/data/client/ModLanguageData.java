@@ -32,6 +32,8 @@ public final class ModLanguageData {
         languages.add("tooltip.shadowsandpetals.rockery.preview", "Hold [%s] for Preview");
         languages.add("tooltip.shadowsandpetals.wind_chime.ribbon_color", "Ribbon: %s");
         languages.add("tooltip.shadowsandpetals.wind_chime.vane_color", "Vane: %s");
+        languages.add("tooltip.shadowsandpetals.wooden_barrel.fluid_header", "Current fluid:");
+        languages.add("tooltip.shadowsandpetals.wooden_barrel.fluid", "%s %s");
         languages.add("jei.shadowsandpetals.rockery_carving", "Rockery Carving");
         languages.add("jei.shadowsandpetals.rockery_carving.time", "Time: %s s");
         languages.add("block.shadowsandpetals.recessed_lamp_composite", "Recessed Lamp");

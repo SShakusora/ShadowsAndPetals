@@ -62,6 +62,12 @@ public final class ModBlockEntities {
                     .validBlocks(ModBlocks.COPPER_TEAPOT, ModBlocks.IRORI_GRILL_COPPER_TEAPOT)
                     .register();
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WoodenBarrelBlockEntity>> WOODEN_BARREL =
+            REGISTRIES.<WoodenBarrelBlockEntity>blockEntity("wooden_barrel")
+                    .factory(WoodenBarrelBlockEntity::new)
+                    .validBlocks(ModBlocks.WOODEN_BARREL)
+                    .register();
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IroriBlockEntity>> IRORI =
             REGISTRIES.<IroriBlockEntity>blockEntity("irori")
                     .factory(IroriBlockEntity::new)

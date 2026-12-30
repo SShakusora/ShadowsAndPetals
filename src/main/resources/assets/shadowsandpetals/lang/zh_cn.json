@@ -389,6 +389,7 @@
   "block.shadowsandpetals.white_roof_tile_vertical_slab": "竖直白色瓦台阶",
   "block.shadowsandpetals.white_sofa": "白色沙发",
   "block.shadowsandpetals.wind_chime": "风铃",
+  "block.shadowsandpetals.wooden_barrel": "木桶",
   "block.shadowsandpetals.yellow_cafe_chair": "黄色咖啡椅",
   "block.shadowsandpetals.yellow_curtain": "黄色窗帘",
   "block.shadowsandpetals.yellow_large_curtain": "黄色大窗帘",
@@ -456,5 +457,7 @@
   "tooltip.shadowsandpetals.rockery.preview": "按住 [%s] 显示预览",
   "tooltip.shadowsandpetals.rockery.size": "尺寸：%s×%s×%s",
   "tooltip.shadowsandpetals.wind_chime.ribbon_color": "悬绳：%s",
-  "tooltip.shadowsandpetals.wind_chime.vane_color": "短册：%s"
+  "tooltip.shadowsandpetals.wind_chime.vane_color": "短册：%s",
+  "tooltip.shadowsandpetals.wooden_barrel.fluid": "%s %s",
+  "tooltip.shadowsandpetals.wooden_barrel.fluid_header": "当前流体："
 }

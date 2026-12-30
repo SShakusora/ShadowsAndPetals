@@ -176,6 +176,10 @@ public final class ModBlockData {
                 CopperTeapotModels.generate(provider, ModBlocks.COPPER_TEAPOT.get()));
         datagen.blockLoot().dropSelf(ModBlocks.COPPER_TEAPOT);
         datagen.blockTags().add(BlockTags.MINEABLE_WITH_PICKAXE, ModBlocks.COPPER_TEAPOT);
+        datagen.blockStates().add(ModBlocks.WOODEN_BARREL, provider ->
+                WoodenBarrelModels.generate(provider, ModBlocks.WOODEN_BARREL.get()));
+        datagen.blockLoot().dropSelf(ModBlocks.WOODEN_BARREL);
+        datagen.blockTags().add(BlockTags.MINEABLE_WITH_AXE, ModBlocks.WOODEN_BARREL);
         datagen.blockStates().add(ModBlocks.IRORI, provider ->
                 IroriModels.generateIrori(provider, ModBlocks.IRORI.get()));
         datagen.blockLoot().dropSelf(ModBlocks.IRORI);

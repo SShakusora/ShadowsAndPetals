@@ -389,6 +389,7 @@
   "block.shadowsandpetals.white_roof_tile_vertical_slab": "White Roof Tile Vertical Slab",
   "block.shadowsandpetals.white_sofa": "White Sofa",
   "block.shadowsandpetals.wind_chime": "Wind Chime",
+  "block.shadowsandpetals.wooden_barrel": "Wooden Barrel",
   "block.shadowsandpetals.yellow_cafe_chair": "Yellow Cafe Chair",
   "block.shadowsandpetals.yellow_curtain": "Yellow Curtain",
   "block.shadowsandpetals.yellow_large_curtain": "Yellow Large Curtain",
@@ -456,5 +457,7 @@
   "tooltip.shadowsandpetals.rockery.preview": "Hold [%s] for Preview",
   "tooltip.shadowsandpetals.rockery.size": "Size: %s×%s×%s",
   "tooltip.shadowsandpetals.wind_chime.ribbon_color": "Ribbon: %s",
-  "tooltip.shadowsandpetals.wind_chime.vane_color": "Vane: %s"
+  "tooltip.shadowsandpetals.wind_chime.vane_color": "Vane: %s",
+  "tooltip.shadowsandpetals.wooden_barrel.fluid": "%s %s",
+  "tooltip.shadowsandpetals.wooden_barrel.fluid_header": "Current fluid:"
 }

@@ -32,6 +32,7 @@ import com.sshakusora.shadowsandpetals.common.block.teapot.CopperTeapotBlock;
 import com.sshakusora.shadowsandpetals.common.block.vanity.VanityBlock;
 import com.sshakusora.shadowsandpetals.common.block.windchime.WindChimeBlock;
 import com.sshakusora.shadowsandpetals.common.item.*;
+import com.sshakusora.shadowsandpetals.common.item.barrel.WoodenBarrelBlockItem;
 import com.sshakusora.shadowsandpetals.worldgen.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.DoubleHighBlockItem;
@@ -155,6 +156,13 @@ public final class ModBlocks {
                     .noOcclusion()
                     .requiresCorrectToolForDrops())
             .withCustomItem(CopperTeapotBlockItem::new)
+            .register();
+
+    public static final DeferredBlock<WoodenBarrelBlock> WOODEN_BARREL = REGISTRIES
+            .block("wooden_barrel", WoodenBarrelBlock::new)
+            .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL)
+                    .noOcclusion())
+            .withCustomItem(WoodenBarrelBlockItem::new)
             .register();
 
     public static final DeferredBlock<IroriBlock> IRORI = REGISTRIES

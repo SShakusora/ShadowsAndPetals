@@ -1,6 +1,7 @@
 package com.sshakusora.shadowsandpetals.init;
 
 import com.sshakusora.shadowsandpetals.common.blockentity.ShishiOdoshiBlockEntity;
+import com.sshakusora.shadowsandpetals.common.item.barrel.WoodenBarrelItemFluidHandler;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
@@ -24,6 +25,16 @@ public final class ModCapabilities {
                 Capabilities.FluidHandler.BLOCK,
                 ModBlockEntities.COPPER_TEAPOT.get(),
                 (teapot, direction) -> teapot.getFluidTank()
+        );
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ModBlockEntities.WOODEN_BARREL.get(),
+                (barrel, direction) -> barrel.getFluidTank()
+        );
+        event.registerItem(
+                Capabilities.FluidHandler.ITEM,
+                (stack, ignored) -> new WoodenBarrelItemFluidHandler(stack),
+                ModBlocks.WOODEN_BARREL.get()
         );
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,

@@ -5,7 +5,10 @@ import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeContents;
 import com.sshakusora.shadowsandpetals.common.block.rockery.RockeryDimensions;
 import com.sshakusora.shadowsandpetals.common.item.RockeryBlockItem;
+import com.sshakusora.shadowsandpetals.common.item.barrel.WoodenBarrelBlockItem;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class ModCreativeTabs {
@@ -18,6 +21,9 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.RAW_BAUXITE.get());
                         output.accept(ModItems.ALUMINUM_INGOT.get());
                         output.accept(ModBlocks.COPPER_TEAPOT.get());
+                        output.accept(ModBlocks.WOODEN_BARREL.get());
+                        output.accept(WoodenBarrelBlockItem.filledWoodenBarrel(Fluids.WATER));
+                        output.accept(WoodenBarrelBlockItem.filledWoodenBarrel(NeoForgeMod.MILK.value()));
                         output.accept(ModItems.ORANGE_SEED.get());
                         output.accept(ModItems.ORANGE.get());
                         output.accept(ModItems.BEAN_POD.get());

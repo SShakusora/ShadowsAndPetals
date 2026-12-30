@@ -162,6 +162,7 @@ public class CreativeTabSectionsProvider implements DataProvider {
                 .background(0xCC4A2419)
                 .items(
                         ModBlocks.COPPER_TEAPOT.get(),
+                        ModBlocks.WOODEN_BARREL.get(),
                         ModItems.ORANGE_SEED.get(),
                         ModItems.ORANGE.get(),
                         ModItems.BEAN_POD.get(),

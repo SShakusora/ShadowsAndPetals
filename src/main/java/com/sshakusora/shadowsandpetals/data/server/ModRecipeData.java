@@ -1,9 +1,11 @@
 package com.sshakusora.shadowsandpetals.data.server;
 
 import com.sshakusora.registration.datagen.DatagenRecipeRegistry;
+import com.sshakusora.registration.datagen.RegistrationRecipeProvider;
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.IngotPileBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.BaleFamily;
+import com.sshakusora.shadowsandpetals.common.item.barrel.WoodenBarrelBlockItem;
 import com.sshakusora.shadowsandpetals.common.recipe.HedgeRecipe;
 import com.sshakusora.shadowsandpetals.common.recipe.WindChimeDyeRecipe;
 import com.sshakusora.shadowsandpetals.common.recipe.teapot.TeapotRecipe;
@@ -12,19 +14,26 @@ import com.sshakusora.shadowsandpetals.data.common.ModBlockData;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import com.sshakusora.shadowsandpetals.init.ModFluids;
 import com.sshakusora.shadowsandpetals.init.ModItems;
+import net.minecraft.core.component.DataComponentPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -86,6 +95,19 @@ public final class ModRecipeData {
                 .pattern(" C ")
                 .unlockedBy("has_copper_ingot", provider.hasItem(Items.COPPER_INGOT))
                 .save(provider.output()));
+        recipes.add(ModBlocks.WOODEN_BARREL.getId(), provider -> {
+            provider.shaped(RecipeCategory.DECORATIONS, ModBlocks.WOODEN_BARREL.get())
+                    .define('S', ItemTags.WOODEN_SLABS)
+                    .pattern(" S ")
+                    .pattern("SSS")
+                    .pattern(" S ")
+                    .unlockedBy(provider.hasName(Items.OAK_PLANKS), provider.hasItem(Items.OAK_PLANKS))
+                    .save(provider.output());
+            woodenBarrelFluidRecipe(provider, Fluids.WATER, Tags.Items.BUCKETS_WATER,
+                    "wooden_barrel_from_water_bucket");
+            woodenBarrelFluidRecipe(provider, NeoForgeMod.MILK.value(), Tags.Items.BUCKETS_MILK,
+                    "wooden_barrel_from_milk_bucket");
+        });
         recipes.add(ModBlocks.IRORI.getId(), provider -> provider
                 .shaped(RecipeCategory.DECORATIONS, ModBlocks.IRORI.get())
                 .define('L', ItemTags.LOGS)
@@ -609,5 +631,22 @@ public final class ModRecipeData {
                             provider.hasItem(family.verticalSlab().get()))
                     .save(provider.output(), family.verticalSlab().getId().withSuffix("_revert"));
         });
+    }
+
+    private static void woodenBarrelFluidRecipe(
+            RegistrationRecipeProvider provider,
+            Fluid fluid,
+            TagKey<Item> fluidBucket,
+            String recipeId
+    ) {
+        ItemStack result = WoodenBarrelBlockItem.filledWoodenBarrel(fluid);
+        Ingredient emptyBarrel = DataComponentIngredient.of(
+                true, DataComponentPredicate.EMPTY, ModBlocks.WOODEN_BARREL.get());
+        provider.shapeless(RecipeCategory.MISC, result)
+                .requires(emptyBarrel)
+                .requires(fluidBucket)
+                .unlockedBy(provider.hasName(ModBlocks.WOODEN_BARREL.get()),
+                        provider.hasItem(ModBlocks.WOODEN_BARREL.get()))
+                .save(provider.output(), ShadowsAndPetals.asResource(recipeId));
     }
 }
