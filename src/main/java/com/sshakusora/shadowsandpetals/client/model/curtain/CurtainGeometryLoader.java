@@ -292,23 +292,26 @@ public final class CurtainGeometryLoader implements IGeometryLoader<CurtainGeome
             Material fabricMaterial = new Material(TextureAtlas.LOCATION_BLOCKS,
                     ShadowsAndPetals.asResource("block/curtain/" + color.getName()));
             TextureAtlasSprite fabricSprite = spriteGetter.apply(fabricMaterial);
+            Material particleMaterial = new Material(TextureAtlas.LOCATION_BLOCKS,
+                    ResourceLocation.withDefaultNamespace("block/" + color.getName() + "_wool"));
+            TextureAtlasSprite particleSprite = spriteGetter.apply(particleMaterial);
             var renderTypeHint = context.getRenderTypeHint();
             RenderTypeGroup renderTypes = renderTypeHint != null
                     ? context.getRenderType(renderTypeHint)
                     : RenderTypeGroup.EMPTY;
 
             if (item) {
-                return bakeItem(context, baker, spriteGetter, fabricSprite, overrides, renderTypes);
+                return bakeItem(context, baker, spriteGetter, fabricSprite, particleSprite, overrides, renderTypes);
             }
 
             Map<CurtainBakedModel.SectionKey, List<BakedQuad>> sections = new HashMap<>();
             CurtainBakedModel.CurtainRig leftRig = bakeSide(
-                    CurtainSide.LEFT, baker, spriteGetter, fabricSprite, sections);
+                    CurtainSide.LEFT, baker, spriteGetter, fabricSprite, particleSprite, sections);
             CurtainBakedModel.CurtainRig rightRig = bakeSide(
-                    CurtainSide.RIGHT, baker, spriteGetter, fabricSprite, sections);
+                    CurtainSide.RIGHT, baker, spriteGetter, fabricSprite, particleSprite, sections);
 
             return new CurtainBakedModel(
-                    size, sections, leftRig, rightRig, fabricSprite,
+                    size, sections, leftRig, rightRig, particleSprite,
                     context.useAmbientOcclusion(), context.useBlockLight(), context.isGui3d(),
                     context.getTransforms(), renderTypes);
         }
@@ -318,6 +321,7 @@ public final class CurtainGeometryLoader implements IGeometryLoader<CurtainGeome
                 ModelBaker baker,
                 Function<Material, TextureAtlasSprite> spriteGetter,
                 TextureAtlasSprite fabricSprite,
+                TextureAtlasSprite particleSprite,
                 ItemOverrides overrides,
                 RenderTypeGroup renderTypes
         ) {
@@ -341,7 +345,7 @@ public final class CurtainGeometryLoader implements IGeometryLoader<CurtainGeome
 
             SimpleBakedModel.Builder builder = new SimpleBakedModel.Builder(
                     context.useAmbientOcclusion(), usesBlockLight, context.isGui3d(), transforms, overrides)
-                    .particle(fabricSprite);
+                    .particle(particleSprite);
             for (BakedQuad quad : quads) {
                 builder.addUnculledFace(quad);
             }
@@ -353,13 +357,14 @@ public final class CurtainGeometryLoader implements IGeometryLoader<CurtainGeome
                 ModelBaker baker,
                 Function<Material, TextureAtlasSprite> spriteGetter,
                 TextureAtlasSprite fabricSprite,
+                TextureAtlasSprite particleSprite,
                 Map<CurtainBakedModel.SectionKey, List<BakedQuad>> sections
         ) {
             boolean left = side == CurtainSide.LEFT;
             return switch (size) {
-                case CURTAIN -> bakeSmallSide(side, left, false, baker, spriteGetter, fabricSprite, sections);
-                case LONG -> bakeSmallSide(side, left, true, baker, spriteGetter, fabricSprite, sections);
-                case LARGE -> bakeLargeSide(side, left, baker, spriteGetter, fabricSprite, sections);
+                case CURTAIN -> bakeSmallSide(side, left, false, baker, spriteGetter, fabricSprite, particleSprite, sections);
+                case LONG -> bakeSmallSide(side, left, true, baker, spriteGetter, fabricSprite, particleSprite, sections);
+                case LARGE -> bakeLargeSide(side, left, baker, spriteGetter, fabricSprite, particleSprite, sections);
             };
         }
 
@@ -370,6 +375,7 @@ public final class CurtainGeometryLoader implements IGeometryLoader<CurtainGeome
                 ModelBaker baker,
                 Function<Material, TextureAtlasSprite> spriteGetter,
                 TextureAtlasSprite fabricSprite,
+                TextureAtlasSprite particleSprite,
                 Map<CurtainBakedModel.SectionKey, List<BakedQuad>> sections
         ) {
             BlockModel upperModel = requireBlockModel(baker, left ? LONG_LEFT_UPPER : LONG_RIGHT_UPPER);
@@ -418,13 +424,13 @@ public final class CurtainGeometryLoader implements IGeometryLoader<CurtainGeome
                     List<BakedQuad> lowerQuads = bakeElement(lowerModel, lowerElements.get(i), spriteGetter, fabricSprite);
                     lowerClosed.addAll(lowerQuads);
                     lowerOpen.addAll(transformQuads(lowerQuads, fabricOpen));
-                    lowerBone = new CurtainBakedModel.QuadListModel(lowerQuads, fabricSprite);
+                    lowerBone = new CurtainBakedModel.QuadListModel(lowerQuads, particleSprite);
                 }
 
                 panelModels.add(new CurtainBakedModel.CurtainRig.PanelModels(
                         spec,
-                        new CurtainBakedModel.QuadListModel(anchorQuads, fabricSprite),
-                        new CurtainBakedModel.QuadListModel(fabricQuads, fabricSprite),
+                        new CurtainBakedModel.QuadListModel(anchorQuads, particleSprite),
+                        new CurtainBakedModel.QuadListModel(fabricQuads, particleSprite),
                         lowerBone));
             }
 
@@ -437,7 +443,7 @@ public final class CurtainGeometryLoader implements IGeometryLoader<CurtainGeome
             }
 
             return new CurtainBakedModel.CurtainRig(
-                    new CurtainBakedModel.QuadListModel(railQuads, fabricSprite),
+                    new CurtainBakedModel.QuadListModel(railQuads, particleSprite),
                     List.copyOf(panelModels));
         }
 
@@ -447,6 +453,7 @@ public final class CurtainGeometryLoader implements IGeometryLoader<CurtainGeome
                 ModelBaker baker,
                 Function<Material, TextureAtlasSprite> spriteGetter,
                 TextureAtlasSprite fabricSprite,
+                TextureAtlasSprite particleSprite,
                 Map<CurtainBakedModel.SectionKey, List<BakedQuad>> sections
         ) {
             BlockModel source = requireBlockModel(baker, left ? LARGE_LEFT : LARGE_RIGHT);
@@ -492,8 +499,8 @@ public final class CurtainGeometryLoader implements IGeometryLoader<CurtainGeome
 
                 panelModels.add(new CurtainBakedModel.CurtainRig.PanelModels(
                         spec,
-                        new CurtainBakedModel.QuadListModel(anchorPart, fabricSprite),
-                        new CurtainBakedModel.QuadListModel(combinedFabric, fabricSprite),
+                        new CurtainBakedModel.QuadListModel(anchorPart, particleSprite),
+                        new CurtainBakedModel.QuadListModel(combinedFabric, particleSprite),
                         null));
             }
 
@@ -501,7 +508,7 @@ public final class CurtainGeometryLoader implements IGeometryLoader<CurtainGeome
             sliceAndStoreLarge(sections, side, left, true, lowerOpen, upperOpen);
 
             return new CurtainBakedModel.CurtainRig(
-                    new CurtainBakedModel.QuadListModel(railQuads, fabricSprite),
+                    new CurtainBakedModel.QuadListModel(railQuads, particleSprite),
                     List.copyOf(panelModels));
         }
 
