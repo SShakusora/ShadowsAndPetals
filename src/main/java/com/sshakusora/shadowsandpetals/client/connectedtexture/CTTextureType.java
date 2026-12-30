@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.ct;
+package com.sshakusora.shadowsandpetals.client.connectedtexture;
 
 /**
  * Defines the layout and index mapping for a connected texture atlas.

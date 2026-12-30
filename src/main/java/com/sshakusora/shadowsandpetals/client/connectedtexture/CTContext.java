@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.client.ct;
+package com.sshakusora.shadowsandpetals.client.connectedtexture;
 
 /**
  * Connections in texture space; a corner needs both adjoining edges.

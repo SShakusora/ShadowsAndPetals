@@ -1,6 +1,6 @@
 package com.sshakusora.shadowsandpetals.client.model.rawconcrete;
 
-import com.sshakusora.shadowsandpetals.client.ct.CTTextureType;
+import com.sshakusora.shadowsandpetals.client.connectedtexture.CTTextureType;
 import com.sshakusora.shadowsandpetals.common.block.RawConcreteBlock;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -76,7 +76,7 @@ public final class RawConcreteBakedModel extends BakedModelWrapper<BakedModel> i
             vertices[offset + 4] = Float.floatToRawIntBits(sprite.getU((u + tile % 8) / 8.0F));
             vertices[offset + 5] = Float.floatToRawIntBits(sprite.getV((v + tile / 8) / 8.0F));
         }
-        return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), sprite,
+        return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), quad.getSprite(),
                 quad.isShade(), quad.hasAmbientOcclusion());
     }
 }

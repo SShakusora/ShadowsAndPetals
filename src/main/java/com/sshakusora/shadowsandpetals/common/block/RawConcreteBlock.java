@@ -27,12 +27,16 @@ public class RawConcreteBlock extends Block {
         registerDefaultState(defaultBlockState().setValue(TEXTURE, TextureVariant.BLANK));
     }
 
+    public static void playCycleSound(Level level, BlockPos pos, TextureVariant variant) {
+        level.playSound(null, pos, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.7F,
+                0.75F + variant.ordinal() * 0.1F);
+    }
+
     private static void cycleTexture(Level level, BlockPos pos, BlockState state, Player player) {
         BlockState cycled = state.cycle(TEXTURE);
         if (level.setBlock(pos, cycled, Block.UPDATE_CLIENTS)) {
             level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, cycled));
-            level.playSound(null, pos, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.7F,
-                    0.75F + cycled.getValue(TEXTURE).ordinal() * 0.1F);
+            playCycleSound(level, pos, cycled.getValue(TEXTURE));
         }
     }
 

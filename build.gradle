@@ -56,6 +56,30 @@ repositories {
     exclusiveContent {
         forRepository {
             maven {
+                name = 'Create'
+                url = 'https://maven.createmod.net/'
+            }
+        }
+        filter {
+            includeGroup 'com.simibubi.create'
+            includeGroup 'dev.engine-room.flywheel'
+            includeGroup 'net.createmod.ponder'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Registrate'
+                url = 'https://maven.ithundxr.dev/snapshots/'
+            }
+        }
+        filter {
+            includeGroup 'com.tterrag.registrate'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
                 name = 'Shakusora'
                 url = 'https://maven.sshakusora.com/repository/maven-public/'
             }
@@ -154,6 +178,14 @@ dependencies {
     runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
     compileOnly "com.github.glitchfiend:SereneSeasons-neoforge:${sereneseasons_version}"
     runtimeOnly "com.github.glitchfiend:SereneSeasons-neoforge:${sereneseasons_version}"
+    compileOnly("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    runtimeOnly("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    compileOnly "net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}"
+    runtimeOnly "net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}"
+    compileOnly "dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}"
+    runtimeOnly "dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}"
+    compileOnly "com.tterrag.registrate:Registrate:${registrate_version}"
+    runtimeOnly "com.tterrag.registrate:Registrate:${registrate_version}"
 
     runtimeOnly "maven.modrinth:modern-ui:${modernui_version}"
     // optional mod integrations

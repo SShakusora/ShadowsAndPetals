@@ -1,6 +1,6 @@
 package com.sshakusora.shadowsandpetals.client.model.rawconcrete;
 
-import com.sshakusora.shadowsandpetals.client.ct.CTContext;
+import com.sshakusora.shadowsandpetals.client.connectedtexture.CTContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -39,18 +39,30 @@ public final class RawConcreteConnections {
 
     private static boolean connects(BlockAndTintGetter level, BlockPos pos, BlockState state,
                                     BlockPos otherPos, Direction face) {
+        BlockState actualState = level.getBlockState(pos);
         BlockState other = level.getBlockState(otherPos);
-        BlockState appearance = other.getAppearance(level, otherPos, face, state, pos);
+        BlockState appearance = other.getAppearance(level, otherPos, face, actualState, pos);
         // The registered block, not its texture property, defines the connection group.
         if (appearance.getBlock() != state.getBlock()) {
             return false;
         }
+        return !isBeingBlocked(level, pos, state, actualState, otherPos, face);
+    }
+
+    private static boolean isBeingBlocked(BlockAndTintGetter level, BlockPos pos, BlockState state,
+                                          BlockState actualState, BlockPos otherPos, Direction face) {
         BlockPos blockingPos = otherPos.relative(face);
         BlockState blocking = level.getBlockState(blockingPos);
         if (!Block.isFaceFull(blocking.getShape(level, blockingPos), face.getOpposite())) {
-            return true;
+            return false;
         }
-        return blocking.getAppearance(level, blockingPos, face, state, otherPos).getBlock() != state.getBlock();
+        if (face.getAxis().choose(pos.getX(), pos.getY(), pos.getZ())
+                != face.getAxis().choose(otherPos.getX(), otherPos.getY(), otherPos.getZ())) {
+            return false;
+        }
+        BlockState blockingAppearance = blocking.getAppearance(level, blockingPos, face.getOpposite(),
+                actualState, pos.relative(face));
+        return blockingAppearance.getBlock() == state.getBlock();
     }
 
     record FaceAxes(Direction up, Direction right) {
