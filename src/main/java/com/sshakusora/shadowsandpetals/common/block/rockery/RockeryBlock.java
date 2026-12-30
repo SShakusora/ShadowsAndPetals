@@ -107,6 +107,9 @@ public class RockeryBlock extends HorizontalDirectionalBlock
 
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        if (stack == null || !stack.is(asItem())) {
+            return;
+        }
         RockeryDimensions dimensions = RockeryBlockItem.getSize(stack);
         setPart(level, pos, new RockeryPart(dimensions, 0));
         for (int part = 1; part < dimensions.partCount(); part++) {

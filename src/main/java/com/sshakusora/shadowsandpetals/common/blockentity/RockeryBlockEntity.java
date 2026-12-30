@@ -59,13 +59,21 @@ public final class RockeryBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         part = new RockeryPart(RockeryDimensions.bySuffix(tag.getString(SIZE_KEY)), tag.getInt(PART_KEY));
         requestModelDataUpdate();
+        if (level != null && !level.isClientSide) {
+            setChanged();
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    public void writeSafeData(CompoundTag tag) {
+        tag.putString(SIZE_KEY, part.dimensions().suffix());
+        tag.putInt(PART_KEY, part.index());
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putString(SIZE_KEY, part.dimensions().suffix());
-        tag.putInt(PART_KEY, part.index());
+        writeSafeData(tag);
     }
 
     @Override

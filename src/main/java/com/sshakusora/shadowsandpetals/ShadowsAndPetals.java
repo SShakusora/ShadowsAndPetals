@@ -35,7 +35,7 @@ public class ShadowsAndPetals {
         modBus.addListener(ModCapabilities::register);
         modBus.addListener(ModDataMaps::register);
         if (ModList.get().isLoaded("create")) {
-            CreateCompat.init();
+            CreateCompat.init(modBus);
         }
     }
 
