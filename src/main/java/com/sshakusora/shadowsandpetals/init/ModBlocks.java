@@ -11,7 +11,6 @@ import com.sshakusora.shadowsandpetals.common.block.casementwindow.CasementWindo
 import com.sshakusora.shadowsandpetals.common.block.curtain.CurtainBlock;
 import com.sshakusora.shadowsandpetals.common.block.curtain.LargeCurtainBlock;
 import com.sshakusora.shadowsandpetals.common.block.curtain.LongCurtainBlock;
-import com.sshakusora.shadowsandpetals.common.block.excavation.SandExcavationBlock;
 import com.sshakusora.shadowsandpetals.common.block.family.*;
 import com.sshakusora.shadowsandpetals.common.block.hedge.HedgeBlock;
 import com.sshakusora.shadowsandpetals.common.block.hedge.TallHedgeBlock;

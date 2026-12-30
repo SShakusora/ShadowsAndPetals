@@ -2,7 +2,7 @@ package com.sshakusora.shadowsandpetals.client.renderer.excavation;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.sshakusora.shadowsandpetals.common.block.excavation.SandExcavationBlock;
+import com.sshakusora.shadowsandpetals.common.block.SandExcavationBlock;
 import com.sshakusora.shadowsandpetals.common.blockentity.SandExcavationBlockEntity;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;

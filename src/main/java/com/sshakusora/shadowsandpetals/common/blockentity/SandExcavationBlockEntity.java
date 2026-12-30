@@ -1,6 +1,6 @@
 package com.sshakusora.shadowsandpetals.common.blockentity;
 
-import com.sshakusora.shadowsandpetals.common.block.excavation.SandExcavationBlock;
+import com.sshakusora.shadowsandpetals.common.block.SandExcavationBlock;
 import com.sshakusora.shadowsandpetals.common.gameplay.excavation.SandExcavationCooldownData;
 import com.sshakusora.shadowsandpetals.common.gameplay.excavation.SandExcavationLootPool;
 import com.sshakusora.shadowsandpetals.common.gameplay.excavation.SandExcavationResult;

@@ -2,10 +2,6 @@ package com.sshakusora.shadowsandpetals.common.blockentity;
 
 import com.sshakusora.shadowsandpetals.client.model.teapot.CopperTeapotModelData;
 import com.sshakusora.shadowsandpetals.common.block.irori.IroriBlock;
-import com.sshakusora.shadowsandpetals.common.block.irori.IroriGrillBlock;
-import com.sshakusora.shadowsandpetals.common.block.irori.IroriGrillCopperTeapotBlock;
-import com.sshakusora.shadowsandpetals.common.block.irori.IroriGrillPartHolder;
-import com.sshakusora.shadowsandpetals.common.blockentity.irori.IroriBlockEntity;
 import com.sshakusora.shadowsandpetals.common.menu.TeapotMenu;
 import com.sshakusora.shadowsandpetals.common.recipe.teapot.TeapotRecipe;
 import com.sshakusora.shadowsandpetals.common.recipe.teapot.TeapotRecipeInput;
@@ -140,41 +136,6 @@ public class CopperTeapotBlockEntity extends RandomizableContainerBlockEntity {
             }
         }
         return false;
-    }
-
-    @Override
-    public void setRemoved() {
-        cleanupInstalledGrillAfterRemoval();
-        super.setRemoved();
-    }
-
-    private void cleanupInstalledGrillAfterRemoval() {
-        Level level = getLevel();
-        BlockState previousState = getBlockState();
-        if (level == null
-                || level.isClientSide()
-                || !(previousState.getBlock() instanceof IroriGrillCopperTeapotBlock)) {
-            return;
-        }
-
-        BlockState replacement = level.getBlockState(getBlockPos());
-        if (replacement.getBlock() == previousState.getBlock()) {
-            // The chunk is unloading, or the state changed without removing the entity.
-            return;
-        }
-
-        boolean preservesGrillPart = IroriGrillPartHolder.isGrillPart(replacement)
-                && IroriGrillPartHolder.masterPosition(getBlockPos(), previousState)
-                .equals(IroriGrillPartHolder.masterPosition(getBlockPos(), replacement));
-        if (!preservesGrillPart
-                && IroriGrillBlock.isValidLower(level.getBlockState(getBlockPos().below()))) {
-            IroriBlockEntity.removeInstalledGrill(
-                    level,
-                    getBlockPos().below(),
-                    getBlockPos(),
-                    true
-            );
-        }
     }
 
     public boolean shouldRenderDynamicLid() {

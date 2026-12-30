@@ -1,4 +1,4 @@
-package com.sshakusora.shadowsandpetals.common.block.excavation;
+package com.sshakusora.shadowsandpetals.common.block;
 
 import com.mojang.serialization.MapCodec;
 import com.sshakusora.shadowsandpetals.common.blockentity.SandExcavationBlockEntity;

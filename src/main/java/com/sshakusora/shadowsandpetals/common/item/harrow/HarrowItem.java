@@ -1,7 +1,7 @@
 package com.sshakusora.shadowsandpetals.common.item.harrow;
 
 import com.sshakusora.shadowsandpetals.common.block.SamonBlock;
-import com.sshakusora.shadowsandpetals.common.block.excavation.SandExcavationBlock;
+import com.sshakusora.shadowsandpetals.common.block.SandExcavationBlock;
 import com.sshakusora.shadowsandpetals.common.blockentity.SandExcavationBlockEntity;
 import com.sshakusora.shadowsandpetals.common.gameplay.excavation.SandExcavationCooldownData;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;

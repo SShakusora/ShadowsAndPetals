@@ -2,6 +2,7 @@ package com.sshakusora.shadowsandpetals.common.block.irori;
 
 import com.mojang.serialization.MapCodec;
 import com.sshakusora.shadowsandpetals.common.block.teapot.CopperTeapotBlock;
+import com.sshakusora.shadowsandpetals.common.blockentity.irori.IroriBlockEntity;
 import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -84,6 +85,33 @@ public final class IroriGrillCopperTeapotBlock extends CopperTeapotBlock impleme
     @Override
     public PushReaction getPistonPushReaction(BlockState state) {
         return PushReaction.BLOCK;
+    }
+
+    @Override
+    protected void onRemove(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            BlockState newState,
+            boolean movedByPiston
+    ) {
+        super.onRemove(state, level, pos, newState, movedByPiston);
+        if (level.isClientSide() || state.is(newState.getBlock())) {
+            return;
+        }
+
+        boolean preservesGrillPart = IroriGrillPartHolder.isGrillPart(newState)
+                && IroriGrillPartHolder.masterPosition(pos, state)
+                .equals(IroriGrillPartHolder.masterPosition(pos, newState));
+        if (!preservesGrillPart
+                && IroriGrillBlock.isValidLower(level.getBlockState(pos.below()))) {
+            IroriBlockEntity.removeInstalledGrill(
+                    level,
+                    pos.below(),
+                    pos,
+                    true
+            );
+        }
     }
 
     @Override
