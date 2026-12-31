@@ -50,18 +50,36 @@ public final class RecessedLampConnectedBlockBakedModel extends BakedModelWrappe
         if (!RecessedLampConnection.isLamp(state)) {
             return base;
         }
-        boolean north = RecessedLampConnection.hasConnection(level, pos, state, Direction.NORTH);
-        boolean east = RecessedLampConnection.hasConnection(level, pos, state, Direction.EAST);
-        boolean south = RecessedLampConnection.hasConnection(level, pos, state, Direction.SOUTH);
-        boolean west = RecessedLampConnection.hasConnection(level, pos, state, Direction.WEST);
-        boolean northWest = RecessedLampConnection.hasDiagonalConnection(
-                level, pos, state, Direction.NORTH, Direction.WEST);
-        boolean northEast = RecessedLampConnection.hasDiagonalConnection(
-                level, pos, state, Direction.NORTH, Direction.EAST);
-        boolean southWest = RecessedLampConnection.hasDiagonalConnection(
-                level, pos, state, Direction.SOUTH, Direction.WEST);
-        boolean southEast = RecessedLampConnection.hasDiagonalConnection(
-                level, pos, state, Direction.SOUTH, Direction.EAST);
+        boolean north = RecessedLampConnection.isConnected(state, Direction.NORTH);
+        boolean east = RecessedLampConnection.isConnected(state, Direction.EAST);
+        boolean south = RecessedLampConnection.isConnected(state, Direction.SOUTH);
+        boolean west = RecessedLampConnection.isConnected(state, Direction.WEST);
+
+        BlockState northNeighbor = north && (west || east)
+                ? RecessedLampConnection.findConnectedNeighbor(level, pos, state, Direction.NORTH)
+                : null;
+        BlockState southNeighbor = south && (west || east)
+                ? RecessedLampConnection.findConnectedNeighbor(level, pos, state, Direction.SOUTH)
+                : null;
+        BlockState westNeighbor = west && (north || south)
+                ? RecessedLampConnection.findConnectedNeighbor(level, pos, state, Direction.WEST)
+                : null;
+        BlockState eastNeighbor = east && (north || south)
+                ? RecessedLampConnection.findConnectedNeighbor(level, pos, state, Direction.EAST)
+                : null;
+
+        boolean northWest = northNeighbor != null && westNeighbor != null
+                && RecessedLampConnection.isConnected(northNeighbor, Direction.WEST)
+                && RecessedLampConnection.isConnected(westNeighbor, Direction.NORTH);
+        boolean northEast = northNeighbor != null && eastNeighbor != null
+                && RecessedLampConnection.isConnected(northNeighbor, Direction.EAST)
+                && RecessedLampConnection.isConnected(eastNeighbor, Direction.NORTH);
+        boolean southWest = southNeighbor != null && westNeighbor != null
+                && RecessedLampConnection.isConnected(southNeighbor, Direction.WEST)
+                && RecessedLampConnection.isConnected(westNeighbor, Direction.SOUTH);
+        boolean southEast = southNeighbor != null && eastNeighbor != null
+                && RecessedLampConnection.isConnected(southNeighbor, Direction.EAST)
+                && RecessedLampConnection.isConnected(eastNeighbor, Direction.SOUTH);
 
         ConnectionData data = new ConnectionData(
                 2 | (west ? 1 : 0) | (north ? 8 : 0) | (northWest ? 4 : 0),
@@ -133,7 +151,7 @@ public final class RecessedLampConnectedBlockBakedModel extends BakedModelWrappe
     }
 
     private static float yTranslation(BlockState state) {
-        RecessedLampBlock.Mount mount = state.getValue(RecessedLampBlock.MOUNT);
+        RecessedLampBlock.Mount mount = RecessedLampConnection.mount(state);
         boolean composite = state.getBlock() instanceof RecessedLampCompositeBlock;
         return switch (mount) {
             case FLOOR, CEILING -> 0.0F;

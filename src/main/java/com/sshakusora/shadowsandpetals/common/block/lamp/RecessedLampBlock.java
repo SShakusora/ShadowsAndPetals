@@ -11,6 +11,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -30,13 +32,32 @@ public class RecessedLampBlock extends Block implements SimpleWaterloggedBlock {
     public static final EnumProperty<Mount> MOUNT = EnumProperty.create("mount", Mount.class);
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+    public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
+    public static final BooleanProperty EAST = BlockStateProperties.EAST;
+    public static final BooleanProperty SOUTH = BlockStateProperties.SOUTH;
+    public static final BooleanProperty WEST = BlockStateProperties.WEST;
+
+    private static final VoxelShape[][] SHAPES = createShapes();
 
     public RecessedLampBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState()
                 .setValue(MOUNT, Mount.FLOOR)
                 .setValue(LIT, false)
-                .setValue(WATERLOGGED, false));
+                .setValue(WATERLOGGED, false)
+                .setValue(NORTH, false)
+                .setValue(EAST, false)
+                .setValue(SOUTH, false)
+                .setValue(WEST, false));
+    }
+
+    private static VoxelShape[][] createShapes() {
+        VoxelShape[][] shapes = new VoxelShape[Mount.values().length][];
+        shapes[Mount.FLOOR.ordinal()] = RecessedLampConnection.createShapeTable(-3.0, 1.0);
+        shapes[Mount.FLOOR_SLAB.ordinal()] = RecessedLampConnection.createShapeTable(-11.0, -7.0);
+        shapes[Mount.CEILING.ordinal()] = RecessedLampConnection.createShapeTable(15.0, 19.0);
+        shapes[Mount.CEILING_SLAB.ordinal()] = RecessedLampConnection.createShapeTable(23.0, 27.0);
+        return shapes;
     }
 
     private static boolean isSlabType(BlockState state, SlabType type) {
@@ -51,7 +72,7 @@ public class RecessedLampBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(MOUNT, LIT, WATERLOGGED);
+        builder.add(MOUNT, LIT, WATERLOGGED, NORTH, EAST, SOUTH, WEST);
     }
 
     @Override
@@ -61,12 +82,18 @@ public class RecessedLampBlock extends Block implements SimpleWaterloggedBlock {
             return null;
         }
 
+        Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         BlockPos supportPos = pos.relative(clickedFace.getOpposite());
-        Mount mount = Mount.forPlacement(clickedFace, context.getLevel().getBlockState(supportPos));
-        return defaultBlockState()
+        Mount mount = Mount.forPlacement(clickedFace, level.getBlockState(supportPos));
+        BlockState state = defaultBlockState()
                 .setValue(MOUNT, mount)
-                .setValue(WATERLOGGED, context.getLevel().getFluidState(pos).is(Fluids.WATER));
+                .setValue(WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
+        if (context.isSecondaryUseActive()) {
+            // Closed connection properties prevent existing neighbors from joining this placement.
+            return state;
+        }
+        return RecessedLampConnection.withPlacementConnections(state, level, pos);
     }
 
     @Override
@@ -82,23 +109,33 @@ public class RecessedLampBlock extends Block implements SimpleWaterloggedBlock {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
-        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        BlockState updated = super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        if (direction.getAxis().isHorizontal()) {
+            updated = RecessedLampConnection.updateHorizontalConnection(
+                    updated, direction, neighborState, level, pos, neighborPos);
+        }
+        return updated;
     }
 
     @Override
-    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
-        super.onPlace(state, level, pos, oldState, movedByPiston);
-        if (!level.isClientSide() && oldState.getBlock() != state.getBlock()) {
-            RecessedLampConnection.notifyNeighbors(level, pos);
-        }
+    protected void updateIndirectNeighbourShapes(
+            BlockState state,
+            LevelAccessor level,
+            BlockPos pos,
+            int flags,
+            int recursionLeft
+    ) {
+        RecessedLampConnection.updateIndirectNeighbourShapes(state, level, pos, flags, recursionLeft);
     }
 
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (!level.isClientSide() && state.getBlock() != newState.getBlock()) {
-            RecessedLampConnection.notifyNeighbors(level, pos);
-        }
-        super.onRemove(state, level, pos, newState, movedByPiston);
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return RecessedLampConnection.rotate(state, rotation);
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return RecessedLampConnection.mirror(state, mirror);
     }
 
     @Override
@@ -108,16 +145,7 @@ public class RecessedLampBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        double minX = RecessedLampConnection.hasConnection(level, pos, state, Direction.WEST) ? 0.0 : 1.0;
-        double maxX = RecessedLampConnection.hasConnection(level, pos, state, Direction.EAST) ? 16.0 : 15.0;
-        double minZ = RecessedLampConnection.hasConnection(level, pos, state, Direction.NORTH) ? 0.0 : 1.0;
-        double maxZ = RecessedLampConnection.hasConnection(level, pos, state, Direction.SOUTH) ? 16.0 : 15.0;
-        return switch (state.getValue(MOUNT)) {
-            case FLOOR -> box(minX, -3.0, minZ, maxX, 1.0, maxZ);
-            case FLOOR_SLAB -> box(minX, -11.0, minZ, maxX, -7.0, maxZ);
-            case CEILING -> box(minX, 15.0, minZ, maxX, 19.0, maxZ);
-            case CEILING_SLAB -> box(minX, 23.0, minZ, maxX, 27.0, maxZ);
-        };
+        return SHAPES[state.getValue(MOUNT).ordinal()][RecessedLampConnection.connectionMask(state)];
     }
 
     @Override

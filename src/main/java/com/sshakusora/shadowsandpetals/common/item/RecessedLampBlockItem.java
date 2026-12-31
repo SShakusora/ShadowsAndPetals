@@ -3,7 +3,6 @@ package com.sshakusora.shadowsandpetals.common.item;
 import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampBlock;
 import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampCompositeBlock;
 import com.sshakusora.shadowsandpetals.common.blockentity.RecessedLampBlockEntity;
-import com.sshakusora.shadowsandpetals.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
@@ -19,7 +18,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.SlabType;
-import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.Nullable;
 
 public final class RecessedLampBlockItem extends BlockItem {
@@ -64,17 +62,8 @@ public final class RecessedLampBlockItem extends BlockItem {
         }
 
         BlockState replacedState = context.getLevel().getBlockState(context.getClickedPos());
-        boolean waterlogged = replacedState.hasProperty(BlockStateProperties.WATERLOGGED)
-                ? replacedState.getValue(BlockStateProperties.WATERLOGGED)
-                : context.getLevel().getFluidState(context.getClickedPos()).is(Fluids.WATER);
-        BlockState placementState = ModBlocks.RECESSED_LAMP_COMPOSITE.get()
-                .defaultBlockState()
-                .setValue(RecessedLampBlock.MOUNT, compositeContext.mount)
-                .setValue(RecessedLampBlock.WATERLOGGED, waterlogged)
-                .setValue(
-                        RecessedLampCompositeBlock.OCCLUDES,
-                        RecessedLampCompositeBlock.usesFullSlabOcclusion(replacedState)
-                );
+        BlockState placementState = RecessedLampCompositeBlock.stateForPlacement(
+                compositeContext, compositeContext.mount, replacedState);
         return canPlace(context, placementState) ? placementState : null;
     }
 

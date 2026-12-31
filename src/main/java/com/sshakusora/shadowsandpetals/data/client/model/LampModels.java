@@ -2,9 +2,12 @@ package com.sshakusora.shadowsandpetals.data.client.model;
 
 import com.sshakusora.shadowsandpetals.ShadowsAndPetals;
 import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampBlock;
+import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampCompositeBlock;
+import com.sshakusora.shadowsandpetals.common.block.lamp.RecessedLampConnection;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
@@ -34,8 +37,24 @@ public final class LampModels {
     }
 
     public static void generateRecessed(BlockStateProvider provider, Block block, boolean composite) {
-        provider.getVariantBuilder(block).forAllStates(state -> {
-            RecessedLampBlock.Mount mount = state.getValue(RecessedLampBlock.MOUNT);
+        Property<?>[] ignored = composite
+                ? new Property<?>[]{
+                RecessedLampBlock.WATERLOGGED,
+                RecessedLampCompositeBlock.OCCLUDES,
+                RecessedLampBlock.NORTH,
+                RecessedLampBlock.EAST,
+                RecessedLampBlock.SOUTH,
+                RecessedLampBlock.WEST
+        }
+                : new Property<?>[]{
+                RecessedLampBlock.WATERLOGGED,
+                RecessedLampBlock.NORTH,
+                RecessedLampBlock.EAST,
+                RecessedLampBlock.SOUTH,
+                RecessedLampBlock.WEST
+        };
+        provider.getVariantBuilder(block).forAllStatesExcept(state -> {
+            RecessedLampBlock.Mount mount = RecessedLampConnection.mount(state);
             String face = mount.face() == Direction.DOWN ? "down" : "up";
             String mounting = switch (mount) {
                 case FLOOR, CEILING -> "";
@@ -44,7 +63,7 @@ public final class LampModels {
             String lit = state.getValue(RecessedLampBlock.LIT) ? "_on" : "_off";
             return ConfiguredModel.builder()
                     .modelFile(model(provider, "recessed_lamp/" + face + mounting + lit)).build();
-        });
+        }, ignored);
         if (!composite) {
             provider.simpleBlockItem(block, model(provider, "recessed_lamp/up_off"));
         }

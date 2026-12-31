@@ -9,6 +9,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -37,18 +39,52 @@ import java.util.List;
 public final class RecessedLampCompositeBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     public static final MapCodec<RecessedLampCompositeBlock> CODEC =
             simpleCodec(RecessedLampCompositeBlock::new);
+    public static final EnumProperty<RecessedLampBlock.Mount> MOUNT = EnumProperty.create(
+            "mount",
+            RecessedLampBlock.Mount.class,
+            RecessedLampBlock.Mount.FLOOR_SLAB,
+            RecessedLampBlock.Mount.CEILING_SLAB
+    );
     public static final BooleanProperty OCCLUDES = BooleanProperty.create("occludes");
 
     private static final VoxelShape BOTTOM_SLAB_SHAPE = box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0);
     private static final VoxelShape TOP_SLAB_SHAPE = box(0.0, 8.0, 0.0, 16.0, 16.0, 16.0);
+    private static final VoxelShape[] BOTTOM_LAMP_SHAPES = RecessedLampConnection.createShapeTable(5.0, 9.0);
+    private static final VoxelShape[] TOP_LAMP_SHAPES = RecessedLampConnection.createShapeTable(7.0, 11.0);
 
     public RecessedLampCompositeBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState()
-                .setValue(RecessedLampBlock.MOUNT, RecessedLampBlock.Mount.FLOOR_SLAB)
+                .setValue(MOUNT, RecessedLampBlock.Mount.FLOOR_SLAB)
                 .setValue(RecessedLampBlock.LIT, false)
                 .setValue(RecessedLampBlock.WATERLOGGED, false)
-                .setValue(OCCLUDES, false));
+                .setValue(OCCLUDES, false)
+                .setValue(RecessedLampBlock.NORTH, false)
+                .setValue(RecessedLampBlock.EAST, false)
+                .setValue(RecessedLampBlock.SOUTH, false)
+                .setValue(RecessedLampBlock.WEST, false));
+    }
+
+    public static BlockState stateForPlacement(
+            BlockPlaceContext context,
+            RecessedLampBlock.Mount mount,
+            BlockState replacedState
+    ) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        boolean waterlogged = replacedState.hasProperty(BlockStateProperties.WATERLOGGED)
+                ? replacedState.getValue(BlockStateProperties.WATERLOGGED)
+                : level.getFluidState(pos).is(Fluids.WATER);
+        BlockState state = ModBlocks.RECESSED_LAMP_COMPOSITE.get()
+                .defaultBlockState()
+                .setValue(MOUNT, mount)
+                .setValue(RecessedLampBlock.WATERLOGGED, waterlogged)
+                .setValue(OCCLUDES, usesFullSlabOcclusion(replacedState));
+        if (context.isSecondaryUseActive()) {
+            // Closed connection properties prevent existing neighbors from joining this placement.
+            return state;
+        }
+        return RecessedLampConnection.withPlacementConnections(state, level, pos);
     }
 
     public static @Nullable BlockState getEffectiveStoredSlab(
@@ -83,18 +119,13 @@ public final class RecessedLampCompositeBlock extends BaseEntityBlock implements
         return slabType(state) == SlabType.TOP ? TOP_SLAB_SHAPE : BOTTOM_SLAB_SHAPE;
     }
 
-    private static VoxelShape lampShape(BlockState state, BlockGetter level, BlockPos pos) {
-        double minX = RecessedLampConnection.hasConnection(level, pos, state, Direction.WEST) ? 0.0 : 1.0;
-        double maxX = RecessedLampConnection.hasConnection(level, pos, state, Direction.EAST) ? 16.0 : 15.0;
-        double minZ = RecessedLampConnection.hasConnection(level, pos, state, Direction.NORTH) ? 0.0 : 1.0;
-        double maxZ = RecessedLampConnection.hasConnection(level, pos, state, Direction.SOUTH) ? 16.0 : 15.0;
-        return slabType(state) == SlabType.TOP
-                ? box(minX, 7.0, minZ, maxX, 11.0, maxZ)
-                : box(minX, 5.0, minZ, maxX, 9.0, maxZ);
+    private static VoxelShape lampShape(BlockState state) {
+        int mask = RecessedLampConnection.connectionMask(state);
+        return slabType(state) == SlabType.TOP ? TOP_LAMP_SHAPES[mask] : BOTTOM_LAMP_SHAPES[mask];
     }
 
     private static SlabType slabType(BlockState state) {
-        return state.getValue(RecessedLampBlock.MOUNT) == RecessedLampBlock.Mount.CEILING_SLAB
+        return state.getValue(MOUNT) == RecessedLampBlock.Mount.CEILING_SLAB
                 ? SlabType.TOP
                 : SlabType.BOTTOM;
     }
@@ -107,10 +138,14 @@ public final class RecessedLampCompositeBlock extends BaseEntityBlock implements
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(
-                RecessedLampBlock.MOUNT,
+                MOUNT,
                 RecessedLampBlock.LIT,
                 RecessedLampBlock.WATERLOGGED,
-                OCCLUDES
+                OCCLUDES,
+                RecessedLampBlock.NORTH,
+                RecessedLampBlock.EAST,
+                RecessedLampBlock.SOUTH,
+                RecessedLampBlock.WEST
         );
     }
 
@@ -135,7 +170,7 @@ public final class RecessedLampCompositeBlock extends BaseEntityBlock implements
         VoxelShape slabShape = storedSlab != null
                 ? storedSlab.getShape(level, pos, context)
                 : fallbackSlabShape(state);
-        return Shapes.or(slabShape, lampShape(state, level, pos));
+        return Shapes.or(slabShape, lampShape(state));
     }
 
     @Override
@@ -250,23 +285,33 @@ public final class RecessedLampCompositeBlock extends BaseEntityBlock implements
         if (state.getValue(RecessedLampBlock.WATERLOGGED)) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
-        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        BlockState updated = super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        if (direction.getAxis().isHorizontal()) {
+            updated = RecessedLampConnection.updateHorizontalConnection(
+                    updated, direction, neighborState, level, pos, neighborPos);
+        }
+        return updated;
     }
 
     @Override
-    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
-        super.onPlace(state, level, pos, oldState, movedByPiston);
-        if (!level.isClientSide() && oldState.getBlock() != state.getBlock()) {
-            RecessedLampConnection.notifyNeighbors(level, pos);
-        }
+    protected void updateIndirectNeighbourShapes(
+            BlockState state,
+            LevelAccessor level,
+            BlockPos pos,
+            int flags,
+            int recursionLeft
+    ) {
+        RecessedLampConnection.updateIndirectNeighbourShapes(state, level, pos, flags, recursionLeft);
     }
 
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (!level.isClientSide() && state.getBlock() != newState.getBlock()) {
-            RecessedLampConnection.notifyNeighbors(level, pos);
-        }
-        super.onRemove(state, level, pos, newState, movedByPiston);
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return RecessedLampConnection.rotate(state, rotation);
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return RecessedLampConnection.mirror(state, mirror);
     }
 
     @Override
