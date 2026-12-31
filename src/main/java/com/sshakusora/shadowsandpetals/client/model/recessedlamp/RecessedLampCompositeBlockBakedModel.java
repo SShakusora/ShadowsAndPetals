@@ -15,6 +15,7 @@ import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.IDynamicBakedModel;
 import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.common.util.TriState;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -97,6 +98,14 @@ public final class RecessedLampCompositeBlockBakedModel extends BakedModelWrappe
                 slabModel, storedSlab, face, random, ModelData.EMPTY, renderType);
         result.addAll(slabQuads);
         return result;
+    }
+
+    @Override
+    public TriState useAmbientOcclusion(BlockState state, ModelData data, RenderType renderType) {
+        if (state.getBlock() != expectedBlock) {
+            return super.useAmbientOcclusion(state, data, renderType);
+        }
+        return originalModel.useAmbientOcclusion() ? TriState.TRUE : TriState.FALSE;
     }
 
 }

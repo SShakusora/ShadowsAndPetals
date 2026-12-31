@@ -362,8 +362,10 @@ public final class CurtainGeometryLoader implements IGeometryLoader<CurtainGeome
         ) {
             boolean left = side == CurtainSide.LEFT;
             return switch (size) {
-                case CURTAIN -> bakeSmallSide(side, left, false, baker, spriteGetter, fabricSprite, particleSprite, sections);
-                case LONG -> bakeSmallSide(side, left, true, baker, spriteGetter, fabricSprite, particleSprite, sections);
+                case CURTAIN ->
+                        bakeSmallSide(side, left, false, baker, spriteGetter, fabricSprite, particleSprite, sections);
+                case LONG ->
+                        bakeSmallSide(side, left, true, baker, spriteGetter, fabricSprite, particleSprite, sections);
                 case LARGE -> bakeLargeSide(side, left, baker, spriteGetter, fabricSprite, particleSprite, sections);
             };
         }

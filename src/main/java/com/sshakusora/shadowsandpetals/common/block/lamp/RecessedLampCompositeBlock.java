@@ -131,7 +131,11 @@ public final class RecessedLampCompositeBlock extends BaseEntityBlock implements
             BlockPos pos,
             CollisionContext context
     ) {
-        return lampShape(state, level, pos);
+        BlockState storedSlab = getEffectiveStoredSlab(level, pos, state);
+        VoxelShape slabShape = storedSlab != null
+                ? storedSlab.getShape(level, pos, context)
+                : fallbackSlabShape(state);
+        return Shapes.or(slabShape, lampShape(state, level, pos));
     }
 
     @Override
@@ -228,6 +232,9 @@ public final class RecessedLampCompositeBlock extends BaseEntityBlock implements
             Player player,
             BlockHitResult hitResult
     ) {
+        if (hitResult.getDirection() != RecessedLampConnection.face(state)) {
+            return InteractionResult.PASS;
+        }
         return LampToggle.toggle(state, level, pos, player, RecessedLampBlock.LIT);
     }
 
