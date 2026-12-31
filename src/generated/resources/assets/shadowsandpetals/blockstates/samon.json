@@ -15,6 +15,9 @@
       "model": "shadowsandpetals:block/samon/corner",
       "y": 270
     },
+    "shape=plain": {
+      "model": "shadowsandpetals:block/samon/plain"
+    },
     "shape=straight_x": {
       "model": "shadowsandpetals:block/samon/straight"
     },

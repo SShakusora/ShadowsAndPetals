@@ -13,10 +13,16 @@ public final class SamonModels {
     public static void generate(BlockStateProvider provider, SamonBlock block) {
         ModelFile straight = provider.models().getExistingFile(ShadowsAndPetals.asResource("block/samon/straight"));
         ModelFile corner = provider.models().getExistingFile(ShadowsAndPetals.asResource("block/samon/corner"));
+        ModelFile plain = provider.models().getExistingFile(ShadowsAndPetals.asResource("block/samon/plain"));
         provider.getVariantBuilder(block).forAllStates(state -> {
             SamonBlock.Shape shape = state.getValue(SamonBlock.SHAPE);
+            ModelFile model = switch (shape) {
+                case PLAIN -> plain;
+                case CORNER_NORTH, CORNER_EAST, CORNER_SOUTH, CORNER_WEST -> corner;
+                case STRAIGHT_X, STRAIGHT_Z -> straight;
+            };
             return ConfiguredModel.builder()
-                    .modelFile(shape.isCorner() ? corner : straight)
+                    .modelFile(model)
                     .rotationY(shape.rotationY())
                     .build();
         });

@@ -95,7 +95,8 @@ public class SamonBlock extends Block {
         CORNER_NORTH("corner_north", 0, true, null, Direction.NORTH),
         CORNER_EAST("corner_east", 90, true, null, Direction.EAST),
         CORNER_SOUTH("corner_south", 180, true, null, Direction.SOUTH),
-        CORNER_WEST("corner_west", 270, true, null, Direction.WEST);
+        CORNER_WEST("corner_west", 270, true, null, Direction.WEST),
+        PLAIN("plain", 0, false, null, null);
 
         private final String serializedName;
         private final int rotationY;
@@ -148,13 +149,16 @@ public class SamonBlock extends Block {
         }
 
         public Shape rotate(Rotation rotation) {
-            if (!corner) {
+            if (straightAxis != null) {
                 return switch (rotation) {
                     case CLOCKWISE_90, COUNTERCLOCKWISE_90 -> this == STRAIGHT_X ? STRAIGHT_Z : STRAIGHT_X;
                     default -> this;
                 };
             }
-            return fromCornerDirection(rotation.rotate(cornerDirection));
+            if (cornerDirection != null) {
+                return fromCornerDirection(rotation.rotate(cornerDirection));
+            }
+            return this;
         }
 
         public Shape mirror(Mirror mirror) {
